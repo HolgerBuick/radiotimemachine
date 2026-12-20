@@ -1,161 +1,437 @@
 {
  "911": {
-  "date": "2001-09-11",
+  "from": "2001-09-11",
+  "to": "2001-09-20",
   "tracks": [
    {
     "id": "ia:wabc_am_77_sept_11_broacast",
-    "title": "WABC New York – WABC-AM 77's 9/11 Broadcast (Full)",
+    "title": "WABC-AM 77's 9/11 Broadcast (Full)",
     "url": "https://archive.org/download/wabc_am_77_sept_11_broacast/wabc77sept11.mp3",
     "source": "https://archive.org/details/wabc_am_77_sept_11_broacast",
     "license": "unklar",
     "lang": "en",
-    "station": "WABC New York"
+    "station": "WABC New York",
+    "date": "2001-09-11"
    },
    {
     "id": "ia:wfan911broadcastfull",
-    "title": "WFAN New York – WFAN-AM 66's 9/11 Broadcast (Full)",
+    "title": "WFAN-AM 66's 9/11 Broadcast (Full)",
     "url": "https://archive.org/download/wfan911broadcastfull/wfan%20full.mp3",
     "source": "https://archive.org/details/wfan911broadcastfull",
     "license": "unklar",
     "lang": "en",
-    "station": "WFAN New York"
+    "station": "WFAN New York",
+    "date": "2001-09-11"
    },
    {
     "id": "ia:September112001WORRadio",
-    "title": "WOR New York – WOR-AM 710's 9/11 Broadcast (Full, Adjusted)",
+    "title": "WOR-AM 710's 9/11 Broadcast (Full, Adjusted)",
     "url": "https://archive.org/download/September112001WORRadio/September%2011%2C%202001-WOR%20Radio.mp3",
     "source": "https://archive.org/details/September112001WORRadio",
     "license": "unklar",
     "lang": "en",
-    "station": "WOR New York"
+    "station": "WOR New York",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:wcbs-880-9-11-coverage",
+    "title": "WCBS 880 ｜ 9⧸11 Coverage",
+    "url": "https://archive.org/download/wcbs-880-9-11-coverage/WCBS%20880%20%EF%BD%9C%209%E2%A7%B811%20Coverage.mp3",
+    "source": "https://archive.org/details/wcbs-880-9-11-coverage",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WCBS 880 New York",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:wnyc-september-11th-2001-live-broadcast",
+    "title": "WNYC September 11th, 2001 live broadcast",
+    "url": "https://archive.org/download/wnyc-september-11th-2001-live-broadcast/news20110909_911day.mp3_ywr3ahjkcgo_f917fedc75d479e206ab49c378fa160c_836130113.mp3",
+    "source": "https://archive.org/details/wnyc-september-11th-2001-live-broadcast",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WNYC New York",
+    "date": "2001-09-11"
    },
    {
     "id": "ia:kfi_am_640_sept_11_full",
-    "title": "KFI Los Angeles – KFI AM 640's 9/11 Broadcast (Full Set)",
+    "title": "KFI AM 640's 9/11 Broadcast (Full Set)",
     "url": "https://archive.org/download/kfi_am_640_sept_11_full/1handel-5am-hour-9_11_01.mp3",
     "source": "https://archive.org/details/kfi_am_640_sept_11_full",
     "license": "unklar",
     "lang": "en",
-    "station": "KFI Los Angeles"
+    "station": "KFI Los Angeles",
+    "date": "2001-09-11"
    },
    {
     "id": "ia:koham780sept11",
-    "title": "KOH Reno – KOH AM780's 9/11 Broadcast",
+    "title": "KOH AM780's 9/11 Broadcast",
     "url": "https://archive.org/download/koham780sept11/KOH%20AM780%20Sept%2011%202001%20Aircheck.mp3",
     "source": "https://archive.org/details/koham780sept11",
     "license": "unklar",
     "lang": "en",
-    "station": "KOH Reno"
+    "station": "KOH Reno",
+    "date": "2001-09-11"
    },
    {
     "id": "ia:kq-morning-show-full-september-11-2001-audio-coverage",
-    "title": "KQRS Minneapolis – KQ Morning Show and KQRS-FM on Sept. 11, 2001",
+    "title": "KQ Morning Show and KQRS-FM on Sept. 11, 2001",
     "url": "https://archive.org/download/kq-morning-show-full-september-11-2001-audio-coverage/KQ%20Morning%20Show%20full%20September%2011%202001%20audio%20coverage%20KQRS%20Minneapolis_St.Paul%209_11%20terrorist%20attack%20%28480p_15fps_H264-128kbit_AAC%29.mp3",
     "source": "https://archive.org/details/kq-morning-show-full-september-11-2001-audio-coverage",
     "license": "unklar",
     "lang": "en",
-    "station": "KQRS Minneapolis"
+    "station": "KQRS Minneapolis",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:the-keeler-tapes-keeler-in-the-morning-9-11-radio-show-9-11-01-480p-30fps-h-264-128kbit-aac",
+    "title": "Keeler In The Morning 9/11 Radio Show",
+    "url": "https://archive.org/download/the-keeler-tapes-keeler-in-the-morning-9-11-radio-show-9-11-01-480p-30fps-h-264-128kbit-aac/The%20Keeler%20Tapes-%20Keeler%20in%20the%20Morning%209_11%20Radio%20Show%209_11_01%20%28480p_30fps_H264-128kbit_AAC%29.mp3",
+    "source": "https://archive.org/details/the-keeler-tapes-keeler-in-the-morning-9-11-radio-show-9-11-01-480p-30fps-h-264-128kbit-aac",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Keeler in the Morning",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:MarkAndBrian-2001-09-11",
+    "title": "September 11th, 2001 Show Recording - The Unofficial Mark and Brian Archive",
+    "url": "https://archive.org/download/MarkAndBrian-2001-09-11/MarkAndBrian-09-11-2001CompleteShow.mp3",
+    "source": "https://archive.org/details/MarkAndBrian-2001-09-11",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mark & Brian",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:alex-jones-09-11",
+    "title": "Alex Jones Show: September 11, 2001",
+    "url": "https://archive.org/download/alex-jones-09-11/alex-jones-09-11-2001-part-2.mp3",
+    "source": "https://archive.org/details/alex-jones-09-11",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Alex Jones Show",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:coast-to-coast-am-late-night-talkradio-with-art-bell-from-september-11-2001",
+    "title": "Coast to Coast AM - Late Night Talkradio with Art Bell from September 11, 2001",
+    "url": "https://archive.org/download/coast-to-coast-am-late-night-talkradio-with-art-bell-from-september-11-2001/Coast%20to%20Coast%20AM%20-%20Late%20Night%20Talkradio%20with%20Art%20Bell%20from%20September%2011%2C%202001.mp3",
+    "source": "https://archive.org/details/coast-to-coast-am-late-night-talkradio-with-art-bell-from-september-11-2001",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Coast to Coast AM",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:2001.09.11-3-pm-kaos",
+    "title": "2001.09.11 3 PM KAOS",
+    "url": "https://archive.org/download/2001.09.11-3-pm-kaos/2001.09.11_3PM_KAOS.mp3",
+    "source": "https://archive.org/details/2001.09.11-3-pm-kaos",
+    "license": "unklar",
+    "lang": "en",
+    "station": "KAOS Olympia",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:9-11-2001-tape-side-a",
+    "title": "9 11 2001 Radio Tape Side A",
+    "url": "https://archive.org/download/9-11-2001-tape-side-a/9%2012%202001%20radio%20tape%20side%20A.mp3",
+    "source": "https://archive.org/details/9-11-2001-tape-side-a",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio Frankfort MI",
+    "date": "2001-09-12"
    },
    {
     "id": "ia:voa-news-now-2001-09-11",
-    "title": "Voice of America – Voice of America coverage, Sept. 11, 2001, 9 am-noon ET hours 1-3",
+    "title": "Voice of America coverage, Sept. 11, 2001, 9 am-noon ET hours 1-3",
     "url": "https://archive.org/download/voa-news-now-2001-09-11/VOA%20News%20Now%209-11-2001%20Hour%203%20Susan%20Yackee%2C%20Sarah%20Williams.mp3",
     "source": "https://archive.org/details/voa-news-now-2001-09-11",
     "license": "unklar",
     "lang": "en",
-    "station": "Voice of America"
+    "station": "Voice of America",
+    "date": "2001-09-11"
    },
    {
-    "id": "ia:npr-morning-edition-09-11-2001",
-    "title": "NPR Morning Edition – NPR Morning Edition - 09/11/2001 : World Trade Center Attack #1",
-    "url": "https://archive.org/download/npr-morning-edition-09-11-2001/20010911_me_18.mp3",
-    "source": "https://archive.org/details/npr-morning-edition-09-11-2001",
+    "id": "ia:bbc-radio-4-the-world-tonight-9-11-2001",
+    "title": "BBC Radio 4 - The World Tonight (9/11/2001)",
+    "url": "https://archive.org/download/bbc-radio-4-the-world-tonight-9-11-2001/BBC%20Radio%204%20-%20The%20World%20Tonight%20-%209_11_2001%20%28480p_25fps_H264-128kbit_AAC%29.mp3",
+    "source": "https://archive.org/details/bbc-radio-4-the-world-tonight-9-11-2001",
     "license": "unklar",
     "lang": "en",
-    "station": "NPR Morning Edition"
-   },
-   {
-    "id": "ia:npr-all-things-considered-09-11-2001",
-    "title": "NPR All Things Considered – NPR All Things Considered - 09/11/2001 : Terrorist Attacks",
-    "url": "https://archive.org/download/npr-all-things-considered-09-11-2001/20010911_atc_02.mp3",
-    "source": "https://archive.org/details/npr-all-things-considered-09-11-2001",
-    "license": "unklar",
-    "lang": "en",
-    "station": "NPR All Things Considered"
-   },
-   {
-    "id": "ia:dn2001-0911",
-    "title": "Democracy Now! – Democracy Now! Tuesday, September 11, 2001",
-    "url": "https://archive.org/download/dn2001-0911/dn2001-0911-4.mp3",
-    "source": "https://archive.org/details/dn2001-0911",
-    "license": "unklar",
-    "lang": "en",
-    "station": "Democracy Now!"
-   },
-   {
-    "id": "ia:GWBush_Oval_Office_Address_20010911",
-    "title": "Ansprache Präsident Bush – George W. Bush Speaks from the Oval Office 9/11/2001",
-    "url": "https://archive.org/download/GWBush_Oval_Office_Address_20010911/GWBush_Oval_Office_Address_20010911.mp3",
-    "source": "https://archive.org/details/GWBush_Oval_Office_Address_20010911",
-    "license": "unklar",
-    "lang": "en",
-    "station": "Ansprache Präsident Bush"
+    "station": "BBC Radio 4 · World Tonight",
+    "date": "2001-09-11"
    },
    {
     "id": "ia:Unsung_Heroes_BBC_Radio_4_Sept_11",
-    "title": "BBC Radio 4 – Unsung Heroes BBC Radio 4 Sept 11 2001",
+    "title": "Unsung Heroes BBC Radio 4 Sept 11 2001",
     "url": "https://archive.org/download/Unsung_Heroes_BBC_Radio_4_Sept_11/Unsung%20Heroes%20BBC%20Radio%204%20Sept%2011.mp3",
     "source": "https://archive.org/details/Unsung_Heroes_BBC_Radio_4_Sept_11",
     "license": "unklar",
     "lang": "en",
-    "station": "BBC Radio 4"
+    "station": "BBC Radio 4",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:sraa-radio-canada-international-911-coverage-september-11-2001-part-1",
+    "title": "Radio Canada International (9/11 Coverage): September 11, 2001 - Part 1",
+    "url": "https://archive.org/download/sraa-radio-canada-international-911-coverage-september-11-2001-part-1/2001-0911A%20RCI%20Program%20%281%29.mp3",
+    "source": "https://archive.org/details/sraa-radio-canada-international-911-coverage-september-11-2001-part-1",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio Canada Intl",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:rki-news_audio-20010911",
+    "title": "rki news_audio 2001-09-11",
+    "url": "https://archive.org/download/rki-news_audio-20010911/rki-news_audio-e010911.mp3",
+    "source": "https://archive.org/details/rki-news_audio-20010911",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio Korea Intl",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:rki-news_audio-20010912",
+    "title": "rki news_audio 2001-09-12",
+    "url": "https://archive.org/download/rki-news_audio-20010912/rki-news_audio-e010912.mp3",
+    "source": "https://archive.org/details/rki-news_audio-20010912",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio Korea Intl",
+    "date": "2001-09-12"
+   },
+   {
+    "id": "ia:npr-morning-edition-09-11-2001",
+    "title": "NPR Morning Edition - 09/11/2001 : World Trade Center Attack #1",
+    "url": "https://archive.org/download/npr-morning-edition-09-11-2001/20010911_me_18.mp3",
+    "source": "https://archive.org/details/npr-morning-edition-09-11-2001",
+    "license": "unklar",
+    "lang": "en",
+    "station": "NPR Morning Edition",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:npr-all-things-considered-09-11-2001",
+    "title": "NPR All Things Considered - 09/11/2001 : Terrorist Attacks",
+    "url": "https://archive.org/download/npr-all-things-considered-09-11-2001/20010911_atc_02.mp3",
+    "source": "https://archive.org/details/npr-all-things-considered-09-11-2001",
+    "license": "unklar",
+    "lang": "en",
+    "station": "NPR All Things Considered",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:dn2001-0911",
+    "title": "Democracy Now! Tuesday, September 11, 2001",
+    "url": "https://archive.org/download/dn2001-0911/dn2001-0911-4.mp3",
+    "source": "https://archive.org/details/dn2001-0911",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Democracy Now!",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:dn2001-0912",
+    "title": "Democracy Now! Wednesday, September 12, 2001",
+    "url": "https://archive.org/download/dn2001-0912/dn2001-0912-1_vbr.mp3",
+    "source": "https://archive.org/details/dn2001-0912",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Democracy Now!",
+    "date": "2001-09-12"
+   },
+   {
+    "id": "ia:dn2001-0913",
+    "title": "Democracy Now! Thursday, September 13, 2001",
+    "url": "https://archive.org/download/dn2001-0913/dn2001-0913_vbr.mp3",
+    "source": "https://archive.org/details/dn2001-0913",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Democracy Now!",
+    "date": "2001-09-13"
+   },
+   {
+    "id": "ia:dn2001-0914",
+    "title": "Democracy Now! Friday, September 14, 2001",
+    "url": "https://archive.org/download/dn2001-0914/dn2001-0914_vbr.mp3",
+    "source": "https://archive.org/details/dn2001-0914",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Democracy Now!",
+    "date": "2001-09-14"
+   },
+   {
+    "id": "ia:dn2001-0917",
+    "title": "Democracy Now! Monday, September 17, 2001",
+    "url": "https://archive.org/download/dn2001-0917/dn2001-0917_vbr.mp3",
+    "source": "https://archive.org/details/dn2001-0917",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Democracy Now!",
+    "date": "2001-09-17"
+   },
+   {
+    "id": "ia:GWBush_Oval_Office_Address_20010911",
+    "title": "George W. Bush Speaks from the Oval Office 9/11/2001",
+    "url": "https://archive.org/download/GWBush_Oval_Office_Address_20010911/GWBush_Oval_Office_Address_20010911.mp3",
+    "source": "https://archive.org/details/GWBush_Oval_Office_Address_20010911",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Ansprache Präsident Bush",
+    "date": "2001-09-11"
+   },
+   {
+    "id": "ia:gwb2001-09-20.flac16",
+    "title": "George W. Bush - Address to a Joint Session of Congress and the American People",
+    "url": "https://archive.org/download/gwb2001-09-20.flac16/gwb2001-09-20d1t01.mp3",
+    "source": "https://archive.org/details/gwb2001-09-20.flac16",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Bush vor dem Kongress",
+    "date": "2001-09-20"
+   },
+   {
+    "id": "ia:rplzbg8ptipbyxmocvt3in18y4xy9v6cfrymyt4j",
+    "title": "America's Day of Terror, 9/11",
+    "url": "https://archive.org/download/rplzbg8ptipbyxmocvt3in18y4xy9v6cfrymyt4j/p4bo0dx9vztv5nz-p02q8zh0.mp3",
+    "source": "https://archive.org/details/rplzbg8ptipbyxmocvt3in18y4xy9v6cfrymyt4j",
+    "license": "unklar",
+    "lang": "en",
+    "station": "BBC · Alistair Cooke",
+    "date": "2001-09-14"
+   },
+   {
+    "id": "ia:radio4all-3651",
+    "title": "Redeye - Co-op Radio - Karim H. Karim on the Terror Attacks",
+    "url": "https://archive.org/download/radio4all-3651/0915karim.mp3",
+    "source": "https://archive.org/details/radio4all-3651",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Co-op Radio Vancouver",
+    "date": "2001-09-16"
+   },
+   {
+    "id": "ia:radio4all-3646",
+    "title": "Between The Lines Special Audio Interview - Interview with Ali Abunimah, V.P. of the Arab American Action Netw",
+    "url": "https://archive.org/download/radio4all-3646/Abunimah091201.mp3",
+    "source": "https://archive.org/details/radio4all-3646",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Between the Lines",
+    "date": "2001-09-14"
+   },
+   {
+    "id": "ia:radioreport_2001-09-16",
+    "title": "International Radio Report 2001-09-16",
+    "url": "https://archive.org/download/radioreport_2001-09-16/radioreport_2001-09-16.mp3",
+    "source": "https://archive.org/details/radioreport_2001-09-16",
+    "license": "unklar",
+    "lang": "en",
+    "station": "International Radio Report",
+    "date": "2001-09-16"
+   },
+   {
+    "id": "ia:MancowsMorningMadhouse91201Segments",
+    "title": "Segments of Mancow's Morning Madhouse Sept. 12, 2001 Broadcast",
+    "url": "https://archive.org/download/MancowsMorningMadhouse91201Segments/Mancow%27s%20Morning%20Madhouse%209-12-01%20%28Segments%29.mp3",
+    "source": "https://archive.org/details/MancowsMorningMadhouse91201Segments",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mancow Chicago",
+    "date": "2001-09-12"
+   },
+   {
+    "id": "ia:OTE_20010913_WTC_Terrorist_Show",
+    "title": "WTC Terrorist Show",
+    "url": "https://archive.org/download/OTE_20010913_WTC_Terrorist_Show/OTE_20010913_WTC_Terrorist_Show.mp3",
+    "source": "https://archive.org/details/OTE_20010913_WTC_Terrorist_Show",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WTC Terrorist Show",
+    "date": "2001-09-13"
    },
    {
     "id": "ia:radio4all-45437",
-    "title": "PCJ / CRI – PCJ Media - CRI Sept 11, 2001",
+    "title": "PCJ Media - CRI Sept 11, 2001",
     "url": "https://archive.org/download/radio4all-45437/3101-1-CRI_Sept_12_2001.mp3",
     "source": "https://archive.org/details/radio4all-45437",
     "license": "unklar",
     "lang": "en",
-    "station": "PCJ / CRI"
+    "station": "PCJ / CRI",
+    "date": "2001-09-12"
+   },
+   {
+    "id": "ia:rai-radio-1-11-settembre-2001",
+    "title": "Rai Radio 1 (11 Settembre 2001)",
+    "url": "https://archive.org/download/rai-radio-1-11-settembre-2001/Rai%20Radio%201%20%2811%20Settembre%202001%29.mp3",
+    "source": "https://archive.org/details/rai-radio-1-11-settembre-2001",
+    "license": "unklar",
+    "lang": "it",
+    "station": "Rai Radio 1 (Italien)",
+    "date": "2001-09-11"
    },
    {
     "id": "ia:cadena-ser-especial-11-9-01",
-    "title": "Cadena SER (Spanien) – Cadena SER ( Especial 11 9 01)",
+    "title": "Cadena SER ( Especial 11 9 01)",
     "url": "https://archive.org/download/cadena-ser-especial-11-9-01/Cadena%20SER%20%28Especial%2011-9-01%29%20Parte%202.mp3",
     "source": "https://archive.org/details/cadena-ser-especial-11-9-01",
     "license": "unklar",
     "lang": "es",
-    "station": "Cadena SER (Spanien)"
+    "station": "Cadena SER (Spanien)",
+    "date": "2001-09-11"
    },
    {
     "id": "ia:radio-3-fm-avrotros-kort-en-corne-klijn-11.-september-2001",
-    "title": "Radio 3FM (NL) – Radio 3FM  Avrotros - Kort en Corné Klijn, 11. September 2001",
+    "title": "Radio 3FM  Avrotros - Kort en Corné Klijn, 11. September 2001",
     "url": "https://archive.org/download/radio-3-fm-avrotros-kort-en-corne-klijn-11.-september-2001/Radio%203FM%20%20Avrotros%20-%20Kort%20en%20Corn%C3%A9%20Klijn%2C%2011.%20September%202001.mp3",
     "source": "https://archive.org/details/radio-3-fm-avrotros-kort-en-corne-klijn-11.-september-2001",
     "license": "unklar",
     "lang": "nl",
-    "station": "Radio 3FM (NL)"
+    "station": "Radio 3FM (Niederlande)",
+    "date": "2001-09-11"
    },
    {
-    "id": "ia:radio4all-4479",
-    "title": "Streitgespräch Bülow/Werthebach (März 2002)",
-    "url": "https://archive.org/download/radio4all-4479/buelow.mp3",
-    "source": "https://archive.org/details/radio4all-4479",
+    "id": "ia:rmf-fm-osmiogodzinne-wydanie-faktow-z-11-wrzesnia-2001",
+    "title": "RMF FM Ośmiogodzinne Wydanie Faktów Z 11 Września 2001",
+    "url": "https://archive.org/download/rmf-fm-osmiogodzinne-wydanie-faktow-z-11-wrzesnia-2001/RMF%20FM%20O%C5%9Bmiogodzinne%20wydanie%20Fakt%C3%B3w%20z%2011%20wrze%C5%9Bnia%202001.mp3",
+    "source": "https://archive.org/details/rmf-fm-osmiogodzinne-wydanie-faktow-z-11-wrzesnia-2001",
     "license": "unklar",
-    "lang": "de",
-    "station": "Freie Radios (später)",
-    "later": true
+    "lang": "pl",
+    "station": "RMF FM (Polen)",
+    "date": "2001-09-11"
    },
    {
-    "id": "ia:radio4all-4538",
-    "title": "Der Krieg begann nicht am 11. September (April 2002)",
-    "url": "https://archive.org/download/radio4all-4538/arbeiterfoto4.mp3",
-    "source": "https://archive.org/details/radio4all-4538",
+    "id": "ia:su-se-2001-kw-38-part-1",
+    "title": "Su Se 2001 KW 38 Part 1",
+    "url": "https://archive.org/download/su-se-2001-kw-38-part-1/SuSe_2001_KW38Part1.mp3",
+    "source": "https://archive.org/details/su-se-2001-kw-38-part-1",
     "license": "unklar",
     "lang": "de",
-    "station": "Freie Radios (später)",
-    "later": true
+    "station": "Radio FSK Hamburg",
+    "date": "2001-09-17"
+   },
+   {
+    "id": "ia:su-se-2001-kw-38-part-2",
+    "title": "Su Se 2001 KW 38 Part 2",
+    "url": "https://archive.org/download/su-se-2001-kw-38-part-2/SuSe_2001_KW38Part2.mp3",
+    "source": "https://archive.org/details/su-se-2001-kw-38-part-2",
+    "license": "unklar",
+    "lang": "de",
+    "station": "Radio FSK Hamburg",
+    "date": "2001-09-17"
+   },
+   {
+    "id": "ia:su-se-2001-kw-38-part-3",
+    "title": "Su Se 2001 KW 38 Part 3",
+    "url": "https://archive.org/download/su-se-2001-kw-38-part-3/SuSe_2001_KW38Part3.mp3",
+    "source": "https://archive.org/details/su-se-2001-kw-38-part-3",
+    "license": "unklar",
+    "lang": "de",
+    "station": "Radio FSK Hamburg",
+    "date": "2001-09-17"
    }
   ]
  }

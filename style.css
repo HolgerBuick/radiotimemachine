@@ -195,3 +195,7 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
  .step.wide{padding:9px 8px;font-size:.68rem}.stnname{font-size:.72rem}.keys button{font-size:.56rem}.dtitle{display:none}.dera{font-size:.6rem}.step{min-width:38px;padding:9px 6px}
  [data-era="1960"] .stage{padding-top:90px}
 }
+
+.day911.top{display:block;margin:0 auto 6px;flex:none}
+.day911{border-color:#c9a24a;color:#f0e2bd}
+.day911.on{border-color:#8a94a6;color:#d9dde3}

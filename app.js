@@ -23,7 +23,7 @@ const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum",
 let special = null, specials = {}, catalog = {}, on = false, year = 1949, tune = .5, vol = .6, tone = .5, ctx, nodes = {}, shownEra = "1949", STATIONS = [];
 
 const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL"};
+const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL", it: "IT", pl: "PL"};
 function buildSpecialStations() {
   const T = (specials[special]?.tracks || []).slice(), r = seeded(911);
   for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
@@ -172,12 +172,13 @@ async function loadStation(s, preload = false) {
 // ---------- Aktualisierung ----------
 function update() {
   const E = ERAS.find(e => e.key === shownEra);
-  $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
-  $("freq").textContent = E.unit(tune); $("year").textContent = special ? "11.09.2001" : year;
-  $("yearSlider").value = special ? 1990 : year; $("dockEra").textContent = special ? "Sondersendung · Tag der Anschläge" : E.name;
-  $("day911").classList.toggle("on", !!special); $("day911").textContent = special ? "↩ zurück in die Zeitmaschine" : "✈ 11. September 2001";
-  document.querySelector(".dock").classList.toggle("special", !!special);
   const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
+  if (near) near.d = Math.abs(near.pos - tune);
+  $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
+  $("freq").textContent = E.unit(tune); $("year").textContent = special ? (near && near.d < .03 && near.tracks[0].date ? near.tracks[0].date.split("-").reverse().join(".") : "09/2001") : year;
+  $("yearSlider").value = special ? 1990 : year; $("dockEra").textContent = special ? "Sondersendung · 11.–20. September 2001" : E.name;
+  document.querySelectorAll(".day911").forEach(b => { b.classList.toggle("on", !!special); b.textContent = special ? "↩ zurück in die Zeitmaschine" : "✈ 11. September 2001 – Sondersendung"; });
+  document.querySelector(".dock").classList.toggle("special", !!special);
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}${near.de ? " · 🇩🇪" : ""}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
@@ -234,7 +235,7 @@ function info(best, bq) {
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
     M.innerHTML = `<span class="lic">${licenseBadge(t.license)}</span>`; M.append(a, " · " + (best.status || ""));
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
-  else if (special) { T.textContent = "11. September 2001 – dreh an der Sendersuche. Sender: " + [...new Set(STATIONS.map(s => s.tag))].join(" · ") + "."; M.textContent = "Arabischsprachige Aufnahmen von diesem Tag fehlen noch im Archiv."; }
+  else if (special) { T.textContent = "11. September 2001 – dreh an der Sendersuche. Sprachen: " + [...new Set(STATIONS.map(s => s.tag))].join(" · ") + "."; M.textContent = "Arabischsprachige Aufnahmen aus diesen Tagen fehlen noch im Archiv."; }
   else if (STATIONS.length === 0) { T.textContent = `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
   else { T.textContent = `${year}: ${STATIONS.length} Sender empfangbar – drehe an der Sendersuche.`; M.textContent = ""; }
 }
@@ -265,7 +266,7 @@ async function setSpecial(on911) {
   special = "911"; settling = true; stopAll(); tune = .5; skin(); buildStations(); buildScale(); applyEra(); update();
   clearTimeout(yTimer); yTimer = setTimeout(() => { settling = false; whoosh(); saveHash(); update(); }, 350);
 }
-$("day911").onclick = () => setSpecial(!special);
+document.querySelectorAll(".day911").forEach(b => b.onclick = () => setSpecial(!special));
 $("yearSlider").addEventListener("input", e => setYear(+e.target.value));
 document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => setYear(year + +b.dataset.d));
 (function ticks() { let h = ""; for (let y = 1920; y <= 1990; y += 10) h += `<span style="left:${(y - 1920) / 70 * 100}%">${y}</span>`; $("ticks").innerHTML = h; })();
