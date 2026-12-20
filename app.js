@@ -203,3 +203,10 @@ $("share").onclick = async () => {
 
 readHash(); const e0 = ERAS[eraOf(year)]; document.body.dataset.era = eraOf(year);
 $("brand").textContent = e0.brand; $("eraName").textContent = e0.name; buildScale(); update(); loadCatalog().then(resetStations);
+
+// Radio an die Fenstergröße anpassen (größere Vorschau/Bildschirme → größeres Radio)
+function fit() {
+  const w = innerWidth, h = innerHeight;
+  $("radio").parentElement.style.zoom = w <= 700 ? 1 : clamp(Math.min(w / 1000, h / 700), 1, 2.2, 1);
+}
+addEventListener("resize", fit); fit();
