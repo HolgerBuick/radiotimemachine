@@ -45,16 +45,17 @@ function modeTxt(k) {
 }
 async function fetchLive() {   // aktuelle Nachrichten-/Talk-Sender (arabisch, deutsch, englisch) aus dem Radio-Browser-Verzeichnis
   const out = [], seen = new Set(), servers = ["https://de1.api.radio-browser.info", "https://nl1.api.radio-browser.info", "https://at1.api.radio-browser.info"];
-  for (const [lang, code] of [["arabic", "ar"], ["german", "de"], ["english", "en"]]) {
+  const jobs = []; for (const [lang, code] of [["german", "de"], ["arabic", "ar"], ["english", "en"]]) for (const tag of ["news", "talk", "culture", "history", "politics"]) jobs.push([lang, code, tag]);
+  await Promise.all(jobs.map(async ([lang, code, tag]) => {
     for (const base of servers) {
       try {
         const c = new AbortController(); setTimeout(() => c.abort(), 4000);
-        const r = await fetch(`${base}/json/stations/search?language=${lang}&tag=news&order=clickcount&reverse=true&limit=10&hidebroken=true&is_https=true`, {signal: c.signal});
+        const r = await fetch(`${base}/json/stations/search?language=${lang}&tag=${tag}&order=clickcount&reverse=true&limit=15&hidebroken=true&is_https=true`, {signal: c.signal});
         (await r.json()).forEach(x => { const u = x.url_resolved || x.url; if (u && u.startsWith("https://") && !seen.has(u)) { seen.add(u); out.push({id: "rb:" + x.stationuuid, title: x.name + " – Live", station: x.name.slice(0, 24), url: u, source: x.homepage || "https://www.radio-browser.info/", license: "Live-Stream", lang: code, live: true}); } });
         break;
       } catch {}
     }
-  }
+  }));
   return out;
 }
 const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL", it: "IT", pl: "PL", el: "EL", fr: "FR", ru: "RU", ja: "JA", zh: "ZH"};

@@ -295,102 +295,6 @@
 "nachrichten": [],
 "politik": [
 {
-"id": "ia:eusebius-preparation-for-the-gospel-book01-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book01-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 1 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book01-ai-narration/01-01_book1_ch01.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book05-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book05-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 5 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book05-ai-narration/05-01_book5_ch01.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book08-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book08-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 8 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book08-ai-narration/08-01_book8_preface.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book02-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book02-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 2 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book02-ai-narration/02-01_book2_preface.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book06-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book06-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 6 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book06-ai-narration/06-01_book6_preface.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book13-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book13-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 13 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book13-ai-narration/13-01_book13_preface.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book15-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book15-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 15 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book15-ai-narration/15-01_book15_preface.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book04-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book04-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 4 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book04-ai-narration/04-01_book4_ch01.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book14-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book14-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 14 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book14-ai-narration/14-01_book14_ch01.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book07-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book07-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 7 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book07-ai-narration/07-01_book7_ch01.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book11-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book11-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 11 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book11-ai-narration/11-01_book11_preface.mp3"
-},
-{
-"id": "ia:eusebius-preparation-for-the-gospel-book09-ai-narration",
-"lang": "",
-"license": "http://creativecommons.org/publicdomain/mark/1.0/",
-"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book09-ai-narration",
-"title": "Eusebius, Preparation for the Gospel, Book 9 (AI narration)",
-"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book09-ai-narration/09-01_book9_ch01.mp3"
-},
-{
 "id": "loc:https://www.loc.gov/item/jukebox-5121/",
 "lang": "",
 "license": "unklar",
@@ -405,6 +309,14 @@
 "source": "https://www.loc.gov/item/jukebox-5169/",
 "title": "Portions of the last speech of President McKinley",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dgio_victor_2170_01_b2170_01:dgio_victor_2170_01_b2170_01/full/full/0/full/default.mp3"
+},
+{
+"id": "ia:f0118785-6f46-4c3c-a768-2f44b458f740",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/f0118785-6f46-4c3c-a768-2f44b458f740",
+"title": "Early Recordings 1903 Lincoln's Speech at Gettysburg",
+"url": "https://archive.org/download/f0118785-6f46-4c3c-a768-2f44b458f740/early_recordings_circa_1903_1903-xx-xx_len_spencer_lincolns_speech_at_gettysburg%20-%203a3b69a2c3066ef4.mp3"
 }
 ]
 },
@@ -765,6 +677,38 @@
 "source": "https://www.loc.gov/item/jukebox-126606/",
 "title": "Functions of the next administration",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_31709_01_c6339_01:dlc_victor_31709_01_c6339_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-748153/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-748153/",
+"title": "Mysteries",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_col_a1014_01_14526_01:ucsb_col_a1014_01_14526_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126601/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126601/",
+"title": "The effect of proposed jury trial in contempt cases (as proposed by the Democratic platform)",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_5552_01_b6335_01:dlc_victor_5552_01_b6335_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126603/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126603/",
+"title": "Foreign missions",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_16143_01_b6337_01:ucsb_victor_16143_01_b6337_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2003647015/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2003647015/",
+"title": "An address by Emile Berliner",
+"url": "https://tile.loc.gov/storage-services/media/recordedsound/berliner/13LWO5564.mp3"
 }
 ]
 },
@@ -1263,6 +1207,54 @@
 "source": "https://www.loc.gov/item/jukebox-132176/",
 "title": "Who are the people?",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35256_01_c12447_01:ucsb_victor_35256_01_c12447_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132179/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132179/",
+"title": "Labor and capital",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35256_01_c12449_01:ucsb_victor_35256_01_c12449_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132175/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132175/",
+"title": "President Taft on a protective tariff",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35255_01_c12446_01:ucsb_victor_35255_01_c12446_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/99391565/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/99391565/",
+"title": "Progressive covenant with the people",
+"url": "https://tile.loc.gov/storage-services/public/navcc/trrs-1146/trrs-1146.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/99391599/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/99391599/",
+"title": "The right of the people to rule",
+"url": "https://tile.loc.gov/storage-services/public/navcc/trrs-1147/trrs-1147.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/99391603/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/99391603/",
+"title": "The farmer and the business man",
+"url": "https://tile.loc.gov/storage-services/public/navcc/trrs-1148/trrs-1148.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/99391604/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/99391604/",
+"title": "Social and industrial justice",
+"url": "https://tile.loc.gov/storage-services/public/navcc/trrs-1149/trrs-1149.mp3"
 }
 ]
 },
@@ -1404,24 +1396,7 @@
 ]
 },
 "1914": {
-"geschichte": [
-{
-"id": "ia:the-jeffersonian-1914-05-07-letter-to-the-editor-william",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-05-07-letter-to-the-editor-william",
-"title": "The Jeffersonian (1914-05-07): WILLIAM JACKASS BURNS AT MARIETTA, GEORGIA",
-"url": "https://archive.org/download/the-jeffersonian-1914-05-07-letter-to-the-editor-william/013_1914-05-07_letter_to_the_editor_william.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-05-07-letter-to-the-editor-a-wife-and-seven-children",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-05-07-letter-to-the-editor-a-wife-and-seven-children",
-"title": "The Jeffersonian (1914-05-07): HAD A WIFE AND SEVEN CHILDREN AND COULD NOT AFFORD TO BE LYNCHED.",
-"url": "https://archive.org/download/the-jeffersonian-1914-05-07-letter-to-the-editor-a-wife-and-seven-children/235_1914-05-07_hada_wifeandseven_child.mp3"
-}
-],
+"geschichte": [],
 "kultur": [
 {
 "id": "ia:EDIS-SRP-0191-08",
@@ -1430,30 +1405,6 @@
 "source": "https://archive.org/details/EDIS-SRP-0191-08",
 "title": "In de mornin' and Jes gib him one ob mine",
 "url": "https://archive.org/download/EDIS-SRP-0191-08/EDIS-SRP-0191-08.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-12-31-the-frank-case-we-naturally-turn-to-and-we-natu",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-12-31-the-frank-case-we-naturally-turn-to-and-we-natu",
-"title": "The Jeffersonian (1914-12-31): Where Ought Law Cases to Be Tried? And How? And By Whom? In Re Leo Frank",
-"url": "https://archive.org/download/the-jeffersonian-1914-12-31-the-frank-case-we-naturally-turn-to-and-we-natu/033%20-%20Where%20Ought%20Law%20Cases%20to%20Be%20Tried.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-04-23-how-much-longer-will-the-people-of-atlanta-endu",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-04-23-how-much-longer-will-the-people-of-atlanta-endu",
-"title": "The Jeffersonian (1914-04-23): How Much Longer Will the People of Atlanta Endure the Lawless Doings of William J. Burns?",
-"url": "https://archive.org/download/the-jeffersonian-1914-04-23-how-much-longer-will-the-people-of-atlanta-endu/005_1914-04-23_how_much_longer_will_the_people_of_atlanta_endure_the_lawless_doings_of_william_j_burns.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-06-25-commentary-on-william-j-burns-and-the-frank-def",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-06-25-commentary-on-william-j-burns-and-the-frank-def",
-"title": "The Jeffersonian (1914-06-25): William J. Burns, “The Great Detective.”",
-"url": "https://archive.org/download/the-jeffersonian-1914-06-25-commentary-on-william-j-burns-and-the-frank-def/025_1914-06-25_commentary_on_william_j_burns_and_the_frank_defen.mp3"
 },
 {
 "id": "ia:949f6dc4-3de3-4357-b185-6d4020f334f5",
@@ -1486,30 +1437,6 @@
 "source": "https://archive.org/details/d25dc429-2a3d-4948-a114-f0048d029422",
 "title": "Early Recordings 1914-12-28 On the 5:15",
 "url": "https://archive.org/download/d25dc429-2a3d-4948-a114-f0048d029422/81f0deef2bfb9c55222625db2e09cc5a6adba74d4e959284c113896daa130d6a.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-05-14-commentary-on-william-j-burns-and-the-frank-def",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-05-14-commentary-on-william-j-burns-and-the-frank-def",
-"title": "The Jeffersonian (1914-05-14): Will the Great Detective, Burns, Ever Come Back to Georgia?",
-"url": "https://archive.org/download/the-jeffersonian-1914-05-14-commentary-on-william-j-burns-and-the-frank-def/016_1914-05-14_commentary_on_william_j_burns_and_the_frank_defen.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-05-07-commentary-on-william-j-burns-and-the-frank-def",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-05-07-commentary-on-william-j-burns-and-the-frank-def",
-"title": "The Jeffersonian (1914-05-07): William Jackass Burns, at Another Angle",
-"url": "https://archive.org/download/the-jeffersonian-1914-05-07-commentary-on-william-j-burns-and-the-frank-def/010_1914-05-07_commentary_on_william_j_burns_and_the_frank_defen.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-05-28-commentary-on-william-j-burns-and-the-frank-def",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-05-28-commentary-on-william-j-burns-and-the-frank-def",
-"title": "The Jeffersonian (1914-05-28): Two More Glimpses of Burns, \"The Great Detective,\" Taken From Two Different and Distant \"Angles.\"",
-"url": "https://archive.org/download/the-jeffersonian-1914-05-28-commentary-on-william-j-burns-and-the-frank-def/019_1914-05-28_commentary_on_william_j_burns_and_the_frank_defen.mp3"
 },
 {
 "id": "ia:CurwoodJamesKazan",
@@ -1556,38 +1483,6 @@
 ],
 "politik": [
 {
-"id": "ia:the-jeffersonian-1914-04-09-the-frank-case-less-intelligent-and-less-dilige",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-04-09-the-frank-case-less-intelligent-and-less-dilige",
-"title": "The Jeffersonian (1914-04-09): The Leo Frank Case: Does the State of Georgia Deserve This Nation-Wide Abuse?",
-"url": "https://archive.org/download/the-jeffersonian-1914-04-09-the-frank-case-less-intelligent-and-less-dilige/002_1914-04-09_the_frank_case_less_intelligent_and_less_diligent_than_the.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-11-19-the-leo-frank-case-again-decided-by-the-supreme",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-11-19-the-leo-frank-case-again-decided-by-the-supreme",
-"title": "The Jeffersonian (1914-11-19): The Leo Frank Case Again Decided By the Supreme Court",
-"url": "https://archive.org/download/the-jeffersonian-1914-11-19-the-leo-frank-case-again-decided-by-the-supreme/027_1914-11-19_the_leo_frank_case_again_decided_by_the_supreme_co.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-04-23-how-much-longer-will-the-people-of-atlanta-endu",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-04-23-how-much-longer-will-the-people-of-atlanta-endu",
-"title": "The Jeffersonian (1914-04-23): How Much Longer Will the People of Atlanta Endure the Lawless Doings of William J. Burns?",
-"url": "https://archive.org/download/the-jeffersonian-1914-04-23-how-much-longer-will-the-people-of-atlanta-endu/005_1914-04-23_how_much_longer_will_the_people_of_atlanta_endure_the_lawless_doings_of_william_j_burns.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-04-09-the-leo-frank-case-does-the-state-of-georgia-de",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-04-09-the-leo-frank-case-does-the-state-of-georgia-de",
-"title": "The Jeffersonian (1914-04-09): The Leo Frank Case. Does the State of Georgia Deserve This Nation-Wide Abuse?",
-"url": "https://archive.org/download/the-jeffersonian-1914-04-09-the-leo-frank-case-does-the-state-of-georgia-de/002_1914-04-09_the_leo_frank_case_does_the_state_of_georgia_deser.mp3"
-},
-{
 "id": "loc:https://www.loc.gov/item/jukebox-10634/",
 "lang": "",
 "license": "unklar",
@@ -1602,70 +1497,6 @@
 "source": "https://www.loc.gov/item/jukebox-262416/",
 "title": "Lincoln's Gettysburg address",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35377_01_c12837_02:ucsb_victor_35377_01_c12837_02/full/full/0/full/default.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-05-28-letter-to-the-editor-a-good-man-s-blessing",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-05-28-letter-to-the-editor-a-good-man-s-blessing",
-"title": "The Jeffersonian (1914-05-28): A GOOD MAN'S BLESSING IS BETTER THAN GOLD.",
-"url": "https://archive.org/download/the-jeffersonian-1914-05-28-letter-to-the-editor-a-good-man-s-blessing/020_1914-05-28_a_good_mansblessing.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-06-18-thisis-what-myfriendkeith",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-06-18-thisis-what-myfriendkeith",
-"title": "The Jeffersonian (1914-06-18): THIS IS WHAT MY FRIEND KEITH SAYS.",
-"url": "https://archive.org/download/the-jeffersonian-1914-06-18-thisis-what-myfriendkeith/THIS%20IS%20WHAT%20MY%20FRIEND%20KEITH%20SAYS..mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-the-fata",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-the-fata",
-"title": "The Jeffersonian (1914-12-17): Leo Frank Sentenced Again: Another Campaign of Big Money Begins: Burns and C. P. Connolly",
-"url": "https://archive.org/download/the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-the-fata/031%20-%20Leo%20Frank%20Sentenced%20Again.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-03-19-the-frank-case-when-and-where-shall-rich-crimin",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-03-19-the-frank-case-when-and-where-shall-rich-crimin",
-"title": "The Jeffersonian (1914-03-19): The Frank Case: When and Where Shall Rich Criminals Be Tried?",
-"url": "https://archive.org/download/the-jeffersonian-1914-03-19-the-frank-case-when-and-where-shall-rich-crimin/001_1914-03-19_the_frank_case_when_and_where_shall_rich_criminals_be_tried.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-06-11-nobody-wants-to-drag-the-frank-case-into-politi",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-06-11-nobody-wants-to-drag-the-frank-case-into-politi",
-"title": "The Jeffersonian (1914-06-11): The Frank Case in the Federal Courts",
-"url": "https://archive.org/download/the-jeffersonian-1914-06-11-nobody-wants-to-drag-the-frank-case-into-politi/022_1914-06-11_nobody_wants_to_drag_the_frank_case_into_politics.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-to-jim-c",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-to-jim-c",
-"title": "The Jeffersonian (1914-12-17): Did Frank'S Mind Go Back To Jim Conley? To Jim Con",
-"url": "https://archive.org/download/the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-to-jim-c/031_1914-12-17_did_franks_mind_go_back_to_jim_conley_to_jim_con.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-12-03-leo-frank-as-a-regular-newspaper-contributor",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-12-03-leo-frank-as-a-regular-newspaper-contributor",
-"title": "The Jeffersonian (1914-12-03): Leo Frank, As a Regular Newspaper Contributor",
-"url": "https://archive.org/download/the-jeffersonian-1914-12-03-leo-frank-as-a-regular-newspaper-contributor/029%20-%20Leo%20Frank%20As%20a%20Regular%20Newspaper%20Contributor.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1914-06-11-the-frank-case-in-the-federal-courts",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1914-06-11-the-frank-case-in-the-federal-courts",
-"title": "The Jeffersonian (1914-06-11): The Frank Case in the Federal Courts",
-"url": "https://archive.org/download/the-jeffersonian-1914-06-11-the-frank-case-in-the-federal-courts/022_1914-06-11_nobody_wants_to_drag_the_frank_case_into_politics.mp3"
 }
 ]
 },
@@ -1678,78 +1509,6 @@
 "source": "https://archive.org/details/IsaurePortierLaSaisonDuPrintempsMusiquePkLectureChj",
 "title": "Isaure Portier La Saison Du Printemps Musique Pk Lecture Chj",
 "url": "https://archive.org/download/IsaurePortierLaSaisonDuPrintempsMusiquePkLectureChj/Isaure_Portier_-_La_saison_du_printemps_musique_pk_lecture_chj.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-10-07-theydrag-mrs-frank",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-10-07-theydrag-mrs-frank",
-"title": "The Jeffersonian (1915-10-07): They Drag Mrs. Frank",
-"url": "https://archive.org/download/the-jeffersonian-1915-10-07-theydrag-mrs-frank/181_1915-10-07_theydrag_mrsfrank.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-06-10-the-frank-case-a-gentleman-from-wte-whosehomeis",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-06-10-the-frank-case-a-gentleman-from-wte-whosehomeis",
-"title": "The Jeffersonian (1915-06-10): A Gentleman from the North, Whose Home is in Chicago, Writes About the Frank Case",
-"url": "https://archive.org/download/the-jeffersonian-1915-06-10-the-frank-case-a-gentleman-from-wte-whosehomeis/077_1915-06-10_the_frank_case_a_gentleman_from_wte_whosehomeis_i.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-05-27-the-frank-case-astounding-methods-in-the-new-yo",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-05-27-the-frank-case-astounding-methods-in-the-new-yo",
-"title": "The Jeffersonian (1915-05-27): Why Are Frank's Hired Champions Afraid to Publish the Official Record?",
-"url": "https://archive.org/download/the-jeffersonian-1915-05-27-the-frank-case-astounding-methods-in-the-new-yo/066_1915-05-27_the_frank_case_astounding_methods_in_the_new_york.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-07-15-let-usraisea-monument",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-07-15-let-usraisea-monument",
-"title": "The Jeffersonian (1915-07-15): Let Us Raise a Monument to Mary Phagan",
-"url": "https://archive.org/download/the-jeffersonian-1915-07-15-let-usraisea-monument/120_1915-07-15_let_usraisea_monument.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-08-19-john-m-slaton-talks-in-alaska-to-defend-my-life",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-08-19-john-m-slaton-talks-in-alaska-to-defend-my-life",
-"title": "The Jeffersonian (1915-08-19) - John M. Slaton Talks in Alaska. Attacks Senators Smith and Hardwick. Is Coming Back to Run For the Senate.",
-"url": "https://archive.org/download/the-jeffersonian-1915-08-19-john-m-slaton-talks-in-alaska-to-defend-my-life/144_1915-08-19_john_m_slaton_talks_in_alaska_to_defend_my_life.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-07-15-while-leo-frank-is-loafing-at-the-state-farm-th",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-07-15-while-leo-frank-is-loafing-at-the-state-farm-th",
-"title": "The Jeffersonian (1915-07-15): While Leo Frank Is Loafing at the State Farm, the Rich Jews Continue to Defame the People and the Courts of G",
-"url": "https://archive.org/download/the-jeffersonian-1915-07-15-while-leo-frank-is-loafing-at-the-state-farm-th/117_1915-07-15_while_leo_frank_is_loafing_at_the_state_farm_the.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-07-15-the-frank-case-and-that-the-employment-of-de",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-07-15-the-frank-case-and-that-the-employment-of-de",
-"title": "The Jeffersonian (1915-07-15): The Frank Case: And That The Employment Of De",
-"url": "https://archive.org/download/the-jeffersonian-1915-07-15-the-frank-case-and-that-the-employment-of-de/115_1915-07-15_the_frank_case_and_that_the_employment_of_de_at.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-05-27-the-frank-case-never-heard-and-which-must-be-ne",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-05-27-the-frank-case-never-heard-and-which-must-be-ne",
-"title": "The Jeffersonian (1915-05-27): The Frank Case: Never Heard And Which Must Be Newt",
-"url": "https://archive.org/download/the-jeffersonian-1915-05-27-the-frank-case-never-heard-and-which-must-be-ne/069_1915-05-27_the_frank_case_never_heard_and_which_must_be_newt.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-08-05-the-frank-case-to-put-the-higher-value-on-the",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-08-05-the-frank-case-to-put-the-higher-value-on-the",
-"title": "The Jeffersonian (1915-08-05) - Georgia Stands Disgraced!",
-"url": "https://archive.org/download/the-jeffersonian-1915-08-05-the-frank-case-to-put-the-higher-value-on-the/134_1915-08-05_the_frank_case_to_put_the_higher_value_on_the.mp3"
 }
 ],
 "kultur": [
@@ -1768,113 +1527,9 @@
 "source": "https://archive.org/details/secretmallerouge_01_cleri",
 "title": "Le secret de la malle rouge",
 "url": "https://archive.org/download/secretmallerouge_01_cleri/secretmallerouge_01_cleri.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-10-07-theydrag-mrs-frank",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-10-07-theydrag-mrs-frank",
-"title": "The Jeffersonian (1915-10-07): They Drag Mrs. Frank",
-"url": "https://archive.org/download/the-jeffersonian-1915-10-07-theydrag-mrs-frank/181_1915-10-07_theydrag_mrsfrank.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-08-26-commentary-on-the-northern-press-campaign-for-f",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-08-26-commentary-on-the-northern-press-campaign-for-f",
-"title": "The Jeffersonian (1915-08-26): \"The Wages of Sin Is Death\": Frank Virtually Confessed; Ceased To Claim Innocence",
-"url": "https://archive.org/download/the-jeffersonian-1915-08-26-commentary-on-the-northern-press-campaign-for-f/151_1915-08-26_commentary_on_the_northern_press_campaign_for_fran.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-09-23-the-frank-case-the-authority-and-office-evidenc",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-09-23-the-frank-case-the-authority-and-office-evidenc",
-"title": "The Jeffersonian (1915-09-23): The Frank Case: The Authority and Office Evidence Re-Examined",
-"url": "https://archive.org/download/the-jeffersonian-1915-09-23-the-frank-case-the-authority-and-office-evidenc/169_1915-09-23_the_frank_case_the_authority_and_office_evidence_r.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-10-28-the-frank-case-in-the-federal-courts",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-10-28-the-frank-case-in-the-federal-courts",
-"title": "The Jeffersonian (1915-10-28): The Frank Case in its Relation to the Knights of Columbus, the Jews and the Defense",
-"url": "https://archive.org/download/the-jeffersonian-1915-10-28-the-frank-case-in-the-federal-courts/194_1915-10-28_the_frank_case_in.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-01-21-the-frank-case-i-have-read-your-as-i-could",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-01-21-the-frank-case-i-have-read-your-as-i-could",
-"title": "The Jeffersonian (1915-01-21): ANOTHER GEORGIA PREACHER'S ENCOURAGEMENT.",
-"url": "https://archive.org/download/the-jeffersonian-1915-01-21-the-frank-case-i-have-read-your-as-i-could/039%20-%20Another%20Georgia%20Preachers%20Encouragement.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-08-26-the-frank-case-frank-virtually-confessed",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-08-26-the-frank-case-frank-virtually-confessed",
-"title": "The Jeffersonian (1915-08-26): The Frank Case: Frank Virtually Confessed",
-"url": "https://archive.org/download/the-jeffersonian-1915-08-26-the-frank-case-frank-virtually-confessed/150_1915-08-26_the_frank_case_frank_virtually_confessed.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-06-10-commentary-on-the-murder-of-mary-phagan",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-06-10-commentary-on-the-murder-of-mary-phagan",
-"title": "The Jeffersonian (1915-06-10): Possibilities and Peculiarities of the Frank Case",
-"url": "https://archive.org/download/the-jeffersonian-1915-06-10-commentary-on-the-murder-of-mary-phagan/078_1915-06-10_commentary_on_the_murder_of_mary_phagan.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-08-05-commentary-on-race-and-money-power-in-the-frank",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-08-05-commentary-on-race-and-money-power-in-the-frank",
-"title": "The Jeffersonian (1915-08-05): “This Is One Place Where Money Does Not Count.” That Halcyon Place is the Georgia State Farm.",
-"url": "https://archive.org/download/the-jeffersonian-1915-08-05-commentary-on-race-and-money-power-in-the-frank/136_1915-08-05_commentary_on_race_and_money_power_in_the_frank_ca.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-10-14-the-frank-case-stockbridge-and-the-post-mortem",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-10-14-the-frank-case-stockbridge-and-the-post-mortem",
-"title": "The Jeffersonian (1915-10-14): The Frank Case: Stockbridge and the Post-Mortem Medical Examination",
-"url": "https://archive.org/download/the-jeffersonian-1915-10-14-the-frank-case-stockbridge-and-the-post-mortem/188_1915-10-14_the_frank_case_stockbridge_and_the_post_mortem_med.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-08-12-the-frank-case-corinthia-mrs",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-08-12-the-frank-case-corinthia-mrs",
-"title": "The Jeffersonian (1915-08-12) - Why Do They Keep Up the Big Money Campaign Against the People and the Courts of Georgia?",
-"url": "https://archive.org/download/the-jeffersonian-1915-08-12-the-frank-case-corinthia-mrs/141_1915-08-12_the_frank_case_corinthia_mrs.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-02-04-commentary-on-jim-conley-and-the-factory-eviden",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-02-04-commentary-on-jim-conley-and-the-factory-eviden",
-"title": "The Jeffersonian (1915-02-04): Commentary on Jim Conley and the Factory Evidence",
-"url": "https://archive.org/download/the-jeffersonian-1915-02-04-commentary-on-jim-conley-and-the-factory-eviden/043_1915-02-04_commentary_on_jim_conley_and_the_factory_evidence.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-06-24-commentary-on-the-courts-and-the-frank-appeals",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-06-24-commentary-on-the-courts-and-the-frank-appeals",
-"title": "The Jeffersonian (1915-06-24): The Old Paths—and the New Path Taken By the Frank Case",
-"url": "https://archive.org/download/the-jeffersonian-1915-06-24-commentary-on-the-courts-and-the-frank-appeals/086_1915-06-24_commentary_on_the_courts_and_the_frank_appeals.mp3"
 }
 ],
 "nachrichten": [
-{
-"id": "ia:the-jeffersonian-1915-05-20-commentary-on-the-courts-and-the-frank-appeals",
-"lang": "de",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-05-20-commentary-on-the-courts-and-the-frank-appeals",
-"title": "The Jeffersonian (1915-05-20): How Many More Trials in Supreme Courts Is Leo Frank to Have?",
-"url": "https://archive.org/download/the-jeffersonian-1915-05-20-commentary-on-the-courts-and-the-frank-appeals/064_1915-05-20_commentary_on_the_courts_and_the_frank_appeals.mp3"
-},
 {
 "id": "ia:CHRS_Radio_News_v12n4A_Intro._to_Sayville_Sta._1915_George_Grammer_W1DF_Spark_Si",
 "lang": "",
@@ -1900,94 +1555,6 @@
 "source": "https://archive.org/details/27-chapter-27-jesus-the-christ-kokoro-michael",
 "title": "Jesus the Christ by James E. Talmage - Complete Audiobook Narrated by Kokoro Michael, with 238 Oil Paintings",
 "url": "https://archive.org/download/27-chapter-27-jesus-the-christ-kokoro-michael/Voice%20Tests/Audition-JesusTheChrist-Ch1-kokoro_am_michael.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-04-29-will-some-of-leo-frank-s-able-lawyers-debate-th",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-04-29-will-some-of-leo-frank-s-able-lawyers-debate-th",
-"title": "The Jeffersonian (1915-04-29): Will Some of Leo Frank's Able Lawyers Debate the Case, in Public?",
-"url": "https://archive.org/download/the-jeffersonian-1915-04-29-will-some-of-leo-frank-s-able-lawyers-debate-th/061_1915-04-29_will_some_of_leo_franks_able_lawyers_debate_the_c.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-09-09-the-frank-case-and-somelocally-controlled-railr",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-09-09-the-frank-case-and-somelocally-controlled-railr",
-"title": "The Jeffersonian (1915-09-09) - The Louisville, Kentucky, “Herald,” Lambasts the People of Georgia.",
-"url": "https://archive.org/download/the-jeffersonian-1915-09-09-the-frank-case-and-somelocally-controlled-railr/165_1915-09-09_the_frank_case_and_somelocally_controlled_railroa.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-09-16-the-frank-case-the-sort-of-propaganda-being-spr",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-09-16-the-frank-case-the-sort-of-propaganda-being-spr",
-"title": "The Jeffersonian (1915-09-16): The Frank Case: The Sort of Propaganda Being Spread",
-"url": "https://archive.org/download/the-jeffersonian-1915-09-16-the-frank-case-the-sort-of-propaganda-being-spr/167_1915-09-16_the_frank_case_this_is_the_sort_of_thing_the.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday",
-"title": "The Jeffersonian (1915-07-08): The Frank Case: I Received My Jeff Yes Terday",
-"url": "https://archive.org/download/the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday/110_1915-07-08_the_frank_case_i_received_my_jeff_yes_terday_and.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-01-07-frank-s-case-in-brief-his-court-moves-and-maneu",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-01-07-frank-s-case-in-brief-his-court-moves-and-maneu",
-"title": "The Jeffersonian (1915-01-07): What Edmund Burke Said Could Not Be Done, Has Been Done in Behalf of Leo Frank",
-"url": "https://archive.org/download/the-jeffersonian-1915-01-07-frank-s-case-in-brief-his-court-moves-and-maneu/035%20-%20What%20Edmund%20Burke%20Said.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-09-23-the-frank-case-rebuttal-of-the-defense-propagan",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-09-23-the-frank-case-rebuttal-of-the-defense-propagan",
-"title": "The Jeffersonian (1915-09-23): The Frank Case: Rebuttal of the Defense Propaganda and Agitation",
-"url": "https://archive.org/download/the-jeffersonian-1915-09-23-the-frank-case-rebuttal-of-the-defense-propagan/171_1915-09-23_the_frank_case_superintendent_of_a_pre_suming_on.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-06-10-chicago-buttsin",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-06-10-chicago-buttsin",
-"title": "The Jeffersonian (1915-09-09): The Atlanta Chamber of Commerce Takes Hold of the Frank Case!",
-"url": "https://archive.org/download/the-jeffersonian-1915-06-10-chicago-buttsin/076_1915-06-10_chicago_buttsin.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-07-22-where-is-mary-phagan-s-mesh-bag",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-07-22-where-is-mary-phagan-s-mesh-bag",
-"title": "The Jeffersonian (1915-07-22): WHERE IS MARY’S MESH BAG?",
-"url": "https://archive.org/download/the-jeffersonian-1915-07-22-where-is-mary-phagan-s-mesh-bag/126_1915-07-22_where_is_marysmeshbag.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday-an",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday-an",
-"title": "The Jeffersonian (1915-07-08): A VOICE FROM ALABAMA.",
-"url": "https://archive.org/download/the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday-an/110_1915-07-08_the_frank_case_i_received_my_jeff_yes_terday_and.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-07-22-what-soandeofthenorth",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-07-22-what-soandeofthenorth",
-"title": "The Jeffersonian (1915-07-22): What Some of the North Felt",
-"url": "https://archive.org/download/the-jeffersonian-1915-07-22-what-soandeofthenorth/122_1915-07-22_what_soeofthenorth.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-07-29-letter-to-the-editor-your-recent-publication-ag",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-07-29-letter-to-the-editor-your-recent-publication-ag",
-"title": "The Jeffersonian (1915-07-29): Troup County Citizens Express Themselves on the Frank Case",
-"url": "https://archive.org/download/the-jeffersonian-1915-07-29-letter-to-the-editor-your-recent-publication-ag/128_1915-07-29_letter_to_the_editor_your_recent_publication_agai.mp3"
 }
 ]
 },
@@ -2018,16 +1585,7 @@
 "url": "https://archive.org/download/the-british-bulldogs-watching-at-the-door/The%20British%20Bulldog%27s%20Watching%20at%20the%20Door.mp3"
 }
 ],
-"kultur": [
-{
-"id": "ia:the-jeffersonian-1916-09-07-commentary-on-governor-slaton-and-the-frank-com",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-09-07-commentary-on-governor-slaton-and-the-frank-com",
-"title": "The Jeffersonian (1916-09-07): The 1916 Primary: Hugh Dorsey vs. Slaton and the Frank Commuters",
-"url": "https://archive.org/download/the-jeffersonian-1916-09-07-commentary-on-governor-slaton-and-the-frank-com/212_1916-09-07_commentary_on_governor_slaton_and_the_frank_commut.mp3"
-}
-],
+"kultur": [],
 "nachrichten": [
 {
 "id": "loc:https://www.loc.gov/item/jukebox-653180/",
@@ -2040,84 +1598,12 @@
 ],
 "politik": [
 {
-"id": "ia:the-jeffersonian-1916-09-07-commentary-on-governor-slaton-and-the-frank-com",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-09-07-commentary-on-governor-slaton-and-the-frank-com",
-"title": "The Jeffersonian (1916-09-07): The 1916 Primary: Hugh Dorsey vs. Slaton and the Frank Commuters",
-"url": "https://archive.org/download/the-jeffersonian-1916-09-07-commentary-on-governor-slaton-and-the-frank-com/212_1916-09-07_commentary_on_governor_slaton_and_the_frank_commut.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1916-03-16-thomson-ga-march",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-03-16-thomson-ga-march",
-"title": "The Jeffersonian (1916-03-16): Honorable Clark Howell Asks Questions of the Gubernatorial Candidates",
-"url": "https://archive.org/download/the-jeffersonian-1916-03-16-thomson-ga-march/204_1916-03-16_thomson_ga_march.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1916-03-02-letter-to-the-editor-read-with-interest-carried",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-03-02-letter-to-the-editor-read-with-interest-carried",
-"title": "The Jeffersonian (1916-03-02): Open Letter to Attorney General Gregory Regarding the Watson Indictment and the Frank Case",
-"url": "https://archive.org/download/the-jeffersonian-1916-03-02-letter-to-the-editor-read-with-interest-carried/202_1916-03-02_letter_to_the_editor_read_with_interest_carried_t.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1916-06-01-the-frank-case-giving-the-whole-truth-to-the-pe",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-06-01-the-frank-case-giving-the-whole-truth-to-the-pe",
-"title": "The Jeffersonian (1916-06-01): The Frank Case: Giving the Whole Truth to the People",
-"url": "https://archive.org/download/the-jeffersonian-1916-06-01-the-frank-case-giving-the-whole-truth-to-the-pe/210_1916-06-01_the_frank_case_erty_to_instead_of_giving_all_the.mp3"
-},
-{
 "id": "loc:https://www.loc.gov/item/jukebox-18117/",
 "lang": "",
 "license": "unklar",
 "source": "https://www.loc.gov/item/jukebox-18117/",
 "title": "Ginsberg's stump speech",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_35606_01_c17832_05:dlc_victor_35606_01_c17832_05/full/full/0/full/default.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1916-04-27-the-final-confession-of-leo-frank-s-accomplices",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-04-27-the-final-confession-of-leo-frank-s-accomplices",
-"title": "The Jeffersonian (1916-04-27): The Final Confession of Leo Frank's Accomplices",
-"url": "https://archive.org/download/the-jeffersonian-1916-04-27-the-final-confession-of-leo-frank-s-accomplices/205_1916-04-27_the_final_confession_of_leo_franks_accomplices.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-06-10-standforduty",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-06-10-standforduty",
-"title": "The Jeffersonian (1916-02-24): Major C. E. McGregor Writes a Letter to the Macon Telegraph",
-"url": "https://archive.org/download/the-jeffersonian-1915-06-10-standforduty/079_1915-06-10_standforduty.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1916-05-11-the-truth-about-the-settlement-of-the-frank-cas",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-05-11-the-truth-about-the-settlement-of-the-frank-cas",
-"title": "The Jeffersonian (1916-05-11): The Truth About the Settlement of the Frank Case",
-"url": "https://archive.org/download/the-jeffersonian-1916-05-11-the-truth-about-the-settlement-of-the-frank-cas/208_1916-05-11_the_truth_about_the_settlement_of_the_frank_case.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1916-08-31-the-frank-case-in-his-fort-gaines-colnat-metell",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-08-31-the-frank-case-in-his-fort-gaines-colnat-metell",
-"title": "The Jeffersonian (1916-08-31): The Frank Case: In His Fort Gaines Colnat Metell You",
-"url": "https://archive.org/download/the-jeffersonian-1916-08-31-the-frank-case-in-his-fort-gaines-colnat-metell/211_1916-08-31_the_frank_case_in_his_fort_gaines_colnat_metell_y.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1916-05-11-another-tom-watson",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1916-05-11-another-tom-watson",
-"title": "The Jeffersonian (1916-05-11): Another Tom Watson",
-"url": "https://archive.org/download/the-jeffersonian-1916-05-11-another-tom-watson/207_1916-05-11_another_tom_watson.mp3"
 }
 ]
 },
@@ -2192,14 +1678,6 @@
 "source": "https://archive.org/details/charles-de-foucauld-_-lettre-a-rene-bazin",
 "title": "Charles De Foucauld - Lettre A Rene Bazin",
 "url": "https://archive.org/download/charles-de-foucauld-_-lettre-a-rene-bazin/Charles_de_Foucauld_-_Lettre_a_Rene_Bazin.mp3"
-},
-{
-"id": "ia:the-jeffersonian-1915-06-17-the-frank-case-in-the-metal-her-blood",
-"lang": "",
-"license": "unklar",
-"source": "https://archive.org/details/the-jeffersonian-1915-06-17-the-frank-case-in-the-metal-her-blood",
-"title": "The Jeffersonian (1917-01-11): Why Was Frank Lynched?",
-"url": "https://archive.org/download/the-jeffersonian-1915-06-17-the-frank-case-in-the-metal-her-blood/083_1915-06-17_the_frank_case_in_the_metal_her_blood.mp3"
 },
 {
 "id": "loc:https://www.loc.gov/item/jukebox-21977/",
@@ -2433,6 +1911,30 @@
 "source": "https://www.loc.gov/item/2004650678/",
 "title": "One hundred million soldiers",
 "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000031.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650676/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650676/",
+"title": "At Valley Forge",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000030.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650672/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650672/",
+"title": "Labor's service to freedom",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000025.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655167/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655167/",
+"title": "At the front",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000055.mp3"
 }
 ]
 },
@@ -2553,6 +2055,46 @@
 "source": "https://www.loc.gov/item/2004650541/",
 "title": "Achievements of the Democratic Party",
 "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000003.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650545/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650545/",
+"title": "On League of Nations",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000037.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650543/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650543/",
+"title": "League of Nations",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000006.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650546/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650546/",
+"title": "The propaganda of anarchy",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000038.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650544/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650544/",
+"title": "League of Nations",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000036.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655151/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655151/",
+"title": "Democrats in the World War",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000007.mp3"
 }
 ]
 },
@@ -2970,6 +2512,30 @@
 "source": "https://www.loc.gov/item/2016655165/",
 "title": "Loyalty",
 "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000053.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650654/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650654/",
+"title": "Saint Patrick's Day message",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000044.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655170/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655170/",
+"title": "The World War",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000021.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650650/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650650/",
+"title": "Law and order",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000042.mp3"
 }
 ]
 },
@@ -37912,7 +37478,7 @@
 ]
 },
 "_meta": {
-"count": 4630,
-"updated": "2026-12-20T22:21:37+00:00"
+"count": 4576,
+"updated": "2026-12-20T22:51:50+00:00"
 }
 }
