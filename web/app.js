@@ -31,8 +31,19 @@ function play(){
   noise.gain.value = old ? 0.04 : 0.015; setTimeout(() => noise.gain.value = 0.006, 700);
   if (!list.length) { audio.pause(); $("title").textContent = "Nur Rauschen … für dieses Jahr/diesen Sender gibt es noch keine Aufnahmen."; $("src").textContent = ""; return; }
   const t = list[Math.floor(Math.random() * list.length)];
-  audio.src = t.url; audio.volume = $("vol").value; audio.play();
-  $("title").textContent = t.title; $("src").textContent = "Quelle: " + t.source; $("src").href = t.source;
+  audio.volume = $("vol").value; $("title").textContent = t.title;
+  startTrack(t); $("src").textContent = "Quelle: " + t.source; $("src").href = t.source;
+}
+// Streamen und gleichzeitig lokal im Browser speichern (Cache API).
+// Beim nächsten Mal kommt die Aufnahme direkt aus dem lokalen Speicher.
+async function startTrack(t){
+  const cache = await caches.open("rtm-audio"), hit = await cache.match(t.url);
+  if (hit) { audio.src = URL.createObjectURL(await hit.blob()); audio.play(); $("saved").textContent = "💾 lokal gespeichert"; return; }
+  audio.src = t.url; audio.play().catch(() => {}); $("saved").textContent = "📡 streamt …";
+  try {
+    const r = await fetch(t.url); if (!r.ok) throw 0;
+    await cache.put(t.url, r); $("saved").textContent = "💾 jetzt lokal gespeichert";
+  } catch { $("saved").textContent = "📡 nur Stream (Speichern nicht möglich)"; }
 }
 $("year").oninput = render; $("year").onchange = play; $("next").onclick = play;
 $("vol").oninput = () => audio.volume = $("vol").value; audio.onended = play; render();
