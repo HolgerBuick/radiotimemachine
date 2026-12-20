@@ -589,7 +589,16 @@
 "url": "https://archive.org/download/Rundfunkanfang/Anfang%20des%20deutschen%20Rundfunk.mp3"
 }
 ],
-"nachrichten": [],
+"nachrichten": [
+{
+"id": "ia:19231029DeutscherRundfunkHierIstBerlinVoxHausDeutscherKurzwellenSenderDeutschlandEcho1m12s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19231029DeutscherRundfunkHierIstBerlinVoxHausDeutscherKurzwellenSenderDeutschlandEcho1m12s",
+"title": "1923-10-29 - Deutscher Rundfunk - Hier ist Berlin Vox-Haus - deutscher Kurzwellen-Sender - Deutschland-Echo (1m 12s)",
+"url": "https://archive.org/download/19231029DeutscherRundfunkHierIstBerlinVoxHausDeutscherKurzwellenSenderDeutschlandEcho1m12s/1923-10-29%20-%20Deutscher%20Rundfunk%20-%20Hier%20ist%20Berlin%20Vox-Haus%20-%20deutscher%20Kurzwellen-Sender%20-%20Deutschland-Echo%20%281m%2012s%29.mp3"
+}
+],
 "politik": [
 {
 "id": "ia:iolanthe-1921-1922",
@@ -766,7 +775,16 @@
 "url": "https://archive.org/download/arthur-conan-doyle-poisson-d-avril/Arthur_Conan_Doyle_-_Poisson_d_Avril_Chap01.mp3"
 }
 ],
-"nachrichten": [],
+"nachrichten": [
+{
+"id": "ia:19240502NordischeRundfunkA.G.NORAGErkennungsmarsch50s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19240502NordischeRundfunkA.G.NORAGErkennungsmarsch50s",
+"title": "1924-05-02 - Nordische Rundfunk A.G. - NORAG - Erkennungsmarsch (50s)",
+"url": "https://archive.org/download/19240502NordischeRundfunkA.G.NORAGErkennungsmarsch50s/1924-05-02%20-%20Nordische%20Rundfunk%20A.G.%20-%20NORAG%20-%20Erkennungsmarsch%20%2850s%29.mp3"
+}
+],
 "politik": [
 {
 "id": "ia:dr_sun_yat_sen_1924",
@@ -1536,6 +1554,14 @@
 "source": "https://archive.org/details/ive-waited-a-lifetime-for-you-1929-roy-foxs-montmartre-orch-v.-art-crippen-brunswick-4495",
 "title": "I've Waited A Lifetime For You 1929 Roy Fox's Montmartre Orch (v. Art Crippen) - Brunswick 4495",
 "url": "https://archive.org/download/ive-waited-a-lifetime-for-you-1929-roy-foxs-montmartre-orch-v.-art-crippen-brunswick-4495/I%27ve%20Waited%20A%20Lifetime%20For%20You%201929%20Roy%20Fox%27s%20Montmartre%20Orch%20-%20%28v.%20Art%20Crippen%29%20-%20Brunswick%204495.mp3"
+},
+{
+"id": "ia:19291006BerlinerFunkstundeTrauerzugFuerGustavStresemann11m15s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19291006BerlinerFunkstundeTrauerzugFuerGustavStresemann11m15s",
+"title": "1929-10-06 - Berliner Funkstunde - Trauerzug fuer Gustav Stresemann (11m 15s)",
+"url": "https://archive.org/download/19291006BerlinerFunkstundeTrauerzugFuerGustavStresemann11m15s/1929-10-06%20-%20Berliner%20Funkstunde%20-%20Trauerzug%20fuer%20Gustav%20Stresemann%20%2811m%2015s%29.mp3"
 }
 ],
 "kultur": [
@@ -2099,6 +2125,14 @@
 "source": "https://archive.org/details/rhapsody-in-blue-1931-eddie-peabody",
 "title": "Rhapsody In Blue 1931 Eddie Peabody",
 "url": "https://archive.org/download/rhapsody-in-blue-1931-eddie-peabody/Rhapsody%20In%20Blue%201931%20Eddie%20Peabody.mp3"
+},
+{
+"id": "ia:19310301PaulVonHindenburgErklaerungZurErneutenPraesidentschaftskandidatur2m14s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19310301PaulVonHindenburgErklaerungZurErneutenPraesidentschaftskandidatur2m14s",
+"title": "1931-03-01 - Paul von Hindenburg - Erklärung zur erneuten Präsidentschaftskandidatur",
+"url": "https://archive.org/download/19310301PaulVonHindenburgErklaerungZurErneutenPraesidentschaftskandidatur2m14s/1931-03-01%20-%20Paul%20von%20Hindenburg%20-%20Erklaerung%20zur%20erneuten%20Praesidentschaftskandidatur%20%282m%2014s%29.mp3"
 }
 ],
 "kultur": [
@@ -2328,6 +2362,30 @@
 "source": "https://archive.org/details/29875ebd-539a-4b95-8e28-cbfc8f46f3d0",
 "title": "Chase and Sanborn Hour 1931-01-02 Eddie Cantor for President",
 "url": "https://archive.org/download/29875ebd-539a-4b95-8e28-cbfc8f46f3d0/Eddie%20Cantor%20-%20Chase%20And%20Sanborn%20Hour%2031-12-xx%20%28xx%29%20First%20Song%20-%20Carolina%20Moon%20-%2041550ec1ee6fdbaa.mp3"
+},
+{
+"id": "ia:19311004WilhelmFrickNSDAPRedeImDeutschenReichstag4m01s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19311004WilhelmFrickNSDAPRedeImDeutschenReichstag4m01s",
+"title": "1931-10-04 - Wilhelm Frick (NSDAP) - Rede im Deutschen Reichstag",
+"url": "https://archive.org/download/19311004WilhelmFrickNSDAPRedeImDeutschenReichstag4m01s/1931-10-04%20-%20Wilhelm%20Frick%20%28NSDAP%29%20-%20Rede%20im%20Deutschen%20Reichstag%20%284m%2001s%29.mp3"
+},
+{
+"id": "ia:19311013HeinrichBrueningRegierungserklaerung5m22s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19311013HeinrichBrueningRegierungserklaerung5m22s",
+"title": "1931-10-13 - Heinrich Brüning - Regierungserklärung",
+"url": "https://archive.org/download/19311013HeinrichBrueningRegierungserklaerung5m22s/1931-10-13%20-%20Heinrich%20Bruening%20-%20Regierungserklaerung%20%285m%2022s%29.mp3"
+},
+{
+"id": "ia:19311016HeinrichBrueningErklaerungImDeutschenReichstagUeberMoeglicheRegierungswechsel2m21s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19311016HeinrichBrueningErklaerungImDeutschenReichstagUeberMoeglicheRegierungswechsel2m21s",
+"title": "1931-10-16 - Heinrich Brüning - Erklärung im Deutschen Reichstag über mögliche Regierungswechsel",
+"url": "https://archive.org/download/19311016HeinrichBrueningErklaerungImDeutschenReichstagUeberMoeglicheRegierungswechsel2m21s/1931-10-16%20-%20Heinrich%20Bruening%20-%20Erklaerung%20im%20Deutschen%20Reichstag%20ueber%20moegliche%20Regierungswechsel%20%282m%2021s%29.mp3"
 }
 ]
 },
@@ -2737,6 +2795,14 @@
 "source": "https://archive.org/details/8eb91bbb-bd73-4928-b5dd-88898081345c",
 "title": "Historical News and Speeches 1932-07-01 Adolf Hitler Public Election Speech, Berlin",
 "url": "https://archive.org/download/8eb91bbb-bd73-4928-b5dd-88898081345c/world_war_ii_news_broadcasts_1932-07-01_world_war_ii_news_broadcasts_1932_07_01_drf_adolfhitler_public_election_speech_berlin_l%20-%205dda58bbbe0285e3.mp3"
+},
+{
+"id": "ia:19320715AdolfHitlerRedeAmHohenfriedbergAppellAnDieNationRadiomitschnitt12m38s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19320715AdolfHitlerRedeAmHohenfriedbergAppellAnDieNationRadiomitschnitt12m38s",
+"title": "1932-07-15 - Adolf Hitler - Rede am Hohenfriedberg - Appell an die Nation - Radiomitschnitt",
+"url": "https://archive.org/download/19320715AdolfHitlerRedeAmHohenfriedbergAppellAnDieNationRadiomitschnitt12m38s/1932-07-15%20-%20Adolf%20Hitler%20-%20Rede%20am%20Hohenfriedberg%20-%20Appell%20an%20die%20Nation%20-%20Radiomitschnitt%20%2812m%2038s%29.mp3"
 }
 ]
 },
@@ -3139,6 +3205,14 @@
 "source": "https://archive.org/details/323d1338-e26a-4cf1-a6a3-c3454ced4e72",
 "title": "Historical News and Speeches 1933-02-20 Address at the Berlin Sportpalast",
 "url": "https://archive.org/download/323d1338-e26a-4cf1-a6a3-c3454ced4e72/1933-02-20_DRF_Adolf_Hitler_-_Kundgebung_Im_Berliner_Sportpalast%20-%20954862d133e97ebb.mp3"
+},
+{
+"id": "ia:193303XxHermannGoeringRedeFuerSauberkeitUndDieGuteDeutscheSitte55s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/193303XxHermannGoeringRedeFuerSauberkeitUndDieGuteDeutscheSitte55s",
+"title": "1933-03-xx - Hermann Göring - Rede 'Für Sauberkeit und die gute deutsche Sitte'",
+"url": "https://archive.org/download/193303XxHermannGoeringRedeFuerSauberkeitUndDieGuteDeutscheSitte55s/1933-03-xx%20-%20Hermann%20Goering%20-%20Rede%20%27Fuer%20Sauberkeit%20und%20die%20gute%20deutsche%20Sitte%27%20%2855s%29.mp3"
 }
 ]
 },
@@ -3388,6 +3462,14 @@
 "source": "https://archive.org/details/52d041fb-dac9-42be-928d-efccc60063c1",
 "title": "Historical News and Speeches 1934-02-06 Gaston Doumergue Address",
 "url": "https://archive.org/download/52d041fb-dac9-42be-928d-efccc60063c1/1934-02-06_PTT_Discours_De_Gaston_Doumergue%20-%20acd57bd373582942.mp3"
+},
+{
+"id": "ia:19340905AdolfHitlerRedeBeiDerKulturtagung21m20s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19340905AdolfHitlerRedeBeiDerKulturtagung21m20s",
+"title": "1934-09-05 - Adolf Hitler - Rede bei der Kulturtagung",
+"url": "https://archive.org/download/19340905AdolfHitlerRedeBeiDerKulturtagung21m20s/1934-09-05%20-%20Adolf%20Hitler%20-%20Rede%20bei%20der%20Kulturtagung%20%2821m%2020s%29.mp3"
 }
 ]
 },
@@ -3773,6 +3855,14 @@
 "source": "https://archive.org/details/life-begins-at-oxford-circus",
 "title": "Life Begins at Oxford Circus",
 "url": "https://archive.org/download/life-begins-at-oxford-circus/Life%20begins%20at%20Oxford%20Circus%20-%20Jack%20Hylton%20%281935%29.mp3"
+},
+{
+"id": "ia:19350916JosephGoebbelsAusschnittAusDerRedeZuDenNuernbergerGesetzen4m04s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19350916JosephGoebbelsAusschnittAusDerRedeZuDenNuernbergerGesetzen4m04s",
+"title": "1935-09-16 - Joseph Goebbels - Ausschnitt aus der Rede zu den Nürnberger Gesetzen",
+"url": "https://archive.org/download/19350916JosephGoebbelsAusschnittAusDerRedeZuDenNuernbergerGesetzen4m04s/1935-09-16%20-%20Joseph%20Goebbels%20-%20Ausschnitt%20aus%20der%20Rede%20zu%20den%20Nuernberger%20Gesetzen%20%284m%2004s%29.mp3"
 }
 ]
 },
@@ -3909,7 +3999,16 @@
 "url": "https://archive.org/download/8838cf23-d518-43e8-8c77-d51e541142ea/Movie%20Personalities%20360401%201st%20Topic%20%27Rose%20Marie%27%2C%20with%20Nelson%20Eddy%20%26%20Jeanette%20McDonald.%20WGN%2C%20Chicago.mp3"
 }
 ],
-"nachrichten": [],
+"nachrichten": [
+{
+"id": "ia:193608XxDeutscherRundfunkInterviewMitDemOlympiasiegerJesseOwens2m48s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/193608XxDeutscherRundfunkInterviewMitDemOlympiasiegerJesseOwens2m48s",
+"title": "1936-08-xx - Deutscher Rundfunk - Interview mit dem Olympiasieger Jesse Owens",
+"url": "https://archive.org/download/193608XxDeutscherRundfunkInterviewMitDemOlympiasiegerJesseOwens2m48s/1936-08-xx%20-%20Deutscher%20Rundfunk%20-%20Interview%20mit%20dem%20Olympiasieger%20Jesse%20Owens%20%282m%2048s%29.mp3"
+}
+],
 "politik": [
 {
 "id": "ia:hitler-krupp",
@@ -3982,6 +4081,14 @@
 "source": "https://archive.org/details/night-and-day-1936-conrad-thibault",
 "title": "Night And Day 1936 Conrad Thibault",
 "url": "https://archive.org/download/night-and-day-1936-conrad-thibault/Night%20And%20Day%201936%20Conrad%20Thibault.mp3"
+},
+{
+"id": "ia:19360910JosephGoebbelsRedeGegenDenBolschewismusAufDemNuernbergerParteitag1m55s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19360910JosephGoebbelsRedeGegenDenBolschewismusAufDemNuernbergerParteitag1m55s",
+"title": "1936-09-10 - Joseph Goebbels - Rede gegen den Bolschewismus auf dem Nürnberger Parteitag",
+"url": "https://archive.org/download/19360910JosephGoebbelsRedeGegenDenBolschewismusAufDemNuernbergerParteitag1m55s/1936-09-10%20-%20Joseph%20Goebbels%20-%20Rede%20gegen%20den%20Bolschewismus%20auf%20dem%20Nuernberger%20Parteitag%20%281m%2055s%29.mp3"
 }
 ]
 },
@@ -4304,6 +4411,14 @@
 "source": "https://archive.org/details/ee6bcf92-d0c9-4796-a699-11e6e044b033",
 "title": "Franklin D. Roosevelt 1937-02-15 Address at the Testimonial Dinner to James A. Farley",
 "url": "https://archive.org/download/ee6bcf92-d0c9-4796-a699-11e6e044b033/c6aa9839e640f41ee5da216c4afd450c0b00481d8936ec27147fd762c380ea33.mp3"
+},
+{
+"id": "ia:19370911AdolfHitlerRedeAnDieDeutscheJugend4m15s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19370911AdolfHitlerRedeAnDieDeutscheJugend4m15s",
+"title": "1937-09-11 - Adolf Hitler - Rede an die deutsche Jugend",
+"url": "https://archive.org/download/19370911AdolfHitlerRedeAnDieDeutscheJugend4m15s/1937-09-11%20-%20Adolf%20Hitler%20-%20Rede%20an%20die%20deutsche%20Jugend%20%284m%2015s%29.mp3"
 }
 ]
 },
@@ -4754,6 +4869,14 @@
 "source": "https://archive.org/details/409cc8b4-3cb8-4902-95ec-439267be216e",
 "title": "Franklin D. Roosevelt 1938-07-08 Address at Covington, Kentucky",
 "url": "https://archive.org/download/409cc8b4-3cb8-4902-95ec-439267be216e/059179229a2a3cc860534bd5ff04cda80be938dde29dc3a7e0fc990de72a3a69.mp3"
+},
+{
+"id": "ia:19380315AdolfHitlerRedeAufDemWienerHeldenplatz8m39s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19380315AdolfHitlerRedeAufDemWienerHeldenplatz8m39s",
+"title": "1938-03-15 - Adolf Hitler - Rede auf dem Wiener Heldenplatz (8m 39s)",
+"url": "https://archive.org/download/19380315AdolfHitlerRedeAufDemWienerHeldenplatz8m39s/1938-03-15%20-%20Adolf%20Hitler%20-%20Rede%20auf%20dem%20Wiener%20Heldenplatz%20%288m%2039s%29.mp3"
 }
 ]
 },
@@ -5324,6 +5447,14 @@
 "source": "https://archive.org/details/1ef1bf2b-f7f7-427f-bcd4-65bfb8a34f1d",
 "title": "WWII News 1939-09-20 NBC Reports on Adolf Hitler Danzig Address",
 "url": "https://archive.org/download/1ef1bf2b-f7f7-427f-bcd4-65bfb8a34f1d/wwii_news_1939_1939-09-20_1939_09_20_nbc_reports_on_adolph_hitlers_danzig_address.mp3"
+},
+{
+"id": "ia:19390919AdolfHitlerRedeInDanzig10m54s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19390919AdolfHitlerRedeInDanzig10m54s",
+"title": "1939-09-19 - Adolf Hitler - Rede in Danzig (10m 54s)",
+"url": "https://archive.org/download/19390919AdolfHitlerRedeInDanzig10m54s/1939-09-19%20-%20Adolf%20Hitler%20-%20Rede%20in%20Danzig%20%2810m%2054s%29.mp3"
 }
 ]
 },
@@ -6014,6 +6145,14 @@
 "source": "https://archive.org/details/c3c5ce5e-377f-476b-bbff-e3d35b0cd175",
 "title": "Winston Churchill Speeches and Radio Broadcasts 1940-05-19 First Speech as Prime Minister",
 "url": "https://archive.org/download/c3c5ce5e-377f-476b-bbff-e3d35b0cd175/winston_churchill_speeches_and_radio_broadcasts_1940-05-19_be_ye_men_of_valor%20-%203288f09fa2bccb82.mp3"
+},
+{
+"id": "ia:19401003AdolfHitlerRedeZum2.KriegswinterhilfswerkImBerlinerSportpalast24m45s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19401003AdolfHitlerRedeZum2.KriegswinterhilfswerkImBerlinerSportpalast24m45s",
+"title": "1940-10-03 - Adolf Hitler - Rede zum 2. Kriegswinterhilfswerk im Berliner Sportpalast (24m 45s)",
+"url": "https://archive.org/download/19401003AdolfHitlerRedeZum2.KriegswinterhilfswerkImBerlinerSportpalast24m45s/1940-10-03%20-%20Adolf%20Hitler%20-%20Rede%20zum%202.%20Kriegswinterhilfswerk%20im%20Berliner%20Sportpalast%20%2824m%2045s%29.mp3"
 }
 ]
 },
@@ -6776,6 +6915,14 @@
 "source": "https://archive.org/details/5f905fe6-31d9-4fb3-93c8-66a5b805b416",
 "title": "Over Our Coffee Cups 1941-12-07 December 7, 1941: Pearl Harbor Address",
 "url": "https://archive.org/download/5f905fe6-31d9-4fb3-93c8-66a5b805b416/Eleanor%20Roosevelt%20411207%20Guest%20-%20Cpl%20James%20Cannon%20-%209339bed289595ac7.mp3"
+},
+{
+"id": "ia:19411217SSObergruppenfhrerReinhardHeydrichRedeZurTagungD.SSdosteuropaGesellschaf",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19411217SSObergruppenfhrerReinhardHeydrichRedeZurTagungD.SSdosteuropaGesellschaf",
+"title": "1941-12-17 - SS-Obergruppenführer Reinhard Heydrich - Rede zur Tagung d. Südosteuropa-Gesellschaft auf der Prager Burg (22m 18s)",
+"url": "https://archive.org/download/19411217SSObergruppenfhrerReinhardHeydrichRedeZurTagungD.SSdosteuropaGesellschaf/1941-12-17%20-%20SS-Obergruppenf%C3%BChrer%20Reinhard%20Heydrich%20-%20Rede%20zur%20Tagung%20d.%20S%C3%BCdosteuropa-Gesellschaft%20auf%20der%20Prager%20Burg%20%2822m%2018s%29.mp3"
 }
 ]
 },
@@ -7442,6 +7589,14 @@
 "source": "https://archive.org/details/de966e75-8aaf-447e-a8a7-6662bb3cdbd6",
 "title": "Franklin D. Roosevelt 1942-01-06 State of the Union Address",
 "url": "https://archive.org/download/de966e75-8aaf-447e-a8a7-6662bb3cdbd6/1942-01-06_NBC_FDR_State_of_the_Union%20-%204af643a898b059dc.mp3"
+},
+{
+"id": "ia:19420130AdolfHitlerRedeImBerlinerSportpalastAm9.JahrestagDerMachtuebernahme2m37s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19420130AdolfHitlerRedeImBerlinerSportpalastAm9.JahrestagDerMachtuebernahme2m37s",
+"title": "1942-01-30 - Adolf Hitler - Rede im Berliner Sportpalast am 9. Jahrestag der Machtübernahme (2m 37s)",
+"url": "https://archive.org/download/19420130AdolfHitlerRedeImBerlinerSportpalastAm9.JahrestagDerMachtuebernahme2m37s/1942-01-30%20-%20Adolf%20Hitler%20-%20Rede%20im%20Berliner%20Sportpalast%20am%209.%20Jahrestag%20der%20Machtuebernahme%20%282m%2037s%29.mp3"
 }
 ]
 },
@@ -7868,6 +8023,14 @@
 "source": "https://archive.org/details/a69b9116-0cc1-47ca-838c-b393b73fda7d",
 "title": "Winston Churchill Speeches 1943-03-21 National Address",
 "url": "https://archive.org/download/a69b9116-0cc1-47ca-838c-b393b73fda7d/7b75c1a423fbc57c908726af4b2f02cf444ae634386c54c1e47149463707481f.mp3"
+},
+{
+"id": "ia:19431004HeinrichHimmlerRedeVorDemFuehrerkorpsVonSSUndPolizeiInPosenTeil2AlliierteFaelschung8m39s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19431004HeinrichHimmlerRedeVorDemFuehrerkorpsVonSSUndPolizeiInPosenTeil2AlliierteFaelschung8m39s",
+"title": "1943-10-04 - Heinrich Himmler - Rede vor dem Führerkorps von SS und Polizei in Posen - Teil 2 - Alliierte Fälschung (8m 39s)",
+"url": "https://archive.org/download/19431004HeinrichHimmlerRedeVorDemFuehrerkorpsVonSSUndPolizeiInPosenTeil2AlliierteFaelschung8m39s/1943-10-04%20-%20Heinrich%20Himmler%20-%20Rede%20vor%20dem%20Fuehrerkorps%20von%20SS%20und%20Polizei%20in%20Posen%20-%20Teil%202%20-%20Alliierte%20Faelschung%20%288m%2039s%29.mp3"
 }
 ]
 },
@@ -8406,6 +8569,14 @@
 "source": "https://archive.org/details/13aca7dd-e73c-42db-af50-802ea36ca858",
 "title": "A Date with Judy 1944-07-04 The President",
 "url": "https://archive.org/download/13aca7dd-e73c-42db-af50-802ea36ca858/8e6c7e045a4a2991fbece8df89df963c24ddddba8ba38db32b64010439eeabab.mp3"
+},
+{
+"id": "ia:19441231AdolfHitlerNeujahrsansprache3m49s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19441231AdolfHitlerNeujahrsansprache3m49s",
+"title": "1944-12-31 - Adolf Hitler - Neujahrsansprache (3m 49s)",
+"url": "https://archive.org/download/19441231AdolfHitlerNeujahrsansprache3m49s/1944-12-31%20-%20Adolf%20Hitler%20-%20Neujahrsansprache%20%283m%2049s%29.mp3"
 }
 ]
 },
@@ -9000,6 +9171,14 @@
 "source": "https://archive.org/details/2ffaf813-e3d7-4e54-87b4-9b5aab9040d4",
 "title": "Franklin D. Roosevelt 1945-03-01 Address to Congress on the Yalta Conference",
 "url": "https://archive.org/download/2ffaf813-e3d7-4e54-87b4-9b5aab9040d4/6e20756d58977e95c989d07cf3e7240088ffa412308c26951142139c48f3553d.mp3"
+},
+{
+"id": "ia:19450130AdolfHitlerLetzteAnspracheAm12.JahrestagDerMachtuebernahme16m58s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19450130AdolfHitlerLetzteAnspracheAm12.JahrestagDerMachtuebernahme16m58s",
+"title": "1945-01-30 - Adolf Hitler - Letzte Ansprache am 12. Jahrestag der Machtübernahme (16m 58s)",
+"url": "https://archive.org/download/19450130AdolfHitlerLetzteAnspracheAm12.JahrestagDerMachtuebernahme16m58s/1945-01-30%20-%20Adolf%20Hitler%20-%20Letzte%20Ansprache%20am%2012.%20Jahrestag%20der%20Machtuebernahme%20%2816m%2058s%29.mp3"
 }
 ]
 },
@@ -9376,6 +9555,30 @@
 "source": "https://archive.org/details/news-of-the-world-may-1-1946-cbs-alan-jackson-reporting",
 "title": "News Of The World - May 1, 1946 - CBS - Alan Jackson Reporting",
 "url": "https://archive.org/download/news-of-the-world-may-1-1946-cbs-alan-jackson-reporting/News%20Of%20The%20World%20-%20May%201%2C%201946%20-%20CBS%20-%20Alan%20Jackson%20Reporting.mp3"
+},
+{
+"id": "ia:1946XxXxDeutscherRundfunkInterviewMitEinerAusOstpreussenGefluechtetenFrau1m25s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/1946XxXxDeutscherRundfunkInterviewMitEinerAusOstpreussenGefluechtetenFrau1m25s",
+"title": "1946-xx-xx - Deutscher Rundfunk - Interview mit einer aus Ostpreussen gefluechteten Frau (1m 25s)",
+"url": "https://archive.org/download/1946XxXxDeutscherRundfunkInterviewMitEinerAusOstpreussenGefluechtetenFrau1m25s/1946-xx-xx%20-%20Deutscher%20Rundfunk%20-%20Interview%20mit%20einer%20aus%20Ostpreussen%20gefluechteten%20Frau%20%281m%2025s%29.mp3"
+},
+{
+"id": "ia:1946XxXxDeutscherRundfunkAnkunftEinesFluechtlingstransportsImKreisWesermark3m42s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/1946XxXxDeutscherRundfunkAnkunftEinesFluechtlingstransportsImKreisWesermark3m42s",
+"title": "1946-xx-xx - Deutscher Rundfunk - Ankunft eines Fluechtlingstransports im Kreis Wesermark (3m 42s)",
+"url": "https://archive.org/download/1946XxXxDeutscherRundfunkAnkunftEinesFluechtlingstransportsImKreisWesermark3m42s/1946-xx-xx%20-%20Deutscher%20Rundfunk%20-%20Ankunft%20eines%20Fluechtlingstransports%20im%20Kreis%20Wesermark%20%283m%2042s%29.mp3"
+},
+{
+"id": "ia:1946XxXxDeutscherRundfunkSchwarzmarktRazziaInDuisburg1m55s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/1946XxXxDeutscherRundfunkSchwarzmarktRazziaInDuisburg1m55s",
+"title": "1946-xx-xx - Deutscher Rundfunk - Schwarzmarkt-Razzia in Duisburg (1m 55s)",
+"url": "https://archive.org/download/1946XxXxDeutscherRundfunkSchwarzmarktRazziaInDuisburg1m55s/1946-xx-xx%20-%20Deutscher%20Rundfunk%20-%20Schwarzmarkt-Razzia%20in%20Duisburg%20%281m%2055s%29.mp3"
 }
 ],
 "politik": [
@@ -9522,6 +9725,14 @@
 "source": "https://archive.org/details/3aa00835-8f00-40d4-b164-bb10c18ee291",
 "title": "Henry Morgan Show 1946-03-21 Washington's Gettysburg Address",
 "url": "https://archive.org/download/3aa00835-8f00-40d4-b164-bb10c18ee291/2b2ae19a2cb015b1a913287419d2e9fa8396657942c22e1a2e69bec8cb7e92dc.mp3"
+},
+{
+"id": "ia:19460906JamesByrnesUSAussenministerRedeInStuttgartZurDeutschlandpolitikDerUSADEEN8m20s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19460906JamesByrnesUSAussenministerRedeInStuttgartZurDeutschlandpolitikDerUSADEEN8m20s",
+"title": "1946-09-06 - James Byrnes (US-Aussenminister) - Rede in Stuttgart zur Deutschlandpolitik der USA (DE-EN, 8m 20s)",
+"url": "https://archive.org/download/19460906JamesByrnesUSAussenministerRedeInStuttgartZurDeutschlandpolitikDerUSADEEN8m20s/1946-09-06%20-%20James%20Byrnes%20%28US-Aussenminister%29%20-%20Rede%20in%20Stuttgart%20zur%20Deutschlandpolitik%20der%20USA%20%28DE-EN%2C%208m%2020s%29.mp3"
 }
 ]
 },
@@ -10814,6 +11025,14 @@
 "source": "https://archive.org/details/1949RadioNews",
 "title": "1949 Radio News",
 "url": "https://archive.org/download/1949RadioNews/1949-01-21-CBC-Comic-Books-Seduction-Of-The-Innocent.mp3"
+},
+{
+"id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+"title": "[ News ] Geschichte im Spiegel der Nachrichten (1923-1976)",
+"url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19201102%20kdka%20radio%20pitsburgh%20first%20radio%20broadcast%20.mp3"
 }
 ],
 "politik": [
@@ -12079,6 +12298,14 @@
 "source": "https://archive.org/details/Assepoes",
 "title": "Assepoes",
 "url": "https://archive.org/download/Assepoes/Assepoes.mp3"
+},
+{
+"id": "ia:walter-ulbricht-westdeutschland-nur-protektorat-der-usa-tagung-zk-17.9.1953",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/walter-ulbricht-westdeutschland-nur-protektorat-der-usa-tagung-zk-17.9.1953",
+"title": "Walter Ulbricht - Westdeutschland nur Protektorat der USA (Tagung ZK 17.9.1953)",
+"url": "https://archive.org/download/walter-ulbricht-westdeutschland-nur-protektorat-der-usa-tagung-zk-17.9.1953/Walter%20Ulbricht%20-%20Westdeutschland%20nur%20Protektorat%20der%20USA%20-%20Tagung%20ZK%2017.9.1953%20.mp3"
 }
 ],
 "kultur": [
@@ -29752,7 +29979,7 @@
 ]
 },
 "_meta": {
-"count": 3633,
-"updated": "2026-12-20T21:11:10+00:00"
+"count": 3661,
+"updated": "2026-12-20T21:17:34+00:00"
 }
 }

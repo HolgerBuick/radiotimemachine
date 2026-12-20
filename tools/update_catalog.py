@@ -120,6 +120,35 @@ def src_curated(y, cat, want, have, a):
                         "lang": "de" if coll == "germanradio" or looks_german(d.get("title", "")) or re.search(r"german|^ger$|deu", str(d.get("language", "")), re.I) else ""})
     return out
 
+# ---------------- Deutsche Aufnahmen mit Jahr im Titel (ohne Datumsfeld) ----------------
+DATED_Q = ['title:(Rede OR Ansprache OR Reichstag OR Bundestag OR Regierungserklärung OR Weihnachtsansprache OR Neujahrsansprache OR Kanzler OR Reichskanzler)',
+           'title:(Wochenschau OR Sondermeldung OR Rundfunk OR Nachrichten OR Reichsrundfunk OR Hörbericht OR Reportage OR Zeitzeuge OR Interview)',
+           'title:(Adenauer OR Brandt OR Heuss OR Erhard OR Schmidt OR Kohl OR Honecker OR Ulbricht OR Hindenburg OR Stresemann OR Churchill OR Kennedy OR Weizsäcker OR Kiesinger OR Scheel)']
+def src_dated(years, a, have):
+    res, seen = {}, set()
+    for dq in DATED_Q:
+        q = f"mediatype:audio AND language:(German OR ger OR deu OR Deutsch) AND {dq} AND {IA_EXCL}"
+        p = urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "date", "licenseurl"], "sort[]": "downloads desc", "rows": 400, "output": "json"}, doseq=True)
+        for d in ((http_json("https://archive.org/advancedsearch.php?" + p) or {}).get("response", {}).get("docs", [])):
+            ident, title = d["identifier"], str(d.get("title", ""))
+            m = re.match(r"\W*(19[2-9]\d)\b", title) or re.match(r"(19[2-9]\d)\d{4}", ident) or re.match(r"(19[2-9]\d)", str(d.get("date") or ""))
+            if not m or int(m.group(1)) not in years or "ia:" + ident in have or ident in seen or MUSIC_TITLE.search(title): continue
+            seen.add(ident); res.setdefault(int(m.group(1)), []).append(d)
+    out = {}
+    def work(y, d):
+        name = ia_mp3(d["identifier"], a.max_mb)
+        if not name: return None
+        t = str(d.get("title", ""))
+        c = "politik" if re.search(r"Rede|Ansprache|Reichstag|Bundestag|Regierungserkl|Kanzler", t, re.I) else "nachrichten" if re.search(r"Wochenschau|Sondermeldung|Rundfunk|Nachrichten|Hörbericht|Reportage", t, re.I) else "geschichte"
+        ident = d["identifier"]
+        return y, c, {"id": "ia:" + ident, "title": t[:140], "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
+                      "source": "https://archive.org/details/" + ident, "license": d.get("licenseurl") or "unklar", "lang": "de"}
+    jobs = [(y, d) for y, ds in res.items() for d in ds[:a.per_category * 2]]
+    with ThreadPoolExecutor(a.workers) as ex:
+        for r in ex.map(lambda j: work(*j), jobs):
+            if r: out.setdefault((r[0], r[1]), []).append(r[2])
+    return out
+
 # ---------------- Library of Congress ----------------
 LOC_Q = {"politik": "speech", "nachrichten": "news", "geschichte": "interview", "kultur": "radio"}
 def src_loc(y, cat, want, have, a):
@@ -242,6 +271,9 @@ def main():
     if "commons" in srcs:
         for (y, c), items in src_commons(set(years), a).items():
             put(y, c, [i for i in items if c in cats][:a.per_category * 3])
+    if "dated" in srcs:
+        for (y, c), items in src_dated(set(years), a, have).items():
+            put(y, c, items[:a.per_category])
     n = save()
     print(f"Fertig: +{added} neue Aufnahmen, gesamt {n}")
 
