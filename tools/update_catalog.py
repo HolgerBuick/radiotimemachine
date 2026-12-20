@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Aktualisiert catalog.json aus mehreren Quellen (nur Links, es wird nichts heruntergeladen).
+
+  python3 tools/update_catalog.py --years 1920-1990 --per-category 6
+  python3 tools/update_catalog.py --years 1933 --sources archive,loc --only-free
+
+Quellen:  archive  = Internet Archive (inkl. deutschsprachiger Suche)
+          loc      = Library of Congress (Audio, meist gemeinfrei)
+          commons  = Wikimedia Commons (Reden-Kategorien, Jahr aus Metadaten)
+Bereits bekannte Aufnahmen werden uebersprungen: jeder Lauf ergaenzt den Katalog.
+"""
+import argparse, datetime, json, os, re, sys, threading, time, urllib.parse, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+UA = {"User-Agent": "radiotimemachine/0.2 (hobby project; catalog builder)"}
+CATS = ["politik", "nachrichten", "geschichte", "kultur"]
+CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalog.json")
+
+def http_json(url, tries=5):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+        except Exception:
+            pass
+        time.sleep(2 ** i)
+    return None
+
+_gate = {}
+def polite(host, gap):  # Mindestabstand pro Host (LoC und Wikimedia haengen Limits)
+    lock = _gate.setdefault(host, [threading.Lock(), 0.0])
+    with lock[0]:
+        wait = lock[1] + gap - time.time()
+        if wait > 0: time.sleep(wait)
+        lock[1] = time.time()
+
+# ---------------- Internet Archive ----------------
+IA_TERMS = {
+    "politik": '(speech OR address OR rede OR ansprache OR parliament OR bundestag OR reichstag OR president OR chancellor OR kanzler OR campaign)',
+    "nachrichten": '(newscast OR "news broadcast" OR "radio news" OR nachrichten OR wochenschau OR "news report")',
+    "geschichte": '(historic OR eyewitness OR interview OR documentary OR "oral history" OR zeitzeuge OR krieg OR "world war")',
+    "kultur": '("radio drama" OR "radio play" OR hoerspiel OR hörspiel OR "poetry reading" OR kabarett OR commentary)'}
+IA_EXCL = 'NOT collection:(etree OR 78rpm OR georgeblood OR audio_music OR netlabels OR librivoxaudio) AND NOT subject:(music OR songs OR concert OR jazz)'
+
+MUSIC_TITLE = re.compile(r"\b(side [ab]|cylinder|score|ballad|album|hits|song|songs|lieder|symphon|sonata|concerto|waltz|ständchen|ouvertüre|overture|melod)", re.I)
+
+def ia_search(y, cat, rows, german):
+    q = f"mediatype:audio AND date:[{y}-01-01 TO {y}-12-31] AND {IA_TERMS[cat]} AND {IA_EXCL}"
+    if german: q += " AND language:(German OR ger OR deu OR Deutsch)"
+    p = urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "licenseurl", "language"], "sort[]": "downloads desc",
+                                "rows": rows, "output": "json"}, doseq=True)
+    j = http_json("https://archive.org/advancedsearch.php?" + p)
+    return (j or {}).get("response", {}).get("docs", [])
+
+def ia_mp3(ident, max_mb):
+    files = (http_json(f"https://archive.org/metadata/{ident}") or {}).get("files", [])
+    ok = [f for f in files if f.get("name", "").lower().endswith(".mp3") and f.get("source") != "derivative_sample"
+          and 20_000 < int(f.get("size", 0) or 0) <= max_mb * 1e6]
+    return ok[0]["name"] if ok else None
+
+def src_archive(y, cat, want, have, a):
+    out = []
+    for german in (True, False):  # erst deutschsprachige Treffer, dann der Rest
+        for d in ia_search(y, cat, want * 4, german):
+            if len(out) >= want: return out
+            ident, lic = d["identifier"], d.get("licenseurl") or ""
+            if MUSIC_TITLE.search(str(d.get("title", ""))): continue
+            if "ia:" + ident in have or (a.only_free and not re.search("publicdomain|creativecommons", lic, re.I)): continue
+            name = ia_mp3(ident, a.max_mb)
+            if not name: continue
+            have.add("ia:" + ident)
+            out.append({"id": "ia:" + ident, "title": str(d.get("title", ident))[:140],
+                        "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
+                        "source": "https://archive.org/details/" + ident, "license": lic or "unklar",
+                        "lang": "de" if german else ""})
+    return out
+
+# ---------------- Library of Congress ----------------
+LOC_Q = {"politik": "speech", "nachrichten": "news", "geschichte": "interview", "kultur": "radio"}
+def src_loc(y, cat, want, have, a):
+    polite("loc", 1.5)
+    j = http_json(f"https://www.loc.gov/search/?q={LOC_Q[cat]}&dates={y}/{y}&fa=online-format:audio&fo=json&c=25")
+    out = []
+    for r in (j or {}).get("results", []):
+        url = r.get("url", "")
+        if not url.startswith("https://www.loc.gov/item/") or "loc:" + url in have or "collection" in str(r.get("title", "")).lower() or MUSIC_TITLE.search(str(r.get("title", ""))): continue
+        if len(out) >= want: break
+        polite("loc", 1.5)
+        it = http_json(url.rstrip("/") + "/?fo=json")
+        if not it: continue
+        mp3 = next((x["audio"] for x in it.get("resources", []) if str(x.get("audio", "")).endswith(".mp3")), None)
+        if not mp3: continue
+        adv = str(it.get("item", {}).get("rights_advisory") or "").lower()
+        lic = "publicdomain (LoC: keine bekannten Einschraenkungen)" if "no known restrictions" in adv else "unklar"
+        if a.only_free and lic == "unklar": continue
+        have.add("loc:" + url)
+        out.append({"id": "loc:" + url, "title": str(r.get("title", url))[:140], "url": mp3, "source": url, "license": lic, "lang": ""})
+    return out
+
+# ---------------- Wikimedia Commons ----------------
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+COMMONS_SEEDS = {"politik": ["Audio files of speeches", "Audio files of speeches by language"],
+                 "geschichte": ["Audio files of speeches about World War I", "Audio files of speeches about World War II", "Historical audio recordings"],
+                 "nachrichten": ["Radio broadcasts"], "kultur": ["Radio dramas", "Audio files of poetry readings"]}
+def wc_subcats(title):
+    polite("wc", .3)
+    j = http_json(f"{COMMONS}?format=json&action=query&list=categorymembers&cmlimit=100&cmtype=subcat&cmtitle={urllib.parse.quote(title)}")
+    return [m["title"] for m in (j or {}).get("query", {}).get("categorymembers", [])]
+def wc_files(title):
+    cont, out = "", []
+    for _ in range(6):
+        polite("wc", .3)
+        j = http_json(f"{COMMONS}?format=json&action=query&generator=categorymembers&gcmtype=file&gcmlimit=50&gcmtitle={urllib.parse.quote(title)}"
+                      "&prop=imageinfo&iiprop=url|mime|extmetadata&iiextmetadatafilter=DateTimeOriginal|LicenseShortName|ObjectName" + cont)
+        if not j: break
+        out += list(j.get("query", {}).get("pages", {}).values())
+        if "continue" not in j: break
+        cont = "&" + urllib.parse.urlencode(j["continue"])
+    return out
+def wc_year(page):
+    meta = (page.get("imageinfo") or [{}])[0].get("extmetadata", {})
+    for s in (meta.get("DateTimeOriginal", {}).get("value", ""), page.get("title", "")):
+        m = re.search(r"\b(19[2-9]\d)\b", s)
+        if m: return int(m.group(1))
+def src_commons(years, a):
+    found = {}  # (jahr, kategorie) -> items
+    seen_cat, seen_file = set(), set()
+    for cat, seeds in COMMONS_SEEDS.items():
+        queue = [("Category:" + s, 0) for s in seeds]
+        while queue and len(seen_file) < a.commons_limit:
+            c, depth = queue.pop(0)
+            if c in seen_cat: continue
+            seen_cat.add(c)
+            for p in wc_files(c):
+                ii = (p.get("imageinfo") or [{}])[0]; y = wc_year(p)
+                if p["title"] in seen_file or not y or y not in years or not re.search(r"audio/(ogg|mpeg|mp3)|application/ogg", ii.get("mime", "")): continue
+                lic = ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "") or "unklar"
+                if a.only_free and not re.search("public domain|cc|pd", lic, re.I): continue
+                seen_file.add(p["title"])
+                found.setdefault((y, cat), []).append({"id": "wc:" + p["title"], "title": re.sub(r"^File:|\.\w+$", "", p["title"])[:140],
+                    "url": ii["url"], "source": ii.get("descriptionurl", "https://commons.wikimedia.org/wiki/" + p["title"].replace(" ", "_")), "license": lic, "lang": ""})
+            if depth < 3: queue += [(s, depth + 1) for s in wc_subcats(c)]
+    return found
+
+# ---------------- Hauptprogramm ----------------
+def parse_years(s):
+    a, _, b = s.partition("-"); return range(int(a), int(b or a) + 1)
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--years", default="1920-1990"); p.add_argument("--categories", default=",".join(CATS))
+    p.add_argument("--sources", default="archive,loc,commons"); p.add_argument("--per-category", type=int, default=4, help="neue Aufnahmen je Jahr/Kategorie und Quelle")
+    p.add_argument("--max-mb", type=float, default=40); p.add_argument("--only-free", action="store_true")
+    p.add_argument("--workers", type=int, default=6); p.add_argument("--commons-limit", type=int, default=1500)
+    a = p.parse_args()
+    cat = json.load(open(CATALOG)) if os.path.exists(CATALOG) else {}
+    have = {i["id"] for k, y in cat.items() if k[0].isdigit() for l in y.values() for i in l} | \
+           {"ia:" + i["id"] for k, y in cat.items() if k[0].isdigit() for l in y.values() for i in l if ":" not in i["id"]}
+    for y in cat.values():  # alte Eintraege ohne Praefix angleichen
+        if isinstance(y, dict):
+            for l in y.values():
+                for i in l:
+                    if isinstance(i, dict) and ":" not in i["id"]: i["id"] = "ia:" + i["id"]
+    years, srcs, cats = list(parse_years(a.years)), a.sources.split(","), a.categories.split(",")
+    added = 0
+    def put(y, c, items):
+        nonlocal added
+        lst = cat.setdefault(str(y), {}).setdefault(c, [])
+        for i in items:
+            if i["id"] not in {x["id"] for x in lst}: lst.append(i); added += 1
+    jobs = [(f, y, c) for y in years for c in cats for f in (src_archive, src_loc) if f.__name__[4:] in srcs]
+    with ThreadPoolExecutor(a.workers) as ex:
+        futs = {ex.submit(f, y, c, a.per_category, set(have), a): (f, y, c) for f, y, c in jobs}
+        for n, fu in enumerate(as_completed(futs), 1):
+            f, y, c = futs[fu]
+            try: items = fu.result()
+            except Exception as e: print("Fehler", f.__name__, y, c, e, file=sys.stderr); continue
+            put(y, c, items)
+            if n % 40 == 0: print(f"{n}/{len(jobs)} Aufgaben, +{added}", flush=True)
+    if "commons" in srcs:
+        for (y, c), items in src_commons(set(years), a).items():
+            put(y, c, [i for i in items if c in cats][:a.per_category * 3])
+    n = sum(len(l) for k, y in cat.items() if k[0].isdigit() for l in y.values())
+    cat["_meta"] = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "count": n}
+    json.dump(cat, open(CATALOG, "w"), ensure_ascii=False, indent=0, sort_keys=True)
+    print(f"Fertig: +{added} neue Aufnahmen, gesamt {n}")
+
+if __name__ == "__main__":
+    main()

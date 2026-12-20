@@ -1,11 +1,26 @@
 # Radio-Zeitmaschine
-1. Aufnahmen holen (automatisch, nach Jahr/Kategorie sortiert):
-   `python3 tools/fetch_archive.py --years 1933-1945 --per-category 5 --only-free`
-2. App starten: `python3 -m http.server 8000` und `http://localhost:8000/` öffnen.
 
-Quelle ist das Internet Archive (Suche per API). `--only-free` nimmt nur Public-Domain-/CC-Material;
-`--no-download` legt nur den Katalog an und streamt direkt von archive.org.
+Web-App (PWA): ein Radio für jedes Jahr 1920–1990, mit Skin der jeweiligen Epoche. Am Knopf „Zeitmaschine“ das Jahr
+drehen, mit „Sender“ abstimmen. Die Aufnahmen (Reden, Nachrichten, Zeitgeschichte) werden gestreamt und gleichzeitig im
+Browser gespeichert.
+
+## Katalog
+`catalog.json` enthält nur **Links** (Jahr → Sender → Aufnahmen). Gebaut und erweitert von `tools/update_catalog.py`:
+
+    python3 tools/update_catalog.py --years 1920-1990 --per-category 6          # alle Quellen
+    python3 tools/update_catalog.py --years 1933 --sources archive,loc --only-free
+
+Quellen: Internet Archive (inkl. deutschsprachiger Suche), Library of Congress, Wikimedia Commons.
+Jede Aufnahme trägt ihre Lizenzangabe; ohne `--only-free` werden auch lizenzunklare Aufnahmen aufgenommen
+(in der App als „Lizenz unklar“ markiert).
+
+### Automatisches Update
+`.github/workflows/update-catalog.yml` ergänzt den Katalog jeden Montag um neue Aufnahmen und committet ihn.
+Von Hand: *Actions → Katalog aktualisieren → Run workflow*. Die App lädt den Katalog bei jedem Start neu und prüft
+stündlich auf eine neue App-Version.
+
+## Lokal starten
+    python3 -m http.server 8000     # dann http://localhost:8000/
 
 ## Veröffentlichen (GitHub Pages)
-Settings → Pages → Source: *Deploy from a branch* → Branch `main`, Ordner `/ (root)`.
-Die App ist eine PWA: im Browser installierbar ("App installieren" / "Zum Startbildschirm") und über den Teilen-Button weitergebbar.
+Settings → Pages → *Deploy from a branch* → `main`, `/ (root)`. Teilen-Links haben die Form `…/#1963/politik`.

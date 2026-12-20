@@ -1,0 +1,31 @@
+name: Katalog aktualisieren
+on:
+  schedule:
+    - cron: "17 3 * * 1"        # jeden Montag, 03:17 UTC
+  workflow_dispatch:             # oder von Hand: Actions → Katalog aktualisieren → Run workflow
+    inputs:
+      years:
+        description: "Jahre, z. B. 1920-1990 oder 1963"
+        default: "1920-1990"
+      per_category:
+        description: "Neue Aufnahmen je Jahr/Kategorie/Quelle"
+        default: "2"
+permissions:
+  contents: write
+concurrency: catalog-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Katalog erweitern
+        run: python3 tools/update_catalog.py --years "${{ inputs.years || '1920-1990' }}" --per-category "${{ inputs.per_category || '2' }}"
+      - name: Änderungen committen
+        run: |
+          git config user.name "katalog-bot"
+          git config user.email "katalog-bot@users.noreply.github.com"
+          git add catalog.json
+          git diff --cached --quiet && echo "Keine Änderungen" || (git commit -m "Katalog automatisch aktualisiert" && git push)
