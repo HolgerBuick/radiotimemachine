@@ -22,11 +22,21 @@ let catalog = {}, on = false, year = 1950, tune = .5, vol = .6, ctx, nodes = {};
 STATIONS.forEach(s => Object.assign(s, {q: 0, sig: 0, tracks: [], tok: 0, fail: 0}));
 
 // ---------- Knöpfe ----------
-function knob(el, get, set, {dragK = .004, step = .01, spin = 270}) {
+function knob(el, get, set, {step = .01, spin = 270}) {
   const draw = () => { el.style.setProperty("--a", (get() * spin - spin / 2) + "deg"); el.setAttribute("aria-valuenow", get().toFixed(3)); };
-  let sx, sy, sv;
-  el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY; sv = get(); e.preventDefault(); });
-  el.addEventListener("pointermove", e => { if (!el.hasPointerCapture(e.pointerId)) return; set(clamp(sv + ((e.clientX - sx) - (e.clientY - sy)) * dragK)); });
+  // Drehen im Kreis: Der Winkel des Fingers um die Knopfmitte bestimmt die Drehung des Knopfes.
+  let last, cx, cy;
+  const ang = e => Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
+  el.addEventListener("pointerdown", e => {
+    const r = el.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+    el.setPointerCapture(e.pointerId); last = ang(e); e.preventDefault();
+  });
+  el.addEventListener("pointermove", e => {
+    if (!el.hasPointerCapture(e.pointerId)) return;
+    const a = ang(e); let d = a - last; last = a;
+    if (d > 180) d -= 360; if (d < -180) d += 360;   // Sprung bei +-180 Grad abfangen
+    set(clamp(get() + d / spin));
+  });
   el.addEventListener("wheel", e => { e.preventDefault(); set(clamp(get() - Math.sign(e.deltaY) * step)); }, {passive: false});
   el.addEventListener("keydown", e => {
     const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (!d) return;
@@ -34,10 +44,11 @@ function knob(el, get, set, {dragK = .004, step = .01, spin = 270}) {
   });
   return draw;
 }
-const drawTune = knob($("kTune"), () => tune, v => { tune = v; update(); }, {dragK: .003, step: .004, spin: 900});
-const YEARS = [1920, 1990], yv = () => (year - YEARS[0]) / (YEARS[1] - YEARS[0]);
-const drawYear = knob($("kYear"), yv, v => setYear(Math.round(YEARS[0] + v * (YEARS[1] - YEARS[0]))), {dragK: .005, step: 1 / 70, spin: 720});
-const drawVol = knob($("kVol"), () => vol, v => { vol = v; update(); }, {dragK: .006, step: .04});
+const drawTune = knob($("kTune"), () => tune, v => { tune = v; update(); }, {step: .004, spin: 900});
+const YEARS = [1920, 1990]; let yf = null; // yf: ungerundeter Knopfwert, sonst gehen kleine Drehungen verloren
+const yv = () => yf ?? (year - YEARS[0]) / (YEARS[1] - YEARS[0]);
+const drawYear = knob($("kYear"), yv, v => { yf = v; setYear(Math.round(YEARS[0] + v * (YEARS[1] - YEARS[0]))); drawYear(); }, {step: 1 / 70, spin: 720});
+const drawVol = knob($("kVol"), () => vol, v => { vol = v; update(); }, {step: .04});
 $("glass").addEventListener("pointerdown", e => {
   const mv = ev => { const r = $("glass").getBoundingClientRect(); tune = clamp((ev.clientX - r.left) / r.width); update(); };
   $("glass").setPointerCapture(e.pointerId); mv(e);
@@ -175,7 +186,7 @@ function saveHash() {
 }
 function readHash() {
   const m = location.hash.match(/^#(\d{4})(?:\/(\w+))?/); if (!m) return;
-  year = clamp(+m[1], ...YEARS); const s = STATIONS.find(x => x.k === m[2]); if (s) tune = s.pos;
+  year = clamp(+m[1], ...YEARS); yf = null; const s = STATIONS.find(x => x.k === m[2]); if (s) tune = s.pos;
 }
 
 // ---------- Katalog, PWA, Teilen ----------
