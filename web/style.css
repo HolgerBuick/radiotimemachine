@@ -1,0 +1,15 @@
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;transition:background .6s}
+.radio{width:min(520px,94vw);padding:24px;border-radius:18px;transition:all .6s;box-shadow:0 20px 50px #0008}
+.brand{letter-spacing:.3em;text-align:center;margin-bottom:12px}
+.display{text-align:center;padding:14px;border-radius:8px;margin-bottom:12px}
+.display span{font-size:3.4rem;display:block}.display small{opacity:.7}
+input[type=range]{width:100%}.stations{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.stations button,.ctrl button{padding:12px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:6px}
+.stations button.on{background:currentColor}.stations button.on span{filter:invert(1)}
+.now{min-height:3em;margin:10px 0;font-size:.95rem}.now a{display:block;font-size:.8rem;color:inherit;opacity:.7}
+.ctrl{display:flex;gap:12px;align-items:center;justify-content:space-between}
+/* Epochen-Designs */
+[data-era="1920"] body,body[data-era="1920"]{background:#1c1208}[data-era="1920"] .radio{background:linear-gradient(#4a2e15,#2a1a0b);color:#e8c98a;border:6px double #b8893c;border-radius:50% 50% 12px 12px/18% 18% 12px 12px}[data-era="1920"] .display{background:#120a04;color:#ffb347;font-family:'Times New Roman'}
+[data-era="1950"] body,body[data-era="1950"]{background:#2b5d5a}[data-era="1950"] .radio{background:#f0e0b8;color:#7a1f1f;border:8px solid #c2362b}[data-era="1950"] .display{background:#fff6dc;border:3px solid #7a1f1f}
+[data-era="1970"] body,body[data-era="1970"]{background:#3a2a1a}[data-era="1970"] .radio{background:#8a5a2b;color:#f6e7c1;font-family:Verdana,sans-serif;border-radius:8px}[data-era="1970"] .display{background:#1d1a14;color:#ff8c1a;font-family:monospace}
+[data-era="1990"] body,body[data-era="1990"]{background:#0e1118}[data-era="1990"] .radio{background:#1c2230;color:#7dffb2;font-family:'Courier New',monospace;border-radius:4px;border:2px solid #333}[data-era="1990"] .display{background:#0a2a1a;color:#6dff9a;text-shadow:0 0 8px #6dff9a}
