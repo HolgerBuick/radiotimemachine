@@ -6,7 +6,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const KHZ = v => Math.round(520 + v * 1090) + " kHz", MTR = v => Math.round(600 - v * 400) + " m";
 const MHZ = v => (87.5 + v * 20.5).toFixed(1) + " MHz", MHZ2 = v => (87.5 + v * 20.5).toFixed(2) + " MHz";
 const ERAS = [
-  {key: "1920", from: 1900, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 10, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
+  {key: "1900", from: 1900, name: "Grammophon – Platten wechseln", brand: "Phonograph", max: 9, unit: v => { const l = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = l.findIndex(s => Math.abs(s.pos - v) < .002); return i < 0 ? "–" : `Platte ${i + 1}/${l.length}`; }, range: [0, 1], hp: 520, lp: 2400, noise: .17},
+  {key: "1920", from: 1920, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 10, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
   {key: "1931", from: 1931, name: "Kathedral-Radio", brand: "Nordlicht", max: 14, unit: MTR, range: [600, 200], hp: 300, lp: 2800, noise: .10},
   {key: "1939", from: 1939, name: "Bakelit-Kleinsuper", brand: "Weltklang", max: 20, unit: KHZ, range: [520, 1610], hp: 220, lp: 3600, noise: .08},
   {key: "1949", from: 1949, name: "Superhet mit magischem Auge", brand: "Orion", max: 28, unit: KHZ, range: [520, 1610], hp: 150, lp: 5500, noise: .055},
@@ -24,18 +25,22 @@ let special = null, specials = {}, catalog = {}, on = false, year = 1949, tune =
 
 const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 const pref = t => t.lang === "de" || t.lang === "ar" ? 1 : 0;
-const MODES = {antike: 1890, "911": 1995, live: 2005, zukunft: 2015};   // Mitte der Zonen auf dem Zeitregler (1880–2020)
-const modeAt = v => v < 1900 ? "antike" : v <= 1990 ? null : v <= 2000 ? "911" : v <= 2010 ? "live" : "zukunft";
-const SEQ = ["antike", ...Array.from({length: 91}, (_, i) => 1900 + i), "911", "live", "zukunft"];
+const MODES = {antike: 1890, live: 1998, zukunft: 2013};   // Mitte der Zonen auf dem Zeitregler (1880–2020)
+const modeAt = v => v < 1900 ? "antike" : v <= 1990 ? null : v <= 2005 ? "live" : "zukunft";
+const SEQ = ["antike", ...Array.from({length: 91}, (_, i) => 1900 + i), "live", "zukunft"];
 const MODE_TXT = {
   antike: {brand: "Chronos", era: "Ferne Vergangenheit – Hörspiele", dock: "Ferne Vergangenheit · Radio-Hörspiele", year: "🏛 Antike", era_key: "1920",
     info: "Ferne Vergangenheit – Reporter berichten live aus der Antike („You Are There“) und Hörspiele."},
-  "911": {dock: "Sondersendung · 11.–20. September 2001", info: "11. September 2001 – dreh an der Sendersuche."},
   live: {brand: "Live", era: "Jetzt – Internet-Radio", dock: "Jetzt · Live-Sender aus dem Internet", info: "Heute – Live-Sender aus dem Internet."},
   zukunft: {brand: "Futura", era: "Zukunft – Science-Fiction-Hörspiele", dock: "Zukunft · Science-Fiction-Hörspiele", year: "🚀 Zukunft",
     info: "Zukunft – Science-Fiction-Hörspiele aus dem Radio."}
 };
-let liveExtra = [], liveTried = false;
+let liveExtra = [], liveTried = false, MOMENTS = {};
+function modeTxt(k) {
+  if (MODE_TXT[k]) return MODE_TXT[k];
+  const m = MOMENTS[k]; if (!m) return {};
+  return {brand: undefined, era: m.title, dock: "Historischer Moment · " + m.title, year: m.icon + " " + m.shown, info: `${m.title} (${m.shown}) – dreh an der Sendersuche.`};
+}
 async function fetchLive() {   // aktuelle Nachrichten-/Talk-Sender (arabisch, deutsch, englisch) aus dem Radio-Browser-Verzeichnis
   const out = [], seen = new Set(), servers = ["https://de1.api.radio-browser.info", "https://nl1.api.radio-browser.info", "https://at1.api.radio-browser.info"];
   for (const [lang, code] of [["arabic", "ar"], ["german", "de"], ["english", "en"]]) {
@@ -91,7 +96,9 @@ function stopAll() {
   STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { s.el.pause(); s.el = null; } if (s.gain) { s.gain.disconnect(); s.gain = null; } });
 }
 
-const setTune = v => { tune = clamp(v); update(); };
+let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
+const snapOn = () => shownEra === "1900" && STATIONS.some(s => s.tracks.length);
+const setTune = v => { raw = clamp(v); tune = snapOn() ? STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - raw) - Math.abs(b.pos - raw))[0].pos : raw; update(); };
 
 // ---------- Knöpfe (Drehen im Kreis) ----------
 function knob(el, get, set, {step = .01, spin = 270}) {
@@ -115,7 +122,7 @@ function knob(el, get, set, {step = .01, spin = 270}) {
   });
   return draw;
 }
-const drawTune = knob($("kTune"), () => tune, setTune, {step: .004, spin: 900});
+const drawTune = knob($("kTune"), () => snapOn() ? raw : tune, setTune, {step: .004, spin: 900});
 const drawTone = knob($("kTone"), () => tone, v => { tone = v; applyEra(); update(); }, {step: .05});
 const drawVol = knob($("kVol"), () => vol, v => { vol = v; update(); }, {step: .04});
 $("glass").addEventListener("pointerdown", e => {
@@ -138,7 +145,7 @@ function buildScale() {
 }
 function goTo(pos) {
   const from = tune, t0 = performance.now();
-  (function step(t) { const p = clamp((t - t0) / 600); tune = from + (pos - from) * (1 - Math.pow(1 - p, 3)); update(); if (p < 1) requestAnimationFrame(step); })(t0);
+  (function step(t) { const p = clamp((t - t0) / 600); tune = from + (pos - from) * (1 - Math.pow(1 - p, 3)); raw = tune; update(); if (p < 1) requestAnimationFrame(step); })(t0);
 }
 
 // ---------- Audio ----------
@@ -208,8 +215,8 @@ function update() {
   const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
   if (near) near.d = Math.abs(near.pos - tune);
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
-  $("freq").textContent = E.unit(tune); $("year").textContent = !special ? year : special === "911" ? "✈ " + (near && near.d < .03 && (near.track || near.tracks[0]).date ? (near.track || near.tracks[0]).date.split("-").reverse().join(".") : "09/2001") : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MODE_TXT[special].year;
-  $("yearSlider").value = special ? MODES[special] : year; $("dockEra").textContent = special ? MODE_TXT[special].dock : year < 1920 ? "Vor dem Rundfunk · Walzen & Schellack" : E.name;
+  $("freq").textContent = E.unit(tune); $("year").textContent = !special ? year : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? MOMENTS[special].icon + " " + (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown.split("–")[0].split("/")[0].trim().replace(/\.$/, "")) : MODE_TXT[special].year;
+  $("yearSlider").value = special ? MODES[special] : year; $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}${near.de ? " · 🇩🇪" : ""}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
@@ -272,7 +279,7 @@ function info(best, bq) {
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
     M.innerHTML = `<span class="lic">${licenseBadge(t.license)}</span>`; M.append(a, " · " + (best.status || ""));
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
-  else if (special) { T.textContent = MODE_TXT[special].info + " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."; M.textContent = special === "911" ? "Arabisch: Irak- und Palästina-Fernsehen sowie Al Jazeera (nur Ton). Archivmaterial, Lizenz unklar." : special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
+  else if (special) { T.textContent = modeTxt(special).info + " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."; M.textContent = special === "911" ? "Arabisch: Irak- und Palästina-Fernsehen sowie Al Jazeera (nur Ton). Archivmaterial, Lizenz unklar." : special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
   else if (STATIONS.length === 0) { T.textContent = `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
   else { T.textContent = `${year}: ${STATIONS.length} Sender empfangbar – drehe an der Sendersuche.`; M.textContent = ""; }
 }
@@ -288,8 +295,9 @@ $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
 let yTimer;
 function skin() {
-  const E = special ? ERAS.find(e => e.key === (special === "antike" ? "1920" : "1980")) : eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
-  $("brand").textContent = special ? (MODE_TXT[special].brand || E.brand) : year < 1920 ? "Phonograph" : E.brand; $("eraName").textContent = special ? (MODE_TXT[special].era || E.name) : year < 1920 ? "Vor dem Rundfunk – Aufnahmen aus der Frühzeit" : E.name;
+  const E = special ? (MOMENTS[special] ? eraOf(clamp(+MOMENTS[special].from.slice(0, 4), 1920, 1990)) : ERAS.find(e => e.key === (special === "antike" ? "1920" : "1980"))) : eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
+  $("brand").textContent = (special && modeTxt(special).brand) || E.brand; $("eraName").textContent = (special && modeTxt(special).era) || E.name;
+  document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : "Sender";
 }
 function enter(fn) {
   settling = true; stopAll(); fn(); skin(); buildStations(); buildScale(); applyEra(); update();
@@ -299,9 +307,18 @@ function setYear(y) {
   y = clamp(Math.round(y), 1900, 1990); if (y === year && !special) return;
   enter(() => { special = null; year = y; });
 }
+let momentsLoaded = null;
+function loadMoments() {   // specials.json (9/11, Antike, Zukunft) + moments.json (historische Momente) einmal laden
+  return momentsLoaded ||= (async () => {
+    try { const j = await (await fetch("specials.json", {cache: "no-cache"})).json(); Object.assign(specials, j); } catch {}
+    if (specials["911"]) MOMENTS["911"] = {id: "911", icon: "✈", title: "11. September 2001", shown: "11.–20.09.2001", from: "2001-09-11"};
+    try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => m.tracks.length >= 2).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch {}
+    buildMenu();
+  })();
+}
 async function setSpecial(key) {
   if (special === key) return;
-  if (!specials[key] && key !== "live") { try { Object.assign(specials, await (await fetch("specials.json", {cache: "no-cache"})).json()); } catch {} }
+  if (!specials[key] && key !== "live") await loadMoments();
   if (key === "live") {
     if (!specials.live) { try { Object.assign(specials, await (await fetch("live.json", {cache: "no-cache"})).json()); } catch {} }
   }
@@ -315,12 +332,26 @@ async function setSpecial(key) {
   }
 }
 const goSeq = i => { const v = SEQ[clamp(i, 0, SEQ.length - 1)]; typeof v === "number" ? setYear(v) : setSpecial(v); };
+function buildMenu() {
+  const ul = $("momentList"); if (!ul) return; ul.innerHTML = "";
+  Object.values(MOMENTS).sort((a, b) => a.from.localeCompare(b.from)).forEach(m => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.innerHTML = `<span class="mi">${m.icon}</span><span class="mt"><b>${m.title}</b><small>${m.shown}</small></span><span class="mc">${m.tracks ? m.tracks.length : (specials[m.id]?.tracks.length || "")}</span>`;
+    b.onclick = () => { closeMenu(); setSpecial(m.id); };
+    li.append(b); ul.append(li);
+  });
+}
+const openMenu = () => { loadMoments().then(() => { $("momentMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); }); };
+const closeMenu = () => { $("momentMenu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); };
+$("menuBtn").onclick = () => $("momentMenu").hidden ? openMenu() : closeMenu();
+$("menuClose").onclick = closeMenu;
+addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 $("yearSlider").addEventListener("input", e => { const v = +e.target.value, m = modeAt(v); m ? setSpecial(m) : setYear(v); });
 document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => goSeq(SEQ.indexOf(special || year) + +b.dataset.d));
 (function ticks() {
   const L = v => (v - 1880) / 140 * 100; let h = "";
   for (let y = 1910; y <= 1990; y += 10) h += `<span style="left:${L(y)}%">${y}</span>`;
-  [["🏛", 1890], ["✈", 1995], ["●", 2005], ["🚀", 2015]].forEach(([t, v]) => h += `<span class="ico" style="left:${L(v)}%">${t}</span>`);
+  [["🏛", 1890], ["●", 1998], ["🚀", 2013]].forEach(([t, v]) => h += `<span class="ico" style="left:${L(v)}%">${t}</span>`);
   $("ticks").innerHTML = h;
 })();
 $("power").onclick = () => {
@@ -332,7 +363,7 @@ $("power").onclick = () => {
 let startSpecial = false;
 function saveHash() { history.replaceState(null, "", `#${special || year}/${Math.round(tune * 1000)}`); }
 function readHash() {
-  const m = location.hash.match(/^#(\d{3,4}|antike|live|zukunft)(?:\/(\d{1,4}))?/); if (!m) return;
+  const m = location.hash.match(/^#(\d{3,4}|[a-z][a-z0-9-]*)(?:\/(\d{1,4}))?/); if (!m) return;
   if (m[1] === "911" || /^[a-z]/.test(m[1])) { startSpecial = m[1]; if (m[2]) tune = clamp(+m[2] / 1000); return; }
   year = clamp(+m[1], 1900, 1990); if (m[2]) tune = clamp(+m[2] / 1000);
 }

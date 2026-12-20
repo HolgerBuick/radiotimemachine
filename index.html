@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio-Zeitmaschine</title>
-<link rel="stylesheet" href="style.css?v=13"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=14"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><meta name="theme-color" content="#14110d"></head>
 <body data-era="1949" class="off">
 <div class="room">
@@ -42,9 +42,14 @@
   <span id="updated" hidden>Neue Version geladen – <a href="" onclick="location.reload();return false">neu laden</a></span>
  </footer>
 </div>
+<div class="momentmenu" id="momentMenu" hidden role="dialog" aria-label="Historische Momente">
+ <div class="mmhead"><b>Historische Momente</b><button id="menuClose" aria-label="Schließen">✕</button></div>
+ <p class="mmhint">Ein Klick stellt das Radio auf genau diesen Moment: Radio- und Tondokumente aus dieser Zeitspanne.</p>
+ <ul id="momentList"></ul>
+</div>
 <div class="dock" id="dock">
  <div class="dockin">
-  <div class="dockhead"><span class="dtitle">⟲ Zeitmaschine</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span></div>
+  <div class="dockhead"><button id="menuBtn" class="menubtn" aria-label="Historische Momente" aria-expanded="false" aria-controls="momentMenu">☰</button><span class="dtitle">⟲ Zeitmaschine</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span></div>
   <div class="dockrow">
    <button class="step" data-d="-10" aria-label="10 Jahre zurück">« 10</button><button class="step" data-d="-1" aria-label="1 Jahr zurück">‹</button>
    <div class="sliderwrap"><input type="range" id="yearSlider" min="1880" max="2020" step="1" value="1949" aria-label="Jahr"><div class="ticks" id="ticks"></div></div>
@@ -57,4 +62,4 @@
   </div>
  </div>
 </div>
-<script src="app.js?v=13"></script></body></html>
+<script src="app.js?v=14"></script></body></html>
