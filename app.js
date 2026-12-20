@@ -19,7 +19,7 @@ const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum",
   "Stockholm", "Kopenhagen", "Brüssel", "Straßburg", "Sottens", "Budapest", "Königsberg", "Köln", "Stuttgart", "Frankfurt", "Breslau", "Monte Ceneri", "Oslo"];
 
 // ---------- Zustand ----------
-let gate_ = 1, catalog = {}, on = false, year = 1949, tune = .5, tuneRaw = .5, vol = .6, tone = .5, squelch = 0, afc = false, ctx, nodes = {}, shownEra = "1949", STATIONS = [];
+let catalog = {}, on = false, year = 1949, tune = .5, vol = .6, tone = .5, ctx, nodes = {}, shownEra = "1949", STATIONS = [];
 
 const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 function buildStations() {
@@ -38,12 +38,7 @@ function stopAll() {
   STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { s.el.pause(); s.el = null; } if (s.gain) { s.gain.disconnect(); s.gain = null; } });
 }
 
-// Einrasten: Die Nadel springt magnetisch auf den nächsten Sender. tuneRaw ist die echte Knopfstellung.
-function snapTo(v) {
-  let b = null, bd = 1; STATIONS.forEach(s => { const d = Math.abs(v - s.pos); if (s.tracks.length && d < bd) { bd = d; b = s; } });
-  return b && bd < .022 ? b.pos : v;
-}
-function setTune(v) { tuneRaw = clamp(v); tune = afc ? snapTo(tuneRaw) : tuneRaw; update(); }
+const setTune = v => { tune = clamp(v); update(); };
 
 // ---------- Knöpfe (Drehen im Kreis) ----------
 function knob(el, get, set, {step = .01, spin = 270}) {
@@ -67,8 +62,7 @@ function knob(el, get, set, {step = .01, spin = 270}) {
   });
   return draw;
 }
-const drawTune = knob($("kTune"), () => tuneRaw, setTune, {step: .004, spin: 900});
-const drawSq = knob($("kSq"), () => squelch, v => { squelch = v; update(); }, {step: .05});
+const drawTune = knob($("kTune"), () => tune, setTune, {step: .004, spin: 900});
 const drawTone = knob($("kTone"), () => tone, v => { tone = v; applyEra(); update(); }, {step: .05});
 const drawVol = knob($("kVol"), () => vol, v => { vol = v; update(); }, {step: .04});
 $("glass").addEventListener("pointerdown", e => {
@@ -84,14 +78,14 @@ function buildScale() {
   for (let i = 0; i <= 50; i++) h += `<i class="tick${i % 5 === 0 ? " maj" : ""}" style="left:${i * 2}%"></i>`;
   for (let i = 0; i <= 5; i++) { const x = E.range[0] + (E.range[1] - E.range[0]) * i / 5; h += `<span class="num${i === 0 ? " first" : i === 5 ? " last" : ""}" style="left:${i * 20}%">${Math.round(x)}</span>`; }
   STATIONS.forEach((s, i) => h += `<span class="stn row${STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.tag}">${s.name}<small>${s.tag}</small></span>`);
-  $("scale").innerHTML = h; buildStickers();
+  $("scale").innerHTML = h;
   const keys = $("keys"); keys.innerHTML = "";
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
   picks.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.onclick = () => goTo(s.pos); keys.append(b); });
 }
 function goTo(pos) {
   const from = tune, t0 = performance.now();
-  (function step(t) { const p = clamp((t - t0) / 600); tuneRaw = tune = from + (pos - from) * (1 - Math.pow(1 - p, 3)); update(); if (p < 1) requestAnimationFrame(step); })(t0);
+  (function step(t) { const p = clamp((t - t0) / 600); tune = from + (pos - from) * (1 - Math.pow(1 - p, 3)); update(); if (p < 1) requestAnimationFrame(step); })(t0);
 }
 
 // ---------- Audio ----------
@@ -140,28 +134,28 @@ async function loadStation(s) {
 // ---------- Aktualisierung ----------
 function update() {
   const E = ERAS.find(e => e.key === shownEra);
-  $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawSq(); drawVol();
+  $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
   $("freq").textContent = E.unit(tune); $("year").textContent = year;
   $("yearSlider").value = year; $("dockEra").textContent = E.name;
+  const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
+  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
     s.d = Math.abs(tune - s.pos); s.q = s.d >= W ? 0 : Math.pow(1 - s.d / W, 1.6); s.sig = s.tracks.length ? s.q : 0;
     if (s.sig > bq) { bq = s.sig; best = s; }
   });
   document.querySelectorAll("#keys button").forEach(b => b.classList.toggle("on", STATIONS.some(s => s.name === b.textContent && s.q > .85)));
-  const thr = squelch * .85, gate = squelch < .03 ? 1 : clamp((bq - (thr - .05)) / .1);   // Rauschsperre: unter der Schwelle ist alles stumm
-  gate_ = gate * gate * (3 - 2 * gate);
   const lvl = on ? bq : 0;
   $("eye").style.setProperty("--w", (1 - lvl) * 95 + "deg"); $("eye").style.setProperty("--lvl", lvl);
   $("smeter").style.setProperty("--s", (-48 + lvl * 96) + "deg");
   document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", on && bq * a.length > a.length - 1 - k));
-  $("status").textContent = !on ? "AUS" : squelch >= .03 && gate_ < .5 ? "Sperre" : bq > .5 ? "● EMPFANG" : bq > .05 ? "~ schwach" : "Rauschen";
+  $("status").textContent = !on ? "AUS" : bq > .5 ? "● EMPFANG" : bq > .05 ? "~ schwach" : "Rauschen";
   if (ctx && on) {
     const t = ctx.currentTime;
-    nodes.master.gain.setTargetAtTime(vol * vol * 1.3 * gate_, t, .03);
+    nodes.master.gain.setTargetAtTime(vol * vol * 1.3, t, .05);
     STATIONS.forEach(s => {
       const g = s.sig * s.sig;
-      if (s.direct && s.el) s.el.volume = clamp(g * vol * gate_); else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
+      if (s.direct && s.el) s.el.volume = clamp(g * vol); else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
       if (s.d < .07 && !s.el && !s.loading && !s.timer && s.tracks.length)   // erst laden, wenn die Nadel kurz verweilt
         s.timer = setTimeout(() => { s.timer = 0; if (on && STATIONS.includes(s) && Math.abs(tune - s.pos) < .08 && !s.el) loadStation(s); }, 250);
       if (s.el && s.el.paused && (s.q > .03 || !s.parked)) { s.parked = false; s.el.play().catch(() => {}); }
@@ -191,33 +185,13 @@ function info(best, bq) {
   else { T.textContent = `${year}: ${STATIONS.length} Sender empfangbar – drehe an der Sendersuche.`; M.textContent = ""; }
 }
 
-// ---------- Aufkleber an der Skala ----------
-const NOTES_KEY = "rtm-notes", TAPES = ["#f4e9a8", "#fffdf4", "#cfe6f2", "#f6d3d3", "#d9efc9"];
-const loadNotes = () => { try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "{}"); } catch { return {}; } };
-function buildStickers() {
-  const box = $("stickers"); box.innerHTML = ""; const r = seeded(year * 31 + 5), picks = [];
-  const pool = STATIONS.filter(s => s.tracks.length); for (let i = pool.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  pool.forEach(s => { if (picks.length < 5 && picks.every(p => Math.abs(p.pos - s.pos) > .14)) picks.push(s); });
-  const word = {politik: "Reden!", nachrichten: "News", geschichte: "Zeitzeugen", kultur: "Hörspiel"}, tail = ["", "!", " ✓", " ★", " ?"];
-  const add = (pos, text, mine, k) => {
-    const e = document.createElement("span"); e.className = "sticker" + (mine ? " mine" : ""); e.textContent = text;
-    e.style.left = pos * 100 + "%"; e.style.top = (k % 2 ? 4 : -9) + "px"; e.style.setProperty("--r", (r() * 7 - 3.5).toFixed(1) + "deg");
-    e.style.setProperty("--tape", mine ? "#fff3a0" : TAPES[r() * TAPES.length | 0]); box.append(e); return e;
-  };
-  picks.forEach((s, k) => add(s.pos, r() < .4 ? word[s.k] : s.name + tail[r() * tail.length | 0], false, k));
-  const mine = loadNotes()[year] || [];
-  mine.forEach((n, i) => add(n.pos, n.text, true, i + 1).addEventListener("dblclick", e => {
-    e.stopPropagation(); if (!confirm(`Aufkleber „${n.text}“ entfernen?`)) return;
-    const all = loadNotes(); all[year].splice(i, 1); localStorage.setItem(NOTES_KEY, JSON.stringify(all)); buildStickers();
-  }));
+// ---------- Sender springen (Tasten in der unteren Leiste) ----------
+function jump(dir) {
+  const list = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos); if (!list.length) return;
+  const e = .004, next = dir > 0 ? list.find(s => s.pos > tune + e) : [...list].reverse().find(s => s.pos < tune - e);
+  goTo((next || (dir > 0 ? list[0] : list[list.length - 1])).pos);   // am Ende springt es auf der anderen Seite weiter
 }
-$("note").onclick = () => {
-  const near = STATIONS.find(s => s.d < .03), t = prompt("Notiz für diese Stelle der Skala (Doppelklick auf den Zettel entfernt ihn):", near ? near.name : "");
-  if (!t || !t.trim()) return;
-  const all = loadNotes(); (all[year] = all[year] || []).push({pos: tune, text: t.trim().slice(0, 16)});
-  try { localStorage.setItem(NOTES_KEY, JSON.stringify(all)); } catch {} buildStickers();
-};
-$("afc").onclick = () => { afc = !afc; $("afc").classList.toggle("on", afc); $("afc").setAttribute("aria-pressed", afc); document.body.classList.toggle("afcon", afc); setTune(tuneRaw); };
+$("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
 let yTimer;
@@ -231,7 +205,7 @@ function setYear(y) {
   clearTimeout(yTimer); yTimer = setTimeout(() => { whoosh(); saveHash(); update(); }, 350);
 }
 $("yearSlider").addEventListener("input", e => setYear(+e.target.value));
-document.querySelectorAll(".step").forEach(b => b.onclick = () => setYear(year + +b.dataset.d));
+document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => setYear(year + +b.dataset.d));
 (function ticks() { let h = ""; for (let y = 1920; y <= 1990; y += 10) h += `<span style="left:${(y - 1920) / 70 * 100}%">${y}</span>`; $("ticks").innerHTML = h; })();
 $("power").onclick = () => {
   on = !on; document.body.classList.toggle("off", !on);
@@ -242,7 +216,7 @@ $("power").onclick = () => {
 function saveHash() { history.replaceState(null, "", `#${year}/${Math.round(tune * 1000)}`); }
 function readHash() {
   const m = location.hash.match(/^#(\d{4})(?:\/(\d{1,4}))?/); if (!m) return;
-  year = clamp(+m[1], 1920, 1990); if (m[2]) tune = tuneRaw = clamp(+m[2] / 1000);
+  year = clamp(+m[1], 1920, 1990); if (m[2]) tune = clamp(+m[2] / 1000);
 }
 
 // ---------- Katalog, PWA, Teilen ----------

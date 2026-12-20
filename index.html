@@ -15,7 +15,7 @@
      <div class="panel">
       <div class="dialrow">
        <div class="dial">
-        <div class="glasswrap"><div class="glass" id="glass"><div class="scale" id="scale"></div><div class="needle" id="needle"></div><div class="glare"></div><div class="lampglow"></div></div><div class="stickers" id="stickers"></div></div>
+        <div class="glass" id="glass"><div class="scale" id="scale"></div><div class="needle" id="needle"></div><div class="glare"></div><div class="lampglow"></div></div>
         <div class="readout"><span id="freq" class="freq"></span><span id="status" class="statusled"></span></div>
        </div>
        <div class="eye" id="eye"><b></b><i></i></div>
@@ -25,10 +25,7 @@
       <div class="controls">
        <div class="kw"><div class="knob" id="kTune" role="slider" tabindex="0" aria-label="Sendersuche"><div class="cap"></div></div><label>Sender</label></div>
        <div class="kw tonekw"><div class="knob small" id="kTone" role="slider" tabindex="0" aria-label="Klang"><div class="cap"></div></div><label>Klang</label></div>
-       <div class="kw sqkw"><div class="knob small" id="kSq" role="slider" tabindex="0" aria-label="Rauschsperre"><div class="cap"></div></div><label>Rausch&shy;sperre</label></div>
        <div class="kw"><div class="knob" id="kVol" role="slider" tabindex="0" aria-label="Lautstärke"><div class="cap"></div></div><label>Lautstärke</label></div>
-       <button class="mini" id="afc" aria-pressed="false"><span></span><label>Einrasten</label></button>
-       <button class="mini" id="note"><span>✎</span><label>Aufkleber</label></button>
        <button class="power" id="power" aria-label="Ein/Aus"><span></span><label>Ein / Aus</label></button>
       </div>
       <div class="keys" id="keys"></div>
@@ -51,6 +48,11 @@
    <button class="step" data-d="-10" aria-label="10 Jahre zurück">« 10</button><button class="step" data-d="-1" aria-label="1 Jahr zurück">‹</button>
    <div class="sliderwrap"><input type="range" id="yearSlider" min="1920" max="1990" step="1" value="1949" aria-label="Jahr"><div class="ticks" id="ticks"></div></div>
    <button class="step" data-d="1" aria-label="1 Jahr vor">›</button><button class="step" data-d="10" aria-label="10 Jahre vor">10 »</button>
+  </div>
+  <div class="dockrow stnrow">
+   <button class="step wide" id="prevStn" aria-label="Voriger Sender">◀ Voriger Sender</button>
+   <span class="stnname" id="stnName">–</span>
+   <button class="step wide" id="nextStn" aria-label="Nächster Sender">Nächster Sender ▶</button>
   </div>
  </div>
 </div>
