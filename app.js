@@ -23,13 +23,15 @@ const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum",
 let special = null, specials = {}, catalog = {}, on = false, year = 1949, tune = .5, vol = .6, tone = .5, ctx, nodes = {}, shownEra = "1949", STATIONS = [];
 
 const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const pref = t => t.lang === "de" || t.lang === "ar" ? 1 : 0;
 const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL", it: "IT", pl: "PL", el: "EL", fr: "FR", ru: "RU", ja: "JA", zh: "ZH"};
 function buildSpecialStations() {
   const by = {}; (specials[special]?.tracks || []).forEach(t => (by[t.station || "Sender"] ||= []).push(t));
   const T = Object.entries(by), r = seeded(911);   // gleicher Sendername = ein Sender mit Playlist
   for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
+  T.sort((a, b) => pref(b[1][0]) - pref(a[1][0]));   // deutsche und arabische Sender zuerst (am linken Rand der Skala)
   const n = T.length;
-  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", tag: (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : ""), tracks: tr, name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]),  tag: (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : ""), tracks: tr, name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
@@ -98,7 +100,7 @@ function buildScale() {
   const E = ERAS.find(e => e.key === shownEra); let h = "";
   for (let i = 0; i <= 50; i++) h += `<i class="tick${i % 5 === 0 ? " maj" : ""}" style="left:${i * 2}%"></i>`;
   for (let i = 0; i <= 5; i++) { const x = E.range[0] + (E.range[1] - E.range[0]) * i / 5; h += `<span class="num${i === 0 ? " first" : i === 5 ? " last" : ""}" style="left:${i * 20}%">${Math.round(x)}</span>`; }
-  STATIONS.forEach((s, i) => h += `<span class="stn${s.de ? " de" : ""}${STATIONS.length > 30 && i % 2 ? " lo" : ""} row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.tag}">${s.name}<small>${s.tag}${s.de ? " · DE" : ""}</small></span>`);
+  STATIONS.forEach((s, i) => h += `<span class="stn${s.de || s.pri ? " de" : ""}${STATIONS.length > 30 && i % 2 && !s.pri ? " lo" : ""} row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.tag}">${s.name}<small>${s.tag}${s.de ? " · DE" : ""}</small></span>`);
   $("scale").classList.toggle("dense", STATIONS.length > 12); $("scale").classList.toggle("huge", STATIONS.length > 30); $("scale").innerHTML = h;
   const keys = $("keys"); keys.innerHTML = "";
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
@@ -176,7 +178,7 @@ function update() {
   const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
   if (near) near.d = Math.abs(near.pos - tune);
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
-  $("freq").textContent = E.unit(tune); $("year").textContent = special ? (near && near.d < .03 && (near.track || near.tracks[0]).date ? (near.track || near.tracks[0]).date.split("-").reverse().join(".") : "09/2001") : year;
+  $("freq").textContent = E.unit(tune); $("year").textContent = special ? "✈ " + (near && near.d < .03 && (near.track || near.tracks[0]).date ? (near.track || near.tracks[0]).date.split("-").reverse().join(".") : "09/2001") : year;
   $("yearSlider").value = special ? 1991 : year; $("dockEra").textContent = special ? "Sondersendung · 11.–20. September 2001" : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}${near.de ? " · 🇩🇪" : ""}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
@@ -269,12 +271,12 @@ async function setSpecial(on911) {
   if (!on911) { const y = year; year = 0; special = null; setYear(y); return; }
   if (!specials["911"]) { try { specials = await (await fetch("specials.json", {cache: "no-cache"})).json(); } catch {} }
   if (!specials["911"]) return;
-  special = "911"; settling = true; stopAll(); tune = .5; skin(); buildStations(); buildScale(); applyEra(); update();
+  special = "911"; settling = true; stopAll(); skin(); buildStations(); tune = STATIONS.length ? STATIONS[0].pos : .5; buildScale(); applyEra(); update();
   clearTimeout(yTimer); yTimer = setTimeout(() => { settling = false; whoosh(); saveHash(); update(); }, 350);
 }
 $("yearSlider").addEventListener("input", e => setYear(+e.target.value));
 document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => setYear((special ? 1991 : year) + +b.dataset.d));
-(function ticks() { let h = ""; for (let y = 1920; y <= 1990; y += 10) h += `<span style="left:${(y - 1920) / 71 * 100}%">${y}</span>`; h += `<span class="plane" style="left:100%">✈ 9/11</span>`; $("ticks").innerHTML = h; })();
+(function ticks() { let h = ""; for (let y = 1920; y <= 1990; y += 10) h += `<span style="left:${(y - 1920) / 71 * 100}%">${y}</span>`; $("ticks").innerHTML = h; })();
 $("power").onclick = () => {
   on = !on; document.body.classList.toggle("off", !on);
   if (on) { if (!ctx) initAudio(); ctx.resume(); applyEra(); whoosh(); }

@@ -193,7 +193,6 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
 }
 
 
-.ticks .plane{color:#cfd6e2;font-weight:700;transform:translateX(-80%)}
 .dock.special .dyear{color:#cfd6e2;text-shadow:0 0 10px #5b6a86}
 
 .scale.huge .stn.lo{display:none}.scale.huge .stn{font-size:.56rem}
@@ -201,3 +200,4 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
 .keys button{min-width:0}.keys,.panel,.dialrow,.dial,.front{min-width:0}
 
 .card[hidden]{display:none}
+.dock.special .dyear{white-space:nowrap;font-size:1.6rem;min-width:0}
