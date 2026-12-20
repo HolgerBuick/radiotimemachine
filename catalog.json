@@ -32,6 +32,54 @@
 "source": "https://archive.org/details/STEVENSEAGULLSSTANDBYMODE",
 "title": "STEVE N SEAGULLS STANDBY MODE",
 "url": "https://archive.org/download/STEVENSEAGULLSSTANDBYMODE/STEVE-N-SEAGULLS_STANDBY%20MODE-_-.mp3"
+},
+{
+"id": "ia:s2_WRMC-351",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/s2_WRMC-351",
+"title": "Scruffy Interview",
+"url": "https://archive.org/download/s2_WRMC-351/S2_WRMC-351_01.mp3"
+},
+{
+"id": "ia:C181_19xx-Lebenbaum_Peter",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/C181_19xx-Lebenbaum_Peter",
+"title": "Peter Lebenbaum, Class of 1967, oral history",
+"url": "https://archive.org/download/C181_19xx-Lebenbaum_Peter/C181_19xx-Lebenbaum_Peter.mp3"
+},
+{
+"id": "ia:s2_WRMC-283",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/s2_WRMC-283",
+"title": "Academic Perspectives",
+"url": "https://archive.org/download/s2_WRMC-283/S2_WRMC-283_01.mp3"
+},
+{
+"id": "ia:s2_WRMC-334",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/s2_WRMC-334",
+"title": "Newsmakers: Why We Do What We Do",
+"url": "https://archive.org/download/s2_WRMC-334/S2_WRMC-334_01.mp3"
+},
+{
+"id": "ia:s2_WRMC-398",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/s2_WRMC-398",
+"title": "Women in Iran",
+"url": "https://archive.org/download/s2_WRMC-398/S2_WRMC-398_01.mp3"
+},
+{
+"id": "ia:s2_WRMC-423",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/s2_WRMC-423",
+"title": "Jeff Waters Annihilator",
+"url": "https://archive.org/download/s2_WRMC-423/S2_WRMC-423_01.mp3"
 }
 ],
 "kultur": [
@@ -102,6 +150,14 @@
 "source": "https://archive.org/details/s2_WRMC-267",
 "title": "AP's Newsmagazine",
 "url": "https://archive.org/download/s2_WRMC-267/S2_WRMC-267_01.mp3"
+},
+{
+"id": "ia:s2_WRMC-431",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/s2_WRMC-431",
+"title": "Untitled",
+"url": "https://archive.org/download/s2_WRMC-431/S2_WRMC-431_01.mp3"
 }
 ]
 },
@@ -218,6 +274,22 @@
 "source": "https://archive.org/details/fausseesther_louys",
 "title": "La fausse Esther",
 "url": "https://archive.org/download/fausseesther_louys/fausseesther_louys.mp3"
+},
+{
+"id": "ia:legendebelleyu_gras",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/legendebelleyu_gras",
+"title": "Légende de la belle Yu",
+"url": "https://archive.org/download/legendebelleyu_gras/legendebelleyu_gras.mp3"
+},
+{
+"id": "ia:persienne_louys",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/persienne_louys",
+"title": "La persienne",
+"url": "https://archive.org/download/persienne_louys/persienne_louys.mp3"
 }
 ],
 "nachrichten": [],
@@ -253,6 +325,86 @@
 "source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book02-ai-narration",
 "title": "Eusebius, Preparation for the Gospel, Book 2 (AI narration)",
 "url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book02-ai-narration/02-01_book2_preface.mp3"
+},
+{
+"id": "ia:eusebius-preparation-for-the-gospel-book06-ai-narration",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book06-ai-narration",
+"title": "Eusebius, Preparation for the Gospel, Book 6 (AI narration)",
+"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book06-ai-narration/06-01_book6_preface.mp3"
+},
+{
+"id": "ia:eusebius-preparation-for-the-gospel-book13-ai-narration",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book13-ai-narration",
+"title": "Eusebius, Preparation for the Gospel, Book 13 (AI narration)",
+"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book13-ai-narration/13-01_book13_preface.mp3"
+},
+{
+"id": "ia:eusebius-preparation-for-the-gospel-book15-ai-narration",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book15-ai-narration",
+"title": "Eusebius, Preparation for the Gospel, Book 15 (AI narration)",
+"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book15-ai-narration/15-01_book15_preface.mp3"
+},
+{
+"id": "ia:eusebius-preparation-for-the-gospel-book04-ai-narration",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book04-ai-narration",
+"title": "Eusebius, Preparation for the Gospel, Book 4 (AI narration)",
+"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book04-ai-narration/04-01_book4_ch01.mp3"
+},
+{
+"id": "ia:eusebius-preparation-for-the-gospel-book14-ai-narration",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book14-ai-narration",
+"title": "Eusebius, Preparation for the Gospel, Book 14 (AI narration)",
+"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book14-ai-narration/14-01_book14_ch01.mp3"
+},
+{
+"id": "ia:eusebius-preparation-for-the-gospel-book07-ai-narration",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book07-ai-narration",
+"title": "Eusebius, Preparation for the Gospel, Book 7 (AI narration)",
+"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book07-ai-narration/07-01_book7_ch01.mp3"
+},
+{
+"id": "ia:eusebius-preparation-for-the-gospel-book11-ai-narration",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book11-ai-narration",
+"title": "Eusebius, Preparation for the Gospel, Book 11 (AI narration)",
+"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book11-ai-narration/11-01_book11_preface.mp3"
+},
+{
+"id": "ia:eusebius-preparation-for-the-gospel-book09-ai-narration",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/eusebius-preparation-for-the-gospel-book09-ai-narration",
+"title": "Eusebius, Preparation for the Gospel, Book 9 (AI narration)",
+"url": "https://archive.org/download/eusebius-preparation-for-the-gospel-book09-ai-narration/09-01_book9_ch01.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-5121/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-5121/",
+"title": "Lincoln's speech at Gettysburg",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dgio_victor_2113_01_b2113_01:dgio_victor_2113_01_b2113_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-5169/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-5169/",
+"title": "Portions of the last speech of President McKinley",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dgio_victor_2170_01_b2170_01:dgio_victor_2170_01_b2170_01/full/full/0/full/default.mp3"
 }
 ]
 },
@@ -409,6 +561,30 @@
 "source": "https://archive.org/details/dumas-alexandre-le-meneur-de-loups",
 "title": "Dumas Alexandre Le Meneur De Loups",
 "url": "https://archive.org/download/dumas-alexandre-le-meneur-de-loups/Dumas_Alexandre_-_Le_Meneur_de_Loups_01.mp3"
+},
+{
+"id": "ia:fables-leonard-de-vinci",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/fables-leonard-de-vinci",
+"title": "Fables",
+"url": "https://archive.org/download/fables-leonard-de-vinci/fables-leonard-de-vinci.mp3"
+},
+{
+"id": "ia:jacques-belleme-_-le-fils-du-kaiser-echappe-a-la-mort",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/jacques-belleme-_-le-fils-du-kaiser-echappe-a-la-mort",
+"title": "Jacques Belleme - Le Fils Du Kaiser Echappe A La Mort",
+"url": "https://archive.org/download/jacques-belleme-_-le-fils-du-kaiser-echappe-a-la-mort/Jacques_Belleme_-_Le_Fils_du_Kaiser_echappe_a_la_mort.mp3"
+},
+{
+"id": "ia:delly-le-drame-de-l-etang-aux-biches",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by/4.0/",
+"source": "https://archive.org/details/delly-le-drame-de-l-etang-aux-biches",
+"title": "Delly Le Drame De L Etang Aux Biches",
+"url": "https://archive.org/download/delly-le-drame-de-l-etang-aux-biches/Delly_-_Le_drame_de_l_etang_aux_biches_Part1_Chap01.mp3"
 }
 ],
 "nachrichten": [],
@@ -525,6 +701,70 @@
 "source": "https://www.loc.gov/item/jukebox-126597/",
 "title": "Democratic policy prevents restoration of prosperity",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_5555_01_b6331_01:dlc_victor_5555_01_b6331_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126598/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126598/",
+"title": "Labor and its rights",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_5553_01_b6332_01:dlc_victor_5553_01_b6332_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126600/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126600/",
+"title": "Irish humor",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_5558_01_b6334_01:dlc_victor_5558_01_b6334_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126604/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126604/",
+"title": "What constitutes an unlawful trust",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_31710_01_c6338_01:dlc_victor_31710_01_c6338_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126592/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126592/",
+"title": "The Republican Party stands by Mr. Roosevelt",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_31708_01_c6327_01:dlc_victor_31708_01_c6327_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126595/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126595/",
+"title": "Postal savings banks versus enforced insurance of deposits",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_5556_01_b6329_01:dlc_victor_5556_01_b6329_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126596/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126596/",
+"title": "Rights and progress of the Negro",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_5554_01_b6330_01:dlc_victor_5554_01_b6330_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126602/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126602/",
+"title": "Our foreign dependencies : Porto Rico, Cuba and the Philippines",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_5557_01_b6336_01:dlc_victor_5557_01_b6336_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-126606/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-126606/",
+"title": "Functions of the next administration",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_31709_01_c6339_01:dlc_victor_31709_01_c6339_01/full/full/0/full/default.mp3"
 }
 ]
 },
@@ -587,6 +827,14 @@
 "source": "https://archive.org/details/lenfer-de-henri-barbusse_202011",
 "title": "L'enfer de Henri Barbusse",
 "url": "https://archive.org/download/lenfer-de-henri-barbusse_202011/a%20Presentation%20du%20roman%20l%27enfer%20de%20Barbusse.mp3"
+},
+{
+"id": "ia:georges-fourest-sardines-a-lhuile",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/georges-fourest-sardines-a-lhuile",
+"title": "Georges Fourest Sardines À L'huile",
+"url": "https://archive.org/download/georges-fourest-sardines-a-lhuile/Georges%20Fourest%20_Sardines%20%C3%A0%20l%27huile.mp3"
 }
 ],
 "nachrichten": [],
@@ -643,6 +891,54 @@
 "source": "https://archive.org/details/maurice-leblanc-l-ecole-du-mensonge",
 "title": "Maurice Leblanc L Ecole Du Mensonge",
 "url": "https://archive.org/download/maurice-leblanc-l-ecole-du-mensonge/Maurice_Leblanc_-_L_ecole%20du%20mensonge.mp3"
+},
+{
+"id": "ia:gustave-geffroy-_-la-chambre-hantee",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/gustave-geffroy-_-la-chambre-hantee",
+"title": "Gustave Geffroy - La Chambre Hantee",
+"url": "https://archive.org/download/gustave-geffroy-_-la-chambre-hantee/Gustave_Geffroy_-_La_Chambre_hantee.mp3"
+},
+{
+"id": "ia:rene-maizeroy-_-la-copiste",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/rene-maizeroy-_-la-copiste",
+"title": "Rene Maizeroy - La Copiste",
+"url": "https://archive.org/download/rene-maizeroy-_-la-copiste/Rene_Maizeroy_-_La_Copiste.mp3"
+},
+{
+"id": "ia:jh-rosny-jeune-_-le-mysterieux-sachet",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/jh-rosny-jeune-_-le-mysterieux-sachet",
+"title": "JH Rosny Jeune - Le Mystérieux Sachet",
+"url": "https://archive.org/download/jh-rosny-jeune-_-le-mysterieux-sachet/JH_Rosny_Jeune_-_Le_Myst%C3%A9rieux_Sachet.mp3"
+},
+{
+"id": "ia:marguerite-audoux-le-chaland-de-la-reine.",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nd/4.0/",
+"source": "https://archive.org/details/marguerite-audoux-le-chaland-de-la-reine.",
+"title": "Marguerite Audoux Le Chaland De La Reine.",
+"url": "https://archive.org/download/marguerite-audoux-le-chaland-de-la-reine./Marguerite_Audoux_-_Le_Chaland_de_la_reine..mp3"
+},
+{
+"id": "ia:selma-lagerlof-_-la-legende-de-la-rose-de-noel",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/selma-lagerlof-_-la-legende-de-la-rose-de-noel",
+"title": "Selma Lagerlof -b La Legende De La Rose De Noel",
+"url": "https://archive.org/download/selma-lagerlof-_-la-legende-de-la-rose-de-noel/Selma_Lagerlof_-_La_Legende_de_la_rose_de_Noel_Chap01.mp3"
+},
+{
+"id": "ia:marguerite-audoux-au-feu",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nd/4.0/",
+"source": "https://archive.org/details/marguerite-audoux-au-feu",
+"title": "Marguerite Audoux Au Feu",
+"url": "https://archive.org/download/marguerite-audoux-au-feu/Marguerite_Audoux_-_Au_feu.mp3"
 }
 ],
 "nachrichten": [],
@@ -772,6 +1068,70 @@
 "source": "https://archive.org/details/0fdcf74e-1105-4729-9bbc-6423f1eac2a4",
 "title": "Early Recordings 1912-03-26 The ABCs of the USA",
 "url": "https://archive.org/download/0fdcf74e-1105-4729-9bbc-6423f1eac2a4/early_recordings_circa_1908_1908-xx-xx_ada_jones_and_billy_murray_the_a_b_cs_of_the_u_s_a%20-%205f4256c921fe03e7.mp3"
+},
+{
+"id": "ia:enigmemallerouge_07_magog",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/enigmemallerouge_07_magog",
+"title": "L'énigme de la malle rouge",
+"url": "https://archive.org/download/enigmemallerouge_07_magog/enigmemallerouge_01_magog.mp3"
+},
+{
+"id": "ia:TristanBernardMathildeEtSesMitaines",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/TristanBernardMathildeEtSesMitaines",
+"title": "Tristan Bernard Mathilde Et Ses Mitaines",
+"url": "https://archive.org/download/TristanBernardMathildeEtSesMitaines/Tristan_Bernard_-_Mathilde_et_ses_Mitaines_01.mp3"
+},
+{
+"id": "ia:OAA_Philip_Dru__Administrator_Audiobook",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/OAA_Philip_Dru__Administrator_Audiobook",
+"title": "Philip Dru: Administrator (Audiobook)",
+"url": "https://archive.org/download/OAA_Philip_Dru__Administrator_Audiobook/00.%20Contents.mp3"
+},
+{
+"id": "ia:lamargarita_moselli",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/lamargarita_moselli",
+"title": "La Margarita",
+"url": "https://archive.org/download/lamargarita_moselli/lamargarita_moselli.mp3"
+},
+{
+"id": "ia:girardin-jules-le-carrosse-colonel-max_202005",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/girardin-jules-le-carrosse-colonel-max_202005",
+"title": "Girardin Jules Le Carrosse Colonel Max",
+"url": "https://archive.org/download/girardin-jules-le-carrosse-colonel-max_202005/Girardin_Jules_-_Le_Carrosse_Colonel_Max.mp3"
+},
+{
+"id": "ia:radiumprofesseurallangordon_moselli",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/radiumprofesseurallangordon_moselli",
+"title": "Le radium du professeur Allan Gordon",
+"url": "https://archive.org/download/radiumprofesseurallangordon_moselli/radiumprofesseurallangordon_moselli.mp3"
+},
+{
+"id": "ia:girardin-jules-catherine-reber",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/girardin-jules-catherine-reber",
+"title": "Girardin Jules Catherine Reber",
+"url": "https://archive.org/download/girardin-jules-catherine-reber/Girardin_Jules_-_Catherine_Reber.mp3"
+},
+{
+"id": "ia:michel-zevaco-la-marquise-de-pompadour",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by/4.0/",
+"source": "https://archive.org/details/michel-zevaco-la-marquise-de-pompadour",
+"title": "Michel Zevaco La Marquise De Pompadour",
+"url": "https://archive.org/download/michel-zevaco-la-marquise-de-pompadour/Michel_Zevaco_-_La_Marquise_de_Pompadour_Chap01_Nous_n_irons_plus_au_bois.mp3"
 }
 ],
 "nachrichten": [],
@@ -839,6 +1199,70 @@
 "source": "https://www.loc.gov/item/jukebox-132126/",
 "title": "Woodrow Wilson on the trusts",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35251_01_c12389_01:ucsb_victor_35251_01_c12389_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132128/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132128/",
+"title": "Woodrow Wilson on democratic principles",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35252_01_c12391_01:ucsb_victor_35252_01_c12391_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132129/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132129/",
+"title": "Woodrow Wilson on labor",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35253_01_c12392_01:ucsb_victor_35253_01_c12392_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132131/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132131/",
+"title": "Woodrow Wilson on the tariff",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35253_01_c12393_01:ucsb_victor_35253_01_c12393_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132148/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132148/",
+"title": "The 'Abyssinian treatment' administered to Standard Oil",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35249_01_c12408_01:ucsb_victor_35249_01_c12408_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132149/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132149/",
+"title": "Why the trusts and bosses oppose the Progressive Party",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35250_01_c12409_01:ucsb_victor_35250_01_c12409_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132152/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132152/",
+"title": "The farmer and the business man",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35250_01_c12410_01:ucsb_victor_35250_01_c12410_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132172/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132172/",
+"title": "President Taft on prosperity",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35255_01_c12444_01:ucsb_victor_35255_01_c12444_01/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-132176/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-132176/",
+"title": "Who are the people?",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35256_01_c12447_01:ucsb_victor_35256_01_c12447_01/full/full/0/full/default.mp3"
 }
 ]
 },
@@ -876,6 +1300,46 @@
 "source": "https://archive.org/details/sacrum_commercium_noces_mystiques_francois_d-assise_avec_pauvrete_audio_pdf_gratuit",
 "title": "Sacrum Commercium Noces Mystiques de S. François d'Assise avec Madame La Pauvreté",
 "url": "https://archive.org/download/sacrum_commercium_noces_mystiques_francois_d-assise_avec_pauvrete_audio_pdf_gratuit/001_sacrum_commercium_noces_mystiques_de_franc%CC%A7ois_d-assise_avec_madame_la_pauvrete_preface.mp3"
+},
+{
+"id": "ia:michel-ange_20200825",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/michel-ange_20200825",
+"title": "Vie de Michel Ange",
+"url": "https://archive.org/download/michel-ange_20200825/1-michelangelo.mp3"
+},
+{
+"id": "ia:edmond-jaloux-_-la-jetee",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/edmond-jaloux-_-la-jetee",
+"title": "Edmond Jaloux - La Jetee",
+"url": "https://archive.org/download/edmond-jaloux-_-la-jetee/Edmond_Jaloux_-_La_Jetee.mp3"
+},
+{
+"id": "ia:vie-de-michel-ange",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/vie-de-michel-ange",
+"title": "Vie de Michel Ange",
+"url": "https://archive.org/download/vie-de-michel-ange/1-michelangelo.mp3"
+},
+{
+"id": "ia:michel-ange_202008",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/michel-ange_202008",
+"title": "Vie de Michel Ange",
+"url": "https://archive.org/download/michel-ange_202008/1-michelangelo.mp3"
+},
+{
+"id": "ia:michel-ange",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/michel-ange",
+"title": "Vie de Michel Ange",
+"url": "https://archive.org/download/michel-ange/1-michelangelo.mp3"
 }
 ],
 "nachrichten": [
@@ -1022,6 +1486,62 @@
 "source": "https://archive.org/details/d25dc429-2a3d-4948-a114-f0048d029422",
 "title": "Early Recordings 1914-12-28 On the 5:15",
 "url": "https://archive.org/download/d25dc429-2a3d-4948-a114-f0048d029422/81f0deef2bfb9c55222625db2e09cc5a6adba74d4e959284c113896daa130d6a.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-05-14-commentary-on-william-j-burns-and-the-frank-def",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-05-14-commentary-on-william-j-burns-and-the-frank-def",
+"title": "The Jeffersonian (1914-05-14): Will the Great Detective, Burns, Ever Come Back to Georgia?",
+"url": "https://archive.org/download/the-jeffersonian-1914-05-14-commentary-on-william-j-burns-and-the-frank-def/016_1914-05-14_commentary_on_william_j_burns_and_the_frank_defen.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-05-07-commentary-on-william-j-burns-and-the-frank-def",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-05-07-commentary-on-william-j-burns-and-the-frank-def",
+"title": "The Jeffersonian (1914-05-07): William Jackass Burns, at Another Angle",
+"url": "https://archive.org/download/the-jeffersonian-1914-05-07-commentary-on-william-j-burns-and-the-frank-def/010_1914-05-07_commentary_on_william_j_burns_and_the_frank_defen.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-05-28-commentary-on-william-j-burns-and-the-frank-def",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-05-28-commentary-on-william-j-burns-and-the-frank-def",
+"title": "The Jeffersonian (1914-05-28): Two More Glimpses of Burns, \"The Great Detective,\" Taken From Two Different and Distant \"Angles.\"",
+"url": "https://archive.org/download/the-jeffersonian-1914-05-28-commentary-on-william-j-burns-and-the-frank-def/019_1914-05-28_commentary_on_william_j_burns_and_the_frank_defen.mp3"
+},
+{
+"id": "ia:CurwoodJamesKazan",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+"source": "https://archive.org/details/CurwoodJamesKazan",
+"title": "Curwood James Kazan",
+"url": "https://archive.org/download/CurwoodJamesKazan/Curwood_James_-_Kazan_01.mp3"
+},
+{
+"id": "ia:henri-barbusse-_-la-presence",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/henri-barbusse-_-la-presence",
+"title": "Henri Barbusse - La Presence",
+"url": "https://archive.org/download/henri-barbusse-_-la-presence/Henri_Barbusse_-_La_Presence.mp3"
+},
+{
+"id": "ia:paul-acker-_-trop-parler-nuit",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/paul-acker-_-trop-parler-nuit",
+"title": "Paul Acker - Trop Parler Nuit",
+"url": "https://archive.org/download/paul-acker-_-trop-parler-nuit/Paul_Acker_-_Trop_parler_nuit.mp3"
+},
+{
+"id": "ia:loupsolitaire_13_vance",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/loupsolitaire_13_vance",
+"title": "Le loup solitaire",
+"url": "https://archive.org/download/loupsolitaire_13_vance/loupsolitaire_01_vance.mp3"
 }
 ],
 "nachrichten": [
@@ -1082,6 +1602,70 @@
 "source": "https://www.loc.gov/item/jukebox-262416/",
 "title": "Lincoln's Gettysburg address",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_35377_01_c12837_02:ucsb_victor_35377_01_c12837_02/full/full/0/full/default.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-05-28-letter-to-the-editor-a-good-man-s-blessing",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-05-28-letter-to-the-editor-a-good-man-s-blessing",
+"title": "The Jeffersonian (1914-05-28): A GOOD MAN'S BLESSING IS BETTER THAN GOLD.",
+"url": "https://archive.org/download/the-jeffersonian-1914-05-28-letter-to-the-editor-a-good-man-s-blessing/020_1914-05-28_a_good_mansblessing.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-06-18-thisis-what-myfriendkeith",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-06-18-thisis-what-myfriendkeith",
+"title": "The Jeffersonian (1914-06-18): THIS IS WHAT MY FRIEND KEITH SAYS.",
+"url": "https://archive.org/download/the-jeffersonian-1914-06-18-thisis-what-myfriendkeith/THIS%20IS%20WHAT%20MY%20FRIEND%20KEITH%20SAYS..mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-the-fata",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-the-fata",
+"title": "The Jeffersonian (1914-12-17): Leo Frank Sentenced Again: Another Campaign of Big Money Begins: Burns and C. P. Connolly",
+"url": "https://archive.org/download/the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-the-fata/031%20-%20Leo%20Frank%20Sentenced%20Again.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-03-19-the-frank-case-when-and-where-shall-rich-crimin",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-03-19-the-frank-case-when-and-where-shall-rich-crimin",
+"title": "The Jeffersonian (1914-03-19): The Frank Case: When and Where Shall Rich Criminals Be Tried?",
+"url": "https://archive.org/download/the-jeffersonian-1914-03-19-the-frank-case-when-and-where-shall-rich-crimin/001_1914-03-19_the_frank_case_when_and_where_shall_rich_criminals_be_tried.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-06-11-nobody-wants-to-drag-the-frank-case-into-politi",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-06-11-nobody-wants-to-drag-the-frank-case-into-politi",
+"title": "The Jeffersonian (1914-06-11): The Frank Case in the Federal Courts",
+"url": "https://archive.org/download/the-jeffersonian-1914-06-11-nobody-wants-to-drag-the-frank-case-into-politi/022_1914-06-11_nobody_wants_to_drag_the_frank_case_into_politics.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-to-jim-c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-to-jim-c",
+"title": "The Jeffersonian (1914-12-17): Did Frank'S Mind Go Back To Jim Conley? To Jim Con",
+"url": "https://archive.org/download/the-jeffersonian-1914-12-17-did-frank-s-mind-go-back-to-jim-conley-to-jim-c/031_1914-12-17_did_franks_mind_go_back_to_jim_conley_to_jim_con.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-12-03-leo-frank-as-a-regular-newspaper-contributor",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-12-03-leo-frank-as-a-regular-newspaper-contributor",
+"title": "The Jeffersonian (1914-12-03): Leo Frank, As a Regular Newspaper Contributor",
+"url": "https://archive.org/download/the-jeffersonian-1914-12-03-leo-frank-as-a-regular-newspaper-contributor/029%20-%20Leo%20Frank%20As%20a%20Regular%20Newspaper%20Contributor.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1914-06-11-the-frank-case-in-the-federal-courts",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1914-06-11-the-frank-case-in-the-federal-courts",
+"title": "The Jeffersonian (1914-06-11): The Frank Case in the Federal Courts",
+"url": "https://archive.org/download/the-jeffersonian-1914-06-11-the-frank-case-in-the-federal-courts/022_1914-06-11_nobody_wants_to_drag_the_frank_case_into_politics.mp3"
 }
 ]
 },
@@ -1118,6 +1702,54 @@
 "source": "https://archive.org/details/the-jeffersonian-1915-05-27-the-frank-case-astounding-methods-in-the-new-yo",
 "title": "The Jeffersonian (1915-05-27): Why Are Frank's Hired Champions Afraid to Publish the Official Record?",
 "url": "https://archive.org/download/the-jeffersonian-1915-05-27-the-frank-case-astounding-methods-in-the-new-yo/066_1915-05-27_the_frank_case_astounding_methods_in_the_new_york.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-07-15-let-usraisea-monument",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-07-15-let-usraisea-monument",
+"title": "The Jeffersonian (1915-07-15): Let Us Raise a Monument to Mary Phagan",
+"url": "https://archive.org/download/the-jeffersonian-1915-07-15-let-usraisea-monument/120_1915-07-15_let_usraisea_monument.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-08-19-john-m-slaton-talks-in-alaska-to-defend-my-life",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-08-19-john-m-slaton-talks-in-alaska-to-defend-my-life",
+"title": "The Jeffersonian (1915-08-19) - John M. Slaton Talks in Alaska. Attacks Senators Smith and Hardwick. Is Coming Back to Run For the Senate.",
+"url": "https://archive.org/download/the-jeffersonian-1915-08-19-john-m-slaton-talks-in-alaska-to-defend-my-life/144_1915-08-19_john_m_slaton_talks_in_alaska_to_defend_my_life.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-07-15-while-leo-frank-is-loafing-at-the-state-farm-th",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-07-15-while-leo-frank-is-loafing-at-the-state-farm-th",
+"title": "The Jeffersonian (1915-07-15): While Leo Frank Is Loafing at the State Farm, the Rich Jews Continue to Defame the People and the Courts of G",
+"url": "https://archive.org/download/the-jeffersonian-1915-07-15-while-leo-frank-is-loafing-at-the-state-farm-th/117_1915-07-15_while_leo_frank_is_loafing_at_the_state_farm_the.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-07-15-the-frank-case-and-that-the-employment-of-de",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-07-15-the-frank-case-and-that-the-employment-of-de",
+"title": "The Jeffersonian (1915-07-15): The Frank Case: And That The Employment Of De",
+"url": "https://archive.org/download/the-jeffersonian-1915-07-15-the-frank-case-and-that-the-employment-of-de/115_1915-07-15_the_frank_case_and_that_the_employment_of_de_at.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-05-27-the-frank-case-never-heard-and-which-must-be-ne",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-05-27-the-frank-case-never-heard-and-which-must-be-ne",
+"title": "The Jeffersonian (1915-05-27): The Frank Case: Never Heard And Which Must Be Newt",
+"url": "https://archive.org/download/the-jeffersonian-1915-05-27-the-frank-case-never-heard-and-which-must-be-ne/069_1915-05-27_the_frank_case_never_heard_and_which_must_be_newt.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-08-05-the-frank-case-to-put-the-higher-value-on-the",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-08-05-the-frank-case-to-put-the-higher-value-on-the",
+"title": "The Jeffersonian (1915-08-05) - Georgia Stands Disgraced!",
+"url": "https://archive.org/download/the-jeffersonian-1915-08-05-the-frank-case-to-put-the-higher-value-on-the/134_1915-08-05_the_frank_case_to_put_the_higher_value_on_the.mp3"
 }
 ],
 "kultur": [
@@ -1168,6 +1800,70 @@
 "source": "https://archive.org/details/the-jeffersonian-1915-10-28-the-frank-case-in-the-federal-courts",
 "title": "The Jeffersonian (1915-10-28): The Frank Case in its Relation to the Knights of Columbus, the Jews and the Defense",
 "url": "https://archive.org/download/the-jeffersonian-1915-10-28-the-frank-case-in-the-federal-courts/194_1915-10-28_the_frank_case_in.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-01-21-the-frank-case-i-have-read-your-as-i-could",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-01-21-the-frank-case-i-have-read-your-as-i-could",
+"title": "The Jeffersonian (1915-01-21): ANOTHER GEORGIA PREACHER'S ENCOURAGEMENT.",
+"url": "https://archive.org/download/the-jeffersonian-1915-01-21-the-frank-case-i-have-read-your-as-i-could/039%20-%20Another%20Georgia%20Preachers%20Encouragement.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-08-26-the-frank-case-frank-virtually-confessed",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-08-26-the-frank-case-frank-virtually-confessed",
+"title": "The Jeffersonian (1915-08-26): The Frank Case: Frank Virtually Confessed",
+"url": "https://archive.org/download/the-jeffersonian-1915-08-26-the-frank-case-frank-virtually-confessed/150_1915-08-26_the_frank_case_frank_virtually_confessed.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-06-10-commentary-on-the-murder-of-mary-phagan",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-06-10-commentary-on-the-murder-of-mary-phagan",
+"title": "The Jeffersonian (1915-06-10): Possibilities and Peculiarities of the Frank Case",
+"url": "https://archive.org/download/the-jeffersonian-1915-06-10-commentary-on-the-murder-of-mary-phagan/078_1915-06-10_commentary_on_the_murder_of_mary_phagan.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-08-05-commentary-on-race-and-money-power-in-the-frank",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-08-05-commentary-on-race-and-money-power-in-the-frank",
+"title": "The Jeffersonian (1915-08-05): “This Is One Place Where Money Does Not Count.” That Halcyon Place is the Georgia State Farm.",
+"url": "https://archive.org/download/the-jeffersonian-1915-08-05-commentary-on-race-and-money-power-in-the-frank/136_1915-08-05_commentary_on_race_and_money_power_in_the_frank_ca.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-10-14-the-frank-case-stockbridge-and-the-post-mortem",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-10-14-the-frank-case-stockbridge-and-the-post-mortem",
+"title": "The Jeffersonian (1915-10-14): The Frank Case: Stockbridge and the Post-Mortem Medical Examination",
+"url": "https://archive.org/download/the-jeffersonian-1915-10-14-the-frank-case-stockbridge-and-the-post-mortem/188_1915-10-14_the_frank_case_stockbridge_and_the_post_mortem_med.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-08-12-the-frank-case-corinthia-mrs",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-08-12-the-frank-case-corinthia-mrs",
+"title": "The Jeffersonian (1915-08-12) - Why Do They Keep Up the Big Money Campaign Against the People and the Courts of Georgia?",
+"url": "https://archive.org/download/the-jeffersonian-1915-08-12-the-frank-case-corinthia-mrs/141_1915-08-12_the_frank_case_corinthia_mrs.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-02-04-commentary-on-jim-conley-and-the-factory-eviden",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-02-04-commentary-on-jim-conley-and-the-factory-eviden",
+"title": "The Jeffersonian (1915-02-04): Commentary on Jim Conley and the Factory Evidence",
+"url": "https://archive.org/download/the-jeffersonian-1915-02-04-commentary-on-jim-conley-and-the-factory-eviden/043_1915-02-04_commentary_on_jim_conley_and_the_factory_evidence.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-06-24-commentary-on-the-courts-and-the-frank-appeals",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-06-24-commentary-on-the-courts-and-the-frank-appeals",
+"title": "The Jeffersonian (1915-06-24): The Old Paths—and the New Path Taken By the Frank Case",
+"url": "https://archive.org/download/the-jeffersonian-1915-06-24-commentary-on-the-courts-and-the-frank-appeals/086_1915-06-24_commentary_on_the_courts_and_the_frank_appeals.mp3"
 }
 ],
 "nachrichten": [
@@ -1228,6 +1924,70 @@
 "source": "https://archive.org/details/the-jeffersonian-1915-09-16-the-frank-case-the-sort-of-propaganda-being-spr",
 "title": "The Jeffersonian (1915-09-16): The Frank Case: The Sort of Propaganda Being Spread",
 "url": "https://archive.org/download/the-jeffersonian-1915-09-16-the-frank-case-the-sort-of-propaganda-being-spr/167_1915-09-16_the_frank_case_this_is_the_sort_of_thing_the.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday",
+"title": "The Jeffersonian (1915-07-08): The Frank Case: I Received My Jeff Yes Terday",
+"url": "https://archive.org/download/the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday/110_1915-07-08_the_frank_case_i_received_my_jeff_yes_terday_and.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-01-07-frank-s-case-in-brief-his-court-moves-and-maneu",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-01-07-frank-s-case-in-brief-his-court-moves-and-maneu",
+"title": "The Jeffersonian (1915-01-07): What Edmund Burke Said Could Not Be Done, Has Been Done in Behalf of Leo Frank",
+"url": "https://archive.org/download/the-jeffersonian-1915-01-07-frank-s-case-in-brief-his-court-moves-and-maneu/035%20-%20What%20Edmund%20Burke%20Said.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-09-23-the-frank-case-rebuttal-of-the-defense-propagan",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-09-23-the-frank-case-rebuttal-of-the-defense-propagan",
+"title": "The Jeffersonian (1915-09-23): The Frank Case: Rebuttal of the Defense Propaganda and Agitation",
+"url": "https://archive.org/download/the-jeffersonian-1915-09-23-the-frank-case-rebuttal-of-the-defense-propagan/171_1915-09-23_the_frank_case_superintendent_of_a_pre_suming_on.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-06-10-chicago-buttsin",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-06-10-chicago-buttsin",
+"title": "The Jeffersonian (1915-09-09): The Atlanta Chamber of Commerce Takes Hold of the Frank Case!",
+"url": "https://archive.org/download/the-jeffersonian-1915-06-10-chicago-buttsin/076_1915-06-10_chicago_buttsin.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-07-22-where-is-mary-phagan-s-mesh-bag",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-07-22-where-is-mary-phagan-s-mesh-bag",
+"title": "The Jeffersonian (1915-07-22): WHERE IS MARY’S MESH BAG?",
+"url": "https://archive.org/download/the-jeffersonian-1915-07-22-where-is-mary-phagan-s-mesh-bag/126_1915-07-22_where_is_marysmeshbag.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday-an",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday-an",
+"title": "The Jeffersonian (1915-07-08): A VOICE FROM ALABAMA.",
+"url": "https://archive.org/download/the-jeffersonian-1915-07-08-the-frank-case-i-received-my-jeff-yes-terday-an/110_1915-07-08_the_frank_case_i_received_my_jeff_yes_terday_and.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-07-22-what-soandeofthenorth",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-07-22-what-soandeofthenorth",
+"title": "The Jeffersonian (1915-07-22): What Some of the North Felt",
+"url": "https://archive.org/download/the-jeffersonian-1915-07-22-what-soandeofthenorth/122_1915-07-22_what_soeofthenorth.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-07-29-letter-to-the-editor-your-recent-publication-ag",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-07-29-letter-to-the-editor-your-recent-publication-ag",
+"title": "The Jeffersonian (1915-07-29): Troup County Citizens Express Themselves on the Frank Case",
+"url": "https://archive.org/download/the-jeffersonian-1915-07-29-letter-to-the-editor-your-recent-publication-ag/128_1915-07-29_letter_to_the_editor_your_recent_publication_agai.mp3"
 }
 ]
 },
@@ -1318,6 +2078,46 @@
 "source": "https://www.loc.gov/item/jukebox-18117/",
 "title": "Ginsberg's stump speech",
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_35606_01_c17832_05:dlc_victor_35606_01_c17832_05/full/full/0/full/default.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1916-04-27-the-final-confession-of-leo-frank-s-accomplices",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1916-04-27-the-final-confession-of-leo-frank-s-accomplices",
+"title": "The Jeffersonian (1916-04-27): The Final Confession of Leo Frank's Accomplices",
+"url": "https://archive.org/download/the-jeffersonian-1916-04-27-the-final-confession-of-leo-frank-s-accomplices/205_1916-04-27_the_final_confession_of_leo_franks_accomplices.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1915-06-10-standforduty",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1915-06-10-standforduty",
+"title": "The Jeffersonian (1916-02-24): Major C. E. McGregor Writes a Letter to the Macon Telegraph",
+"url": "https://archive.org/download/the-jeffersonian-1915-06-10-standforduty/079_1915-06-10_standforduty.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1916-05-11-the-truth-about-the-settlement-of-the-frank-cas",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1916-05-11-the-truth-about-the-settlement-of-the-frank-cas",
+"title": "The Jeffersonian (1916-05-11): The Truth About the Settlement of the Frank Case",
+"url": "https://archive.org/download/the-jeffersonian-1916-05-11-the-truth-about-the-settlement-of-the-frank-cas/208_1916-05-11_the_truth_about_the_settlement_of_the_frank_case.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1916-08-31-the-frank-case-in-his-fort-gaines-colnat-metell",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1916-08-31-the-frank-case-in-his-fort-gaines-colnat-metell",
+"title": "The Jeffersonian (1916-08-31): The Frank Case: In His Fort Gaines Colnat Metell You",
+"url": "https://archive.org/download/the-jeffersonian-1916-08-31-the-frank-case-in-his-fort-gaines-colnat-metell/211_1916-08-31_the_frank_case_in_his_fort_gaines_colnat_metell_y.mp3"
+},
+{
+"id": "ia:the-jeffersonian-1916-05-11-another-tom-watson",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/the-jeffersonian-1916-05-11-another-tom-watson",
+"title": "The Jeffersonian (1916-05-11): Another Tom Watson",
+"url": "https://archive.org/download/the-jeffersonian-1916-05-11-another-tom-watson/207_1916-05-11_another_tom_watson.mp3"
 }
 ]
 },
@@ -1444,6 +2244,54 @@
 "source": "https://archive.org/details/theres-a-service-flag-flying-at-our-house",
 "title": "There's A Service Flag Flying At Our House",
 "url": "https://archive.org/download/theres-a-service-flag-flying-at-our-house/There%27s%20a%20Service%20Flag%20Flying%20at%20Our%20House.mp3"
+},
+{
+"id": "ia:would-you-rather-be-a-colonel-with-an-eagle-on-your-shoulder-or-a-private-with-a",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/would-you-rather-be-a-colonel-with-an-eagle-on-your-shoulder-or-a-private-with-a",
+"title": "Would You Rather Be A Colonel With An Eagle On Your Shoulder Or A Private With A Chicken On Your Knee",
+"url": "https://archive.org/download/would-you-rather-be-a-colonel-with-an-eagle-on-your-shoulder-or-a-private-with-a/Would%20You%20Rather%20Be%20a%20Colonel%20With%20an%20Eagle%20on%20Your%20Shoulder%20or%20a%20Private%20With%20a%20Chicken%20on%20Your%20Knee.mp3"
+},
+{
+"id": "ia:au-revoir-but-not-good-bye_202511",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/au-revoir-but-not-good-bye_202511",
+"title": "Au Revoir But Not Good Bye",
+"url": "https://archive.org/download/au-revoir-but-not-good-bye_202511/Au%20Revoir%20but%20Not%20Good-bye.mp3"
+},
+{
+"id": "ia:france-we-have-not-forgotten-you",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/zero/1.0/",
+"source": "https://archive.org/details/france-we-have-not-forgotten-you",
+"title": "France (We Have Not Forgotten You)",
+"url": "https://archive.org/download/france-we-have-not-forgotten-you/France%20%28We%20Have%20Not%20Forgotton%20You%29.mp3"
+},
+{
+"id": "ia:ill-pray-for-you-and-you-must-pray-for-me",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/zero/1.0/",
+"source": "https://archive.org/details/ill-pray-for-you-and-you-must-pray-for-me",
+"title": "I'll Pray For You (And You Must Pray For Me)",
+"url": "https://archive.org/download/ill-pray-for-you-and-you-must-pray-for-me/I%27ll%20Pray%20for%20You%20%28And%20You%20Must%20Pray%20for%20Me%29.mp3"
+},
+{
+"id": "ia:i-aint-got-weary-yet",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/i-aint-got-weary-yet",
+"title": "I Ain't Got Weary Yet",
+"url": "https://archive.org/download/i-aint-got-weary-yet/I%20Ain%27t%20Got%20Weary%20Yet.mp3"
+},
+{
+"id": "ia:to-madelon",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/to-madelon",
+"title": "To Madelon",
+"url": "https://archive.org/download/to-madelon/To%20Madelon.mp3"
 }
 ],
 "kultur": [
@@ -1478,6 +2326,14 @@
 "source": "https://archive.org/details/horace-van-offel-_-une-ame-d-oiseau",
 "title": "Horace Van Offel - Une Ame D'Oiseau",
 "url": "https://archive.org/download/horace-van-offel-_-une-ame-d-oiseau/Horace_van_Offel_-_Une_ame_d_oiseau.mp3"
+},
+{
+"id": "ia:horace-van-offel-_-la-meduse",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/horace-van-offel-_-la-meduse",
+"title": "Horace Van Offel - La Meduse",
+"url": "https://archive.org/download/horace-van-offel-_-la-meduse/Horace%20_van_Offel_-_La_Meduse.mp3"
 }
 ],
 "nachrichten": [],
@@ -1513,6 +2369,70 @@
 "source": "https://www.loc.gov/item/2004650677/",
 "title": "The republic must awaken",
 "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000029.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650674/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650674/",
+"title": "Call of America",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000027.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650683/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650683/",
+"title": "The third Liberty Loan",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000035.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655166/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655166/",
+"title": "There is no rank in sacrifice",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000054.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650680/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650680/",
+"title": "American rights",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000033.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650675/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650675/",
+"title": "The nation in arms",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000028.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650682/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650682/",
+"title": "What are we fighting for?",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000034.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655164/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655164/",
+"title": "Address",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000052.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650678/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650678/",
+"title": "One hundred million soldiers",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000031.mp3"
 }
 ]
 },
@@ -1550,6 +2470,38 @@
 "source": "https://archive.org/details/georges-courteline-le-petit-malade-livre-le-miroir-concave.mp-3",
 "title": "Georges Courteline Le Petit Malade Livre Le Miroir Concave.mp 3",
 "url": "https://archive.org/download/georges-courteline-le-petit-malade-livre-le-miroir-concave.mp-3/Georges_Courteline_-_Le_Petit_Malade_Livre_Le_Miroir_Concave.mp3.mp3"
+},
+{
+"id": "ia:jacques-cesanne-_-le-grain-de-sable",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/jacques-cesanne-_-le-grain-de-sable",
+"title": "Jacques Cesanne - Le Grain De Sable",
+"url": "https://archive.org/download/jacques-cesanne-_-le-grain-de-sable/Jacques_Cesanne_-_Le_Grain_de_sable.mp3"
+},
+{
+"id": "ia:albert-acremant-_-ces-deux-demoiselles",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/albert-acremant-_-ces-deux-demoiselles",
+"title": "Albert Acremant - Ces Deux Demoiselles",
+"url": "https://archive.org/download/albert-acremant-_-ces-deux-demoiselles/Albert_Acremant_-_Ces_deux_demoiselles.mp3"
+},
+{
+"id": "ia:leo-larguier-_-le-vieil-amour",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/leo-larguier-_-le-vieil-amour",
+"title": "Leo Larguier - Le Vieil Amour",
+"url": "https://archive.org/download/leo-larguier-_-le-vieil-amour/Leo_Larguier_-_Le_Vieil_amour.mp3"
+},
+{
+"id": "ia:rodolphe-bringer-fil-de-fer-et-vert-de-gris",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/rodolphe-bringer-fil-de-fer-et-vert-de-gris",
+"title": "Rodolphe Bringer Fil De Fer Et Vert De Gris",
+"url": "https://archive.org/download/rodolphe-bringer-fil-de-fer-et-vert-de-gris/Rodolphe_Bringer_-_Fil_de_fer_et_Vert_de_gris_Chap01_02_03.mp3"
 }
 ],
 "nachrichten": [],
@@ -1954,6 +2906,70 @@
 "source": "https://www.loc.gov/item/2004650660/",
 "title": "America and the war",
 "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000049.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655169/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655169/",
+"title": "Confidence in government",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000058.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655172/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655172/",
+"title": "Memorial address, Terence MacSwiney",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000023.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655157/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655157/",
+"title": "President Wilson",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000015.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650548/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650548/",
+"title": "An association of nations",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000039.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655155/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655155/",
+"title": "Democratic achievement",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000013.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655168/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655168/",
+"title": "Readjustment",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000056.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2005650061/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2005650061/",
+"title": "Liberty under the law",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000022.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655165/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655165/",
+"title": "Loyalty",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000053.mp3"
 }
 ]
 },
@@ -2120,6 +3136,70 @@
 "source": "https://archive.org/details/ad831bae-ed49-4b46-abe9-01f8cda14e10",
 "title": "Olson Sisters WAAL Radio Concert 1922-07-14 Part 05 - Bliv Hos Mig, Mester",
 "url": "https://archive.org/download/ad831bae-ed49-4b46-abe9-01f8cda14e10/olson_sisters_waal_radio_concert_1922-07-14_part_05_-_bliv_hos_mig_mester%20-%203c91196a9675ee54.mp3"
+},
+{
+"id": "ia:4c876a01-29f5-4f97-ac52-21b31472d769",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/4c876a01-29f5-4f97-ac52-21b31472d769",
+"title": "Olson Sisters WAAL Radio Concert 1922-07-14 Part 09 - Mabel's Wedding (Part 1)",
+"url": "https://archive.org/download/4c876a01-29f5-4f97-ac52-21b31472d769/olson_sisters_waal_radio_concert_1922-07-14_part_09_-_mabels_wedding_-_01%20-%20857e9a091e910e2e.mp3"
+},
+{
+"id": "ia:arthur-conan-doyle-_-comment-la-chose-arriva",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/arthur-conan-doyle-_-comment-la-chose-arriva",
+"title": "Arthur Conan Doyle - Comment La Chose Arriva",
+"url": "https://archive.org/download/arthur-conan-doyle-_-comment-la-chose-arriva/Arthur_Conan_Doyle_-_Comment_la_chose_arriva.mp3"
+},
+{
+"id": "ia:vicente-blasco-ibanez-le-parasite-du-train",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by/4.0/",
+"source": "https://archive.org/details/vicente-blasco-ibanez-le-parasite-du-train",
+"title": "Vicente Blasco Ibanez - Le Parasite Du Train",
+"url": "https://archive.org/download/vicente-blasco-ibanez-le-parasite-du-train/Vicente_Blasco_Ibanez_-_%20Le_parasite_du_train.mp3"
+},
+{
+"id": "ia:vicente-blasco-ibanez-la-condamnee",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by/4.0/",
+"source": "https://archive.org/details/vicente-blasco-ibanez-la-condamnee",
+"title": "Vicente Blasco Ibanez - La Condamnée",
+"url": "https://archive.org/download/vicente-blasco-ibanez-la-condamnee/Vicente_Blasco_Ibanez_-_La_condamnee.mp3"
+},
+{
+"id": "ia:vicente-blasco-ibanez-le-mannequin",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by/4.0/",
+"source": "https://archive.org/details/vicente-blasco-ibanez-le-mannequin",
+"title": "Vicente Blasco Ibanez Le Mannequin",
+"url": "https://archive.org/download/vicente-blasco-ibanez-le-mannequin/Vicente_Blasco_Ibanez_-_%20Le_mannequin.mp3"
+},
+{
+"id": "ia:vicente-blasco-ibanez-dimoni",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by/4.0/",
+"source": "https://archive.org/details/vicente-blasco-ibanez-dimoni",
+"title": "Vicente Blasco Ibanez - Dimoni",
+"url": "https://archive.org/download/vicente-blasco-ibanez-dimoni/Vicente_Blasco_Ibanez_-_%20Dimoni.mp3"
+},
+{
+"id": "ia:louis-sonolet-_-la-voix-des-cloches",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/louis-sonolet-_-la-voix-des-cloches",
+"title": "Louis Sonolet - La Voix Des Cloches",
+"url": "https://archive.org/download/louis-sonolet-_-la-voix-des-cloches/Louis_Sonolet_-_La_Voix_des_cloches.mp3"
+},
+{
+"id": "ia:cottage_richepin",
+"lang": "",
+"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"source": "https://archive.org/details/cottage_richepin",
+"title": "Cottage",
+"url": "https://archive.org/download/cottage_richepin/cottage_richepin.mp3"
 }
 ],
 "nachrichten": [],
@@ -2747,6 +3827,14 @@
 "source": "https://archive.org/details/someday-sweetheart-gene-austin-1927",
 "title": "Someday, Sweetheart - Gene Austin (1927)",
 "url": "https://archive.org/download/someday-sweetheart-gene-austin-1927/SomedaySweetheart1927GeneAustin-Victor20561.mp3"
+},
+{
+"id": "ia:sigrid-onegin-historic-recordings-vol.-1-1927-1929",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/sigrid-onegin-historic-recordings-vol.-1-1927-1929",
+"title": "Sigrid Onégin - Historic Recordings Vol. 1 (1927-1929) [Flac]",
+"url": "https://archive.org/download/sigrid-onegin-historic-recordings-vol.-1-1927-1929/Sigrid%20On%C3%A9gin%20-%20Historic%20Recordings%20Vol.%201%20%281927-1929%29%20%5BFlac%5D%20-Lebendige%20Vergangenheit%20%2BFrank%20Wallace423/01.Gluch-%20Orfeo%20ed%20Euridice%20-%20Che%20faro%20senza%20Euridice%20.mp3"
 }
 ],
 "kultur": [
@@ -2837,6 +3925,70 @@
 "source": "https://archive.org/details/cb0cbd02-e5f3-4261-9d7e-9e1a5a488ee3",
 "title": "Radio Superior 1927-05-21 Lindbergh Nears Paris",
 "url": "https://archive.org/download/cb0cbd02-e5f3-4261-9d7e-9e1a5a488ee3/64282bff0f2d6cbd3b310e1350998e2cfe8b44daced94c8686b4bf8267a24c07.mp3"
+},
+{
+"id": "ia:869568bd-1d6a-4946-9851-6e965f6ceb3d",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/869568bd-1d6a-4946-9851-6e965f6ceb3d",
+"title": "Radio Superior 1927-05-20 Lindbergh Takes Off for Paris",
+"url": "https://archive.org/download/869568bd-1d6a-4946-9851-6e965f6ceb3d/radio_superior_1927-05-20_1927_may_20%20-%206f5fdd907883e643.mp3"
+},
+{
+"id": "ia:34d00c3c-6607-45f3-9276-615f632b9ddb",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/34d00c3c-6607-45f3-9276-615f632b9ddb",
+"title": "One Night Stand 1927 Sweethearts on Parade",
+"url": "https://archive.org/download/34d00c3c-6607-45f3-9276-615f632b9ddb/78c64be80adb04f8753cf9577b85906755f115f077babcdf9aec486b0676633a.mp3"
+},
+{
+"id": "ia:b3f18bc3-a458-4198-9a8b-6b99b2f2c54a",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/b3f18bc3-a458-4198-9a8b-6b99b2f2c54a",
+"title": "One Night Stand 1927 Sweethearts on Parade 1927",
+"url": "https://archive.org/download/b3f18bc3-a458-4198-9a8b-6b99b2f2c54a/7def2dc493549652810d00a1fb0c785605ced9f01c28e1f72594c65be559c594.mp3"
+},
+{
+"id": "ia:2b115d93-db33-4ecb-bdce-a616739afbd1",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/2b115d93-db33-4ecb-bdce-a616739afbd1",
+"title": "Sam and Henry 1927-07-07 The Morning After",
+"url": "https://archive.org/download/2b115d93-db33-4ecb-bdce-a616739afbd1/a17bf1c669dba79eef40278e635bc4fcd91d744091a89e5fe8f1bc543887ee6b.mp3"
+},
+{
+"id": "ia:81975fd7-231c-4f9d-a6c3-767a27e6a8d0",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/81975fd7-231c-4f9d-a6c3-767a27e6a8d0",
+"title": "Recollections at 30 1927-06-11 Lindbergh's Return",
+"url": "https://archive.org/download/81975fd7-231c-4f9d-a6c3-767a27e6a8d0/AHTER_xx-xx-xx_1927_0611_Charles_Lindbergh_-_Reception_in_Washington%20-%200601c5c5f6ae1d64.mp3"
+},
+{
+"id": "ia:63ceb989-a6e4-4702-8400-85d592f40e70",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/63ceb989-a6e4-4702-8400-85d592f40e70",
+"title": "Radio Superior 1927-05-23 French Honor for Lindbergh",
+"url": "https://archive.org/download/63ceb989-a6e4-4702-8400-85d592f40e70/329bef066594f2f40505a544f1b035e10e5d752b6a54a81d9597710e7c7efb35.mp3"
+},
+{
+"id": "ia:39ebd7b4-96c5-4f86-83ca-ee61417fa2c4",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/39ebd7b4-96c5-4f86-83ca-ee61417fa2c4",
+"title": "Great Moments in Sports 1927-09-22 Dempsey and Tunney Discuss Long Count",
+"url": "https://archive.org/download/39ebd7b4-96c5-4f86-83ca-ee61417fa2c4/great_moments_in_sports_1927-09-22_dempsey_and_tunney_discuss_long_count%20-%206c9df112810075b3.mp3"
+},
+{
+"id": "ia:rodolphe-bringer-le-mystere-du-b-14",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/rodolphe-bringer-le-mystere-du-b-14",
+"title": "Rodolphe Bringer Le Mystere Du B 14",
+"url": "https://archive.org/download/rodolphe-bringer-le-mystere-du-b-14/Rodolphe_Bringer_-_Le_mystere_du_B14_Chap01.mp3"
 }
 ],
 "nachrichten": [
@@ -2925,6 +4077,14 @@
 "source": "https://archive.org/details/ramona-1928-maurice-elwin",
 "title": "Ramona 1928 Maurice Elwin",
 "url": "https://archive.org/download/ramona-1928-maurice-elwin/Ramona%201928%20Maurice%20Elwin.mp3"
+},
+{
+"id": "ia:sigrid-onegin-historic-recordings-vol.-1-1927-1929",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/sigrid-onegin-historic-recordings-vol.-1-1927-1929",
+"title": "Sigrid Onégin - Historic Recordings Vol. 1 (1927-1929) [Flac]",
+"url": "https://archive.org/download/sigrid-onegin-historic-recordings-vol.-1-1927-1929/Sigrid%20On%C3%A9gin%20-%20Historic%20Recordings%20Vol.%201%20%281927-1929%29%20%5BFlac%5D%20-Lebendige%20Vergangenheit%20%2BFrank%20Wallace423/01.Gluch-%20Orfeo%20ed%20Euridice%20-%20Che%20faro%20senza%20Euridice%20.mp3"
 }
 ],
 "kultur": [
@@ -2991,6 +4151,70 @@
 "source": "https://archive.org/details/0e4d99e4-804d-4962-bd0c-03c53080c702",
 "title": "Radio Superior 1928-05-31 Coolidge Plans Summer White House",
 "url": "https://archive.org/download/0e4d99e4-804d-4962-bd0c-03c53080c702/fc5c79631980e3338b672445135400daac9786e2f05e63cfbc93fb1c4da7f61b.mp3"
+},
+{
+"id": "ia:75b3c562-3c8c-4c95-9324-986b5913177a",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/75b3c562-3c8c-4c95-9324-986b5913177a",
+"title": "One Night Stand 1928-11-14 Me and the Man in the Moon",
+"url": "https://archive.org/download/75b3c562-3c8c-4c95-9324-986b5913177a/9d7a1122e230f73c749294ab6da0bb130ef99085e65a564b85df0d431c15a6d2.mp3"
+},
+{
+"id": "ia:9961ac22-ab6f-4a99-9925-950d8690f87d",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/9961ac22-ab6f-4a99-9925-950d8690f87d",
+"title": "Radio Superior 1928-06-16 Coolidge Settles at Brule",
+"url": "https://archive.org/download/9961ac22-ab6f-4a99-9925-950d8690f87d/e7a0e6cc7c287008c61d1ef7041ed6ebff3becf7a802ad476f5e66baf8265745.mp3"
+},
+{
+"id": "ia:76fda4f5-bae4-4b0a-9b4e-3f1b1c91de33",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/76fda4f5-bae4-4b0a-9b4e-3f1b1c91de33",
+"title": "WAAM 1928-09-11 Jack and Jean",
+"url": "https://archive.org/download/76fda4f5-bae4-4b0a-9b4e-3f1b1c91de33/waam_1928-09-11_early_radio_broadcast%20-%2073251c4240a30385.mp3"
+},
+{
+"id": "ia:1fb5c427-13f0-4790-935d-4e3655692c77",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1fb5c427-13f0-4790-935d-4e3655692c77",
+"title": "Standard School Broadcast 1928-10-18 30th Anniversary Show",
+"url": "https://archive.org/download/1fb5c427-13f0-4790-935d-4e3655692c77/d8d74d75310d8fee961d1fcd74403f4e13e25c80cfce51d66e9015610955487d.mp3"
+},
+{
+"id": "ia:1d1c4e59-4003-4ca4-950f-9d86996295e5",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1d1c4e59-4003-4ca4-950f-9d86996295e5",
+"title": "Amos 'n' Andy 1928-07-17 Democrats and Republicans",
+"url": "https://archive.org/download/1d1c4e59-4003-4ca4-950f-9d86996295e5/16a1a18fa191ebb6dc057d949c1d7d9266c628ded26a1866866160e475f815ca.mp3"
+},
+{
+"id": "ia:cd1d4347-b78a-4c1e-8554-da47941fee1c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/cd1d4347-b78a-4c1e-8554-da47941fee1c",
+"title": "Sam and Henry 1928-04-23 Gorgeous",
+"url": "https://archive.org/download/cd1d4347-b78a-4c1e-8554-da47941fee1c/5cb285791fac2eb5747f53bed17fef2031f33714e08ebfd11f67f21aebb29583.mp3"
+},
+{
+"id": "ia:6a971fb4-aeba-4548-8a23-c279d7f3adf8",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/6a971fb4-aeba-4548-8a23-c279d7f3adf8",
+"title": "Radio Superior 1928-06-18 Hoover to Visit Coolidge",
+"url": "https://archive.org/download/6a971fb4-aeba-4548-8a23-c279d7f3adf8/34cf12e7a129028b4099b5f69a6f8c615b1f803752ee04ad7eafefcb8bbb54b2.mp3"
+},
+{
+"id": "ia:b4dd79d4-7f79-42a2-a45f-26a10bd912c6",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/b4dd79d4-7f79-42a2-a45f-26a10bd912c6",
+"title": "Uncle Eds Magnificent Time Machine 1928-03-19 Monday, March 19, 1928",
+"url": "https://archive.org/download/b4dd79d4-7f79-42a2-a45f-26a10bd912c6/uncle_eds_magnificent_time_machine_19xx-xx-xx_show_01%20-%2042b7a18b14544a1d.mp3"
 }
 ],
 "nachrichten": [
@@ -3183,6 +4407,14 @@
 "source": "https://archive.org/details/19291006BerlinerFunkstundeTrauerzugFuerGustavStresemann11m15s",
 "title": "1929-10-06 - Berliner Funkstunde - Trauerzug fuer Gustav Stresemann (11m 15s)",
 "url": "https://archive.org/download/19291006BerlinerFunkstundeTrauerzugFuerGustavStresemann11m15s/1929-10-06%20-%20Berliner%20Funkstunde%20-%20Trauerzug%20fuer%20Gustav%20Stresemann%20%2811m%2015s%29.mp3"
+},
+{
+"id": "ia:sigrid-onegin-historic-recordings-vol.-1-1927-1929",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/sigrid-onegin-historic-recordings-vol.-1-1927-1929",
+"title": "Sigrid Onégin - Historic Recordings Vol. 1 (1927-1929) [Flac]",
+"url": "https://archive.org/download/sigrid-onegin-historic-recordings-vol.-1-1927-1929/Sigrid%20On%C3%A9gin%20-%20Historic%20Recordings%20Vol.%201%20%281927-1929%29%20%5BFlac%5D%20-Lebendige%20Vergangenheit%20%2BFrank%20Wallace423/01.Gluch-%20Orfeo%20ed%20Euridice%20-%20Che%20faro%20senza%20Euridice%20.mp3"
 }
 ],
 "kultur": [
@@ -3257,6 +4489,70 @@
 "source": "https://archive.org/details/3d00fd78-1009-4b39-a8b7-f984d45a1560",
 "title": "Famous Artists of the Air 1929-05-10 Eileen",
 "url": "https://archive.org/download/3d00fd78-1009-4b39-a8b7-f984d45a1560/c12c74caf53eb77f5fbcf518ffa3462c20f5c038204a129e1a5ee3194716fead.mp3"
+},
+{
+"id": "ia:fee29c71-0780-43a6-91d1-53ced3e0ff2a",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/fee29c71-0780-43a6-91d1-53ced3e0ff2a",
+"title": "93 KHJ Los Angeles 1929-12-31 Wishing You A Happy New Year 1930",
+"url": "https://archive.org/download/fee29c71-0780-43a6-91d1-53ced3e0ff2a/wishing_you_a_happy_new_year_1930_1929-12-31_don_lee.mp3"
+},
+{
+"id": "ia:2ea76005-bc73-4c52-bc5e-e09d1d8b232a",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/2ea76005-bc73-4c52-bc5e-e09d1d8b232a",
+"title": "Radio Superior 1929-02-15 Aftermath of Chicago Massacre",
+"url": "https://archive.org/download/2ea76005-bc73-4c52-bc5e-e09d1d8b232a/ba88ac8cc05a63ab056634bd2c06c776f46cbbbd2d55a85d2bbe3aefffc2e2d0.mp3"
+},
+{
+"id": "ia:187267af-5457-4c98-b5a5-6699d634e19a",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/187267af-5457-4c98-b5a5-6699d634e19a",
+"title": "Amos 'n' Andy 1929-07-02 Andy's Law Book",
+"url": "https://archive.org/download/187267af-5457-4c98-b5a5-6699d634e19a/60697dce653eba293c3cc5613ad3103081fb51981f5f908f4ded34f9d144fdd8.mp3"
+},
+{
+"id": "ia:b1c3305f-5bcc-4241-ba60-ea22ef1c6a1c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/b1c3305f-5bcc-4241-ba60-ea22ef1c6a1c",
+"title": "Famous Artists of the Air 1929-03-22 Princess Pat",
+"url": "https://archive.org/download/b1c3305f-5bcc-4241-ba60-ea22ef1c6a1c/Famous%20Artist%20of%20The%20Air%20290322%2005%20Princess%20Pat%20-%20392709b6286fcfe6.mp3"
+},
+{
+"id": "ia:0d162c86-e780-4508-abf9-b9bbe43b2146",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/0d162c86-e780-4508-abf9-b9bbe43b2146",
+"title": "Mutual Christmas Special 1929 My Son Is a Wise Man",
+"url": "https://archive.org/download/0d162c86-e780-4508-abf9-b9bbe43b2146/mutual_christmas_special_19xx-xx-xx_my_son_is_a_wise_man%20-%20cb360ece041bcdfd.mp3"
+},
+{
+"id": "ia:ffb4ed24-8903-4992-a31a-4ce9634da2b7",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/ffb4ed24-8903-4992-a31a-4ce9634da2b7",
+"title": "Amos 'n' Andy 1929-06-20 Letter from Detroit",
+"url": "https://archive.org/download/ffb4ed24-8903-4992-a31a-4ce9634da2b7/322374f97983f04cb80ae1cc47ab698a413cd08f304908006a119166bd836f64.mp3"
+},
+{
+"id": "ia:bfadfaff-4178-4d8a-9508-d7aa5934ee39",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/bfadfaff-4178-4d8a-9508-d7aa5934ee39",
+"title": "The Maytag Frolics 1929-03-01 Coon-Sanders Nighthawks",
+"url": "https://archive.org/download/bfadfaff-4178-4d8a-9508-d7aa5934ee39/the_maytag_frolics_1929-03-01_coon_sanders_nighthawks.mp3"
+},
+{
+"id": "ia:77a7d346-8095-4689-b222-fdce348092c8",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/77a7d346-8095-4689-b222-fdce348092c8",
+"title": "Amos 'n' Andy 1929-06-22 Earl Dixon Stages Robbery",
+"url": "https://archive.org/download/77a7d346-8095-4689-b222-fdce348092c8/80c88fc7f2d5bd8d62d6eae2db319edf09f05009a3a250d1178f1833aa2562f1.mp3"
 }
 ],
 "nachrichten": [],
@@ -3490,6 +4786,70 @@
 "source": "https://archive.org/details/e8472f3b-b526-4328-838f-d29a18b56b41",
 "title": "Woman's Home Companion 1930-08-04 Don't Buy Blind",
 "url": "https://archive.org/download/e8472f3b-b526-4328-838f-d29a18b56b41/Woman%27s%20Home%20Companion%201930-08-04%20Don%27t%20Buy%20Blind%20-%208d80a4603c9b9e06.mp3"
+},
+{
+"id": "ia:7e8ce825-966b-40d0-b8ec-be96ac7c0645",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/7e8ce825-966b-40d0-b8ec-be96ac7c0645",
+"title": "The Adventures of Marco Polo 1930 Princess Gets Ring from Marco",
+"url": "https://archive.org/download/7e8ce825-966b-40d0-b8ec-be96ac7c0645/51067481bf6571545872fea6d08e1bf4b1e36c9612446dbef7abdfa26301dcf8.mp3"
+},
+{
+"id": "ia:c4eb71e6-9a1a-4b54-b34d-af57c0cc42c0",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/c4eb71e6-9a1a-4b54-b34d-af57c0cc42c0",
+"title": "Air Castle 1930 The Lion from the Jungle",
+"url": "https://archive.org/download/c4eb71e6-9a1a-4b54-b34d-af57c0cc42c0/Air%20Castle%2019xx.xx.xx%20Air%20Castle%20A%20-%20d8efebdd68f007f1.mp3"
+},
+{
+"id": "ia:87f1be2d-100c-4ec9-a875-5b4dc24458b6",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/87f1be2d-100c-4ec9-a875-5b4dc24458b6",
+"title": "Great Moments In Sports 1930-11-08 Knute Rockne Delivers His Famous 'Inside and Outside' Locker Room Pep Talk",
+"url": "https://archive.org/download/87f1be2d-100c-4ec9-a875-5b4dc24458b6/great_moments_in_sports_1925-xx-xx_knute_rockne_delivers_his_inside_and_outside_pep_talk%20-%205a4998e8a1ebff7f.mp3"
+},
+{
+"id": "ia:b283f977-bc51-4cbe-a704-a10de8b2a9f1",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/b283f977-bc51-4cbe-a704-a10de8b2a9f1",
+"title": "The Adventures of Marco Polo 1930 Benedetta Corsini Disappears",
+"url": "https://archive.org/download/b283f977-bc51-4cbe-a704-a10de8b2a9f1/3459e6cd7d43816e8afe8e02808f8ec0351a74dd2f4423049d54be78c61dbe01.mp3"
+},
+{
+"id": "ia:88896404-526a-4d73-819d-4b58b96dd89c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/88896404-526a-4d73-819d-4b58b96dd89c",
+"title": "The Adventures of Marco Polo 1930 Securing Benedetta Corsini's Release",
+"url": "https://archive.org/download/88896404-526a-4d73-819d-4b58b96dd89c/3a97f402ced8ece10009f805c6af3f832933cc19c327a905f8a4eab866f1bd07.mp3"
+},
+{
+"id": "ia:4b474dad-d3a6-47f3-89f2-01414620a97c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/4b474dad-d3a6-47f3-89f2-01414620a97c",
+"title": "The Adventures of Marco Polo 1930 Benedetta to Be Sold as a Slave",
+"url": "https://archive.org/download/4b474dad-d3a6-47f3-89f2-01414620a97c/9bc8f152241591a41a9b0972e2dedb7f8497d3fbcbd38da834ae347e400a5fd0.mp3"
+},
+{
+"id": "ia:8d38a367-cd31-4403-93bd-88cfd02b61a9",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/8d38a367-cd31-4403-93bd-88cfd02b61a9",
+"title": "The Adventures of Marco Polo 1930 The Duel Takes Place",
+"url": "https://archive.org/download/8d38a367-cd31-4403-93bd-88cfd02b61a9/49833b571d34dc53fdaf4f50d39806653836433d9fc0fa47d30bb784c500e1d2.mp3"
+},
+{
+"id": "ia:2cf0b01d-9c48-45c7-ac6d-56ca604c1557",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/2cf0b01d-9c48-45c7-ac6d-56ca604c1557",
+"title": "Cecil and Sally 1930-05-19 Landing on the Island",
+"url": "https://archive.org/download/2cf0b01d-9c48-45c7-ac6d-56ca604c1557/6363be543c8338cc0770339dc4fb7802ce8f536c4c3348d41c3754a6560aa7a6.mp3"
 }
 ],
 "nachrichten": [
@@ -3754,6 +5114,54 @@
 "source": "https://archive.org/details/19310301PaulVonHindenburgErklaerungZurErneutenPraesidentschaftskandidatur2m14s",
 "title": "1931-03-01 - Paul von Hindenburg - Erklärung zur erneuten Präsidentschaftskandidatur",
 "url": "https://archive.org/download/19310301PaulVonHindenburgErklaerungZurErneutenPraesidentschaftskandidatur2m14s/1931-03-01%20-%20Paul%20von%20Hindenburg%20-%20Erklaerung%20zur%20erneuten%20Praesidentschaftskandidatur%20%282m%2014s%29.mp3"
+},
+{
+"id": "ia:my-ideal-isham-jones-and-his-orchestra-1931",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/my-ideal-isham-jones-and-his-orchestra-1931",
+"title": "My Ideal - Isham Jones and his Orchestra (1931)",
+"url": "https://archive.org/download/my-ideal-isham-jones-and-his-orchestra-1931/My%20Ideal%201931%20Isham%20Jones%20Orchestra.mp3"
+},
+{
+"id": "ia:you-rascal-you",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/you-rascal-you",
+"title": "You Rascal, You",
+"url": "https://archive.org/download/you-rascal-you/You%20Rascal%2C%20You%20-%20The%20Blue%20Lyres%20%28Ambrose%29%20-%20Zonophone%206092.mp3"
+},
+{
+"id": "ia:the-clouds-will-soon-roll-by",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/the-clouds-will-soon-roll-by",
+"title": "The Clouds Will Soon Roll By",
+"url": "https://archive.org/download/the-clouds-will-soon-roll-by/Ambrose%20%26%20His%20Orchestra%20%28w.%20Elsie%20Carlisle%29%20-%20The%20Clouds%20Will%20Soon%20Roll%20By%20%281932%29.mp3"
+},
+{
+"id": "ia:roll-along-prairie-moon",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/roll-along-prairie-moon",
+"title": "Roll Along, Prairie Moon",
+"url": "https://archive.org/download/roll-along-prairie-moon/Roll%20Along%2C%20Prairie%20Moon%20-%20Jack%20Jackson%20and%20his%20Orchestra%20%281931%29.mp3"
+},
+{
+"id": "ia:yes-yes-my-baby-said-yes",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/yes-yes-my-baby-said-yes",
+"title": "Yes, Yes (My Baby Said \"Yes\")",
+"url": "https://archive.org/download/yes-yes-my-baby-said-yes/1931%20Ambrose%20-%20Yes%2C%20Yes%20%28My%20Baby%20Said%20_Yes_%29%20%28Sam%20Browne%20%26%20The%20Carlyle%20Cousins%2C%20vocal%29.mp3"
+},
+{
+"id": "ia:down-sunnyside-lane",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/down-sunnyside-lane",
+"title": "Down Sunnyside Lane",
+"url": "https://archive.org/download/down-sunnyside-lane/Down%20Sunnyside%20Lane-%20Jack%20Payne.mp3"
 }
 ],
 "kultur": [
@@ -3852,6 +5260,70 @@
 "source": "https://archive.org/details/27979484-484b-45e5-8877-7e671fb518c3",
 "title": "Omar, Wizard of Persia 1931 Omar the Wizard of Persia",
 "url": "https://archive.org/download/27979484-484b-45e5-8877-7e671fb518c3/Omar%20Wizard%20of%20Persia%2031-xx-xx%20%2811%29%20-%2020aeccd645c8a941.mp3"
+},
+{
+"id": "ia:6a256360-8e42-47c2-b3c0-b4ac8676e6d7",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/6a256360-8e42-47c2-b3c0-b4ac8676e6d7",
+"title": "The Mis-Adventures of Si and Elmer 1931 The Mystery of the Old River House",
+"url": "https://archive.org/download/6a256360-8e42-47c2-b3c0-b4ac8676e6d7/the_misadventures_of_si_and_elmer_1931-xx-xx_episode_46_the_mystery_of_the_old_river_house%20-%20276daf1b405c8a89.mp3"
+},
+{
+"id": "ia:39828113-324b-44ee-91e5-6940fd42c791",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/39828113-324b-44ee-91e5-6940fd42c791",
+"title": "The Mis-Adventures of Si and Elmer 1931 Trapped in a Bank Vault",
+"url": "https://archive.org/download/39828113-324b-44ee-91e5-6940fd42c791/1dc185c2566f3f4e22a12b28f244398a044bfb0f6f93c73cbc26f28bc5663c0f.mp3"
+},
+{
+"id": "ia:587cc2e8-235a-4fc6-b122-c9b42b975eb6",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/587cc2e8-235a-4fc6-b122-c9b42b975eb6",
+"title": "Abroad with the Lockharts 1931-12-14 Crossing the English Channel",
+"url": "https://archive.org/download/587cc2e8-235a-4fc6-b122-c9b42b975eb6/21a4efb386265d1054d8c3e7b0b56594ddaff3cb18736b862abd47a394d91c00.mp3"
+},
+{
+"id": "ia:0e231cb9-452b-4250-b49c-dac1ebca15bc",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/0e231cb9-452b-4250-b49c-dac1ebca15bc",
+"title": "The Mis-Adventures of Si and Elmer 1931 Elmer and Steve Rescue Si",
+"url": "https://archive.org/download/0e231cb9-452b-4250-b49c-dac1ebca15bc/7824d802bf4ecaf467e6ae564690e8451936514783b212055772436198656e8b.mp3"
+},
+{
+"id": "ia:85b96f65-8f05-462d-815d-2cc5fa71cc27",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/85b96f65-8f05-462d-815d-2cc5fa71cc27",
+"title": "Sherlock Holmes 1931-11-11 The Three Gables",
+"url": "https://archive.org/download/85b96f65-8f05-462d-815d-2cc5fa71cc27/sherlock_holmes_1931-11-11_the_three_gables_1931_11_11%20-%20153478c32c6efca7.mp3"
+},
+{
+"id": "ia:af46c262-6622-4189-b3f1-7f987ac761f1",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/af46c262-6622-4189-b3f1-7f987ac761f1",
+"title": "Jack Teagarden and His Orchestra 1931-01 Loveless Love",
+"url": "https://archive.org/download/af46c262-6622-4189-b3f1-7f987ac761f1/the_jack_teagarden_collection_19xx-xx-xx_loveless_love%20-%20b6cfdfc0a25e9afb.mp3"
+},
+{
+"id": "ia:4ae084e3-a0a8-4a77-b5a4-d866a7430870",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/4ae084e3-a0a8-4a77-b5a4-d866a7430870",
+"title": "The Mis-Adventures of Si and Elmer 1931-01-02 The Mystery of the Bank Vault",
+"url": "https://archive.org/download/4ae084e3-a0a8-4a77-b5a4-d866a7430870/the_misadventures_of_si_and_elmer_1931-01-02_the_mystery_of_the_bank_vault_ep02of14%20-%20fc62b92a67012c9a.mp3"
+},
+{
+"id": "ia:bcee218f-969d-4ff7-a7fb-e28e62fc83a5",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/bcee218f-969d-4ff7-a7fb-e28e62fc83a5",
+"title": "The Mis-Adventures of Si and Elmer 1931-01-14 The Mystery of the Bank Vault",
+"url": "https://archive.org/download/bcee218f-969d-4ff7-a7fb-e28e62fc83a5/the_misadventures_of_si_and_elmer_1931-01-14_the_mystery_of_the_bank_vault_ep14of14%20-%208a1de3142b6e9f60.mp3"
 }
 ],
 "nachrichten": [],
@@ -4179,6 +5651,54 @@
 "source": "https://archive.org/details/bing-crosby-where-the-blue-of-the-night-meets-the-gold-of-the-day-2",
 "title": "Bing Crosby - Where The Blue Of The Night (Meets The Gold Of The Day)",
 "url": "https://archive.org/download/bing-crosby-where-the-blue-of-the-night-meets-the-gold-of-the-day-2/Bing%20Crosby%20-%20Where%20the%20Blue%20of%20the%20Night%20%28Meets%20the%20Gold%20of%20the%20Day%29%202.mp3"
+},
+{
+"id": "ia:ill-do-my-best-to-make-you-happy-1932-ray-noble-and-his-new-mayfair-dance-orches",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/ill-do-my-best-to-make-you-happy-1932-ray-noble-and-his-new-mayfair-dance-orches",
+"title": "I'll Do My Best To Make You Happy 1932 Ray Noble and his New Mayfair Dance Orchestra (v. Al Bowlly) HMV B 6245,+ OZ Victor 24333, HMV K-6901",
+"url": "https://archive.org/download/ill-do-my-best-to-make-you-happy-1932-ray-noble-and-his-new-mayfair-dance-orches/I%27ll%20Do%20My%20Best%20To%20Make%20You%20Happy%201932%20Ray%20Noble%20and%20his%20New%20Mayfair%20Dance%20Orchestra%20%28v.%20Al%20Bowlly%29%20-%20HMV%20B-6245%2C%2B%20OZ%20Victor%2024333%2C%20HMV%20K-6901%2C%20Elec%20EG-2692.mp3"
+},
+{
+"id": "ia:al-bowlly-and-roy-fox-lullaby-of-the-leaves_202611",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/al-bowlly-and-roy-fox-lullaby-of-the-leaves_202611",
+"title": "RAW gramophone transfer: Lullaby of the Leaves - Roy Fox and his Band with Al Bowlly (recorded in 1932)",
+"url": "https://archive.org/download/al-bowlly-and-roy-fox-lullaby-of-the-leaves_202611/AL%20Bowlly%20and%20Roy%20Fox%20lullaby%20of%20the%20leaves.mp3"
+},
+{
+"id": "ia:someday-well-meet-again-1932-isham-jones-and-his-orchestra-v.-ralph-kirbe",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/someday-well-meet-again-1932-isham-jones-and-his-orchestra-v.-ralph-kirbe",
+"title": "Someday, We'll Meet Again (1932) - Isham Jones and his Orchestra (v. Ralph Kirberry)",
+"url": "https://archive.org/download/someday-well-meet-again-1932-isham-jones-and-his-orchestra-v.-ralph-kirbe/Someday%2C%20We%27ll%20Meet%20Again%201932%20Isham%20Jones%20Orchestra%20-%20v.%20Ralph%20Kirberry%20-%20The%20Dream%20Singer.mp3"
+},
+{
+"id": "ia:lullaby-of-the-leaves-1932-maurice-elwin",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/lullaby-of-the-leaves-1932-maurice-elwin",
+"title": "Lullaby of the Leaves 1932 Maurice Elwin",
+"url": "https://archive.org/download/lullaby-of-the-leaves-1932-maurice-elwin/Lullaby%20of%20the%20Leaves%201932%20Maurice%20Elwin.mp3"
+},
+{
+"id": "ia:z-when-youre-smiling-1932-nat-gonella-his-trumpet-gtr.-al-bowlly-with-v.-nat-gon",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/z-when-youre-smiling-1932-nat-gonella-his-trumpet-gtr.-al-bowlly-with-v.-nat-gon",
+"title": "When You're Smiling 1932 Nat Gonella & His Trumpet (gtr. Al Bowlly) With (v. Nat Gonella) - Decca F-3292, Decca (US) 546",
+"url": "https://archive.org/download/z-when-youre-smiling-1932-nat-gonella-his-trumpet-gtr.-al-bowlly-with-v.-nat-gon/z%20When%20You%27re%20Smiling%201932%20Nat%20Gonella%20%26%20His%20Trumpet%20%28gtr.%20Al%20Bowlly%29%20with%20%28v.%20Nat%20Gonella%29%20DEC%20F-3292%2C%20DEC%28US%29%20546.mp3"
+},
+{
+"id": "ia:a-faded-summer-love-1932-v.-al-bowlly-with-pno.-monia-liter-ebw-5470",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/a-faded-summer-love-1932-v.-al-bowlly-with-pno.-monia-liter-ebw-5470",
+"title": "A Faded Summer Love 1932 (v. Al Bowlly) With (pno. Monia Liter) EBW 5470",
+"url": "https://archive.org/download/a-faded-summer-love-1932-v.-al-bowlly-with-pno.-monia-liter-ebw-5470/A%20Faded%20Summer%20Love%201932%20%28v.%20Al%20Bowlly%29%20with%20%28pno.%20Monia%20Liter%29%20EBW%205470.mp3"
 }
 ],
 "kultur": [
@@ -4277,6 +5797,70 @@
 "source": "https://archive.org/details/7f5b3d00-da6f-4c28-a159-17b09912d53f",
 "title": "Bring Em Back Alive 1932-10-30 The Ghost Tiger of Sungai",
 "url": "https://archive.org/download/7f5b3d00-da6f-4c28-a159-17b09912d53f/bring_em_back_alive_1932-10-30_the_ghost_tiger_of_sungai%20-%2077429d052c24ba8f.mp3"
+},
+{
+"id": "ia:46f467c1-b318-4b05-89c1-13f657173fe5",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/46f467c1-b318-4b05-89c1-13f657173fe5",
+"title": "Air Mail Mystery 1932 At the Crash",
+"url": "https://archive.org/download/46f467c1-b318-4b05-89c1-13f657173fe5/258c72a5e9d2d2c09c598a2ba838b9bfb87a0509e44987dc596a9a96815088ea.mp3"
+},
+{
+"id": "ia:3158069c-88a5-462f-9c24-c7db2d6cc4aa",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/3158069c-88a5-462f-9c24-c7db2d6cc4aa",
+"title": "The World Adventurers Club 1932 The Frozen North",
+"url": "https://archive.org/download/3158069c-88a5-462f-9c24-c7db2d6cc4aa/acee340c790437242eb18bf5ffb5c960d522a961dbe0d980e67a5c23d87e5b13.mp3"
+},
+{
+"id": "ia:0dcf6ffa-6bcf-4e4b-841d-fa2259dee50d",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/0dcf6ffa-6bcf-4e4b-841d-fa2259dee50d",
+"title": "Chandu the Magician 1932-04-12 Important Missing Papers",
+"url": "https://archive.org/download/0dcf6ffa-6bcf-4e4b-841d-fa2259dee50d/chandu_the_magician_1932-04-12_important_missing_papers.mp3"
+},
+{
+"id": "ia:7b2f33c9-5f0c-4fbc-8b08-27c0c05bef1d",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/7b2f33c9-5f0c-4fbc-8b08-27c0c05bef1d",
+"title": "Bring Em Back Alive 1932-07-26 The Giant Jungle Man",
+"url": "https://archive.org/download/7b2f33c9-5f0c-4fbc-8b08-27c0c05bef1d/bring_em_back_alive_1932-07-26_the_giant_jungle_man%20-%20ed81a594ab4d7354.mp3"
+},
+{
+"id": "ia:ae2c1ba7-30d8-424f-a952-40446854e26e",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/ae2c1ba7-30d8-424f-a952-40446854e26e",
+"title": "Tarzan 1932-12-07 Mutineers Attack the Cabin",
+"url": "https://archive.org/download/ae2c1ba7-30d8-424f-a952-40446854e26e/tarzan_xxxx-xx-xx_tarz_1933_02_03_63_tarzan_and_jane_talk%20-%20fd3451a3b0dd79dc.mp3"
+},
+{
+"id": "ia:dc78332f-0f0f-4348-a929-a8d906632503",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/dc78332f-0f0f-4348-a929-a8d906632503",
+"title": "Tarzan 1932-09-12 Tarzan of the Apes, Part 2 of 60",
+"url": "https://archive.org/download/dc78332f-0f0f-4348-a929-a8d906632503/b8ce78b4e5a3a18ddeeede1b01d2b1a7f961de766be3e0d3e8f65a44135f6204.mp3"
+},
+{
+"id": "ia:9af2962f-9048-48c1-8c21-349e3e3a3517",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/9af2962f-9048-48c1-8c21-349e3e3a3517",
+"title": "The Jack Benny Program 1932-05-12 Canada Dry Program First Show",
+"url": "https://archive.org/download/9af2962f-9048-48c1-8c21-349e3e3a3517/jack_benny_program_1932-05-12_canada_dry_program_-_first_show%20-%20fbb1e126862b0f3c.mp3"
+},
+{
+"id": "ia:68834852-dbbc-4e72-a3d8-734e5039be7e",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/68834852-dbbc-4e72-a3d8-734e5039be7e",
+"title": "Bring Em Back Alive 1932-11-06 Giant Jungle Man",
+"url": "https://archive.org/download/68834852-dbbc-4e72-a3d8-734e5039be7e/bring_em_back_alive_1932-11-06_giant_jungle_man%20-%20202140bab45a85ae.mp3"
 }
 ],
 "nachrichten": [
@@ -4553,6 +6137,86 @@
 "source": "https://archive.org/details/19320311HeinrichBrueningAnspracheImBerlinerSportpalastAnlaesslichDerReichspraesidentenwahl2m21s",
 "title": "1932-03-11 - Heinrich Brüning - Ansprache im Berliner Sportpalast anläßlich der Reichspräsidentenwahl",
 "url": "https://archive.org/download/19320311HeinrichBrueningAnspracheImBerlinerSportpalastAnlaesslichDerReichspraesidentenwahl2m21s/1932-03-11%20-%20Heinrich%20Bruening%20-%20Ansprache%20im%20Berliner%20Sportpalast%20anlaesslich%20der%20Reichspraesidentenwahl%20%282m%2021s%29.mp3"
+},
+{
+"id": "ia:f8d3ce6d-592f-439c-8edc-228832fdc076",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/f8d3ce6d-592f-439c-8edc-228832fdc076",
+"title": "Historical News and Speeches 1932-06-15 Interior Minister Wilhelm von Gayl Radio Address",
+"url": "https://archive.org/download/f8d3ce6d-592f-439c-8edc-228832fdc076/1932-06-15_DRF_Freiherr_von_Gayl_-_Ansprache_des_Reichsinnenministers_Wilhelm%20-%2033df99cdec4603e1.mp3"
+},
+{
+"id": "ia:755f4aff-9e88-418a-a1de-708f0108c3ee",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/755f4aff-9e88-418a-a1de-708f0108c3ee",
+"title": "Historical News and Speeches 1932-04-24 Election Speech on the Prussian Government",
+"url": "https://archive.org/download/755f4aff-9e88-418a-a1de-708f0108c3ee/1932-04-24_DRF_Ernst_Heilmann_SPD_-_Election_Speech%20-%20d88430507c6f1ad7.mp3"
+},
+{
+"id": "ia:593af19d-a716-4c9f-a1bc-b14d018df6b7",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/593af19d-a716-4c9f-a1bc-b14d018df6b7",
+"title": "Historical News and Speeches 1932-07-07 National Socialist Rally Speech",
+"url": "https://archive.org/download/593af19d-a716-4c9f-a1bc-b14d018df6b7/1932-07-07_DRF_Joseph_G%20-%20c1204ae32e26bb2a.mp3"
+},
+{
+"id": "ia:f54ea9f2-1630-485f-b112-07bf81a80038",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/f54ea9f2-1630-485f-b112-07bf81a80038",
+"title": "Historical News and Speeches 1932-07-20 Drf Chancellor Franzvon Papen Radio Address On",
+"url": "https://archive.org/download/f54ea9f2-1630-485f-b112-07bf81a80038/world_war_ii_news_broadcasts_1932-07-20_world_war_ii_news_broadcasts_1932_07_20_drf_chancellor_franzvon_papen_radio_address_on%20-%2059aa9ca12292987e.mp3"
+},
+{
+"id": "ia:a73e76fd-a0dd-4ea6-afe5-39f03b07d5b8",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/a73e76fd-a0dd-4ea6-afe5-39f03b07d5b8",
+"title": "Historical News and Speeches 1932-12-31 Hindenburg New Year's Eve Address",
+"url": "https://archive.org/download/a73e76fd-a0dd-4ea6-afe5-39f03b07d5b8/world_war_ii_news_broadcasts_1932-12-31_world_war_ii_news_broadcasts_1932_12_31_drf_hindenburg_new_years_eve_address_the_batt%20-%20ec4a90145fb2abb7.mp3"
+},
+{
+"id": "ia:aaedd556-1db6-43ae-a519-f6abd116df6c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/aaedd556-1db6-43ae-a519-f6abd116df6c",
+"title": "Historical News and Speeches 1932-12-31 Paul von Hindenburg New Year's Eve Address",
+"url": "https://archive.org/download/aaedd556-1db6-43ae-a519-f6abd116df6c/1932-12-31_DRF_Hindenburg_-_New_Years_Eve_Address_The_Battle_At_Tannenberg%20-%20c8683476b8f62fb9.mp3"
+},
+{
+"id": "ia:f7630fda-fe64-4f7d-9d69-5a3f89a62215",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/f7630fda-fe64-4f7d-9d69-5a3f89a62215",
+"title": "Historical News and Speeches 1932-07-20 Radio Address on the Prussian State Government",
+"url": "https://archive.org/download/f7630fda-fe64-4f7d-9d69-5a3f89a62215/1932-07-20_DRF_Chancellor_Franz_von_Papen_-_Radio_Address_On_Pruss_Gov%20-%20168b34fa8ba7c73f.mp3"
+},
+{
+"id": "ia:89a2f519-14a0-4347-b3d8-fee611a13d5f",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/89a2f519-14a0-4347-b3d8-fee611a13d5f",
+"title": "Will Rogers 1932-05 President Roosevelt",
+"url": "https://archive.org/download/89a2f519-14a0-4347-b3d8-fee611a13d5f/Will%20Rogers%20-%20President%20Roosevelt%20%28May%2C%201932%29%20-%20acde1c4873023bbd.mp3"
+},
+{
+"id": "ia:4d2a92b6-862b-4472-a4af-d6cf76ef9bc5",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/4d2a92b6-862b-4472-a4af-d6cf76ef9bc5",
+"title": "Historical News and Speeches 1932-07-28 Alfred Hugenberg Radio Address on Forthcoming Election",
+"url": "https://archive.org/download/4d2a92b6-862b-4472-a4af-d6cf76ef9bc5/world_war_ii_news_broadcasts_1932-07-28_world_war_ii_news_broadcasts_1932_07_28_drf_alfred_hugenberg_radio_address_on_forthcomi%20-%205b1368cf3e9ba060.mp3"
+},
+{
+"id": "ia:627cfe59-50f6-4560-afd7-085bc432e7c2",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/627cfe59-50f6-4560-afd7-085bc432e7c2",
+"title": "Will Rogers 1932-05 President Roosevelt",
+"url": "https://archive.org/download/627cfe59-50f6-4560-afd7-085bc432e7c2/will_rogers_1932-05-xx_president_roosevelt%20-%208d159d55485305b4.mp3"
 }
 ]
 },
@@ -4701,6 +6365,46 @@
 "source": "https://archive.org/details/rundfunkarchiv",
 "title": "Reichsrundfunkarchiv",
 "url": "https://archive.org/download/rundfunkarchiv/000%20Ostland%201941.mp3"
+},
+{
+"id": "ia:doin-the-uptown-lowdown-1933-isham-jones",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/doin-the-uptown-lowdown-1933-isham-jones",
+"title": "Doin' The Uptown Lowdown 1933 Isham Jones",
+"url": "https://archive.org/download/doin-the-uptown-lowdown-1933-isham-jones/Doin%27%20The%20Uptown%20Lowdown%201933%20Isham%20Jones%20Orchestra.mp3"
+},
+{
+"id": "ia:this-is-romance",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/this-is-romance",
+"title": "This Is Romance",
+"url": "https://archive.org/download/this-is-romance/This%20Is%20Romance.mp3"
+},
+{
+"id": "ia:learn-to-croon-1933-sam-coslow",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/learn-to-croon-1933-sam-coslow",
+"title": "Learn To Croon 1933 Sam Coslow",
+"url": "https://archive.org/download/learn-to-croon-1933-sam-coslow/LearnToCroon1933SamCoslow.mp3"
+},
+{
+"id": "ia:snowball-ray-noble-his-orchestra-v.-al-bowlly-associated-transcription",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/snowball-ray-noble-his-orchestra-v.-al-bowlly-associated-transcription",
+"title": "Snowball - Ray Noble & His Orchestra (v. Al Bowlly) [ASSOCIATED TRANSCRIPTION]",
+"url": "https://archive.org/download/snowball-ray-noble-his-orchestra-v.-al-bowlly-associated-transcription/BONUS%20-%20Snowball%201935%20Ray%20Noble%20%26%20His%20Orchestra%20%28v.%20Al%20Bowlly%29%20%5BASSOCIATED%20TRANSCRIPTION%5D.mp3"
+},
+{
+"id": "ia:youve-got-me-crying-again",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/youve-got-me-crying-again",
+"title": "You've Got Me Crying Again",
+"url": "https://archive.org/download/youve-got-me-crying-again/You%27ve%20Got%20Me%20Crying%20Again%20-%20Ambrose%20and%20his%20Orchestra.mp3"
 }
 ],
 "kultur": [
@@ -4783,6 +6487,70 @@
 "source": "https://archive.org/details/515c9298-3687-4260-ad9c-5a8fe9b25ece",
 "title": "The Jack Benny Program 1933-06-02 Sherlock Holmes and King Kong, Part 2 of 2",
 "url": "https://archive.org/download/515c9298-3687-4260-ad9c-5a8fe9b25ece/Jack%20Benny%20Program%2033-06-02%20%28091%29%20Sherlock%20Holmes%20and%20King%20Kong%20Part%20Two%20-%20b8245499788d6235.mp3"
+},
+{
+"id": "ia:062596dc-5860-4138-9a0c-b40b9cf70e4d",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/062596dc-5860-4138-9a0c-b40b9cf70e4d",
+"title": "The Count of Monte Cristo 1933-11-06 On Monte Cristo's Yacht",
+"url": "https://archive.org/download/062596dc-5860-4138-9a0c-b40b9cf70e4d/Count%20of%20Monte%20Cristo%20-%20%23126%20%28cleaned%29%20-%208a31f3243e2cb651.mp3"
+},
+{
+"id": "ia:13a73e61-f813-4b97-bc39-0be61ba817be",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/13a73e61-f813-4b97-bc39-0be61ba817be",
+"title": "The Count of Monte Cristo 1933-10-27 Episode 122",
+"url": "https://archive.org/download/13a73e61-f813-4b97-bc39-0be61ba817be/bc8f2c458429252038a2aa74ff79c75da9c5b3f91beeaed7d9be5e6fd8e5b4b7.mp3"
+},
+{
+"id": "ia:064937b0-e6b8-42ad-905b-496a5e5c2f0b",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/064937b0-e6b8-42ad-905b-496a5e5c2f0b",
+"title": "The Count of Monte Cristo 1933-11-03 The Gate of the Chateau D'If",
+"url": "https://archive.org/download/064937b0-e6b8-42ad-905b-496a5e5c2f0b/Count%20of%20Monte%20Cristo%20-%20%23125%20-%203xxx%20%28cleaned%29%20-%20e34c1cc791f4fb2a.mp3"
+},
+{
+"id": "ia:496d3efa-a145-4898-949b-48905e433193",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/496d3efa-a145-4898-949b-48905e433193",
+"title": "The Count of Monte Cristo 1933-10-16 Monday, October 16, 1933",
+"url": "https://archive.org/download/496d3efa-a145-4898-949b-48905e433193/2011257faae2f280d87c0e6cae65004ec10b9175745a9f08f2a2dfb76032a99e.mp3"
+},
+{
+"id": "ia:7cb8c3da-516d-47d9-9513-5959820d315b",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/7cb8c3da-516d-47d9-9513-5959820d315b",
+"title": "The Count of Monte Cristo 1933-10-13 Baroness Danglars Hides",
+"url": "https://archive.org/download/7cb8c3da-516d-47d9-9513-5959820d315b/42875bd53838098fd08aaf379953ad3acee737d989f472b60fe2f314fe15a68f.mp3"
+},
+{
+"id": "ia:af1cbbc9-ff4a-4772-baf2-2daa9aa41ad9",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/af1cbbc9-ff4a-4772-baf2-2daa9aa41ad9",
+"title": "Historical News and Speeches 1933 Adolf Hitler the Most Precious Thing",
+"url": "https://archive.org/download/af1cbbc9-ff4a-4772-baf2-2daa9aa41ad9/1933-xx-xx_DRF_Adolf_Hitler_-_The_Most_Precious_Thing%20-%2000be225713d8b152.mp3"
+},
+{
+"id": "ia:910ea630-03a7-4850-a173-2b721e521d71",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/910ea630-03a7-4850-a173-2b721e521d71",
+"title": "The Count of Monte Cristo 1933-10-18 De Villefort Confronts Madame de Villefort",
+"url": "https://archive.org/download/910ea630-03a7-4850-a173-2b721e521d71/84a4264435779472f3bb5f6b9413db8d95d02386f8f4bec75032a72d990e2309.mp3"
+},
+{
+"id": "ia:3176056b-3103-47a4-8882-652ad5186fc6",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/3176056b-3103-47a4-8882-652ad5186fc6",
+"title": "Rudy Vallee 1933-03-23 The Count of Monte Cristo",
+"url": "https://archive.org/download/3176056b-3103-47a4-8882-652ad5186fc6/ab5292b9ecfa4a7dcd25143e45af2e9d567d137d1f6e63cee14fa822bb3ba9a9.mp3"
 }
 ],
 "nachrichten": [
@@ -5067,6 +6835,70 @@
 "source": "https://archive.org/details/19330930HansFrankRedeVorJuristenInLeipzigAusschnitt11m11s",
 "title": "1933-09-30 - Hans Frank - Rede vor Juristen in Leipzig - Ausschnitt 1",
 "url": "https://archive.org/download/19330930HansFrankRedeVorJuristenInLeipzigAusschnitt11m11s/1933-09-30%20-%20Hans%20Frank%20-%20Rede%20vor%20Juristen%20in%20Leipzig%20-%20Ausschnitt%201%20%281m%2011s%29.mp3"
+},
+{
+"id": "ia:efdb515b-db6a-40c9-9acb-1a13fa7d3aab",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/efdb515b-db6a-40c9-9acb-1a13fa7d3aab",
+"title": "Historical News and Speeches 1933-05-08 Address to the Prussian Landtag",
+"url": "https://archive.org/download/efdb515b-db6a-40c9-9acb-1a13fa7d3aab/1933-05-08_DRF_Hanns_Kerrl_G%20-%208d4339458745adc2.mp3"
+},
+{
+"id": "ia:ecab8acc-6c29-4552-b0af-4f53acfafe45",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/ecab8acc-6c29-4552-b0af-4f53acfafe45",
+"title": "Historical News and Speeches 1933-04-01 Address on the Anti-Jewish Boycott",
+"url": "https://archive.org/download/ecab8acc-6c29-4552-b0af-4f53acfafe45/1933-04-01_DRF_Joseph_G%20-%20c1a08df474513ec3.mp3"
+},
+{
+"id": "ia:e3bffe1d-48ff-419e-a84f-824361e6abd4",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/e3bffe1d-48ff-419e-a84f-824361e6abd4",
+"title": "Historical News and Speeches 1933-12-31 New Year's Eve Address by the Reich Propaganda Minister",
+"url": "https://archive.org/download/e3bffe1d-48ff-419e-a84f-824361e6abd4/1933-12-31_DRF_Joseph_G%20-%2083f2c6edaca1e055.mp3"
+},
+{
+"id": "ia:2264fdf2-33e7-41d8-9ace-bc2d770d6c51",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/2264fdf2-33e7-41d8-9ace-bc2d770d6c51",
+"title": "Eb and Zeb 1933 Hector's Mayoral Campaign and a Shrunken Bathing Suit",
+"url": "https://archive.org/download/2264fdf2-33e7-41d8-9ace-bc2d770d6c51/Eb%20and%20Zeb%20xx-xx-xx%20%28407%29%20episode%20407%20-%208752d976e717b953.mp3"
+},
+{
+"id": "ia:622a419d-e761-4f74-bf9d-831c672feae6",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/622a419d-e761-4f74-bf9d-831c672feae6",
+"title": "Historical News and Speeches 1933-03-12 Prussian Municipal Election Address",
+"url": "https://archive.org/download/622a419d-e761-4f74-bf9d-831c672feae6/1933-03-12_DRF_Otto_Sprenger_NSDAP_Gauleader_-_Election_Speech%20-%2001cf6db7268e8218.mp3"
+},
+{
+"id": "ia:158ec7a7-6b31-418a-9596-dbd707358367",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/158ec7a7-6b31-418a-9596-dbd707358367",
+"title": "Eb and Zeb 1933 Campaign Funds and Fresh Paint",
+"url": "https://archive.org/download/158ec7a7-6b31-418a-9596-dbd707358367/eb_and_zeb_19xx-xx-xx_episode_413%20-%20e1799faf61295f97.mp3"
+},
+{
+"id": "ia:7c9ff8af-5c97-4177-a113-e4c77a091f11",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/7c9ff8af-5c97-4177-a113-e4c77a091f11",
+"title": "Eb and Zeb 1933 Campaign Funds and the Countess",
+"url": "https://archive.org/download/7c9ff8af-5c97-4177-a113-e4c77a091f11/Eb%20and%20Zeb%20xx-xx-xx%20%28426%29%20episode%20426%20-%20690311a09f786b09.mp3"
+},
+{
+"id": "ia:62e55f1c-c30c-4cbc-9d66-965266ce1de9",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/62e55f1c-c30c-4cbc-9d66-965266ce1de9",
+"title": "Eb and Zeb 1933 The Schoolhouse Speech",
+"url": "https://archive.org/download/62e55f1c-c30c-4cbc-9d66-965266ce1de9/Eb%20and%20Zeb%20xx-xx-xx%20%28349%29%20episode%20349%20-%20cc3e80c3d89cf0df.mp3"
 }
 ]
 },
@@ -5281,6 +7113,70 @@
 "source": "https://archive.org/details/6ffd4d09-8ea6-4b2b-87f1-8360e80b1f63",
 "title": "Baseball Games 1934-10-08 1934 World Series Game 6: St. Louis Cardinals at Detroit Tigers",
 "url": "https://archive.org/download/6ffd4d09-8ea6-4b2b-87f1-8360e80b1f63/baseball_games_1934-10-08_cardinals_at_tigers_-_world_series_game_6%20-%20da423592d21c1362.mp3"
+},
+{
+"id": "ia:393aa636-6687-4542-9806-76819d5dcdb0",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/393aa636-6687-4542-9806-76819d5dcdb0",
+"title": "Leo Is on the Air 1934 Mutiny on the Bounty",
+"url": "https://archive.org/download/393aa636-6687-4542-9806-76819d5dcdb0/b863147cbcc90219a70b932f27b53d2a23025adfb6c7e6369d3719ad6027021f.mp3"
+},
+{
+"id": "ia:82a43abe-2d76-4695-8a0f-0a4ba4c53e93",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/82a43abe-2d76-4695-8a0f-0a4ba4c53e93",
+"title": "Calling All Cars 1934-10-23 Trouser Cuff Clue",
+"url": "https://archive.org/download/82a43abe-2d76-4695-8a0f-0a4ba4c53e93/calling_all_cars_1934-10-23_calling_all_cars_34_10_23_ep048_trouser_cuff_clue%20-%208fe8cb87399993be.mp3"
+},
+{
+"id": "ia:76bbe67a-abb3-4a7c-8905-22d5171baa67",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/76bbe67a-abb3-4a7c-8905-22d5171baa67",
+"title": "Baseball Games 1934-10-04 1934 World Series Game 2: St. Louis Cardinals at Detroit Tigers",
+"url": "https://archive.org/download/76bbe67a-abb3-4a7c-8905-22d5171baa67/baseball_games_1934-10-04_cardinals_at_tigers_-_world_series_game_2%20-%208a0dfa50b134bc7a.mp3"
+},
+{
+"id": "ia:af7f1e57-eb7c-41b8-8973-a7c020da405b",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/af7f1e57-eb7c-41b8-8973-a7c020da405b",
+"title": "Adventures with Admiral Byrd 1934-03-28 Mail Coming to Little America in Antarctica",
+"url": "https://archive.org/download/af7f1e57-eb7c-41b8-8973-a7c020da405b/Adventures%20With%20Admiral%20Byrd%2019xx.xx.xx%20Mail%20Coming%20-%2002bb72b9d9ad9eae.mp3"
+},
+{
+"id": "ia:ea214e38-b5d3-4346-acc1-5c920c2d171b",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/ea214e38-b5d3-4346-acc1-5c920c2d171b",
+"title": "Frank Watanabe and the Honorable Archie 1934-07-03 Cleopatra Martin Visits",
+"url": "https://archive.org/download/ea214e38-b5d3-4346-acc1-5c920c2d171b/db67afc2935d30a1d18a75f18c4b8332a7a703b45cfbe406f522221faeeb888b.mp3"
+},
+{
+"id": "ia:3bfb588c-97a4-45c5-8007-7e03acc7db56",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/3bfb588c-97a4-45c5-8007-7e03acc7db56",
+"title": "Komedie Kapers 1934-05-07 Villains",
+"url": "https://archive.org/download/3bfb588c-97a4-45c5-8007-7e03acc7db56/komedie_kapers_1934-xx-xx_villians%20-%20317c77ea075699e0.mp3"
+},
+{
+"id": "ia:9041397f-a37d-45d3-babc-1f8b14299b3e",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/9041397f-a37d-45d3-babc-1f8b14299b3e",
+"title": "Baseball Games 1934-10-06 1934 World Series Game 4: Detroit Tigers at St. Louis Cardinals",
+"url": "https://archive.org/download/9041397f-a37d-45d3-babc-1f8b14299b3e/baseball_games_1934-10-06_tigers_at_cardinals_-_world_series_game_4%20-%20029d9ab2215d5356.mp3"
+},
+{
+"id": "ia:1c2f8b61-13cf-4d6b-b0c1-7b61be276809",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1c2f8b61-13cf-4d6b-b0c1-7b61be276809",
+"title": "The Barry Wood Show 1934-05-01 Ben Bernie and All the Lads",
+"url": "https://archive.org/download/1c2f8b61-13cf-4d6b-b0c1-7b61be276809/Ben%20Bernie%20340501%20xxx%201st%20Song%20-%20_Were%20Your%20Ears%20Burning%2C%20Ba%20-%206d503ebdfcc2a2b9.mp3"
 }
 ],
 "nachrichten": [
@@ -5681,6 +7577,62 @@
 "source": "https://www.loc.gov/item/afc1984011_afs25750a/",
 "title": "Interview with Aunt Phoebe Boyd, Dunnsville, Virginia, 1935 (part 3 of 8)",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25750/afc1984011_afs25750a.mp3"
+},
+{
+"id": "ia:okay-toots",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/okay-toots",
+"title": "Okay Toots",
+"url": "https://archive.org/download/okay-toots/Harry%20Roy%20%26%20his%20Orchetra%20-%20Okay%20Toots.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25752b/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25752b/",
+"title": "Interview with Aunt Phoebe Boyd, Dunnsville, Virginia, 1935 (part 8 of 8)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25752/afc1984011_afs25752b.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25751b/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25751b/",
+"title": "Interview with Aunt Phoebe Boyd, Dunnsville, Virginia, 1935 (part 6 of 8)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25751/afc1984011_afs25751b.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25750b/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25750b/",
+"title": "Interview with Aunt Phoebe Boyd, Dunnsville, Virginia, 1935 (part 4 of 8)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25750/afc1984011_afs25750b.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25735b/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25735b/",
+"title": "Interview with Susanna Rebecca Wright Thompson, Oldhams, Virginia, 1935 (part 4 of 6)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25735/afc1984011_afs25735b.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1935001_afs00342a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1935001_afs00342a/",
+"title": "Interview with Wallace Quarterman, Fort Frederica, St. Simons Island, Georgia, June 1935 (part 1 of 2)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1935001/afc1935001_afs00342/afc1935001_afs00342a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1935001_afs00342b/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1935001_afs00342b/",
+"title": "Interview with Wallace Quarterman, Fort Frederica, St. Simons Island, Georgia, June 1935 (part 2 of 2)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1935001/afc1935001_afs00342/afc1935001_afs00342b.mp3"
 }
 ],
 "kultur": [
@@ -5739,6 +7691,70 @@
 "source": "https://archive.org/details/9caf0a9c-1932-412d-962a-e0545220f5e2",
 "title": "Flash Gordon 1935-08-17 Flash, the Avenging Shadow",
 "url": "https://archive.org/download/9caf0a9c-1932-412d-962a-e0545220f5e2/flash_gordon_1935-08-17_flash_gordon_35_08_17_16_a_voice_from_the_shadows%20-%20d4f0acabada7309e.mp3"
+},
+{
+"id": "ia:484d167d-21ac-4e2c-923f-516fec0cd484",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/484d167d-21ac-4e2c-923f-516fec0cd484",
+"title": "The Witch's Tale 1935-08-22 The Bronze Venus, Part 2 of 2",
+"url": "https://archive.org/download/484d167d-21ac-4e2c-923f-516fec0cd484/Witch%27s%20Tale%2034-xx-xx%20%28xxx%29%20The%20Bronze%20Venus%20-%20a999871815b6949b.mp3"
+},
+{
+"id": "ia:c96d158c-eecc-49cb-a7ee-fc86b2318ead",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/c96d158c-eecc-49cb-a7ee-fc86b2318ead",
+"title": "Flash Gordon 1935-09-28 Trapped Behind the Iron Door",
+"url": "https://archive.org/download/c96d158c-eecc-49cb-a7ee-fc86b2318ead/flash_gordon_1935-09-28_flash_defends_azura%20-%2079ca50d7ec2808fb.mp3"
+},
+{
+"id": "ia:38f181c0-1e0e-4ed7-88f6-99b95a6aec65",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/38f181c0-1e0e-4ed7-88f6-99b95a6aec65",
+"title": "Flash Gordon 1935-12-19 The Mole",
+"url": "https://archive.org/download/38f181c0-1e0e-4ed7-88f6-99b95a6aec65/flash_gordon_1935-12-19_the_mole%20-%205abdfd1486bebfd9.mp3"
+},
+{
+"id": "ia:3f1004f8-0533-49eb-be30-173aa4f7f11c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/3f1004f8-0533-49eb-be30-173aa4f7f11c",
+"title": "Flash Gordon 1935-12-20 The Titans",
+"url": "https://archive.org/download/3f1004f8-0533-49eb-be30-173aa4f7f11c/flash_gordon_1935-12-20_fortress_bombarded%20-%20cbc9c19dbab9e2af.mp3"
+},
+{
+"id": "ia:5cc99360-31a4-4036-a2fa-c2bc2b41e21f",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/5cc99360-31a4-4036-a2fa-c2bc2b41e21f",
+"title": "Flash Gordon 1935-12-17 The Lost Continent of Atlantis",
+"url": "https://archive.org/download/5cc99360-31a4-4036-a2fa-c2bc2b41e21f/351217_The_Lost_Continent_of_Atlantis_pt_1%20-%20950d314c5aa0b2bb.mp3"
+},
+{
+"id": "ia:0a2a923f-9bb0-48ac-a5c8-2d66def86175",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/0a2a923f-9bb0-48ac-a5c8-2d66def86175",
+"title": "Flash Gordon 1935-06-15 Aide Tal, Plants Seeds of Doubt",
+"url": "https://archive.org/download/0a2a923f-9bb0-48ac-a5c8-2d66def86175/1a9f83bdc08967c059d195f7582e003eacbc6c1425951a8f46a7230e2a248040.mp3"
+},
+{
+"id": "ia:a7ec4d19-bc72-4988-b6d5-e97dbbd37dfc",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/a7ec4d19-bc72-4988-b6d5-e97dbbd37dfc",
+"title": "The Witch's Tale 1935-06-13 The Devil Mask",
+"url": "https://archive.org/download/a7ec4d19-bc72-4988-b6d5-e97dbbd37dfc/Witch%27s%20Tale%2035-06-13%20%28198%29%20The%20Devil%20Mask%20-%20c12967de455f6cb2.mp3"
+},
+{
+"id": "ia:eb3d7684-3298-4016-8436-f12c5342307c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/eb3d7684-3298-4016-8436-f12c5342307c",
+"title": "Flash Gordon 1935-08-10 Dr. Zarkov Builds Invisible Ray Machine",
+"url": "https://archive.org/download/eb3d7684-3298-4016-8436-f12c5342307c/39bd542837c830f4f5df395a156cf8628358693ce2289f15d929bd0785a84e16.mp3"
 }
 ],
 "nachrichten": [
@@ -35896,7 +37912,7 @@
 ]
 },
 "_meta": {
-"count": 4378,
-"updated": "2026-12-20T21:59:07+00:00"
+"count": 4630,
+"updated": "2026-12-20T22:21:37+00:00"
 }
 }
