@@ -48,7 +48,7 @@ body.off .eye b{filter:brightness(.12)}
 .card{margin:20px auto 0;max-width:760px;padding:14px 18px;background:#f4ecd8;color:#2a2418;border-radius:3px;box-shadow:0 8px 16px #0006;font-family:'Courier New',monospace;font-size:.9rem;transform:rotate(-.4deg)}
 .card #meta{margin-top:6px;font-size:.78rem;opacity:.8}.card a{color:#7a1f1f}.card .lic{display:inline-block;padding:0 6px;border:1px solid;border-radius:3px;margin-right:6px}
 .foot{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:.78rem;color:#fff9}
-.foot button{font:inherit;background:#fff2;color:#fffd;border:1px solid #fff4;border-radius:4px;padding:6px 10px;cursor:pointer}.foot a{color:#fff}.offline{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.foot button{font:inherit;background:#fff2;color:#fffd;border:1px solid #fff4;border-radius:4px;padding:6px 10px;cursor:pointer}.foot a{color:#fff}
 body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:blur(2px) brightness(1.7)}100%{filter:none}}
 
 /* ===== Zeitmaschinen-Leiste (immer unten, gehört nicht zum Radio) ===== */
