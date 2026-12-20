@@ -1,15 +1,42 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radio-Zeitmaschine</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#7a1f1f"></head>
-<body data-era="1950">
-<main class="radio">
-  <div class="brand" id="brand">ZEITMASCHINE</div>
-  <div class="display"><span id="yearOut">1950</span><small id="eraName"></small></div>
-  <label>Jahr <input type="range" id="year" min="1920" max="2005" value="1950"></label>
-  <div class="stations" id="stations"></div>
-  <div class="now"><div id="title">Drehe am Jahr und wähle einen Sender.</div><div id="saved"></div><a id="src" target="_blank" rel="noopener"></a></div>
-  <div class="ctrl"><button id="install" hidden>⬇ App installieren</button><button id="share">🔗 Teilen</button></div>
-  <audio id="player" crossorigin="anonymous"></audio>
-  <div class="ctrl"><button id="next">⏭ Nächste Aufnahme</button><label>Lautstärke <input type="range" id="vol" min="0" max="1" step=".05" value=".8"></label></div>
-</main>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radio-Zeitmaschine</title>
+<link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><meta name="theme-color" content="#2a1a0c"></head>
+<body data-era="1920" class="off">
+<div class="room">
+ <div class="radio" id="radio">
+  <div class="cabinet">
+   <div class="topline"><span id="brand" class="brand"></span><span id="eraName" class="eraname"></span></div>
+   <div class="front">
+    <div class="speaker l" id="speakerL"></div>
+    <div class="panel">
+     <div class="dialrow">
+      <div class="dial">
+       <div class="glass" id="glass"><div class="scale" id="scale"></div><div class="needle" id="needle"></div><div class="lampglow"></div></div>
+       <div class="readout"><span id="freq" class="freq"></span><span id="status" class="statusled"></span></div>
+      </div>
+      <div class="yearplate"><small>JAHR</small><b id="year">1950</b></div>
+      <div class="eye" id="eye"><i></i></div>
+      <div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     </div>
+     <div class="controls">
+      <div class="kw"><div class="knob" id="kTune" role="slider" tabindex="0" aria-label="Sendersuche"><div class="cap"></div></div><label>Sender</label></div>
+      <div class="kw"><div class="knob big" id="kYear" role="slider" tabindex="0" aria-label="Jahr (Zeitmaschine)"><div class="cap"></div></div><label>Zeit&shy;maschine</label></div>
+      <div class="kw"><div class="knob" id="kVol" role="slider" tabindex="0" aria-label="Lautstärke"><div class="cap"></div></div><label>Lautstärke</label></div>
+      <button class="power" id="power" aria-label="Ein/Aus"><span></span><label>Ein / Aus</label></button>
+     </div>
+     <div class="keys" id="keys"></div>
+    </div>
+    <div class="speaker r"></div>
+   </div>
+  </div>
+ </div>
+ <section class="card" id="info"><div id="title">Radio einschalten, am Jahresknopf drehen und Sender suchen.</div><div id="meta"></div></section>
+ <footer class="foot">
+  <button id="install" hidden>⬇ App installieren</button><button id="share">🔗 Teilen</button>
+  <span id="catinfo"></span><span id="updated" hidden>Neue Version geladen – <a href="" onclick="location.reload();return false">neu laden</a></span>
+ </footer>
+</div>
 <script src="app.js"></script></body></html>

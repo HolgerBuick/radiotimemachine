@@ -1,15 +1,127 @@
-body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;transition:background .6s}
-.radio{width:min(520px,94vw);padding:24px;border-radius:18px;transition:all .6s;box-shadow:0 20px 50px #0008}
-.brand{letter-spacing:.3em;text-align:center;margin-bottom:12px}
-.display{text-align:center;padding:14px;border-radius:8px;margin-bottom:12px}
-.display span{font-size:3.4rem;display:block}.display small{opacity:.7}
-input[type=range]{width:100%}.stations{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
-.stations button,.ctrl button{padding:12px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:6px}
-.stations button.on{background:currentColor}.stations button.on span{filter:invert(1)}
-.now{min-height:3em;margin:10px 0;font-size:.95rem}.now a{display:block;font-size:.8rem;color:inherit;opacity:.7}
-.ctrl{display:flex;gap:12px;align-items:center;justify-content:space-between}
-/* Epochen-Designs */
-[data-era="1920"] body,body[data-era="1920"]{background:#1c1208}[data-era="1920"] .radio{background:linear-gradient(#4a2e15,#2a1a0b);color:#e8c98a;border:6px double #b8893c;border-radius:50% 50% 12px 12px/18% 18% 12px 12px}[data-era="1920"] .display{background:#120a04;color:#ffb347;font-family:'Times New Roman'}
-[data-era="1950"] body,body[data-era="1950"]{background:#2b5d5a}[data-era="1950"] .radio{background:#f0e0b8;color:#7a1f1f;border:8px solid #c2362b}[data-era="1950"] .display{background:#fff6dc;border:3px solid #7a1f1f}
-[data-era="1970"] body,body[data-era="1970"]{background:#3a2a1a}[data-era="1970"] .radio{background:#8a5a2b;color:#f6e7c1;font-family:Verdana,sans-serif;border-radius:8px}[data-era="1970"] .display{background:#1d1a14;color:#ff8c1a;font-family:monospace}
-[data-era="1990"] body,body[data-era="1990"]{background:#0e1118}[data-era="1990"] .radio{background:#1c2230;color:#7dffb2;font-family:'Courier New',monospace;border-radius:4px;border:2px solid #333}[data-era="1990"] .display{background:#0a2a1a;color:#6dff9a;text-shadow:0 0 8px #6dff9a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;transition:background .8s;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.room{max-width:980px;margin:0 auto;padding:18px 10px 30px}
+.radio{filter:drop-shadow(0 25px 30px #000a)}
+.cabinet{position:relative;padding:18px 22px 22px;transition:all .8s}
+.topline{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-variant:small-caps;letter-spacing:.25em}
+.eraname{font-size:.7rem;opacity:.7;letter-spacing:.1em}
+.front{display:grid;gap:16px}
+.panel{display:grid;gap:14px}
+.dialrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch;position:relative}
+.dial{position:relative}
+.glass{position:relative;height:96px;overflow:hidden;cursor:ew-resize;touch-action:none}
+.scale{position:absolute;inset:0}
+.tick{position:absolute;bottom:34px;width:1px;height:12px;background:var(--ink);opacity:.8}
+.tick.maj{height:22px;width:2px}
+.num{position:absolute;bottom:8px;transform:translateX(-50%);font-size:.7rem;color:var(--ink)}
+.num.first{transform:none;left:6px!important}.num.last{transform:translateX(-100%);left:calc(100% - 6px)!important}
+.stn{position:absolute;top:8px;transform:translateX(-50%);font-size:.78rem;text-align:center;color:var(--ink);white-space:nowrap;line-height:1.1}
+.stn small{display:block;font-size:.6rem;opacity:.7}
+.stn.mute{opacity:.45;text-decoration:line-through}
+.needle{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--needle);box-shadow:0 0 6px var(--needle);left:0}
+.lampglow{position:absolute;inset:0;pointer-events:none;background:var(--lamp);opacity:0;transition:opacity 1.6s}
+body:not(.off) .lampglow{opacity:1}
+.readout{display:flex;justify-content:space-between;margin-top:6px;font-size:.85rem}
+.statusled{opacity:.8;font-size:.75rem}
+.yearplate{display:grid;place-items:center;padding:6px 16px;min-width:130px;text-align:center}
+.yearplate small{font-size:.6rem;letter-spacing:.3em;opacity:.8}.yearplate b{font-size:2.3rem;line-height:1.1}
+.eye,.meter{display:none}
+.controls{display:flex;justify-content:space-around;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.kw{display:grid;justify-items:center;gap:6px}
+.kw label,.power label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;opacity:.85}
+.knob{--a:0deg;width:78px;height:78px;border-radius:50%;cursor:grab;touch-action:none;position:relative;outline-offset:4px;box-shadow:0 6px 10px #0008,inset 0 2px 3px #fff5}
+.knob.big{width:100px;height:100px}
+.knob:active{cursor:grabbing}
+.cap{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--a))}
+.cap::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--mark)}
+.power{all:unset;cursor:pointer;display:grid;gap:6px;justify-items:center}
+.power span{width:46px;height:46px;border-radius:50%;background:var(--knob);box-shadow:0 4px 8px #0008,inset 0 2px 3px #fff5;position:relative}
+.power span::after{content:"";position:absolute;inset:14px;border-radius:50%;border:3px solid var(--mark);border-top-color:transparent;transform:rotate(45deg)}
+body:not(.off) .power span{box-shadow:0 0 14px 3px var(--glow),inset 0 2px 3px #fff5}
+.keys{display:none;gap:3px}
+.keys button{flex:1;height:44px;border:0;cursor:pointer;font:inherit;font-size:.7rem;background:var(--key);color:var(--keyink);border-radius:3px 3px 6px 6px;box-shadow:0 4px 0 #0007,inset 0 1px 0 #fff6}
+.keys button.on{transform:translateY(3px);box-shadow:0 1px 0 #0007}
+.speaker{min-height:70px;border-radius:10px}
+.speaker.r{display:none}
+.card{margin:18px auto 0;max-width:760px;padding:14px 18px;background:#f4ecd8;color:#2a2418;border-radius:3px;box-shadow:0 8px 16px #0006;font-family:'Courier New',monospace;font-size:.9rem;transform:rotate(-.4deg)}
+.card #meta{margin-top:6px;font-size:.78rem;opacity:.8}.card a{color:#7a1f1f}
+.card .lic{display:inline-block;padding:0 6px;border:1px solid;border-radius:3px;margin-right:6px}
+.foot{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:.78rem;color:#fff9}
+.foot button{font:inherit;background:#fff2;color:#fffd;border:1px solid #fff4;border-radius:4px;padding:6px 10px;cursor:pointer}
+.foot a{color:#fff}
+
+/* Zeitmaschinen-Effekt */
+body.warp .glass{animation:warp .9s}
+@keyframes warp{0%{filter:none}30%{filter:blur(2px) brightness(1.6)}100%{filter:none}}
+body.off .cabinet .dialrow,body.off .keys{filter:brightness(.55) saturate(.7)}
+body.off .eye i{opacity:0}
+
+/* ===== 1920er–40er: Holz-Röhrenradio ===== */
+[data-era="1920"]{--ink:#2b1a08;--needle:#b3221a;--mark:#e8c27a;--knob:radial-gradient(circle at 35% 30%,#7a5528,#2a1808);--glow:#ffb347;--lamp:radial-gradient(ellipse at 50% 120%,#ffb34788,transparent 70%);--key:#5a3a1a;--keyink:#e8c98a;
+ background:radial-gradient(circle at 50% 0,#3a2410,#120a04);color:#e8c98a}
+[data-era="1920"] .cabinet{background:linear-gradient(100deg,#5b3716,#3b2410 40%,#4d2f12);border-radius:200px 200px 16px 16px/130px 130px 16px 16px;border:3px solid #24140a;padding-top:46px;box-shadow:inset 0 0 40px #0009,inset 0 2px 0 #b98a4a55}
+[data-era="1920"] .topline{justify-content:center;gap:20px;color:#d9ae5d}
+[data-era="1920"] .speaker.l{min-height:200px;border-radius:120px 120px 8px 8px;border:6px solid #d9ae5d55;background:repeating-radial-gradient(circle at 50% 100%,#6b4a22 0 5px,#2f1d0c 5px 10px);box-shadow:inset 0 0 30px #000}
+[data-era="1920"] .glass{background:linear-gradient(#e9d6a4,#c8a96a);border:6px solid #b38a3d;border-radius:8px 8px 40px 40px/8px 8px 18px 18px;box-shadow:inset 0 0 18px #3b2410}
+[data-era="1920"] .yearplate{background:linear-gradient(#d9ae5d,#8b6420);color:#2b1a08;border-radius:6px;border:2px solid #4a3010;font-variant:small-caps}
+[data-era="1920"] .knob{background:radial-gradient(circle at 35% 30%,#8a6330,#2a1808 75%)}
+[data-era="1920"] .cap{background:repeating-conic-gradient(#0000 0 5deg,#0005 5deg 10deg);border:4px solid #1a0f05}
+
+/* ===== 1945–64: Bakelit-Superhet mit magischem Auge ===== */
+[data-era="1950"]{--ink:#3a2a1c;--needle:#d02a1c;--mark:#7a1f1f;--knob:radial-gradient(circle at 35% 30%,#fff6dc,#c9b98e);--glow:#7cff6a;--lamp:linear-gradient(#ffd98a99,#ffd98a22);--key:#f3e7c4;--keyink:#7a1f1f;
+ background:#2b5d5a linear-gradient(#35706c,#1f4745);color:#7a1f1f}
+[data-era="1950"] .cabinet{background:linear-gradient(#f2e4bd,#d9c593);border-radius:34px;border:8px solid #c2362b;box-shadow:inset 0 0 0 4px #f8f0d8,inset 0 0 40px #8a6f3a66}
+[data-era="1950"] .topline{color:#7a1f1f}
+[data-era="1950"] .front{grid-template-columns:minmax(160px,.7fr) 2fr}
+[data-era="1950"] .speaker.l{min-height:260px;background:repeating-linear-gradient(90deg,#e6dcc0 0 9px,#8a7e5c 9px 11px);border:6px solid #c9a24a;border-radius:16px 80px 16px 16px}
+[data-era="1950"] .glass{background:linear-gradient(#fff4d2,#f1dca0);border:5px solid #b9a56a;border-radius:10px 10px 60px 60px/10px 10px 30px 30px}
+[data-era="1950"] .yearplate{background:#1c1c1c;color:#f5f0d8;border-radius:6px;border:4px solid #c9a24a;font-family:'Courier New',monospace}
+[data-era="1950"] .knob{background:radial-gradient(circle at 35% 30%,#fff9e6,#cdbc90 70%);border:5px solid #b8b3a2}
+[data-era="1950"] .cap{background:repeating-conic-gradient(#0000 0 6deg,#0002 6deg 12deg)}
+[data-era="1950"] .eye{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#101;border:5px solid #b8b3a2;position:relative;justify-self:center;align-self:center;grid-column:2;grid-row:1}
+[data-era="1950"] .eye i{width:60px;height:60px;border-radius:50%;background:conic-gradient(from 180deg,#0a1 calc(var(--open,0)*50%),#031 0 calc(100% - var(--open,0)*50%),#0a1 0);filter:blur(1px) drop-shadow(0 0 8px #3f6);transition:opacity .8s}
+[data-era="1950"] .dialrow{grid-template-columns:1fr auto auto}
+[data-era="1950"] .keys{display:flex}
+
+/* ===== 1965–79: Teak-HiFi mit Schiebeskala ===== */
+[data-era="1970"]{--ink:#ffd9a0;--needle:#ff5a2a;--mark:#222;--knob:linear-gradient(135deg,#eee,#9a9a9a);--glow:#ff8c1a;--lamp:linear-gradient(#ffb04c55,#ffb04c11);--key:linear-gradient(#444,#1d1d1d);--keyink:#ffd9a0;
+ background:#3a2a1a repeating-linear-gradient(90deg,#3b2b1a 0 3px,#33241a 3px 7px);color:#f0d7a8;font-family:Verdana,Geneva,sans-serif}
+[data-era="1970"] .cabinet{background:repeating-linear-gradient(88deg,#8a5428 0 4px,#7c4a22 4px 9px,#93602f 9px 12px);border-radius:10px;border:3px solid #2b1a0c;box-shadow:inset 0 0 30px #0007}
+[data-era="1970"] .front{grid-template-columns:90px 1fr 90px}
+[data-era="1970"] .speaker{background:#16130f radial-gradient(#000 1.6px,transparent 2px) 0 0/7px 7px;border:3px solid #cfcfcf;border-radius:4px;min-height:200px}
+[data-era="1970"] .speaker.r{display:block}
+[data-era="1970"] .panel{background:linear-gradient(#cfcfcf,#8d8d8d 20%,#b9b9b9);padding:12px;border-radius:4px;color:#222}
+[data-era="1970"] .glass{background:linear-gradient(#18120a,#2a1d0e);border:3px solid #444;border-radius:3px;color:#ffd9a0}
+[data-era="1970"] .readout{color:#222;font-family:monospace}
+[data-era="1970"] .yearplate{background:#120c06;border:3px solid #444;color:#ff9a2a;font-family:'Courier New',monospace;text-shadow:0 0 8px #ff7a00}
+[data-era="1970"] .knob{background:conic-gradient(#fafafa,#8a8a8a,#f2f2f2,#7d7d7d,#fafafa);border:3px solid #555}
+[data-era="1970"] .cap{background:repeating-conic-gradient(#0000 0 4deg,#0002 4deg 8deg);border-radius:50%}
+[data-era="1970"] .kw label,[data-era="1970"] .power label{color:#222}
+[data-era="1970"] .meter{display:flex;flex-direction:column;gap:3px;justify-content:center}
+[data-era="1970"] .keys{display:flex}
+
+/* ===== 1980–90: Schwarzer HiFi-Tuner mit LED-Anzeige ===== */
+[data-era="1982"]{--ink:#7dff9d;--needle:#ff2a2a;--mark:#c9c9c9;--knob:radial-gradient(circle,#2a2a2a,#0d0d0d);--glow:#4dff7a;--lamp:linear-gradient(#0cff7a22,#0cff7a08);--key:linear-gradient(#333,#111);--keyink:#c9c9c9;
+ background:#0b0d12;color:#c9c9c9;font-family:'Helvetica Neue',Arial,sans-serif}
+[data-era="1982"] .cabinet{background:linear-gradient(#232323,#0e0e0e);border-radius:6px;border:2px solid #444;box-shadow:inset 0 1px 0 #666}
+[data-era="1982"] .topline{letter-spacing:.4em;font-variant:normal;text-transform:uppercase;font-size:.8rem}
+[data-era="1982"] .speaker{display:none}
+[data-era="1982"] .glass{background:#05110a;border:2px solid #3a3a3a;border-radius:3px;height:80px}
+[data-era="1982"] .num,[data-era="1982"] .stn{text-shadow:0 0 6px #4dff7a}
+[data-era="1982"] .readout{font-family:'Courier New',monospace;color:#7dff9d;font-size:1.2rem}
+[data-era="1982"] .yearplate{background:#05110a;border:2px solid #3a3a3a;color:#ff3a3a;font-family:'Courier New',monospace;text-shadow:0 0 10px #f00}
+[data-era="1982"] .knob{background:radial-gradient(circle at 35% 30%,#444,#0d0d0d 70%);border:4px solid #8a8a8a}
+[data-era="1982"] .cap{background:repeating-conic-gradient(#0000 0 3deg,#fff1 3deg 6deg)}
+[data-era="1982"] .meter{display:flex;flex-direction:column;gap:3px;justify-content:center}
+[data-era="1982"] .keys{display:flex}
+[data-era="1982"] .dialrow,[data-era="1970"] .dialrow{grid-template-columns:1fr auto auto}
+
+.meter i{display:block;width:34px;height:7px;background:#2a2a2a;border-radius:1px}
+.meter i.lit{background:#4dff7a;box-shadow:0 0 6px #4dff7a}.meter i.lit:nth-child(-n+2){background:#ff5a3a;box-shadow:0 0 6px #ff5a3a}
+@media(max-width:700px){
+ .eye{display:none!important}.stn{font-size:.6rem}.stn small{display:none}.num{font-size:.6rem}.keys button{font-size:.6rem;padding:0 2px}
+ [data-era="1950"] .front{grid-template-columns:1fr}[data-era="1950"] .speaker.l{min-height:90px}
+ [data-era="1970"] .front{grid-template-columns:1fr}[data-era="1970"] .speaker{display:none!important}
+ .dialrow{grid-template-columns:1fr!important}.yearplate{min-width:0}.knob{width:64px;height:64px}.knob.big{width:84px;height:84px}
+ [data-era="1920"] .cabinet{border-radius:80px 80px 12px 12px/70px 70px 12px 12px;padding-top:30px}
+}
