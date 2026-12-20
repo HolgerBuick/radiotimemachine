@@ -13,6 +13,8 @@ const ERAS = [
   {key: "1949", from: 1949, name: "Superhet mit magischem Auge", brand: "Orion", max: 28, unit: KHZ, range: [520, 1610], hp: 150, lp: 5500, noise: .055},
   {key: "1960", from: 1960, name: "Transistor-Koffergerät", brand: "Sonett", max: 18, unit: MHZ, range: [88, 108], hp: 200, lp: 5000, noise: .05},
   {key: "1970", from: 1970, name: "Stereo-Receiver, Teakgehäuse", brand: "Tonmeister", max: 32, unit: MHZ, range: [88, 108], hp: 60, lp: 13000, noise: .022},
+  {key: "antike", from: 9999, name: "Orakel – Schriftrollen", brand: "ΔΕΛΦΟΙ", max: 8, unit: v => { const l = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = l.findIndex(s => Math.abs(s.pos - v) < .002); return i < 0 ? "–" : `Rolle ${i + 1}/${l.length}`; }, range: [0, 1], hp: 200, lp: 3200, noise: .08},
+  {key: "2100", from: 9999, name: "Holo-Resonator", brand: "AETHER-9", max: 20, unit: v => (2100 + v * 900).toFixed(2) + " THz", range: [2100, 3000], hp: 40, lp: 18000, noise: .004},
   {key: "1980", from: 1980, name: "Digital-Tuner", brand: "T U N E R", max: 36, unit: MHZ2, range: [88, 108], hp: 30, lp: 17000, noise: .01}];
 const eraOf = y => ERAS.filter(e => y >= e.from).pop();
 const CATS = {politik: "Politik", nachrichten: "Nachrichten", geschichte: "Zeitgeschichte", kultur: "Kultur"};
@@ -97,7 +99,7 @@ function stopAll() {
 }
 
 let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
-const snapOn = () => shownEra === "1900" && STATIONS.some(s => s.tracks.length);
+const snapOn = () => (shownEra === "1900" || shownEra === "antike") && STATIONS.some(s => s.tracks.length);
 const setTune = v => { raw = clamp(v); tune = snapOn() ? STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - raw) - Math.abs(b.pos - raw))[0].pos : raw; update(); };
 
 // ---------- Knöpfe (Drehen im Kreis) ----------
@@ -295,9 +297,9 @@ $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
 let yTimer;
 function skin() {
-  const E = special ? (MOMENTS[special] ? eraOf(clamp(+MOMENTS[special].from.slice(0, 4), 1920, 1990)) : ERAS.find(e => e.key === (special === "antike" ? "1920" : "1980"))) : eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
+  const E = special ? (MOMENTS[special] ? eraOf(clamp(+MOMENTS[special].from.slice(0, 4), 1920, 1990)) : ERAS.find(e => e.key === (special === "antike" ? "antike" : special === "zukunft" ? "2100" : "1980"))) : eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
   $("brand").textContent = (special && modeTxt(special).brand) || E.brand; $("eraName").textContent = (special && modeTxt(special).era) || E.name;
-  document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : "Sender";
+  document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : E.key === "antike" ? "Rolle" : E.key === "2100" ? "Frequenz" : "Sender";
 }
 function enter(fn) {
   settling = true; stopAll(); fn(); skin(); buildStations(); buildScale(); applyEra(); update();
