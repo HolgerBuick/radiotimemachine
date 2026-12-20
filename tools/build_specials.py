@@ -29,6 +29,8 @@ ITEMS = [
  ("radio-3-fm-avrotros-kort-en-corne-klijn-11.-september-2001", "Radio 3FM (Niederlande)", "nl", "2001-09-11"),
  ("rmf-fm-osmiogodzinne-wydanie-faktow-z-11-wrzesnia-2001", "RMF FM (Polen)", "pl", "2001-09-11"),
  ("sraa-bbc-world-service-september-12-2001", "BBC World Service", "en", "2001-09-12"), ("sraa-kol-israel-september-12-2001", "Kol Israel", "en", "2001-09-12"),
+ ("tv-20210907-1158-4600.webxl.h-264", "Tagesschau (ARD, TV-Ton)", "de", "2001-09-11"),
+ ("9-11-2001-al-jazeera-live-coverage-arabic-9-02am-10-49am-37-tn-strte-us", "Al Jazeera live (TV-Ton)", "ar", "2001-09-11"),
  ("su-se-2001-kw-38-part-1", "Radio FSK Hamburg", "de", "2001-09-17"), ("su-se-2001-kw-38-part-2", "Radio FSK Hamburg", "de", "2001-09-17"), ("su-se-2001-kw-38-part-3", "Radio FSK Hamburg", "de", "2001-09-17"),
 ]
 def get(u):
@@ -57,10 +59,13 @@ for item in ITEMS + tv_items():
             out.append({"id": "ia:" + ident, "title": item[4][:110], "url": tvfile(ident), "source": f"https://archive.org/details/{ident}", "license": "unklar", "lang": lang, "station": name, "date": date, "tv": True}); continue
         m = get("https://archive.org/metadata/" + ident)
         fs = [f for f in m.get("files", []) if f["name"].lower().endswith(".mp3") and int(f.get("size", 0)) > 500_000]
+        tv = False
+        if not fs:   # Fernsehmitschnitte ohne MP3: MP4 (der Browser spielt nur die Tonspur)
+            fs = [f for f in m.get("files", []) if f["name"].lower().endswith(".mp4") and int(f.get("size", 0)) > 500_000]; tv = True
         if not fs: print("keine mp3:", ident, file=sys.stderr); continue
         f = max(fs, key=lambda f: int(f.get("size", 0)))
         out.append({"id": "ia:" + ident, "title": m["metadata"].get("title", name)[:110], "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(f['name'])}",
-                    "source": f"https://archive.org/details/{ident}", "license": "unklar", "lang": lang, "station": name, "date": date})
+                    "source": f"https://archive.org/details/{ident}", "license": "unklar", "lang": lang, "station": name, "date": date, **({"tv": True} if tv else {})})
         print("ok", ident, int(f["size"]) // 10**6, "MB")
     except Exception as e:
         print("Fehler", ident, str(e)[:60], file=sys.stderr)
