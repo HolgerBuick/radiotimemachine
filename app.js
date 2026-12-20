@@ -22,21 +22,21 @@ let catalog = {}, on = false, year = 1950, tune = .5, vol = .6, ctx, nodes = {};
 STATIONS.forEach(s => Object.assign(s, {q: 0, sig: 0, tracks: [], tok: 0, fail: 0}));
 
 // ---------- Knöpfe ----------
-function knob(el, get, set, {step = .01, spin = 270}) {
+function knob(el, get, set, {step = .01, spin = 270, onStart, onEnd}) {
   const draw = () => { el.style.setProperty("--a", (get() * spin - spin / 2) + "deg"); el.setAttribute("aria-valuenow", get().toFixed(3)); };
-  // Drehen im Kreis: Der Winkel des Fingers um die Knopfmitte bestimmt die Drehung des Knopfes.
-  let last, cx, cy;
-  const ang = e => Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
-  el.addEventListener("pointerdown", e => {
-    const r = el.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2;
-    el.setPointerCapture(e.pointerId); last = ang(e); e.preventDefault();
-  });
+  // Drehen im Kreis: Winkel des Fingers um die Knopfmitte. Die Mitte wird bei JEDER Bewegung neu gemessen
+  // und der Winkel des vorigen Punktes mit derselben Mitte berechnet, damit Layout-Wechsel keinen Sprung erzeugen.
+  let lx, ly, drag = false;
+  const angle = (x, y) => { const r = el.getBoundingClientRect(); return Math.atan2(y - (r.top + r.height / 2), x - (r.left + r.width / 2)) * 180 / Math.PI; };
+  el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); lx = e.clientX; ly = e.clientY; drag = true; onStart && onStart(); e.preventDefault(); });
   el.addEventListener("pointermove", e => {
-    if (!el.hasPointerCapture(e.pointerId)) return;
-    const a = ang(e); let d = a - last; last = a;
-    if (d > 180) d -= 360; if (d < -180) d += 360;   // Sprung bei +-180 Grad abfangen
+    if (!drag) return;
+    let d = angle(e.clientX, e.clientY) - angle(lx, ly); lx = e.clientX; ly = e.clientY;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
     set(clamp(get() + d / spin));
   });
+  const end = () => { if (drag) { drag = false; onEnd && onEnd(); } };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end); el.addEventListener("lostpointercapture", end);
   el.addEventListener("wheel", e => { e.preventDefault(); set(clamp(get() - Math.sign(e.deltaY) * step)); }, {passive: false});
   el.addEventListener("keydown", e => {
     const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (!d) return;
@@ -47,7 +47,7 @@ function knob(el, get, set, {step = .01, spin = 270}) {
 const drawTune = knob($("kTune"), () => tune, v => { tune = v; update(); }, {step: .004, spin: 900});
 const YEARS = [1920, 1990]; let yf = null; // yf: ungerundeter Knopfwert, sonst gehen kleine Drehungen verloren
 const yv = () => yf ?? (year - YEARS[0]) / (YEARS[1] - YEARS[0]);
-const drawYear = knob($("kYear"), yv, v => { yf = v; setYear(Math.round(YEARS[0] + v * (YEARS[1] - YEARS[0]))); drawYear(); }, {step: 1 / 70, spin: 720});
+const drawYear = knob($("kYear"), yv, v => { yf = v; setYear(Math.round(YEARS[0] + v * (YEARS[1] - YEARS[0]))); drawYear(); }, {step: 1 / 70, spin: 720, onStart: () => yearDrag = true, onEnd: () => { yearDrag = false; skin(); }});
 const drawVol = knob($("kVol"), () => vol, v => { vol = v; update(); }, {step: .04});
 $("glass").addEventListener("pointerdown", e => {
   const mv = ev => { const r = $("glass").getBoundingClientRect(); tune = clamp((ev.clientX - r.left) / r.width); update(); };
@@ -121,7 +121,7 @@ function resetStations() {
 
 // ---------- Aktualisierung ----------
 function update() {
-  const era = ERAS[eraOf(year)];
+  const era = ERAS[shownEra || eraOf(year)];
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawYear(); drawVol();
   $("freq").textContent = era.unit(tune); $("year").textContent = year;
   let best = null, bq = 0;
@@ -168,13 +168,17 @@ function info(best, bq) {
 }
 
 // ---------- Jahr, Ein/Aus ----------
-let yTimer;
+let yTimer, yearDrag = false, shownEra = null;
+// Der Skin (anderes Radiomodell) wechselt erst, wenn der Jahresknopf losgelassen wird; sonst springt der Knopf unter dem Finger weg.
+function skin() {
+  const k = eraOf(year), e = ERAS[k]; if (yearDrag) return;
+  document.body.dataset.era = k; $("brand").textContent = e.brand; $("eraName").textContent = e.name;
+  buildScale(); applyEra(); shownEra = k;
+}
 function setYear(y) {
   if (y === year) return; year = y;
-  document.body.dataset.era = eraOf(year); const e = ERAS[eraOf(year)];
-  $("brand").textContent = e.brand; $("eraName").textContent = e.name;
-  STATIONS.forEach(s => s.tracks = catalog[year]?.[s.k] || []); buildScale(); applyEra(); update();
-  clearTimeout(yTimer); yTimer = setTimeout(() => { whoosh(); resetStations(); saveHash(); }, 350);
+  STATIONS.forEach(s => s.tracks = catalog[year]?.[s.k] || []); skin(); update();
+  clearTimeout(yTimer); yTimer = setTimeout(function go() { if (yearDrag) { yTimer = setTimeout(go, 200); return; } whoosh(); resetStations(); saveHash(); }, 350);
 }
 $("power").onclick = () => {
   on = !on; document.body.classList.toggle("off", !on);
@@ -212,7 +216,7 @@ $("share").onclick = async () => {
   if (navigator.share) navigator.share(d).catch(() => {}); else { await navigator.clipboard.writeText(d.url); $("share").textContent = "✔ Link kopiert"; }
 };
 
-readHash(); const e0 = ERAS[eraOf(year)]; document.body.dataset.era = eraOf(year);
+readHash(); const e0 = ERAS[eraOf(year)]; document.body.dataset.era = shownEra = eraOf(year);
 $("brand").textContent = e0.brand; $("eraName").textContent = e0.name; buildScale(); update(); loadCatalog().then(resetStations);
 
 // Radio an die Fenstergröße anpassen (größere Vorschau/Bildschirme → größeres Radio)
