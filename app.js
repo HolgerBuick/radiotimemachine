@@ -110,25 +110,39 @@ function whoosh() {
   nodes.lp.frequency.cancelScheduledValues(t); nodes.lp.frequency.setValueAtTime(250, t);
   nodes.lp.frequency.exponentialRampToValueAtTime(Math.min(20000, E.lp * toneMul()), t + 1); nodes.boost = performance.now() + 900;
 }
+// Streaming: Die Aufnahme beginnt sofort zu spielen. Gespeichert (Cache) wird nur der Sender, den du gerade hörst.
 async function loadStation(s) {
   if (!ctx) return;
-  s.loading = true; s.live = true; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t;
-  let url = t.url, direct = false, cached = false;
-  try {
-    if (!window.caches) throw 0;
-    const c = await caches.open("rtm-audio"); let r = await c.match(t.url); cached = !!r;
-    if (!r) { r = await fetch(t.url); if (!r.ok) throw 0; await c.put(t.url, r.clone()); }
-    url = URL.createObjectURL(await r.blob());
-  } catch { direct = true; }
+  s.loading = true; s.live = true; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.status = "lädt …";
+  let url = t.url, cached = false;
+  try {   // schon lokal gespeichert?
+    if (window.caches) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
+  } catch {}
   if (tok !== s.tok) return;
-  const el = new Audio(); el.src = url; el.preload = "auto";
-  if (!direct) { s.gain = s.gain || (() => { const g = ctx.createGain(); g.gain.value = 0; g.connect(nodes.hp); return g; })(); ctx.createMediaElementSource(el).connect(s.gain); }
-  el.addEventListener("loadedmetadata", () => { if (isFinite(el.duration) && el.duration > 240) el.currentTime = Math.random() * el.duration * .6; });
-  el.addEventListener("ended", () => { s.el = null; s.loading = false; s.idx++; loadStation(s); });   // Programm läuft live weiter
-  el.addEventListener("error", () => { s.el = null; s.loading = false; s.idx++; if (++s.fail > 3) { s.tracks = []; s.sig = 0; } else loadStation(s); update(); });
-  s.el = el; s.direct = direct; s.loading = false;
-  s.saved = direct ? "nur Stream (Speichern nicht möglich)" : cached ? "💾 lokal gespeichert" : "📡 gestreamt, jetzt lokal gespeichert";
-  update();
+  const next = reason => { s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
+  const start = viaGraph => {
+    let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = "auto"; el.src = url;
+    if (viaGraph) {
+      s.gain = s.gain || (() => { const g = ctx.createGain(); g.gain.value = 0; g.connect(nodes.hp); return g; })();
+      ctx.createMediaElementSource(el).connect(s.gain);
+    }
+    s.el = el; s.direct = !viaGraph; s.loading = false;
+    el.addEventListener("loadedmetadata", () => { if (isFinite(el.duration) && el.duration > 240 && !s.started) el.currentTime = Math.random() * el.duration * .6; });
+    el.addEventListener("playing", () => {
+      s.started = true; s.fail = 0; s.status = cached ? "💾 lokal gespeichert" : viaGraph ? "📡 gestreamt" : "📡 gestreamt (ohne Klangfilter)"; update();
+      if (!cached && !s.caching && window.caches) {   // im Hintergrund lokal ablegen
+        s.caching = true; fetch(t.url).then(r => r.ok ? caches.open("rtm-audio").then(c => c.put(t.url, r)).then(() => { s.status = "📡 gestreamt, lokal gespeichert"; update(); }) : 0).catch(() => {});
+      }
+    });
+    el.addEventListener("ended", () => { if (dead) return; s.started = false; s.caching = false; next(); });   // Programm läuft live weiter
+    el.addEventListener("error", () => {
+      if (tok !== s.tok || dead) return; dead = true; el.pause(); el.removeAttribute("src");
+      if (viaGraph && !cached && !s.started) { start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
+      s.started = false; s.caching = false; next("Datei nicht abrufbar – nächste Aufnahme");
+    });
+    el.play().catch(() => {}); update();
+  };
+  start(true);
 }
 
 // ---------- Aktualisierung ----------
@@ -156,8 +170,8 @@ function update() {
     STATIONS.forEach(s => {
       const g = s.sig * s.sig;
       if (s.direct && s.el) s.el.volume = clamp(g * vol); else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
-      if (s.d < .07 && !s.el && !s.loading && !s.timer && s.tracks.length)   // erst laden, wenn die Nadel kurz verweilt
-        s.timer = setTimeout(() => { s.timer = 0; if (on && STATIONS.includes(s) && Math.abs(tune - s.pos) < .08 && !s.el) loadStation(s); }, 250);
+      if (s.d < .035 && !s.el && !s.loading && !s.timer && s.tracks.length)   // erst laden, wenn die Nadel kurz verweilt
+        s.timer = setTimeout(() => { s.timer = 0; if (on && STATIONS.includes(s) && Math.abs(tune - s.pos) < .04 && !s.el) loadStation(s); }, 250);
       if (s.el && s.el.paused && (s.q > .03 || !s.parked)) { s.parked = false; s.el.play().catch(() => {}); }
     });
     const running = STATIONS.filter(s => s.el && !s.el.paused);   // höchstens 6 Sender laufen parallel
@@ -179,8 +193,8 @@ function info(best, bq) {
   if (best && bq > .5 && best.track) {
     const t = best.track; T.textContent = `${best.name} · ${best.tag} – ${t.title}`;
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
-    M.innerHTML = `<span class="lic">${licenseBadge(t.license)}</span>`; M.append(a, " · " + (best.saved || ""));
-  } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = ""; }
+    M.innerHTML = `<span class="lic">${licenseBadge(t.license)}</span>`; M.append(a, " · " + (best.status || ""));
+  } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
   else if (STATIONS.length === 0) { T.textContent = `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
   else { T.textContent = `${year}: ${STATIONS.length} Sender empfangbar – drehe an der Sendersuche.`; M.textContent = ""; }
 }
