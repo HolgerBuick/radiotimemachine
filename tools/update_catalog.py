@@ -149,6 +149,34 @@ def src_dated(years, a, have):
             if r: out.setdefault((r[0], r[1]), []).append(r[2])
     return out
 
+# ---------------- Arabischsprachige Sender (Kurzwellen-Mitschnitte u.a.) ----------------
+ARAB_Q = ('(Qatar OR Cairo OR Egypt OR Baghdad OR Iraq OR Kuwait OR Libya OR Tripoli OR "Saudi Arabia" OR Riyadh OR Jordan OR Amman OR Sudan OR Omdurman OR Syria OR Damascus OR '
+          'Morocco OR Rabat OR Algeria OR Algiers OR Tunis OR Tunisia OR Oman OR Muscat OR Yemen OR Sanaa OR Beirut OR Lebanon OR Arabic OR "Voice of the Arabs" OR Emirates OR "Abu Dhabi" OR Dubai OR Bahrain OR Mauritania OR Somalia OR Palestine OR Nasser OR Jerusalem OR "Kol Israel" OR "Radio Monte Carlo" OR "Sawt")')
+def src_arab(years, a, have):
+    out, seen = {}, set()
+    for coll in ("shortwave-airchecks", "radioshowarchive", "radioprograms", "audio_news", "audio_foreign", "opensource_audio"):
+        q = f"mediatype:audio AND collection:{coll} AND {ARAB_Q} AND date:[1900-01-01 TO 1990-12-31] AND {IA_EXCL}"
+        p = urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "date", "language", "licenseurl"], "sort[]": "downloads desc", "rows": 300, "output": "json"}, doseq=True)
+        for d in ((http_json("https://archive.org/advancedsearch.php?" + p) or {}).get("response", {}).get("docs", [])):
+            ident, t = d["identifier"], str(d.get("title", ""))
+            m = re.match(r"(19\d\d)", str(d.get("date") or ""))
+            if not m or int(m.group(1)) not in years or "ia:" + ident in have or ident in seen or MUSIC_TITLE.search(t): continue
+            if re.search(r"\bIn (English|French|German|Spanish|Russian|Greek|Italian)\b", t, re.I): continue   # nur arabisch oder unbestimmt
+            seen.add(ident); out.setdefault(int(m.group(1)), []).append(d)
+    res = {}
+    def work(y, d):
+        name = ia_mp3(d["identifier"], a.max_mb)
+        if not name: return None
+        ident, t = d["identifier"], str(d.get("title", ""))
+        arabic = re.search(r"ara", str(d.get("language", "")), re.I) or re.search(r"Arabic|Voice of the Arabs|Mother of Battles|Free Iraq|Baghdad|Cairo|Qatar|Kuwait|Radio Jordan", t, re.I)
+        return y, {"id": "ia:" + ident, "title": t[:140], "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
+                   "source": "https://archive.org/details/" + ident, "license": d.get("licenseurl") or "unklar", "lang": "ar" if arabic else ""}
+    jobs = [(y, d) for y, ds in out.items() for d in ds[:a.per_category * 2]]
+    with ThreadPoolExecutor(a.workers) as ex:
+        for r in ex.map(lambda j: work(*j), jobs):
+            if r: res.setdefault(r[0], []).append(r[1])
+    return res
+
 # ---------------- Library of Congress ----------------
 LOC_Q = {"politik": "speech", "nachrichten": "news", "geschichte": "interview", "kultur": "radio"}
 def src_loc(y, cat, want, have, a):
@@ -274,6 +302,9 @@ def main():
     if "dated" in srcs:
         for (y, c), items in src_dated(set(years), a, have).items():
             put(y, c, items[:a.per_category])
+    if "arab" in srcs:
+        for y, items in src_arab(set(years), a, have).items():
+            put(y, "nachrichten", items[:a.per_category])
     n = save()
     print(f"Fertig: +{added} neue Aufnahmen, gesamt {n}")
 

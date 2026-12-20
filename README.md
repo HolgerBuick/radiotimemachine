@@ -1,13 +1,13 @@
 # Radio-Zeitmaschine
 
-Web-App (PWA): ein Radio für jedes Jahr 1920–1990, mit Skin der jeweiligen Epoche. Am Knopf „Zeitmaschine“ das Jahr
+Web-App (PWA): ein Radio für jedes Jahr 1900–1990, mit Skin der jeweiligen Epoche. Am Knopf „Zeitmaschine“ das Jahr
 drehen, mit „Sender“ abstimmen. Die Aufnahmen (Reden, Nachrichten, Zeitgeschichte) werden gestreamt und gleichzeitig im
 Browser gespeichert.
 
 ## Katalog
 `catalog.json` enthält nur **Links** (Jahr → Sender → Aufnahmen). Gebaut und erweitert von `tools/update_catalog.py`:
 
-    python3 tools/update_catalog.py --years 1920-1990 --per-category 6          # alle Quellen
+    python3 tools/update_catalog.py --years 1900-1990 --per-category 6          # alle Quellen
     python3 tools/update_catalog.py --years 1933 --sources archive,loc --only-free
 
 Quellen: Internet Archive (inkl. deutschsprachiger Suche), Library of Congress, Wikimedia Commons.

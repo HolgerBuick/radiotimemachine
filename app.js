@@ -6,7 +6,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const KHZ = v => Math.round(520 + v * 1090) + " kHz", MTR = v => Math.round(600 - v * 400) + " m";
 const MHZ = v => (87.5 + v * 20.5).toFixed(1) + " MHz", MHZ2 = v => (87.5 + v * 20.5).toFixed(2) + " MHz";
 const ERAS = [
-  {key: "1920", from: 1920, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 10, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
+  {key: "1920", from: 1900, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 10, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
   {key: "1931", from: 1931, name: "Kathedral-Radio", brand: "Nordlicht", max: 14, unit: MTR, range: [600, 200], hp: 300, lp: 2800, noise: .10},
   {key: "1939", from: 1939, name: "Bakelit-Kleinsuper", brand: "Weltklang", max: 20, unit: KHZ, range: [520, 1610], hp: 220, lp: 3600, noise: .08},
   {key: "1949", from: 1949, name: "Superhet mit magischem Auge", brand: "Orion", max: 28, unit: KHZ, range: [520, 1610], hp: 150, lp: 5500, noise: .055},
@@ -183,7 +183,7 @@ function update() {
   if (near) near.d = Math.abs(near.pos - tune);
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
   $("freq").textContent = E.unit(tune); $("year").textContent = special ? "✈ " + (near && near.d < .03 && (near.track || near.tracks[0]).date ? (near.track || near.tracks[0]).date.split("-").reverse().join(".") : "09/2001") : year;
-  $("yearSlider").value = special ? 1991 : year; $("dockEra").textContent = special ? "Sondersendung · 11.–20. September 2001" : E.name;
+  $("yearSlider").value = special ? 1991 : year; $("dockEra").textContent = special ? "Sondersendung · 11.–20. September 2001" : year < 1920 ? "Vor dem Rundfunk · Walzen & Schellack" : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}${near.de ? " · 🇩🇪" : ""}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
@@ -263,10 +263,10 @@ $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 let yTimer;
 function skin() {
   const E = special ? ERAS.find(e => e.key === "1980") : eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
-  $("brand").textContent = E.brand; $("eraName").textContent = E.name;
+  $("brand").textContent = !special && year < 1920 ? "Phonograph" : E.brand; $("eraName").textContent = !special && year < 1920 ? "Vor dem Rundfunk – Aufnahmen aus der Frühzeit" : E.name;
 }
 function setYear(y) {
-  y = clamp(Math.round(y), 1920, 1991); if (y === 1991) { if (!special) setSpecial(true); return; }
+  y = clamp(Math.round(y), 1900, 1991); if (y === 1991) { if (!special) setSpecial(true); return; }
   if (y === year && !special) return;
   special = null; year = y; settling = true; stopAll(); skin(); buildStations(); buildScale(); applyEra(); update();
   clearTimeout(yTimer); yTimer = setTimeout(() => { settling = false; whoosh(); saveHash(); update(); }, 350);
@@ -280,7 +280,7 @@ async function setSpecial(on911) {
 }
 $("yearSlider").addEventListener("input", e => setYear(+e.target.value));
 document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => setYear((special ? 1991 : year) + +b.dataset.d));
-(function ticks() { let h = ""; for (let y = 1920; y <= 1990; y += 10) h += `<span style="left:${(y - 1920) / 71 * 100}%">${y}</span>`; $("ticks").innerHTML = h; })();
+(function ticks() { let h = ""; for (let y = 1900; y <= 1990; y += 10) h += `<span style="left:${(y - 1900) / 91 * 100}%">${y}</span>`; $("ticks").innerHTML = h; })();
 $("power").onclick = () => {
   on = !on; document.body.classList.toggle("off", !on);
   if (on) { if (!ctx) initAudio(); ctx.resume(); applyEra(); whoosh(); }
@@ -292,7 +292,7 @@ function saveHash() { history.replaceState(null, "", `#${special || year}/${Math
 function readHash() {
   const m = location.hash.match(/^#(\d{3,4})(?:\/(\d{1,4}))?/); if (!m) return;
   if (m[1] === "911") { startSpecial = true; if (m[2]) tune = clamp(+m[2] / 1000); return; }
-  year = clamp(+m[1], 1920, 1990); if (m[2]) tune = clamp(+m[2] / 1000);
+  year = clamp(+m[1], 1900, 1990); if (m[2]) tune = clamp(+m[2] / 1000);
 }
 
 // ---------- Katalog, PWA, Teilen ----------
