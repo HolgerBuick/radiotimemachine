@@ -116,7 +116,7 @@ async function loadStation(s) {
   s.loading = true; s.live = true; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.status = "lädt …";
   let url = t.url, cached = false;
   try {   // schon lokal gespeichert?
-    if (window.caches) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
+    if (window.caches) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; cachedSet.add(new URL(t.url, location.href).href); } }
   } catch {}
   if (tok !== s.tok) return;
   const next = reason => { s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
@@ -131,7 +131,7 @@ async function loadStation(s) {
     el.addEventListener("playing", () => {
       s.started = true; s.fail = 0; s.status = cached ? "💾 lokal gespeichert" : viaGraph ? "📡 gestreamt" : "📡 gestreamt (ohne Klangfilter)"; update();
       if (!cached && !s.caching && window.caches) {   // im Hintergrund lokal ablegen
-        s.caching = true; fetch(t.url).then(r => r.ok ? caches.open("rtm-audio").then(c => c.put(t.url, r)).then(() => { s.status = "📡 gestreamt, lokal gespeichert"; update(); }) : 0).catch(() => {});
+        s.caching = true; fetch(t.url).then(r => r.ok ? caches.open("rtm-audio").then(c => c.put(t.url, r)).then(() => { cachedSet.add(new URL(t.url, location.href).href); DLS.done++; dlUI(); s.status = "📡 gestreamt, lokal gespeichert"; update(); }) : 0).catch(() => {});
       }
     });
     el.addEventListener("ended", () => { if (dead) return; s.started = false; s.caching = false; next(); });   // Programm läuft live weiter
@@ -233,6 +233,56 @@ function readHash() {
   year = clamp(+m[1], 1920, 1990); if (m[2]) tune = clamp(+m[2] / 1000);
 }
 
+// ---------- Offline-Speicher: alle Aufnahmen im Hintergrund laden (Streamen hat immer Vorrang) ----------
+const cachedSet = new Set();
+const DLS = {queue: [], done: 0, total: 0, fail: 0, seqFail: 0, running: false, paused: false, startUsage: 0, reason: ""};
+const dlCfg = () => { try { return JSON.parse(localStorage.getItem("rtm-dl") || "{}"); } catch { return {}; } };
+const dlSave = o => { try { localStorage.setItem("rtm-dl", JSON.stringify({...dlCfg(), ...o})); } catch {} };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const gb = b => (b / 1e9).toFixed(b < 1e10 ? 1 : 0) + " GB";
+const streamingBusy = () => STATIONS.some(s => s.loading || (s.el && !s.el.paused && s.el.readyState < 3));
+async function dlUsage() { try { const e = await navigator.storage.estimate(); return {usage: e.usage || 0, quota: e.quota || 0}; } catch { return {usage: 0, quota: 0}; } }
+function dlUI() {
+  if (!window.caches) { $("offline").textContent = "Offline-Speicher nicht verfügbar"; return; }
+  const left = DLS.total - DLS.done, avg = 14e6;
+  $("offline").textContent = `Offline: ${DLS.done} von ${DLS.total} Aufnahmen gespeichert` + (DLS.reason ? " · " + DLS.reason : DLS.running && !DLS.paused ? " · lädt im Hintergrund …" : "");
+  $("dlBtn").hidden = left <= 0; $("dlBtn").textContent = DLS.paused || !DLS.running ? "▶ Weiter laden" : "⏸ Pause";
+  $("dlAll").hidden = left <= 0 || !!dlCfg().all; $("dlAll").title = `Noch ca. ${gb(left * avg)} (geschätzt)`;
+}
+async function dlPrepare() {
+  const c = await caches.open("rtm-audio"); (await c.keys()).forEach(r => cachedSet.add(r.url));
+  const all = [];
+  Object.entries(catalog).forEach(([y, v]) => { if (/^\d+$/.test(y)) Object.values(v).forEach(l => l.forEach(t => all.push({y: +y, url: t.url}))); });
+  DLS.total = all.length; DLS.done = all.filter(t => cachedSet.has(new URL(t.url, location.href).href)).length;
+  DLS.queue = all.filter(t => !cachedSet.has(new URL(t.url, location.href).href)).sort((a, b) => Math.abs(a.y - year) - Math.abs(b.y - year));   // aktuelles Jahr zuerst
+  dlUI();
+}
+async function dlLoop() {
+  if (DLS.running) return; DLS.running = true; DLS.paused = false; DLS.reason = ""; dlSave({paused: false});
+  try { navigator.storage.persist && navigator.storage.persist(); } catch {}
+  const c = await caches.open("rtm-audio"); DLS.startUsage = (await dlUsage()).usage; dlUI();
+  while (DLS.queue.length && !DLS.paused) {
+    if (!navigator.onLine || streamingBusy() || yTimer && document.body.classList.contains("warp")) { await sleep(1500); continue; }   // Streamen zuerst
+    const {usage, quota} = await dlUsage(), cfg = dlCfg(), budget = cfg.all ? Infinity : 2e9;
+    if (quota && usage > quota * .8) { DLS.reason = "Speicher fast voll – gestoppt"; break; }
+    if (usage - DLS.startUsage > budget) { DLS.reason = `Limit ${gb(budget)} erreicht – „Alles laden“ hebt es auf`; break; }
+    const t = DLS.queue.shift(), abs = new URL(t.url, location.href).href; if (cachedSet.has(abs)) { DLS.done++; continue; }
+    try { const r = await fetch(t.url); if (!r.ok) throw 0; await c.put(t.url, r); cachedSet.add(abs); DLS.done++; DLS.seqFail = 0; }
+    catch { DLS.fail++; if (++DLS.seqFail >= 6) { DLS.reason = "Server erlauben kein Speichern – nur Streaming"; break; } }
+    dlUI();
+  }
+  DLS.running = false; if (!DLS.queue.length) DLS.reason = DLS.fail ? `${DLS.fail} nicht ladbar` : "alles gespeichert"; dlUI();
+}
+$("dlBtn").onclick = () => { if (DLS.running && !DLS.paused) { DLS.paused = true; DLS.running = false; dlSave({paused: true}); DLS.reason = "pausiert"; dlUI(); } else { dlSave({paused: false}); dlLoop(); } };
+$("dlAll").onclick = () => { if (confirm(`Alle ${DLS.total - DLS.done} fehlenden Aufnahmen laden? Das sind geschätzt ${gb((DLS.total - DLS.done) * 14e6)} – nur im WLAN sinnvoll. Es wird gestoppt, wenn der Browser-Speicher zu 80 % voll ist.`)) { dlSave({all: true, paused: false}); DLS.paused = false; dlUI(); dlLoop(); } };
+async function dlAuto() {
+  if (!window.caches) { dlUI(); return; }
+  await dlPrepare(); const cfg = dlCfg(), conn = navigator.connection || {};
+  if (cfg.paused) { DLS.reason = "pausiert"; dlUI(); return; }
+  if (conn.saveData || conn.type === "cellular") { DLS.reason = "Mobilfunk/Datensparmodus – Laden mit „Weiter laden“ starten"; dlUI(); return; }
+  setTimeout(dlLoop, 4000);   // erst die Seite aufbauen lassen
+}
+
 // ---------- Katalog, PWA, Teilen ----------
 async function loadCatalog() {
   try {
@@ -241,7 +291,7 @@ async function loadCatalog() {
     const d = c._meta?.updated ? new Date(c._meta.updated).toLocaleDateString("de-DE") : "";
     $("catinfo").textContent = `Katalog: ${n} Aufnahmen${d ? " · Stand " + d : ""}`;
   } catch { $("catinfo").textContent = "Katalog nicht erreichbar"; }
-  buildStations(); buildScale(); update();
+  buildStations(); buildScale(); update(); dlAuto();
 }
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;

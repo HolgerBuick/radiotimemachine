@@ -5,6 +5,7 @@
   python3 tools/update_catalog.py --years 1933 --sources archive,loc --only-free
 
 Quellen:  archive  = Internet Archive (inkl. deutschsprachiger Suche)
+          curated  = Archive.org-Sammlungen: germanradio, audio_news, oldtimeradio, audio_bookspoetry
           loc      = Library of Congress (Audio, meist gemeinfrei)
           commons  = Wikimedia Commons (Reden-Kategorien, Jahr aus Metadaten)
 Bereits bekannte Aufnahmen werden uebersprungen: jeder Lauf ergaenzt den Katalog.
@@ -75,6 +76,31 @@ def src_archive(y, cat, want, have, a):
                         "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
                         "source": "https://archive.org/details/" + ident, "license": lic or "unklar",
                         "lang": "de" if german else ""})
+    return out
+
+# ---------------- Kuratierte Archive.org-Sammlungen ----------------
+# (Sammlung, Suchbegriffe der Kategorie verwenden?) in Reihenfolge der Bevorzugung
+CURATED = {"politik": [("audio_news", True)], "nachrichten": [("audio_news", True)],
+           "geschichte": [("germanradio", True), ("audio_news", True)],
+           "kultur": [("germanradio", False), ("oldtimeradio", False), ("audio_bookspoetry", False)]}
+
+def src_curated(y, cat, want, have, a):
+    out = []
+    for coll, use_terms in CURATED[cat]:
+        q = f"mediatype:audio AND date:[{y}-01-01 TO {y}-12-31] AND collection:{coll}" + (f" AND {IA_TERMS[cat]}" if use_terms else "")
+        p = urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "licenseurl", "language"], "sort[]": "downloads desc", "rows": want * 4, "output": "json"}, doseq=True)
+        for d in ((http_json("https://archive.org/advancedsearch.php?" + p) or {}).get("response", {}).get("docs", [])):
+            if len(out) >= want: return out
+            ident, lic = d["identifier"], d.get("licenseurl") or ""
+            if "ia:" + ident in have or MUSIC_TITLE.search(str(d.get("title", ""))): continue
+            if a.only_free and not re.search("publicdomain|creativecommons", lic, re.I): continue
+            name = ia_mp3(ident, a.max_mb)
+            if not name: continue
+            have.add("ia:" + ident)
+            out.append({"id": "ia:" + ident, "title": str(d.get("title", ident))[:140],
+                        "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
+                        "source": "https://archive.org/details/" + ident, "license": lic or "unklar",
+                        "lang": "de" if coll == "germanradio" else ""})
     return out
 
 # ---------------- Library of Congress ----------------
@@ -151,7 +177,7 @@ def parse_years(s):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--years", default="1920-1990"); p.add_argument("--categories", default=",".join(CATS))
-    p.add_argument("--sources", default="archive,loc,commons"); p.add_argument("--per-category", type=int, default=4, help="neue Aufnahmen je Jahr/Kategorie und Quelle")
+    p.add_argument("--sources", default="archive,loc,commons,curated"); p.add_argument("--per-category", type=int, default=4, help="neue Aufnahmen je Jahr/Kategorie und Quelle")
     p.add_argument("--max-mb", type=float, default=40); p.add_argument("--only-free", action="store_true")
     p.add_argument("--workers", type=int, default=6); p.add_argument("--commons-limit", type=int, default=1500)
     a = p.parse_args()
@@ -175,7 +201,7 @@ def main():
         lst = cat.setdefault(str(y), {}).setdefault(c, [])
         for i in items:
             if i["id"] not in {x["id"] for x in lst}: lst.append(i); added += 1
-    jobs = [(f, y, c) for y in years for c in cats for f in (src_archive, src_loc) if f.__name__[4:] in srcs]
+    jobs = [(f, y, c) for y in years for c in cats for f in (src_archive, src_loc, src_curated) if f.__name__[4:] in srcs]
     with ThreadPoolExecutor(a.workers) as ex:
         futs = {ex.submit(f, y, c, a.per_category, set(have), a): (f, y, c) for f, y, c in jobs}
         for n, fu in enumerate(as_completed(futs), 1):
