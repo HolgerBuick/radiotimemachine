@@ -6,17 +6,18 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const KHZ = v => Math.round(520 + v * 1090) + " kHz", MTR = v => Math.round(600 - v * 400) + " m";
 const MHZ = v => (87.5 + v * 20.5).toFixed(1) + " MHz", MHZ2 = v => (87.5 + v * 20.5).toFixed(2) + " MHz";
 const ERAS = [
-  {key: "1920", from: 1920, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 5, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
-  {key: "1931", from: 1931, name: "Kathedral-Radio", brand: "Nordlicht", max: 7, unit: MTR, range: [600, 200], hp: 300, lp: 2800, noise: .10},
-  {key: "1939", from: 1939, name: "Bakelit-Kleinsuper", brand: "Weltklang", max: 8, unit: KHZ, range: [520, 1610], hp: 220, lp: 3600, noise: .08},
-  {key: "1949", from: 1949, name: "Superhet mit magischem Auge", brand: "Orion", max: 11, unit: KHZ, range: [520, 1610], hp: 150, lp: 5500, noise: .055},
-  {key: "1960", from: 1960, name: "Transistor-Koffergerät", brand: "Sonett", max: 8, unit: MHZ, range: [88, 108], hp: 200, lp: 5000, noise: .05},
-  {key: "1970", from: 1970, name: "Stereo-Receiver, Teakgehäuse", brand: "Tonmeister", max: 14, unit: MHZ, range: [88, 108], hp: 60, lp: 13000, noise: .022},
-  {key: "1980", from: 1980, name: "Digital-Tuner", brand: "T U N E R", max: 16, unit: MHZ2, range: [88, 108], hp: 30, lp: 17000, noise: .01}];
+  {key: "1920", from: 1920, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 8, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
+  {key: "1931", from: 1931, name: "Kathedral-Radio", brand: "Nordlicht", max: 10, unit: MTR, range: [600, 200], hp: 300, lp: 2800, noise: .10},
+  {key: "1939", from: 1939, name: "Bakelit-Kleinsuper", brand: "Weltklang", max: 14, unit: KHZ, range: [520, 1610], hp: 220, lp: 3600, noise: .08},
+  {key: "1949", from: 1949, name: "Superhet mit magischem Auge", brand: "Orion", max: 20, unit: KHZ, range: [520, 1610], hp: 150, lp: 5500, noise: .055},
+  {key: "1960", from: 1960, name: "Transistor-Koffergerät", brand: "Sonett", max: 14, unit: MHZ, range: [88, 108], hp: 200, lp: 5000, noise: .05},
+  {key: "1970", from: 1970, name: "Stereo-Receiver, Teakgehäuse", brand: "Tonmeister", max: 26, unit: MHZ, range: [88, 108], hp: 60, lp: 13000, noise: .022},
+  {key: "1980", from: 1980, name: "Digital-Tuner", brand: "T U N E R", max: 30, unit: MHZ2, range: [88, 108], hp: 30, lp: 17000, noise: .01}];
 const eraOf = y => ERAS.filter(e => y >= e.from).pop();
 const CATS = {politik: "Politik", nachrichten: "Nachrichten", geschichte: "Zeitgeschichte", kultur: "Kultur"};
 const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum", "London", "Paris", "Luxemburg", "Beromünster", "Prag", "Warschau", "Rom",
-  "Stockholm", "Kopenhagen", "Brüssel", "Straßburg", "Sottens", "Budapest", "Königsberg", "Köln", "Stuttgart", "Frankfurt", "Breslau", "Monte Ceneri", "Oslo"];
+  "Stockholm", "Kopenhagen", "Brüssel", "Straßburg", "Sottens", "Budapest", "Königsberg", "Köln", "Stuttgart", "Frankfurt", "Breslau", "Monte Ceneri", "Oslo",
+  "Dresden", "Bremen", "Hannover", "Nürnberg", "Saarbrücken", "Zürich", "Bern", "Basel", "Graz", "Innsbruck", "Amsterdam", "Rotterdam", "Lyon", "Marseille", "Madrid", "Lissabon", "Athen", "Helsinki", "Riga", "Danzig", "Bukarest", "Sofia", "Belgrad", "Triest"];
 
 // ---------- Zustand ----------
 let catalog = {}, on = false, year = 1949, tune = .5, vol = .6, tone = .5, ctx, nodes = {}, shownEra = "1949", STATIONS = [];
@@ -24,15 +25,18 @@ let catalog = {}, on = false, year = 1949, tune = .5, vol = .6, tone = .5, ctx, 
 const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 function buildStations() {
   const E = ERAS.find(e => e.key === shownEra), r = seeded(year * 7919 + 13);
+  const cap = Math.max(4, Math.round(E.max * (innerWidth < 720 ? .55 : 1)));   // auf dem Handy passen weniger Namen auf die Skala
+  const total = Object.keys(CATS).reduce((a, k) => a + (catalog[year]?.[k] || []).length, 0);
+  const chunk = Math.max(3, Math.ceil(total / cap));   // zu viele Aufnahmen: längere Playlists statt weggeworfener Sender
   const groups = [];
-  Object.keys(CATS).forEach(k => { const t = catalog[year]?.[k] || []; for (let i = 0; i < t.length; i += 3) groups.push({k, tracks: t.slice(i, i + 3)}); });
+  Object.keys(CATS).forEach(k => { const t = catalog[year]?.[k] || []; for (let i = 0; i < t.length; i += chunk) groups.push({k, tracks: t.slice(i, i + chunk)}); });
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }
-  groups.length = Math.min(groups.length, E.max);
+  if (groups.length > cap) groups.length = cap;   // nur Rundungsreste (höchstens ein paar Gruppen)
   const cities = CITIES.slice(); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
   const n = groups.length;
-  STATIONS = groups.map((g, i) => ({k: g.k, tag: CATS[g.k], tracks: g.tracks, name: cities[i], pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = groups.map((g, i) => ({k: g.k, tag: CATS[g.k], tracks: g.tracks, name: cities[i % cities.length], pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: r() * g.tracks.length | 0}));
-  STATIONS.W = n > 1 ? Math.min(.045, .45 * .80 / (n - 1)) : .045;
+  STATIONS.W = n > 1 ? Math.max(.014, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
 function stopAll() {
   STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { s.el.pause(); s.el = null; } if (s.gain) { s.gain.disconnect(); s.gain = null; } });
@@ -77,8 +81,8 @@ function buildScale() {
   const E = ERAS.find(e => e.key === shownEra); let h = "";
   for (let i = 0; i <= 50; i++) h += `<i class="tick${i % 5 === 0 ? " maj" : ""}" style="left:${i * 2}%"></i>`;
   for (let i = 0; i <= 5; i++) { const x = E.range[0] + (E.range[1] - E.range[0]) * i / 5; h += `<span class="num${i === 0 ? " first" : i === 5 ? " last" : ""}" style="left:${i * 20}%">${Math.round(x)}</span>`; }
-  STATIONS.forEach((s, i) => h += `<span class="stn row${STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.tag}">${s.name}<small>${s.tag}</small></span>`);
-  $("scale").innerHTML = h;
+  STATIONS.forEach((s, i) => h += `<span class="stn row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.tag}">${s.name}<small>${s.tag}</small></span>`);
+  $("scale").classList.toggle("dense", STATIONS.length > 12); $("scale").innerHTML = h;
   const keys = $("keys"); keys.innerHTML = "";
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
   picks.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.onclick = () => goTo(s.pos); keys.append(b); });
@@ -110,6 +114,7 @@ function whoosh() {
   nodes.lp.frequency.cancelScheduledValues(t); nodes.lp.frequency.setValueAtTime(250, t);
   nodes.lp.frequency.exponentialRampToValueAtTime(Math.min(20000, E.lp * toneMul()), t + 1); nodes.boost = performance.now() + 900;
 }
+const noCors = () => { try { return new Set(JSON.parse(localStorage.getItem("rtm-nocors") || "[]")); } catch { return new Set(); } };
 // Streaming: Die Aufnahme beginnt sofort zu spielen. Gespeichert (Cache) wird nur der Sender, den du gerade hörst.
 async function loadStation(s, preload = false) {
   if (!ctx) return;
@@ -120,6 +125,7 @@ async function loadStation(s, preload = false) {
   } catch {}
   if (tok !== s.tok) return;
   const next = reason => { s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
+  const host = (() => { try { return new URL(t.url, location.href).host; } catch { return ""; } })();
   const start = viaGraph => {
     let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = "auto"; el.src = url;
     if (viaGraph) {
@@ -127,23 +133,24 @@ async function loadStation(s, preload = false) {
       ctx.createMediaElementSource(el).connect(s.gain);
     }
     s.el = el; s.direct = !viaGraph; s.loading = false;
-    el.addEventListener("loadedmetadata", () => { if (isFinite(el.duration) && el.duration > 240 && !s.started) el.currentTime = Math.random() * el.duration * .6; });
+    el.addEventListener("loadedmetadata", () => { if (preload && s.d > .05 && isFinite(el.duration) && el.duration > 240 && !s.started) el.currentTime = Math.random() * el.duration * .6; });
+    el.addEventListener("canplay", () => { if (s.hot) s.status = "⏩ vorgeladen"; preloadNearest(); });   // nächsten in die Reihe holen
     el.addEventListener("playing", () => {
       s.started = true; s.hot = false; s.fail = 0; s.status = cached ? "💾 lokal gespeichert" : viaGraph ? "📡 gestreamt" : "📡 gestreamt (ohne Klangfilter)"; update();
-      if (!cached && !s.caching && window.caches) {   // im Hintergrund lokal ablegen
-        s.caching = true; fetch(t.url).then(r => r.ok ? caches.open("rtm-audio").then(c => c.put(t.url, r)).then(() => { s.status = "📡 gestreamt, lokal gespeichert"; update(); }) : 0).catch(() => {});
+      if (!cached && !s.caching && window.caches) {   // im Hintergrund lokal ablegen, aber erst wenn der Stream läuft
+        s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } fetch(t.url).then(r => r.ok ? caches.open("rtm-audio").then(c => c.put(t.url, r)).then(() => { s.status = "📡 gestreamt, lokal gespeichert"; update(); }) : 0).catch(() => {}); }, 12000);
       }
     });
     el.addEventListener("ended", () => { if (dead) return; s.started = false; s.caching = false; next(); });   // Programm läuft live weiter
     el.addEventListener("error", () => {
       if (tok !== s.tok || dead) return; dead = true; el.pause(); el.removeAttribute("src");
-      if (viaGraph && !cached && !s.started) { start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
+      if (viaGraph && !cached && !s.started) { const n = noCors(); n.add(host); try { localStorage.setItem("rtm-nocors", JSON.stringify([...n])); } catch {} start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
       s.started = false; s.caching = false; next("Datei nicht abrufbar – nächste Aufnahme");
     });
     if (preload) { s.hot = true; s.status = "⏩ vorgeladen"; } else el.play().catch(() => {});
     update();
   };
-  start(true);
+  start(!noCors().has(host));
 }
 
 // ---------- Aktualisierung ----------
@@ -172,8 +179,6 @@ function update() {
     STATIONS.forEach(s => {
       const g = s.sig * s.sig;
       if (s.direct && s.el) s.el.volume = clamp(g * vol); else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
-      if (s.d < .035 && !s.el && !s.loading && !s.timer && s.tracks.length)   // erst laden, wenn die Nadel kurz verweilt
-        s.timer = setTimeout(() => { s.timer = 0; if (on && STATIONS.includes(s) && Math.abs(tune - s.pos) < .04 && !s.el) loadStation(s); }, 250);
       if (s.el && s.el.paused && (s.q > .03 || (!s.parked && !s.hot))) { s.parked = false; s.el.play().catch(() => {}); }
     });
     const running = STATIONS.filter(s => s.el && !s.el.paused);   // höchstens 6 Sender laufen parallel
@@ -186,11 +191,17 @@ function update() {
   info(best, bq);
 }
 // Die nächstgelegenen Sender werden schon angestreamt (pausiert), damit sie beim Abstimmen sofort spielen.
+// Die Nadel-Nähe entscheidet: der nächste Sender startet ohne Wartezeit, weitere höchstens 3 gleichzeitig im Puffer.
+const MAXHOT = 10, MAXBUF = 3; let settling = false;
 function preloadNearest() {
-  if (!ctx) return;
-  STATIONS.filter(s => s.tracks.length).sort((a, b) => a.d - b.d).slice(0, 4).forEach(s => {
-    if (s.el || s.loading || s.timer) return;
-    s.timer = setTimeout(() => { s.timer = 0; if (STATIONS.includes(s) && !s.el && !s.loading) loadStation(s, true); }, s.d < .035 ? 0 : 400);
+  if (!ctx || settling) return;
+  const cand = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.d - b.d).slice(0, MAXHOT);
+  STATIONS.forEach(s => { if (s.hot && s.el && !cand.includes(s)) { s.tok++; s.el.pause(); s.el = null; s.hot = false; s.loading = false; } });   // Weitentfernte freigeben
+  let buffering = cand.filter(s => s.loading || (s.el && s.el.readyState < 3)).length;
+  cand.forEach((s, i) => {
+    if (s.el || s.loading) return;
+    if (!(i === 0 && s.d < .05) && buffering >= MAXBUF) return;
+    buffering++; loadStation(s, true);
   });
 }
 function licenseBadge(l = "") {
@@ -225,8 +236,8 @@ function skin() {
 }
 function setYear(y) {
   y = clamp(Math.round(y), 1920, 1990); if (y === year) return;
-  year = y; stopAll(); skin(); buildStations(); buildScale(); applyEra(); update();
-  clearTimeout(yTimer); yTimer = setTimeout(() => { whoosh(); saveHash(); update(); }, 350);
+  year = y; settling = true; stopAll(); skin(); buildStations(); buildScale(); applyEra(); update();
+  clearTimeout(yTimer); yTimer = setTimeout(() => { settling = false; whoosh(); saveHash(); update(); }, 350);
 }
 $("yearSlider").addEventListener("input", e => setYear(+e.target.value));
 document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => setYear(year + +b.dataset.d));
