@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radio-Zeitmaschine</title><link rel="stylesheet" href="style.css"></head>
+<title>Radio-Zeitmaschine</title><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#7a1f1f"></head>
 <body data-era="1950">
 <main class="radio">
   <div class="brand" id="brand">ZEITMASCHINE</div>
@@ -8,6 +8,7 @@
   <label>Jahr <input type="range" id="year" min="1920" max="2005" value="1950"></label>
   <div class="stations" id="stations"></div>
   <div class="now"><div id="title">Drehe am Jahr und wähle einen Sender.</div><div id="saved"></div><a id="src" target="_blank" rel="noopener"></a></div>
+  <div class="ctrl"><button id="install" hidden>⬇ App installieren</button><button id="share">🔗 Teilen</button></div>
   <audio id="player" crossorigin="anonymous"></audio>
   <div class="ctrl"><button id="next">⏭ Nächste Aufnahme</button><label>Lautstärke <input type="range" id="vol" min="0" max="1" step=".05" value=".8"></label></div>
 </main>

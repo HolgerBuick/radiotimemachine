@@ -47,3 +47,13 @@ async function startTrack(t){
 }
 $("year").oninput = render; $("year").onchange = play; $("next").onclick = play;
 $("vol").oninput = () => audio.volume = $("vol").value; audio.onended = play; render();
+
+// PWA: Service Worker, Installieren, Teilen
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+let deferred;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("install").hidden = false; });
+$("install").onclick = async () => { deferred.prompt(); await deferred.userChoice; $("install").hidden = true; };
+$("share").onclick = async () => {
+  const d = {title: "Radio-Zeitmaschine", text: "Dreh das Radio in ein anderes Jahr und hör Originalaufnahmen.", url: location.href.split("#")[0]};
+  if (navigator.share) navigator.share(d).catch(() => {}); else { await navigator.clipboard.writeText(d.url); $("share").textContent = "✔ Link kopiert"; }
+};

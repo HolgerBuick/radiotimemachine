@@ -5,7 +5,7 @@ Beispiel:
   python3 tools/fetch_archive.py --years 1933-1945 --per-category 5
   python3 tools/fetch_archive.py --years 1969 --categories politik,geschichte --only-free
 
-Ergebnis: audio/<jahr>/<kategorie>/<id>_<datei>.mp3  und  web/catalog.json
+Ergebnis: audio/<jahr>/<kategorie>/<id>_<datei>.mp3  und  catalog.json
 """
 import argparse, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -61,7 +61,7 @@ def main():
     p.add_argument("--only-free", action="store_true", help="nur Public Domain / Creative Commons")
     p.add_argument("--no-download", action="store_true", help="nur Katalog, Dateien bleiben bei archive.org")
     a = p.parse_args()
-    cat_path = os.path.join(os.path.dirname(__file__), "..", "web", "catalog.json")
+    cat_path = os.path.join(os.path.dirname(__file__), "..", "catalog.json")
     catalog = json.load(open(cat_path)) if os.path.exists(cat_path) else {}
     for y in parse_years(a.years):
         for cat in a.categories.split(","):
@@ -78,7 +78,7 @@ def main():
                 local = f"audio/{y}/{cat}/{ident}_{re.sub(r'[^A-Za-z0-9._-]', '_', name)}"
                 if not a.no_download:
                     download(remote, os.path.join(os.path.dirname(__file__), "..", local))
-                items.append({"id": ident, "title": d.get("title", ident), "url": remote if a.no_download else "../" + local,
+                items.append({"id": ident, "title": d.get("title", ident), "url": remote if a.no_download else local,
                               "source": "https://archive.org/details/" + ident, "license": d.get("licenseurl", "unbekannt")})
                 n += 1
                 print(f"{y} {cat}: {d.get('title', ident)}")

@@ -1,0 +1,3 @@
+{"name":"Radio-Zeitmaschine","short_name":"Zeitradio","start_url":"./","scope":"./","display":"standalone",
+ "background_color":"#2b5d5a","theme_color":"#7a1f1f","lang":"de",
+ "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
