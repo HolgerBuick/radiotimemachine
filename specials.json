@@ -1,0 +1,162 @@
+{
+ "911": {
+  "date": "2001-09-11",
+  "tracks": [
+   {
+    "id": "ia:wabc_am_77_sept_11_broacast",
+    "title": "WABC New York – WABC-AM 77's 9/11 Broadcast (Full)",
+    "url": "https://archive.org/download/wabc_am_77_sept_11_broacast/wabc77sept11.mp3",
+    "source": "https://archive.org/details/wabc_am_77_sept_11_broacast",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WABC New York"
+   },
+   {
+    "id": "ia:wfan911broadcastfull",
+    "title": "WFAN New York – WFAN-AM 66's 9/11 Broadcast (Full)",
+    "url": "https://archive.org/download/wfan911broadcastfull/wfan%20full.mp3",
+    "source": "https://archive.org/details/wfan911broadcastfull",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WFAN New York"
+   },
+   {
+    "id": "ia:September112001WORRadio",
+    "title": "WOR New York – WOR-AM 710's 9/11 Broadcast (Full, Adjusted)",
+    "url": "https://archive.org/download/September112001WORRadio/September%2011%2C%202001-WOR%20Radio.mp3",
+    "source": "https://archive.org/details/September112001WORRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WOR New York"
+   },
+   {
+    "id": "ia:kfi_am_640_sept_11_full",
+    "title": "KFI Los Angeles – KFI AM 640's 9/11 Broadcast (Full Set)",
+    "url": "https://archive.org/download/kfi_am_640_sept_11_full/1handel-5am-hour-9_11_01.mp3",
+    "source": "https://archive.org/details/kfi_am_640_sept_11_full",
+    "license": "unklar",
+    "lang": "en",
+    "station": "KFI Los Angeles"
+   },
+   {
+    "id": "ia:koham780sept11",
+    "title": "KOH Reno – KOH AM780's 9/11 Broadcast",
+    "url": "https://archive.org/download/koham780sept11/KOH%20AM780%20Sept%2011%202001%20Aircheck.mp3",
+    "source": "https://archive.org/details/koham780sept11",
+    "license": "unklar",
+    "lang": "en",
+    "station": "KOH Reno"
+   },
+   {
+    "id": "ia:kq-morning-show-full-september-11-2001-audio-coverage",
+    "title": "KQRS Minneapolis – KQ Morning Show and KQRS-FM on Sept. 11, 2001",
+    "url": "https://archive.org/download/kq-morning-show-full-september-11-2001-audio-coverage/KQ%20Morning%20Show%20full%20September%2011%202001%20audio%20coverage%20KQRS%20Minneapolis_St.Paul%209_11%20terrorist%20attack%20%28480p_15fps_H264-128kbit_AAC%29.mp3",
+    "source": "https://archive.org/details/kq-morning-show-full-september-11-2001-audio-coverage",
+    "license": "unklar",
+    "lang": "en",
+    "station": "KQRS Minneapolis"
+   },
+   {
+    "id": "ia:voa-news-now-2001-09-11",
+    "title": "Voice of America – Voice of America coverage, Sept. 11, 2001, 9 am-noon ET hours 1-3",
+    "url": "https://archive.org/download/voa-news-now-2001-09-11/VOA%20News%20Now%209-11-2001%20Hour%203%20Susan%20Yackee%2C%20Sarah%20Williams.mp3",
+    "source": "https://archive.org/details/voa-news-now-2001-09-11",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Voice of America"
+   },
+   {
+    "id": "ia:npr-morning-edition-09-11-2001",
+    "title": "NPR Morning Edition – NPR Morning Edition - 09/11/2001 : World Trade Center Attack #1",
+    "url": "https://archive.org/download/npr-morning-edition-09-11-2001/20010911_me_18.mp3",
+    "source": "https://archive.org/details/npr-morning-edition-09-11-2001",
+    "license": "unklar",
+    "lang": "en",
+    "station": "NPR Morning Edition"
+   },
+   {
+    "id": "ia:npr-all-things-considered-09-11-2001",
+    "title": "NPR All Things Considered – NPR All Things Considered - 09/11/2001 : Terrorist Attacks",
+    "url": "https://archive.org/download/npr-all-things-considered-09-11-2001/20010911_atc_02.mp3",
+    "source": "https://archive.org/details/npr-all-things-considered-09-11-2001",
+    "license": "unklar",
+    "lang": "en",
+    "station": "NPR All Things Considered"
+   },
+   {
+    "id": "ia:dn2001-0911",
+    "title": "Democracy Now! – Democracy Now! Tuesday, September 11, 2001",
+    "url": "https://archive.org/download/dn2001-0911/dn2001-0911-4.mp3",
+    "source": "https://archive.org/details/dn2001-0911",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Democracy Now!"
+   },
+   {
+    "id": "ia:GWBush_Oval_Office_Address_20010911",
+    "title": "Ansprache Präsident Bush – George W. Bush Speaks from the Oval Office 9/11/2001",
+    "url": "https://archive.org/download/GWBush_Oval_Office_Address_20010911/GWBush_Oval_Office_Address_20010911.mp3",
+    "source": "https://archive.org/details/GWBush_Oval_Office_Address_20010911",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Ansprache Präsident Bush"
+   },
+   {
+    "id": "ia:Unsung_Heroes_BBC_Radio_4_Sept_11",
+    "title": "BBC Radio 4 – Unsung Heroes BBC Radio 4 Sept 11 2001",
+    "url": "https://archive.org/download/Unsung_Heroes_BBC_Radio_4_Sept_11/Unsung%20Heroes%20BBC%20Radio%204%20Sept%2011.mp3",
+    "source": "https://archive.org/details/Unsung_Heroes_BBC_Radio_4_Sept_11",
+    "license": "unklar",
+    "lang": "en",
+    "station": "BBC Radio 4"
+   },
+   {
+    "id": "ia:radio4all-45437",
+    "title": "PCJ / CRI – PCJ Media - CRI Sept 11, 2001",
+    "url": "https://archive.org/download/radio4all-45437/3101-1-CRI_Sept_12_2001.mp3",
+    "source": "https://archive.org/details/radio4all-45437",
+    "license": "unklar",
+    "lang": "en",
+    "station": "PCJ / CRI"
+   },
+   {
+    "id": "ia:cadena-ser-especial-11-9-01",
+    "title": "Cadena SER (Spanien) – Cadena SER ( Especial 11 9 01)",
+    "url": "https://archive.org/download/cadena-ser-especial-11-9-01/Cadena%20SER%20%28Especial%2011-9-01%29%20Parte%202.mp3",
+    "source": "https://archive.org/details/cadena-ser-especial-11-9-01",
+    "license": "unklar",
+    "lang": "es",
+    "station": "Cadena SER (Spanien)"
+   },
+   {
+    "id": "ia:radio-3-fm-avrotros-kort-en-corne-klijn-11.-september-2001",
+    "title": "Radio 3FM (NL) – Radio 3FM  Avrotros - Kort en Corné Klijn, 11. September 2001",
+    "url": "https://archive.org/download/radio-3-fm-avrotros-kort-en-corne-klijn-11.-september-2001/Radio%203FM%20%20Avrotros%20-%20Kort%20en%20Corn%C3%A9%20Klijn%2C%2011.%20September%202001.mp3",
+    "source": "https://archive.org/details/radio-3-fm-avrotros-kort-en-corne-klijn-11.-september-2001",
+    "license": "unklar",
+    "lang": "nl",
+    "station": "Radio 3FM (NL)"
+   },
+   {
+    "id": "ia:radio4all-4479",
+    "title": "Streitgespräch Bülow/Werthebach (März 2002)",
+    "url": "https://archive.org/download/radio4all-4479/buelow.mp3",
+    "source": "https://archive.org/details/radio4all-4479",
+    "license": "unklar",
+    "lang": "de",
+    "station": "Freie Radios (später)",
+    "later": true
+   },
+   {
+    "id": "ia:radio4all-4538",
+    "title": "Der Krieg begann nicht am 11. September (April 2002)",
+    "url": "https://archive.org/download/radio4all-4538/arbeiterfoto4.mp3",
+    "source": "https://archive.org/details/radio4all-4538",
+    "license": "unklar",
+    "lang": "de",
+    "station": "Freie Radios (später)",
+    "later": true
+   }
+  ]
+ }
+}

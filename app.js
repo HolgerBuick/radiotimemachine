@@ -20,10 +20,20 @@ const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum",
   "Dresden", "Bremen", "Hannover", "Nürnberg", "Saarbrücken", "Zürich", "Bern", "Basel", "Graz", "Innsbruck", "Amsterdam", "Rotterdam", "Lyon", "Marseille", "Madrid", "Lissabon", "Athen", "Helsinki", "Riga", "Danzig", "Bukarest", "Sofia", "Belgrad", "Triest"];
 
 // ---------- Zustand ----------
-let catalog = {}, on = false, year = 1949, tune = .5, vol = .6, tone = .5, ctx, nodes = {}, shownEra = "1949", STATIONS = [];
+let special = null, specials = {}, catalog = {}, on = false, year = 1949, tune = .5, vol = .6, tone = .5, ctx, nodes = {}, shownEra = "1949", STATIONS = [];
 
 const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL"};
+function buildSpecialStations() {
+  const T = (specials[special]?.tracks || []).slice(), r = seeded(911);
+  for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
+  const n = T.length;
+  STATIONS = T.map((t, i) => ({k: "geschichte", de: t.lang === "de", tag: LANGS[t.lang] || "", tracks: [t], name: t.station || "Sender", pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+    q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
+  STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
+}
 function buildStations() {
+  if (special) return buildSpecialStations();
   const E = ERAS.find(e => e.key === shownEra), r = seeded(year * 7919 + 13);
   const cap = Math.max(4, Math.round(E.max * (innerWidth < 720 ? .55 : 1)));   // auf dem Handy passen weniger Namen auf die Skala
   // Deutschsprachige Aufnahmen bekommen eigene Sender (je 1 Aufnahme), der Rest wird zu kleinen Playlists gebündelt.
@@ -163,8 +173,10 @@ async function loadStation(s, preload = false) {
 function update() {
   const E = ERAS.find(e => e.key === shownEra);
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
-  $("freq").textContent = E.unit(tune); $("year").textContent = year;
-  $("yearSlider").value = year; $("dockEra").textContent = E.name;
+  $("freq").textContent = E.unit(tune); $("year").textContent = special ? "11.09.2001" : year;
+  $("yearSlider").value = special ? 1990 : year; $("dockEra").textContent = special ? "Sondersendung · Tag der Anschläge" : E.name;
+  $("day911").classList.toggle("on", !!special); $("day911").textContent = special ? "↩ zurück in die Zeitmaschine" : "✈ 11. September 2001";
+  document.querySelector(".dock").classList.toggle("special", !!special);
   const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}${near.de ? " · 🇩🇪" : ""}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
@@ -222,6 +234,7 @@ function info(best, bq) {
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
     M.innerHTML = `<span class="lic">${licenseBadge(t.license)}</span>`; M.append(a, " · " + (best.status || ""));
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
+  else if (special) { T.textContent = "11. September 2001 – dreh an der Sendersuche. Sender: " + [...new Set(STATIONS.map(s => s.tag))].join(" · ") + "."; M.textContent = "Arabischsprachige Aufnahmen von diesem Tag fehlen noch im Archiv."; }
   else if (STATIONS.length === 0) { T.textContent = `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
   else { T.textContent = `${year}: ${STATIONS.length} Sender empfangbar – drehe an der Sendersuche.`; M.textContent = ""; }
 }
@@ -237,14 +250,22 @@ $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
 let yTimer;
 function skin() {
-  const E = eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
+  const E = special ? ERAS.find(e => e.key === "1980") : eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
   $("brand").textContent = E.brand; $("eraName").textContent = E.name;
 }
 function setYear(y) {
-  y = clamp(Math.round(y), 1920, 1990); if (y === year) return;
-  year = y; settling = true; stopAll(); skin(); buildStations(); buildScale(); applyEra(); update();
+  y = clamp(Math.round(y), 1920, 1990); if (y === year && !special) return;
+  special = null; year = y; settling = true; stopAll(); skin(); buildStations(); buildScale(); applyEra(); update();
   clearTimeout(yTimer); yTimer = setTimeout(() => { settling = false; whoosh(); saveHash(); update(); }, 350);
 }
+async function setSpecial(on911) {
+  if (!on911) { const y = year; year = 0; special = null; setYear(y); return; }
+  if (!specials["911"]) { try { specials = await (await fetch("specials.json", {cache: "no-cache"})).json(); } catch {} }
+  if (!specials["911"]) return;
+  special = "911"; settling = true; stopAll(); tune = .5; skin(); buildStations(); buildScale(); applyEra(); update();
+  clearTimeout(yTimer); yTimer = setTimeout(() => { settling = false; whoosh(); saveHash(); update(); }, 350);
+}
+$("day911").onclick = () => setSpecial(!special);
 $("yearSlider").addEventListener("input", e => setYear(+e.target.value));
 document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => setYear(year + +b.dataset.d));
 (function ticks() { let h = ""; for (let y = 1920; y <= 1990; y += 10) h += `<span style="left:${(y - 1920) / 70 * 100}%">${y}</span>`; $("ticks").innerHTML = h; })();
@@ -254,9 +275,11 @@ $("power").onclick = () => {
   else { ctx && nodes.master.gain.setTargetAtTime(0, ctx.currentTime, .1); STATIONS.forEach(s => s.el && s.el.pause()); }
   update();
 };
-function saveHash() { history.replaceState(null, "", `#${year}/${Math.round(tune * 1000)}`); }
+let startSpecial = false;
+function saveHash() { history.replaceState(null, "", `#${special || year}/${Math.round(tune * 1000)}`); }
 function readHash() {
-  const m = location.hash.match(/^#(\d{4})(?:\/(\d{1,4}))?/); if (!m) return;
+  const m = location.hash.match(/^#(\d{3,4})(?:\/(\d{1,4}))?/); if (!m) return;
+  if (m[1] === "911") { startSpecial = true; if (m[2]) tune = clamp(+m[2] / 1000); return; }
   year = clamp(+m[1], 1920, 1990); if (m[2]) tune = clamp(+m[2] / 1000);
 }
 
@@ -283,4 +306,4 @@ $("share").onclick = async () => {
   if (navigator.share) navigator.share(d).catch(() => {}); else { await navigator.clipboard.writeText(d.url); $("share").textContent = "✔ Link kopiert"; }
 };
 
-readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadCatalog();
+readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadCatalog().then(() => { if (startSpecial) { const t = tune; setSpecial(true).then(() => { tune = t; update(); }); } });
