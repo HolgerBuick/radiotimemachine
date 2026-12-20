@@ -201,3 +201,18 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
 
 .card[hidden]{display:none}
 .dock.special .dyear{white-space:nowrap;font-size:1.6rem;min-width:0}
+
+/* Infokarte im Stil der jeweiligen Epoche */
+.card{transition:background .3s,color .3s}
+[data-era="1920"] .card{background:#e9dcb8;color:#2a1c0a;border:2px solid #8a6a2a;border-radius:2px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.02em;box-shadow:0 8px 16px #0007,inset 0 0 0 3px #e9dcb8,inset 0 0 0 4px #8a6a2a}
+[data-era="1931"] .card{background:#c8a064;color:#2b1808;border:3px double #5a3a14;border-radius:3px;font-family:Georgia,serif;box-shadow:0 8px 16px #0007,inset 0 1px 0 #fff5}
+[data-era="1939"] .card{background:#2a1a10;color:#e8c88a;border:1px solid #8a6a3a;border-radius:6px;font-family:Georgia,serif;transform:none;box-shadow:0 8px 16px #0008,inset 0 1px 0 #fff2}
+[data-era="1939"] .card a,[data-era="1931"] .card a{color:#a81e14}[data-era="1939"] .card a{color:#ffb347}
+[data-era="1949"] .card{background:#f1e6c6;color:#3a2a1c;border-radius:10px;border:2px solid #b89a5a;font-family:Georgia,serif;transform:none}
+[data-era="1960"] .card{background:#f2efe6;color:#222;border-radius:14px;border:1px solid #cfc9b8;font-family:Helvetica,Arial,sans-serif;transform:none;box-shadow:0 6px 14px #0005}
+[data-era="1960"] .card a{color:#c0281c}
+[data-era="1970"] .card{background:linear-gradient(#3a2a1c,#2a1c10);color:#ffd9a0;border:1px solid #6a4a2a;border-radius:4px;font-family:Helvetica,Arial,sans-serif;text-transform:none;transform:none;box-shadow:0 8px 16px #0008,inset 0 1px 0 #fff2}
+[data-era="1970"] .card a{color:#ff8c1a}
+[data-era="1980"] .card{background:#050a06;color:#7dff9d;border:1px solid #1d5a2e;border-radius:3px;font-family:'Courier New',monospace;transform:none;text-shadow:0 0 6px #4dff7a88;box-shadow:0 0 18px #0cff7a22,inset 0 0 20px #0cff7a11}
+[data-era="1980"] .card a{color:#b6ffc8}
+.card #title{line-height:1.35}
