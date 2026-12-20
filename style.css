@@ -179,10 +179,6 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
 [data-era="1980"] .cap{background:repeating-conic-gradient(#0000 0 3deg,#fff1 3deg 6deg)}
 [data-era="1980"] .keys button{border-radius:2px;height:34px;box-shadow:0 2px 0 #000,inset 0 1px 0 #777}
 
-/* 11. September 2001: ruhig, gedeckt */
-.day911{flex:1;background:#1a1d22;color:#d9dde3;border:1px solid #4a5260;border-radius:8px;padding:8px 12px;font:inherit;font-size:.78rem;letter-spacing:.08em;cursor:pointer}
-.day911.on{background:#2a2f38;border-color:#8a94a6}
-.dock.special .dyear{color:#cfd6e2;text-shadow:0 0 10px #5b6a86}
 @media(max-width:720px){
  .ticks span:nth-child(even){display:none}
  .glass{height:116px}.stn{font-size:.58rem}.stn small{display:none}.stn.row1{top:30px}.num{font-size:.58rem}
@@ -196,6 +192,10 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
  [data-era="1960"] .stage{padding-top:90px}
 }
 
-.day911.top{display:block;margin:0 auto 6px;flex:none}
-.day911{border-color:#c9a24a;color:#f0e2bd}
-.day911.on{border-color:#8a94a6;color:#d9dde3}
+
+.ticks .plane{color:#cfd6e2;font-weight:700;transform:translateX(-80%)}
+.dock.special .dyear{color:#cfd6e2;text-shadow:0 0 10px #5b6a86}
+
+.scale.huge .stn.lo{display:none}.scale.huge .stn{font-size:.56rem}
+
+.keys button{min-width:0}.keys,.panel,.dialrow,.dial,.front{min-width:0}

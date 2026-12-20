@@ -32,9 +32,28 @@ ITEMS = [
 ]
 def get(u):
     return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))
+# Fernsehkanäle aus dem „September 11 Television News Archive“ (archive.org, collection:911). Jede Sendung hat eine MP3-Tonspur.
+TV = [("IRAQ", "Irak TV (Satellit)", "ar", 8), ("PSC", "Palästina TV (Satellit)", "ar", 8), ("ANT1", "Antenna 1 (Griechenland)", "el", 3),
+      ("MCM", "MCM (Frankreich)", "fr", 3), ("NTV", "NTV (Russland)", "ru", 3), ("NHK", "NHK (Japan)", "ja", 3),
+      ("CCTV3", "CCTV (China)", "zh", 3), ("WORLDNET", "WorldNet (US-Regierung)", "en", 3), ("BBC", "BBC World (TV)", "en", 3)]
+def tv_items():
+    res = []
+    for ch, name, lang, n in TV:
+        q = urllib.parse.urlencode({"q": f"collection:911 AND identifier:{ch}_* AND date:[2001-09-11 TO 2001-09-20]", "fl[]": ["identifier", "title"], "rows": 400, "sort[]": "date asc", "output": "json"}, doseq=True)
+        docs = [d for d in get("https://archive.org/advancedsearch.php?" + q)["response"]["docs"] if d["identifier"].startswith(ch + "_2001")]
+        step = max(1, len(docs) // n)
+        for d in docs[::step][:n]:
+            i = d["identifier"]; dt = i.split("_")[1]
+            res.append((i, name, lang, f"{dt[:4]}-{dt[4:6]}-{dt[6:]}", d["title"].split(" : ")[0] + " – " + d["title"].split(" : ", 2)[-1]))
+    return res
 out = []
-for ident, name, lang, date in ITEMS:
+def tvfile(i):
+    return f"https://archive.org/download/{i}/{i}.mp3"
+for item in ITEMS + tv_items():
+    ident, name, lang, date = item[:4]
     try:
+        if len(item) == 5:
+            out.append({"id": "ia:" + ident, "title": item[4][:110], "url": tvfile(ident), "source": f"https://archive.org/details/{ident}", "license": "unklar", "lang": lang, "station": name, "date": date, "tv": True}); continue
         m = get("https://archive.org/metadata/" + ident)
         fs = [f for f in m.get("files", []) if f["name"].lower().endswith(".mp3") and int(f.get("size", 0)) > 500_000]
         if not fs: print("keine mp3:", ident, file=sys.stderr); continue
