@@ -233,6 +233,7 @@ function licenseBadge(l = "") {
 }
 function info(best, bq) {
   const T = $("title"), M = $("meta");
+  $("info").hidden = !(on && ((best && bq > .5) || STATIONS.length === 0));   // Karte nur beim Empfang (oder wenn ein Jahr leer ist)
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
     const t = best.track; T.textContent = `${best.name} · ${best.tag}${best.de ? " · 🇩🇪 deutsch" : ""} – ${t.title}`;

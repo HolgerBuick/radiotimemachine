@@ -199,3 +199,5 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
 .scale.huge .stn.lo{display:none}.scale.huge .stn{font-size:.56rem}
 
 .keys button{min-width:0}.keys,.panel,.dialrow,.dial,.front{min-width:0}
+
+.card[hidden]{display:none}
