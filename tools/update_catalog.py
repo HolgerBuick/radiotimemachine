@@ -5,7 +5,7 @@
   python3 tools/update_catalog.py --years 1933 --sources archive,loc --only-free
 
 Quellen:  archive  = Internet Archive (inkl. deutschsprachiger Suche)
-          curated  = Archive.org-Sammlungen: germanradio, audio_news, oldtimeradio, audio_bookspoetry
+          curated  = Archive.org-Sammlungen: germanradio, audio_news, oldtimeradio, audio_bookspoetry, pacifica_radio_archives, audio_foreign, shortwave-airchecks, radioprograms
           loc      = Library of Congress (Audio, meist gemeinfrei)
           commons  = Wikimedia Commons (Reden-Kategorien, Jahr aus Metadaten)
 Bereits bekannte Aufnahmen werden uebersprungen: jeder Lauf ergaenzt den Katalog.
@@ -95,9 +95,10 @@ def src_archive(y, cat, want, have, a):
 
 # ---------------- Kuratierte Archive.org-Sammlungen ----------------
 # (Sammlung, Suchbegriffe der Kategorie verwenden?) in Reihenfolge der Bevorzugung
-CURATED = {"politik": [("audio_news", True)], "nachrichten": [("audio_news", True)],
-           "geschichte": [("germanradio", True), ("audio_news", True)],
-           "kultur": [("germanradio", False), ("oldtimeradio", False), ("audio_bookspoetry", False)]}
+CURATED = {"politik": [("audio_news", True), ("pacifica_radio_archives", True), ("shortwave-airchecks", True), ("radioprograms", True)],
+           "nachrichten": [("audio_news", True), ("shortwave-airchecks", False), ("radioprograms", True), ("pacifica_radio_archives", True)],
+           "geschichte": [("germanradio", True), ("audio_news", True), ("pacifica_radio_archives", False), ("audio_foreign", False), ("shortwave-airchecks", False)],
+           "kultur": [("germanradio", False), ("oldtimeradio", False), ("audio_bookspoetry", False), ("audio_foreign", False), ("pacifica_radio_archives", False)]}
 CURATED_DE = {"politik": [("germanradio", True)], "nachrichten": [("germanradio", True)], "geschichte": [("germanradio", False)], "kultur": [("germanradio", False)]}
 
 def src_curated(y, cat, want, have, a):
@@ -116,7 +117,7 @@ def src_curated(y, cat, want, have, a):
             out.append({"id": "ia:" + ident, "title": str(d.get("title", ident))[:140],
                         "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
                         "source": "https://archive.org/details/" + ident, "license": lic or "unklar",
-                        "lang": "de" if coll == "germanradio" or looks_german(d.get("title", "")) else ""})
+                        "lang": "de" if coll == "germanradio" or looks_german(d.get("title", "")) or re.search(r"german|^ger$|deu", str(d.get("language", "")), re.I) else ""})
     return out
 
 # ---------------- Library of Congress ----------------
