@@ -31,7 +31,7 @@ function buildSpecialStations() {
   for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
   T.sort((a, b) => pref(b[1][0]) - pref(a[1][0]));   // deutsche und arabische Sender zuerst (am linken Rand der Skala)
   const n = T.length;
-  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]),  tag: (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : ""), tracks: tr, name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]),  tag: (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : ""), tracks: tr.slice().sort(() => Math.random() - .5), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
@@ -49,12 +49,16 @@ function buildStations() {
   });
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }
   groups.sort((a, b) => b.de - a.de);   // beim Kürzen bleiben deutsche Sender zuerst erhalten
-  if (groups.length > cap) groups.length = cap;
+  if (groups.length > cap) {   // Überzählige Aufnahmen fliegen nicht raus, sondern landen in den Playlists der Sender (bevorzugt gleiche Kategorie)
+    const extra = groups.splice(cap);
+    extra.forEach((g, i) => { const same = groups.filter(x => x.k === g.k), pool = same.length ? same : groups; pool[i % pool.length].tracks.push(...g.tracks); });
+  }
+  groups.forEach(g => { for (let i = g.tracks.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [g.tracks[i], g.tracks[j]] = [g.tracks[j], g.tracks[i]]; } });   // jedes Mal andere Reihenfolge
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }   // Reihenfolge auf der Skala mischen
   const cities = CITIES.slice(); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
   const n = groups.length;
   STATIONS = groups.map((g, i) => ({k: g.k, de: g.de, tag: CATS[g.k], tracks: g.tracks, name: cities[i % cities.length], pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
-    q: 0, sig: 0, tok: 0, fail: 0, idx: r() * g.tracks.length | 0}));
+    q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
 function stopAll() {
