@@ -28,14 +28,15 @@ ITEMS = [
  ("rai-radio-1-11-settembre-2001", "Rai Radio 1 (Italien)", "it", "2001-09-11"), ("cadena-ser-especial-11-9-01", "Cadena SER (Spanien)", "es", "2001-09-11"),
  ("radio-3-fm-avrotros-kort-en-corne-klijn-11.-september-2001", "Radio 3FM (Niederlande)", "nl", "2001-09-11"),
  ("rmf-fm-osmiogodzinne-wydanie-faktow-z-11-wrzesnia-2001", "RMF FM (Polen)", "pl", "2001-09-11"),
+ ("sraa-bbc-world-service-september-12-2001", "BBC World Service", "en", "2001-09-12"), ("sraa-kol-israel-september-12-2001", "Kol Israel", "en", "2001-09-12"),
  ("su-se-2001-kw-38-part-1", "Radio FSK Hamburg", "de", "2001-09-17"), ("su-se-2001-kw-38-part-2", "Radio FSK Hamburg", "de", "2001-09-17"), ("su-se-2001-kw-38-part-3", "Radio FSK Hamburg", "de", "2001-09-17"),
 ]
 def get(u):
     return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))
 # Fernsehkanäle aus dem „September 11 Television News Archive“ (archive.org, collection:911). Jede Sendung hat eine MP3-Tonspur.
-TV = [("IRAQ", "Irak TV (Satellit)", "ar", 8), ("PSC", "Palästina TV (Satellit)", "ar", 8), ("ANT1", "Antenna 1 (Griechenland)", "el", 3),
-      ("MCM", "MCM (Frankreich)", "fr", 3), ("NTV", "NTV (Russland)", "ru", 3), ("NHK", "NHK (Japan)", "ja", 3),
-      ("CCTV3", "CCTV (China)", "zh", 3), ("WORLDNET", "WorldNet (US-Regierung)", "en", 3), ("BBC", "BBC World (TV)", "en", 3)]
+TV = [("IRAQ", "Irak TV (Satellit)", "ar", 14), ("PSC", "Palästina TV (Satellit)", "ar", 14), ("ANT1", "Antenna 1 (Griechenland)", "el", 6),
+      ("MCM", "MCM (Frankreich)", "fr", 6), ("NTV", "NTV (Russland)", "ru", 6), ("NHK", "NHK (Japan)", "ja", 6),
+      ("CCTV3", "CCTV (China)", "zh", 6), ("WORLDNET", "WorldNet (US-Regierung)", "en", 6), ("BBC", "BBC World (TV)", "en", 6)]
 def tv_items():
     res = []
     for ch, name, lang, n in TV:

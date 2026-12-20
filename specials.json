@@ -404,6 +404,26 @@
     "date": "2001-09-11"
    },
    {
+    "id": "ia:sraa-bbc-world-service-september-12-2001",
+    "title": "BBC World Service: September 12, 2001",
+    "url": "https://archive.org/download/sraa-bbc-world-service-september-12-2001/BBC_WS_Sep_12_2001_5975khz_0000Z%20%281%29.mp3",
+    "source": "https://archive.org/details/sraa-bbc-world-service-september-12-2001",
+    "license": "unklar",
+    "lang": "en",
+    "station": "BBC World Service",
+    "date": "2001-09-12"
+   },
+   {
+    "id": "ia:sraa-kol-israel-september-12-2001",
+    "title": "Kol Israel: September 12, 2001",
+    "url": "https://archive.org/download/sraa-kol-israel-september-12-2001/Kol_Israel_Sep_12_2001_15640khz_0400Z.mp3",
+    "source": "https://archive.org/details/sraa-kol-israel-september-12-2001",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Kol Israel",
+    "date": "2001-09-12"
+   },
+   {
     "id": "ia:su-se-2001-kw-38-part-1",
     "title": "Su Se 2001 KW 38 Part 1",
     "url": "https://archive.org/download/su-se-2001-kw-38-part-1/SuSe_2001_KW38Part1.mp3",
@@ -445,10 +465,10 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010911_233000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 12, 2001 3:30am-4:00am ADT",
-    "url": "https://archive.org/download/IRAQ_20010911_233000_Iraq_Satellite_Channel/IRAQ_20010911_233000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010911_233000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010911_090000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 11, 2001 1:00pm-1:30pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010911_090000_Iraq_Satellite_Channel/IRAQ_20010911_090000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010911_090000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -456,10 +476,21 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010912_000000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 12, 2001 4:00am-4:30am ADT",
-    "url": "https://archive.org/download/IRAQ_20010912_000000_Iraq_Satellite_Channel/IRAQ_20010912_000000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010912_000000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010911_170000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 11, 2001 9:00pm-9:30pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010911_170000_Iraq_Satellite_Channel/IRAQ_20010911_170000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010911_170000_Iraq_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Irak TV (Satellit)",
+    "date": "2001-09-11",
+    "tv": true
+   },
+   {
+    "id": "ia:IRAQ_20010912_183000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 12, 2001 10:30pm-11:00pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010912_183000_Iraq_Satellite_Channel/IRAQ_20010912_183000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010912_183000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -467,10 +498,21 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010913_150000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 13, 2001 7:00pm-7:30pm ADT",
-    "url": "https://archive.org/download/IRAQ_20010913_150000_Iraq_Satellite_Channel/IRAQ_20010913_150000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010913_150000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010912_063000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 12, 2001 10:30am-11:00am ADT",
+    "url": "https://archive.org/download/IRAQ_20010912_063000_Iraq_Satellite_Channel/IRAQ_20010912_063000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010912_063000_Iraq_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Irak TV (Satellit)",
+    "date": "2001-09-12",
+    "tv": true
+   },
+   {
+    "id": "ia:IRAQ_20010913_223000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 14, 2001 2:30am-2:59am ADT",
+    "url": "https://archive.org/download/IRAQ_20010913_223000_Iraq_Satellite_Channel/IRAQ_20010913_223000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010913_223000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -478,10 +520,21 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010914_233000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 15, 2001 3:30am-4:00am ADT",
-    "url": "https://archive.org/download/IRAQ_20010914_233000_Iraq_Satellite_Channel/IRAQ_20010914_233000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010914_233000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010913_143000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 13, 2001 6:30pm-7:00pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010913_143000_Iraq_Satellite_Channel/IRAQ_20010913_143000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010913_143000_Iraq_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Irak TV (Satellit)",
+    "date": "2001-09-13",
+    "tv": true
+   },
+   {
+    "id": "ia:IRAQ_20010914_230000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 15, 2001 3:00am-3:30am ADT",
+    "url": "https://archive.org/download/IRAQ_20010914_230000_Iraq_Satellite_Channel/IRAQ_20010914_230000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010914_230000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -489,10 +542,21 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010915_233000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 16, 2001 3:30am-4:00am ADT",
-    "url": "https://archive.org/download/IRAQ_20010915_233000_Iraq_Satellite_Channel/IRAQ_20010915_233000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010915_233000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010914_023000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 14, 2001 6:30am-7:00am ADT",
+    "url": "https://archive.org/download/IRAQ_20010914_023000_Iraq_Satellite_Channel/IRAQ_20010914_023000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010914_023000_Iraq_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Irak TV (Satellit)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
+    "id": "ia:IRAQ_20010915_083000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 15, 2001 12:30pm-1:00pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010915_083000_Iraq_Satellite_Channel/IRAQ_20010915_083000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010915_083000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -500,10 +564,21 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010916_000000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 16, 2001 4:00am-4:30am ADT",
-    "url": "https://archive.org/download/IRAQ_20010916_000000_Iraq_Satellite_Channel/IRAQ_20010916_000000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010916_000000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010915_000000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 15, 2001 4:00am-4:30am ADT",
+    "url": "https://archive.org/download/IRAQ_20010915_000000_Iraq_Satellite_Channel/IRAQ_20010915_000000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010915_000000_Iraq_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Irak TV (Satellit)",
+    "date": "2001-09-15",
+    "tv": true
+   },
+   {
+    "id": "ia:IRAQ_20010916_190000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 16, 2001 11:00pm-11:30pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010916_190000_Iraq_Satellite_Channel/IRAQ_20010916_190000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010916_190000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -511,14 +586,25 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010916_173000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 16, 2001 9:30pm-10:00pm ADT",
-    "url": "https://archive.org/download/IRAQ_20010916_173000_Iraq_Satellite_Channel/IRAQ_20010916_173000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010916_173000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010916_160000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 16, 2001 8:00pm-8:30pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010916_160000_Iraq_Satellite_Channel/IRAQ_20010916_160000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010916_160000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
     "date": "2001-09-16",
+    "tv": true
+   },
+   {
+    "id": "ia:IRAQ_20010917_000000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 17, 2001 4:00am-4:30am ADT",
+    "url": "https://archive.org/download/IRAQ_20010917_000000_Iraq_Satellite_Channel/IRAQ_20010917_000000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010917_000000_Iraq_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Irak TV (Satellit)",
+    "date": "2001-09-17",
     "tv": true
    },
    {
@@ -533,10 +619,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010914_133000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 14, 2001 4:30pm-5:00pm EEST",
-    "url": "https://archive.org/download/PSC_20010914_133000_Palestine_Satellite_Channel/PSC_20010914_133000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010914_133000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010914_120000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 14, 2001 3:00pm-3:30pm EEST",
+    "url": "https://archive.org/download/PSC_20010914_120000_Palestine_Satellite_Channel/PSC_20010914_120000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010914_120000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -544,10 +630,32 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010915_203000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 15, 2001 11:30pm-12:00am EEST",
-    "url": "https://archive.org/download/PSC_20010915_203000_Palestine_Satellite_Channel/PSC_20010915_203000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010915_203000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010914_143000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 14, 2001 5:30pm-6:00pm EEST",
+    "url": "https://archive.org/download/PSC_20010914_143000_Palestine_Satellite_Channel/PSC_20010914_143000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010914_143000_Palestine_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Palästina TV (Satellit)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
+    "id": "ia:PSC_20010914_183000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 14, 2001 9:30pm-10:00pm EEST",
+    "url": "https://archive.org/download/PSC_20010914_183000_Palestine_Satellite_Channel/PSC_20010914_183000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010914_183000_Palestine_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Palästina TV (Satellit)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
+    "id": "ia:PSC_20010915_183000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 15, 2001 9:30pm-10:00pm EEST",
+    "url": "https://archive.org/download/PSC_20010915_183000_Palestine_Satellite_Channel/PSC_20010915_183000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010915_183000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -555,10 +663,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010915_133000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 15, 2001 4:30pm-5:00pm EEST",
-    "url": "https://archive.org/download/PSC_20010915_133000_Palestine_Satellite_Channel/PSC_20010915_133000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010915_133000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010915_040000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 15, 2001 7:00am-7:30am EEST",
+    "url": "https://archive.org/download/PSC_20010915_040000_Palestine_Satellite_Channel/PSC_20010915_040000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010915_040000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -566,10 +674,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010915_140000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 15, 2001 5:00pm-5:30pm EEST",
-    "url": "https://archive.org/download/PSC_20010915_140000_Palestine_Satellite_Channel/PSC_20010915_140000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010915_140000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010915_080000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 15, 2001 11:00am-11:30am EEST",
+    "url": "https://archive.org/download/PSC_20010915_080000_Palestine_Satellite_Channel/PSC_20010915_080000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010915_080000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -577,10 +685,21 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010916_180000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 16, 2001 9:00pm-9:30pm EEST",
-    "url": "https://archive.org/download/PSC_20010916_180000_Palestine_Satellite_Channel/PSC_20010916_180000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010916_180000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010915_053000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 15, 2001 8:30am-9:00am EEST",
+    "url": "https://archive.org/download/PSC_20010915_053000_Palestine_Satellite_Channel/PSC_20010915_053000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010915_053000_Palestine_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Palästina TV (Satellit)",
+    "date": "2001-09-15",
+    "tv": true
+   },
+   {
+    "id": "ia:PSC_20010916_000000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 16, 2001 3:00am-3:30am EEST",
+    "url": "https://archive.org/download/PSC_20010916_000000_Palestine_Satellite_Channel/PSC_20010916_000000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010916_000000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -588,10 +707,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010916_143000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 16, 2001 5:30pm-6:00pm EEST",
-    "url": "https://archive.org/download/PSC_20010916_143000_Palestine_Satellite_Channel/PSC_20010916_143000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010916_143000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010916_200000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 16, 2001 11:00pm-11:30pm EEST",
+    "url": "https://archive.org/download/PSC_20010916_200000_Palestine_Satellite_Channel/PSC_20010916_200000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010916_200000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -599,10 +718,21 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010917_000000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 17, 2001 3:00am-3:30am EEST",
-    "url": "https://archive.org/download/PSC_20010917_000000_Palestine_Satellite_Channel/PSC_20010917_000000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010917_000000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010916_123000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 16, 2001 3:30pm-4:00pm EEST",
+    "url": "https://archive.org/download/PSC_20010916_123000_Palestine_Satellite_Channel/PSC_20010916_123000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010916_123000_Palestine_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Palästina TV (Satellit)",
+    "date": "2001-09-16",
+    "tv": true
+   },
+   {
+    "id": "ia:PSC_20010917_020000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 17, 2001 5:00am-5:30am EEST",
+    "url": "https://archive.org/download/PSC_20010917_020000_Palestine_Satellite_Channel/PSC_20010917_020000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010917_020000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -610,10 +740,32 @@
     "tv": true
    },
    {
-    "id": "ia:ANT1_20010914_100000_Antenna_1_Greece",
-    "title": "Antenna 1 Greece – September 14, 2001 6:00am-6:30am EDT",
-    "url": "https://archive.org/download/ANT1_20010914_100000_Antenna_1_Greece/ANT1_20010914_100000_Antenna_1_Greece.mp3",
-    "source": "https://archive.org/details/ANT1_20010914_100000_Antenna_1_Greece",
+    "id": "ia:PSC_20010917_043000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 17, 2001 7:30am-8:00am EEST",
+    "url": "https://archive.org/download/PSC_20010917_043000_Palestine_Satellite_Channel/PSC_20010917_043000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010917_043000_Palestine_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Palästina TV (Satellit)",
+    "date": "2001-09-17",
+    "tv": true
+   },
+   {
+    "id": "ia:PSC_20010917_170000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 17, 2001 8:00pm-8:30pm EEST",
+    "url": "https://archive.org/download/PSC_20010917_170000_Palestine_Satellite_Channel/PSC_20010917_170000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010917_170000_Palestine_Satellite_Channel",
+    "license": "unklar",
+    "lang": "ar",
+    "station": "Palästina TV (Satellit)",
+    "date": "2001-09-17",
+    "tv": true
+   },
+   {
+    "id": "ia:ANT1_20010914_210000_Antenna_1_Greece",
+    "title": "Antenna 1 Greece – September 14, 2001 5:00pm-5:30pm EDT",
+    "url": "https://archive.org/download/ANT1_20010914_210000_Antenna_1_Greece/ANT1_20010914_210000_Antenna_1_Greece.mp3",
+    "source": "https://archive.org/details/ANT1_20010914_210000_Antenna_1_Greece",
     "license": "unklar",
     "lang": "el",
     "station": "Antenna 1 (Griechenland)",
@@ -621,10 +773,21 @@
     "tv": true
    },
    {
-    "id": "ia:ANT1_20010915_030000_Antenna_1_Greece",
-    "title": "Antenna 1 Greece – September 14, 2001 11:00pm-11:30pm EDT",
-    "url": "https://archive.org/download/ANT1_20010915_030000_Antenna_1_Greece/ANT1_20010915_030000_Antenna_1_Greece.mp3",
-    "source": "https://archive.org/details/ANT1_20010915_030000_Antenna_1_Greece",
+    "id": "ia:ANT1_20010914_223000_Antenna_1_Greece",
+    "title": "Antenna 1 Greece – September 14, 2001 6:30pm-7:00pm EDT",
+    "url": "https://archive.org/download/ANT1_20010914_223000_Antenna_1_Greece/ANT1_20010914_223000_Antenna_1_Greece.mp3",
+    "source": "https://archive.org/details/ANT1_20010914_223000_Antenna_1_Greece",
+    "license": "unklar",
+    "lang": "el",
+    "station": "Antenna 1 (Griechenland)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
+    "id": "ia:ANT1_20010915_133000_Antenna_1_Greece",
+    "title": "Antenna 1 Greece – September 15, 2001 9:30am-10:00am EDT",
+    "url": "https://archive.org/download/ANT1_20010915_133000_Antenna_1_Greece/ANT1_20010915_133000_Antenna_1_Greece.mp3",
+    "source": "https://archive.org/details/ANT1_20010915_133000_Antenna_1_Greece",
     "license": "unklar",
     "lang": "el",
     "station": "Antenna 1 (Griechenland)",
@@ -632,10 +795,21 @@
     "tv": true
    },
    {
-    "id": "ia:ANT1_20010916_160000_Antenna_1_Greece",
-    "title": "Antenna 1 Greece – September 16, 2001 12:00pm-12:30pm EDT",
-    "url": "https://archive.org/download/ANT1_20010916_160000_Antenna_1_Greece/ANT1_20010916_160000_Antenna_1_Greece.mp3",
-    "source": "https://archive.org/details/ANT1_20010916_160000_Antenna_1_Greece",
+    "id": "ia:ANT1_20010915_093000_Antenna_1_Greece",
+    "title": "Antenna 1 Greece – September 15, 2001 5:30am-6:00am EDT",
+    "url": "https://archive.org/download/ANT1_20010915_093000_Antenna_1_Greece/ANT1_20010915_093000_Antenna_1_Greece.mp3",
+    "source": "https://archive.org/details/ANT1_20010915_093000_Antenna_1_Greece",
+    "license": "unklar",
+    "lang": "el",
+    "station": "Antenna 1 (Griechenland)",
+    "date": "2001-09-15",
+    "tv": true
+   },
+   {
+    "id": "ia:ANT1_20010916_060000_Antenna_1_Greece",
+    "title": "Antenna 1 Greece – September 16, 2001 2:00am-2:30am EDT",
+    "url": "https://archive.org/download/ANT1_20010916_060000_Antenna_1_Greece/ANT1_20010916_060000_Antenna_1_Greece.mp3",
+    "source": "https://archive.org/details/ANT1_20010916_060000_Antenna_1_Greece",
     "license": "unklar",
     "lang": "el",
     "station": "Antenna 1 (Griechenland)",
@@ -643,14 +817,36 @@
     "tv": true
    },
    {
-    "id": "ia:MCM_20010911_083000_MCM_France",
-    "title": "MCM (France) – September 11, 2001 10:30am-11:00am CEST",
-    "url": "https://archive.org/download/MCM_20010911_083000_MCM_France/MCM_20010911_083000_MCM_France.mp3",
-    "source": "https://archive.org/details/MCM_20010911_083000_MCM_France",
+    "id": "ia:ANT1_20010917_013000_Antenna_1_Greece",
+    "title": "Antenna 1 Greece – September 16, 2001 9:30pm-10:00pm EDT",
+    "url": "https://archive.org/download/ANT1_20010917_013000_Antenna_1_Greece/ANT1_20010917_013000_Antenna_1_Greece.mp3",
+    "source": "https://archive.org/details/ANT1_20010917_013000_Antenna_1_Greece",
+    "license": "unklar",
+    "lang": "el",
+    "station": "Antenna 1 (Griechenland)",
+    "date": "2001-09-17",
+    "tv": true
+   },
+   {
+    "id": "ia:MCM_20010911_030000_MCM_France",
+    "title": "MCM (France) – September 11, 2001 5:00am-5:30am CEST",
+    "url": "https://archive.org/download/MCM_20010911_030000_MCM_France/MCM_20010911_030000_MCM_France.mp3",
+    "source": "https://archive.org/details/MCM_20010911_030000_MCM_France",
     "license": "unklar",
     "lang": "fr",
     "station": "MCM (Frankreich)",
     "date": "2001-09-11",
+    "tv": true
+   },
+   {
+    "id": "ia:MCM_20010912_063000_MCM_France",
+    "title": "MCM (France) – September 12, 2001 8:30am-9:00am CEST",
+    "url": "https://archive.org/download/MCM_20010912_063000_MCM_France/MCM_20010912_063000_MCM_France.mp3",
+    "source": "https://archive.org/details/MCM_20010912_063000_MCM_France",
+    "license": "unklar",
+    "lang": "fr",
+    "station": "MCM (Frankreich)",
+    "date": "2001-09-12",
     "tv": true
    },
    {
@@ -665,6 +861,17 @@
     "tv": true
    },
    {
+    "id": "ia:MCM_20010914_103000_MCM_France",
+    "title": "MCM (France) – September 14, 2001 12:30pm-1:00pm CEST",
+    "url": "https://archive.org/download/MCM_20010914_103000_MCM_France/MCM_20010914_103000_MCM_France.mp3",
+    "source": "https://archive.org/details/MCM_20010914_103000_MCM_France",
+    "license": "unklar",
+    "lang": "fr",
+    "station": "MCM (Frankreich)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
     "id": "ia:MCM_20010915_010000_MCM_France",
     "title": "MCM (France) – September 15, 2001 3:00am-3:30am CEST",
     "url": "https://archive.org/download/MCM_20010915_010000_MCM_France/MCM_20010915_010000_MCM_France.mp3",
@@ -673,6 +880,17 @@
     "lang": "fr",
     "station": "MCM (Frankreich)",
     "date": "2001-09-15",
+    "tv": true
+   },
+   {
+    "id": "ia:MCM_20010917_220000_MCM_France",
+    "title": "MCM (France) – September 18, 2001 12:00am-12:30am CEST",
+    "url": "https://archive.org/download/MCM_20010917_220000_MCM_France/MCM_20010917_220000_MCM_France.mp3",
+    "source": "https://archive.org/details/MCM_20010917_220000_MCM_France",
+    "license": "unklar",
+    "lang": "fr",
+    "station": "MCM (Frankreich)",
+    "date": "2001-09-17",
     "tv": true
    },
    {
@@ -687,10 +905,21 @@
     "tv": true
    },
    {
-    "id": "ia:NTV_20010913_170500_Bolnitca_Vseh_Svyatiyih",
-    "title": "Bol'nitca Vseh Svyatiyih – September 13, 2001 9:05pm-10:00pm MSD",
-    "url": "https://archive.org/download/NTV_20010913_170500_Bolnitca_Vseh_Svyatiyih/NTV_20010913_170500_Bolnitca_Vseh_Svyatiyih.mp3",
-    "source": "https://archive.org/details/NTV_20010913_170500_Bolnitca_Vseh_Svyatiyih",
+    "id": "ia:NTV_20010912_065000_Rossiyskaya_imperiya",
+    "title": "Rossiyskaya imperiya – September 12, 2001 10:50am-11:50am MSD",
+    "url": "https://archive.org/download/NTV_20010912_065000_Rossiyskaya_imperiya/NTV_20010912_065000_Rossiyskaya_imperiya.mp3",
+    "source": "https://archive.org/details/NTV_20010912_065000_Rossiyskaya_imperiya",
+    "license": "unklar",
+    "lang": "ru",
+    "station": "NTV (Russland)",
+    "date": "2001-09-12",
+    "tv": true
+   },
+   {
+    "id": "ia:NTV_20010913_150000_Segodnya",
+    "title": "Segodnya – September 13, 2001 7:00pm-7:35pm MSD",
+    "url": "https://archive.org/download/NTV_20010913_150000_Segodnya/NTV_20010913_150000_Segodnya.mp3",
+    "source": "https://archive.org/details/NTV_20010913_150000_Segodnya",
     "license": "unklar",
     "lang": "ru",
     "station": "NTV (Russland)",
@@ -698,14 +927,36 @@
     "tv": true
    },
    {
-    "id": "ia:NTV_20010915_021500_Tushite_svet",
-    "title": "Tushite svet – September 15, 2001 6:15am-6:35am MSD",
-    "url": "https://archive.org/download/NTV_20010915_021500_Tushite_svet/NTV_20010915_021500_Tushite_svet.mp3",
-    "source": "https://archive.org/details/NTV_20010915_021500_Tushite_svet",
+    "id": "ia:NTV_20010914_210500_Marielena",
+    "title": "Marielena – September 15, 2001 1:05am-2:00am MSD",
+    "url": "https://archive.org/download/NTV_20010914_210500_Marielena/NTV_20010914_210500_Marielena.mp3",
+    "source": "https://archive.org/details/NTV_20010914_210500_Marielena",
+    "license": "unklar",
+    "lang": "ru",
+    "station": "NTV (Russland)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
+    "id": "ia:NTV_20010915_161000_Segodnya_v_Izraile",
+    "title": "Segodnya v Izraile – September 15, 2001 8:10pm-8:45pm MSD",
+    "url": "https://archive.org/download/NTV_20010915_161000_Segodnya_v_Izraile/NTV_20010915_161000_Segodnya_v_Izraile.mp3",
+    "source": "https://archive.org/details/NTV_20010915_161000_Segodnya_v_Izraile",
     "license": "unklar",
     "lang": "ru",
     "station": "NTV (Russland)",
     "date": "2001-09-15",
+    "tv": true
+   },
+   {
+    "id": "ia:NTV_20010916_054000_Mir_smeetsya",
+    "title": "Mir smeetsya – September 16, 2001 9:40am-9:59am MSD",
+    "url": "https://archive.org/download/NTV_20010916_054000_Mir_smeetsya/NTV_20010916_054000_Mir_smeetsya.mp3",
+    "source": "https://archive.org/details/NTV_20010916_054000_Mir_smeetsya",
+    "license": "unklar",
+    "lang": "ru",
+    "station": "NTV (Russland)",
+    "date": "2001-09-16",
     "tv": true
    },
    {
@@ -720,10 +971,21 @@
     "tv": true
    },
    {
-    "id": "ia:NHK_20010913_230000_Japan",
-    "title": "Japan – September 14, 2001 8:00am-8:30am JST",
-    "url": "https://archive.org/download/NHK_20010913_230000_Japan/NHK_20010913_230000_Japan.mp3",
-    "source": "https://archive.org/details/NHK_20010913_230000_Japan",
+    "id": "ia:NHK_20010912_180000_Japan",
+    "title": "Japan – September 13, 2001 3:00am-3:30am JST",
+    "url": "https://archive.org/download/NHK_20010912_180000_Japan/NHK_20010912_180000_Japan.mp3",
+    "source": "https://archive.org/details/NHK_20010912_180000_Japan",
+    "license": "unklar",
+    "lang": "ja",
+    "station": "NHK (Japan)",
+    "date": "2001-09-12",
+    "tv": true
+   },
+   {
+    "id": "ia:NHK_20010913_050000_Japan",
+    "title": "Japan – September 13, 2001 2:00pm-2:30pm JST",
+    "url": "https://archive.org/download/NHK_20010913_050000_Japan/NHK_20010913_050000_Japan.mp3",
+    "source": "https://archive.org/details/NHK_20010913_050000_Japan",
     "license": "unklar",
     "lang": "ja",
     "station": "NHK (Japan)",
@@ -731,14 +993,36 @@
     "tv": true
    },
    {
-    "id": "ia:NHK_20010915_180000_Japan",
-    "title": "Japan – September 16, 2001 3:00am-3:29am JST",
-    "url": "https://archive.org/download/NHK_20010915_180000_Japan/NHK_20010915_180000_Japan.mp3",
-    "source": "https://archive.org/details/NHK_20010915_180000_Japan",
+    "id": "ia:NHK_20010914_140000_Japan",
+    "title": "Japan – September 14, 2001 11:00pm-11:30pm JST",
+    "url": "https://archive.org/download/NHK_20010914_140000_Japan/NHK_20010914_140000_Japan.mp3",
+    "source": "https://archive.org/details/NHK_20010914_140000_Japan",
+    "license": "unklar",
+    "lang": "ja",
+    "station": "NHK (Japan)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
+    "id": "ia:NHK_20010915_183000_Japan",
+    "title": "Japan – September 16, 2001 3:30am-4:00am JST",
+    "url": "https://archive.org/download/NHK_20010915_183000_Japan/NHK_20010915_183000_Japan.mp3",
+    "source": "https://archive.org/details/NHK_20010915_183000_Japan",
     "license": "unklar",
     "lang": "ja",
     "station": "NHK (Japan)",
     "date": "2001-09-15",
+    "tv": true
+   },
+   {
+    "id": "ia:NHK_20010917_113000_Japan",
+    "title": "Japan – September 17, 2001 8:30pm-9:00pm JST",
+    "url": "https://archive.org/download/NHK_20010917_113000_Japan/NHK_20010917_113000_Japan.mp3",
+    "source": "https://archive.org/details/NHK_20010917_113000_Japan",
+    "license": "unklar",
+    "lang": "ja",
+    "station": "NHK (Japan)",
+    "date": "2001-09-17",
     "tv": true
    },
    {
@@ -753,6 +1037,17 @@
     "tv": true
    },
    {
+    "id": "ia:CCTV3_20010912_220000_China_Central_TV",
+    "title": "China Central TV – September 13, 2001 6:00am-6:30am CST",
+    "url": "https://archive.org/download/CCTV3_20010912_220000_China_Central_TV/CCTV3_20010912_220000_China_Central_TV.mp3",
+    "source": "https://archive.org/details/CCTV3_20010912_220000_China_Central_TV",
+    "license": "unklar",
+    "lang": "zh",
+    "station": "CCTV (China)",
+    "date": "2001-09-12",
+    "tv": true
+   },
+   {
     "id": "ia:CCTV3_20010913_043000_China_Central_TV",
     "title": "China Central TV – September 13, 2001 12:30pm-1:00pm CST",
     "url": "https://archive.org/download/CCTV3_20010913_043000_China_Central_TV/CCTV3_20010913_043000_China_Central_TV.mp3",
@@ -761,6 +1056,17 @@
     "lang": "zh",
     "station": "CCTV (China)",
     "date": "2001-09-13",
+    "tv": true
+   },
+   {
+    "id": "ia:CCTV3_20010914_153000_China_Central_TV",
+    "title": "China Central TV – September 14, 2001 11:30pm-12:00am CST",
+    "url": "https://archive.org/download/CCTV3_20010914_153000_China_Central_TV/CCTV3_20010914_153000_China_Central_TV.mp3",
+    "source": "https://archive.org/details/CCTV3_20010914_153000_China_Central_TV",
+    "license": "unklar",
+    "lang": "zh",
+    "station": "CCTV (China)",
+    "date": "2001-09-14",
     "tv": true
    },
    {
@@ -775,6 +1081,17 @@
     "tv": true
    },
    {
+    "id": "ia:CCTV3_20010916_013000_China_Central_TV",
+    "title": "China Central TV – September 16, 2001 9:30am-10:00am CST",
+    "url": "https://archive.org/download/CCTV3_20010916_013000_China_Central_TV/CCTV3_20010916_013000_China_Central_TV.mp3",
+    "source": "https://archive.org/details/CCTV3_20010916_013000_China_Central_TV",
+    "license": "unklar",
+    "lang": "zh",
+    "station": "CCTV (China)",
+    "date": "2001-09-16",
+    "tv": true
+   },
+   {
     "id": "ia:WORLDNET_20010911_033000_USA",
     "title": "USA – September 10, 2001 11:30pm-12:00am EDT",
     "url": "https://archive.org/download/WORLDNET_20010911_033000_USA/WORLDNET_20010911_033000_USA.mp3",
@@ -786,10 +1103,21 @@
     "tv": true
    },
    {
-    "id": "ia:WORLDNET_20010913_070000_USA",
-    "title": "USA – September 13, 2001 3:00am-3:30am EDT",
-    "url": "https://archive.org/download/WORLDNET_20010913_070000_USA/WORLDNET_20010913_070000_USA.mp3",
-    "source": "https://archive.org/details/WORLDNET_20010913_070000_USA",
+    "id": "ia:WORLDNET_20010912_093000_USA",
+    "title": "USA – September 12, 2001 5:30am-6:00am EDT",
+    "url": "https://archive.org/download/WORLDNET_20010912_093000_USA/WORLDNET_20010912_093000_USA.mp3",
+    "source": "https://archive.org/details/WORLDNET_20010912_093000_USA",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WorldNet (US-Regierung)",
+    "date": "2001-09-12",
+    "tv": true
+   },
+   {
+    "id": "ia:WORLDNET_20010913_153000_USA",
+    "title": "USA – September 13, 2001 11:30am-12:00pm EDT",
+    "url": "https://archive.org/download/WORLDNET_20010913_153000_USA/WORLDNET_20010913_153000_USA.mp3",
+    "source": "https://archive.org/details/WORLDNET_20010913_153000_USA",
     "license": "unklar",
     "lang": "en",
     "station": "WorldNet (US-Regierung)",
@@ -797,14 +1125,36 @@
     "tv": true
    },
    {
-    "id": "ia:WORLDNET_20010915_213000_USA",
-    "title": "USA – September 15, 2001 5:30pm-6:00pm EDT",
-    "url": "https://archive.org/download/WORLDNET_20010915_213000_USA/WORLDNET_20010915_213000_USA.mp3",
-    "source": "https://archive.org/details/WORLDNET_20010915_213000_USA",
+    "id": "ia:WORLDNET_20010914_220000_USA",
+    "title": "USA – September 14, 2001 6:00pm-6:30pm EDT",
+    "url": "https://archive.org/download/WORLDNET_20010914_220000_USA/WORLDNET_20010914_220000_USA.mp3",
+    "source": "https://archive.org/details/WORLDNET_20010914_220000_USA",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WorldNet (US-Regierung)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
+    "id": "ia:WORLDNET_20010915_160000_USA",
+    "title": "USA – September 15, 2001 12:00pm-12:30pm EDT",
+    "url": "https://archive.org/download/WORLDNET_20010915_160000_USA/WORLDNET_20010915_160000_USA.mp3",
+    "source": "https://archive.org/details/WORLDNET_20010915_160000_USA",
     "license": "unklar",
     "lang": "en",
     "station": "WorldNet (US-Regierung)",
     "date": "2001-09-15",
+    "tv": true
+   },
+   {
+    "id": "ia:WORLDNET_20010917_130000_USA",
+    "title": "USA – September 17, 2001 9:00am-9:30am EDT",
+    "url": "https://archive.org/download/WORLDNET_20010917_130000_USA/WORLDNET_20010917_130000_USA.mp3",
+    "source": "https://archive.org/details/WORLDNET_20010917_130000_USA",
+    "license": "unklar",
+    "lang": "en",
+    "station": "WorldNet (US-Regierung)",
+    "date": "2001-09-17",
     "tv": true
    },
    {
@@ -819,10 +1169,21 @@
     "tv": true
    },
    {
-    "id": "ia:BBC_20010913_013000_Question_of_Peace",
-    "title": "Question of Peace – September 13, 2001 2:30am-2:59am BST",
-    "url": "https://archive.org/download/BBC_20010913_013000_Question_of_Peace/BBC_20010913_013000_Question_of_Peace.mp3",
-    "source": "https://archive.org/details/BBC_20010913_013000_Question_of_Peace",
+    "id": "ia:BBC_20010912_060000_BBC_World_News",
+    "title": "BBC World News – September 12, 2001 7:00am-7:29am BST",
+    "url": "https://archive.org/download/BBC_20010912_060000_BBC_World_News/BBC_20010912_060000_BBC_World_News.mp3",
+    "source": "https://archive.org/details/BBC_20010912_060000_BBC_World_News",
+    "license": "unklar",
+    "lang": "en",
+    "station": "BBC World (TV)",
+    "date": "2001-09-12",
+    "tv": true
+   },
+   {
+    "id": "ia:BBC_20010913_220000_BBC_World_News",
+    "title": "BBC World News – September 13, 2001 11:00pm-11:30pm BST",
+    "url": "https://archive.org/download/BBC_20010913_220000_BBC_World_News/BBC_20010913_220000_BBC_World_News.mp3",
+    "source": "https://archive.org/details/BBC_20010913_220000_BBC_World_News",
     "license": "unklar",
     "lang": "en",
     "station": "BBC World (TV)",
@@ -830,14 +1191,36 @@
     "tv": true
    },
    {
-    "id": "ia:BBC_20010915_163000_Talking_Movies",
-    "title": "Talking Movies – September 15, 2001 5:30pm-6:00pm BST",
-    "url": "https://archive.org/download/BBC_20010915_163000_Talking_Movies/BBC_20010915_163000_Talking_Movies.mp3",
-    "source": "https://archive.org/details/BBC_20010915_163000_Talking_Movies",
+    "id": "ia:BBC_20010914_223000_BBC_World_Business_Report",
+    "title": "BBC World Business Report – September 14, 2001 11:30pm-11:45pm BST",
+    "url": "https://archive.org/download/BBC_20010914_223000_BBC_World_Business_Report/BBC_20010914_223000_BBC_World_Business_Report.mp3",
+    "source": "https://archive.org/details/BBC_20010914_223000_BBC_World_Business_Report",
+    "license": "unklar",
+    "lang": "en",
+    "station": "BBC World (TV)",
+    "date": "2001-09-14",
+    "tv": true
+   },
+   {
+    "id": "ia:BBC_20010915_073000_World_Business_Report_Special",
+    "title": "World Business Report Special – September 15, 2001 8:30am-9:00am BST",
+    "url": "https://archive.org/download/BBC_20010915_073000_World_Business_Report_Special/BBC_20010915_073000_World_Business_Report_Special.mp3",
+    "source": "https://archive.org/details/BBC_20010915_073000_World_Business_Report_Special",
     "license": "unklar",
     "lang": "en",
     "station": "BBC World (TV)",
     "date": "2001-09-15",
+    "tv": true
+   },
+   {
+    "id": "ia:BBC_20010916_141000_Dateline_London",
+    "title": "Dateline London – September 16, 2001 3:10pm-3:59pm BST",
+    "url": "https://archive.org/download/BBC_20010916_141000_Dateline_London/BBC_20010916_141000_Dateline_London.mp3",
+    "source": "https://archive.org/details/BBC_20010916_141000_Dateline_London",
+    "license": "unklar",
+    "lang": "en",
+    "station": "BBC World (TV)",
+    "date": "2001-09-16",
     "tv": true
    }
   ]
