@@ -163,6 +163,11 @@ def main():
             for l in y.values():
                 for i in l:
                     if ":" not in i["id"]: i["id"] = "ia:" + i["id"]
+    def save():
+        n = sum(len(l) for k, y in cat.items() if k[0].isdigit() for l in y.values())
+        cat["_meta"] = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "count": n}
+        json.dump(cat, open(CATALOG, "w"), ensure_ascii=False, indent=0, sort_keys=True)
+        return n
     years, srcs, cats = list(parse_years(a.years)), a.sources.split(","), a.categories.split(",")
     added = 0
     def put(y, c, items):
@@ -178,13 +183,11 @@ def main():
             try: items = fu.result()
             except Exception as e: print("Fehler", f.__name__, y, c, e, file=sys.stderr); continue
             put(y, c, items)
-            if n % 40 == 0: print(f"{n}/{len(jobs)} Aufgaben, +{added}", flush=True)
+            if n % 40 == 0: save(); print(f"{n}/{len(jobs)} Aufgaben, +{added}", flush=True)
     if "commons" in srcs:
         for (y, c), items in src_commons(set(years), a).items():
             put(y, c, [i for i in items if c in cats][:a.per_category * 3])
-    n = sum(len(l) for k, y in cat.items() if k[0].isdigit() for l in y.values())
-    cat["_meta"] = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "count": n}
-    json.dump(cat, open(CATALOG, "w"), ensure_ascii=False, indent=0, sort_keys=True)
+    n = save()
     print(f"Fertig: +{added} neue Aufnahmen, gesamt {n}")
 
 if __name__ == "__main__":
