@@ -158,11 +158,11 @@ def main():
     cat = json.load(open(CATALOG)) if os.path.exists(CATALOG) else {}
     have = {i["id"] for k, y in cat.items() if k[0].isdigit() for l in y.values() for i in l} | \
            {"ia:" + i["id"] for k, y in cat.items() if k[0].isdigit() for l in y.values() for i in l if ":" not in i["id"]}
-    for y in cat.values():  # alte Eintraege ohne Praefix angleichen
-        if isinstance(y, dict):
+    for k, y in cat.items():  # alte Eintraege ohne Praefix angleichen
+        if k[0].isdigit():
             for l in y.values():
                 for i in l:
-                    if isinstance(i, dict) and ":" not in i["id"]: i["id"] = "ia:" + i["id"]
+                    if ":" not in i["id"]: i["id"] = "ia:" + i["id"]
     years, srcs, cats = list(parse_years(a.years)), a.sources.split(","), a.categories.split(",")
     added = 0
     def put(y, c, items):
