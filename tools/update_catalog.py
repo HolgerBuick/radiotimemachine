@@ -17,6 +17,12 @@ UA = {"User-Agent": "radiotimemachine/0.2 (hobby project; catalog builder)"}
 CATS = ["politik", "nachrichten", "geschichte", "kultur"]
 CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalog.json")
 
+GERMAN_W = re.compile(r"\b(der|die|das|und|rede|ansprache|hörspiel|hoerspiel|nachrichten|aus|von|des|dem|den|im|zum|zur|über|für|mit|bundestag|reichstag|kanzler|führer|krieg|wochenschau|sendung|funk|rundfunk|deutsch\w*|bundes\w*|volk|vortrag|gespräch|stimme|aufruf|erklärung|regierung|frieden|republik)\b", re.I)
+GERMAN_STRONG = re.compile(r"\b(hörspiel|hoerspiel|rundfunk|wochenschau|nachrichten|zeitzeug\w*|deutschsprach\w*|reichstagsrede|sportpalast)\b", re.I)
+def looks_german(title):
+    t = str(title); h = len(GERMAN_W.findall(t))
+    return bool(GERMAN_STRONG.search(t)) or h >= 3 or (h >= 2 and bool(re.search("[äöüß]", t, re.I)))
+
 def http_json(url, tries=5):
     for i in range(tries):
         try:
@@ -43,6 +49,10 @@ IA_TERMS = {
     "nachrichten": '(newscast OR "news broadcast" OR "radio news" OR nachrichten OR wochenschau OR "news report")',
     "geschichte": '(historic OR eyewitness OR interview OR documentary OR "oral history" OR zeitzeuge OR krieg OR "world war")',
     "kultur": '("radio drama" OR "radio play" OR hoerspiel OR hörspiel OR "poetry reading" OR kabarett OR commentary)'}
+IA_DE = {"politik": '(rede OR ansprache OR bundestag OR reichstag OR kanzler OR regierungserklärung OR "rede vor" OR aufruf OR wahlkampf)',
+         "nachrichten": '(nachrichten OR wochenschau OR rundfunknachrichten OR "funk" OR sondermeldung OR "radio nachrichten")',
+         "geschichte": '(zeitzeuge OR zeitzeugen OR krieg OR "zweiter weltkrieg" OR erinnerungen OR dokumentation OR geschichte OR nachkriegszeit)',
+         "kultur": '(hörspiel OR hoerspiel OR kabarett OR lesung OR feature OR rundfunk)'}
 IA_EXCL = 'NOT collection:(etree OR 78rpm OR georgeblood OR audio_music OR netlabels OR librivoxaudio) AND NOT subject:(music OR songs OR concert OR jazz)'
 
 MUSIC_TITLE = re.compile(r"\b(side [ab]|cylinder|score|ballad|album|hits|song|songs|lieder|symphon|sonata|concerto|waltz|ständchen|ouvertüre|overture|melod)", re.I)
@@ -61,10 +71,15 @@ def ia_mp3(ident, max_mb):
           and 20_000 < int(f.get("size", 0) or 0) <= max_mb * 1e6]
     return ok[0]["name"] if ok else None
 
+def ia_search_de(y, cat, rows):   # deutsche Stichwoerter, auch wenn die Sprache im Eintrag fehlt
+    q = f"mediatype:audio AND date:[{y}-01-01 TO {y}-12-31] AND {IA_DE[cat]} AND {IA_EXCL}"
+    p = urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "licenseurl", "language"], "sort[]": "downloads desc", "rows": rows, "output": "json"}, doseq=True)
+    return (http_json("https://archive.org/advancedsearch.php?" + p) or {}).get("response", {}).get("docs", [])
+
 def src_archive(y, cat, want, have, a):
     out = []
-    for german in (True, False):  # erst deutschsprachige Treffer, dann der Rest
-        for d in ia_search(y, cat, want * 4, german):
+    for german in ((True, "de") if a.only_german else (True, "de", False)):  # 1. Sprache=Deutsch, 2. deutsche Stichwoerter, 3. Rest
+        for d in (ia_search_de(y, cat, want * 4) if german == "de" else ia_search(y, cat, want * 4, german)):
             if len(out) >= want: return out
             ident, lic = d["identifier"], d.get("licenseurl") or ""
             if MUSIC_TITLE.search(str(d.get("title", ""))): continue
@@ -75,7 +90,7 @@ def src_archive(y, cat, want, have, a):
             out.append({"id": "ia:" + ident, "title": str(d.get("title", ident))[:140],
                         "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
                         "source": "https://archive.org/details/" + ident, "license": lic or "unklar",
-                        "lang": "de" if german else ""})
+                        "lang": "de" if german or looks_german(d.get("title", "")) else ""})
     return out
 
 # ---------------- Kuratierte Archive.org-Sammlungen ----------------
@@ -83,10 +98,11 @@ def src_archive(y, cat, want, have, a):
 CURATED = {"politik": [("audio_news", True)], "nachrichten": [("audio_news", True)],
            "geschichte": [("germanradio", True), ("audio_news", True)],
            "kultur": [("germanradio", False), ("oldtimeradio", False), ("audio_bookspoetry", False)]}
+CURATED_DE = {"politik": [("germanradio", True)], "nachrichten": [("germanradio", True)], "geschichte": [("germanradio", False)], "kultur": [("germanradio", False)]}
 
 def src_curated(y, cat, want, have, a):
     out = []
-    for coll, use_terms in CURATED[cat]:
+    for coll, use_terms in (CURATED_DE if a.only_german else CURATED)[cat]:
         q = f"mediatype:audio AND date:[{y}-01-01 TO {y}-12-31] AND collection:{coll}" + (f" AND {IA_TERMS[cat]}" if use_terms else "")
         p = urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "licenseurl", "language"], "sort[]": "downloads desc", "rows": want * 4, "output": "json"}, doseq=True)
         for d in ((http_json("https://archive.org/advancedsearch.php?" + p) or {}).get("response", {}).get("docs", [])):
@@ -100,7 +116,7 @@ def src_curated(y, cat, want, have, a):
             out.append({"id": "ia:" + ident, "title": str(d.get("title", ident))[:140],
                         "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}",
                         "source": "https://archive.org/details/" + ident, "license": lic or "unklar",
-                        "lang": "de" if coll == "germanradio" else ""})
+                        "lang": "de" if coll == "germanradio" or looks_german(d.get("title", "")) else ""})
     return out
 
 # ---------------- Library of Congress ----------------
@@ -122,7 +138,7 @@ def src_loc(y, cat, want, have, a):
         lic = "publicdomain (LoC: keine bekannten Einschraenkungen)" if "no known restrictions" in adv else "unklar"
         if a.only_free and lic == "unklar": continue
         have.add("loc:" + url)
-        out.append({"id": "loc:" + url, "title": str(r.get("title", url))[:140], "url": mp3, "source": url, "license": lic, "lang": ""})
+        out.append({"id": "loc:" + url, "title": str(r.get("title", url))[:140], "url": mp3, "source": url, "license": lic, "lang": "de" if looks_german(r.get("title", "")) else ""})
     return out
 
 # ---------------- Wikimedia Commons ----------------
@@ -166,7 +182,7 @@ def src_commons(years, a):
                 if a.only_free and not re.search("public domain|cc|pd", lic, re.I): continue
                 seen_file.add(p["title"])
                 found.setdefault((y, cat), []).append({"id": "wc:" + p["title"], "title": re.sub(r"^File:|\.\w+$", "", p["title"])[:140],
-                    "url": ii["url"], "source": ii.get("descriptionurl", "https://commons.wikimedia.org/wiki/" + p["title"].replace(" ", "_")), "license": lic, "lang": ""})
+                    "url": ii["url"], "source": ii.get("descriptionurl", "https://commons.wikimedia.org/wiki/" + p["title"].replace(" ", "_")), "license": lic, "lang": "de" if re.search("german|deutsch", c, re.I) or looks_german(p["title"]) else ""})
             if depth < 3: queue += [(s, depth + 1) for s in wc_subcats(c)]
     return found
 
@@ -179,6 +195,8 @@ def main():
     p.add_argument("--years", default="1920-1990"); p.add_argument("--categories", default=",".join(CATS))
     p.add_argument("--sources", default="archive,loc,commons,curated"); p.add_argument("--per-category", type=int, default=4, help="neue Aufnahmen je Jahr/Kategorie und Quelle")
     p.add_argument("--max-mb", type=float, default=40); p.add_argument("--only-free", action="store_true")
+    p.add_argument("--only-german", action="store_true", help="nur deutschsprachige Suche (Archive + germanradio)")
+    p.add_argument("--relabel", action="store_true", help="nur Sprache der vorhandenen Eintraege neu erkennen, kein Netzwerk")
     p.add_argument("--workers", type=int, default=6); p.add_argument("--commons-limit", type=int, default=1500)
     a = p.parse_args()
     cat = json.load(open(CATALOG)) if os.path.exists(CATALOG) else {}
@@ -194,6 +212,16 @@ def main():
         cat["_meta"] = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "count": n}
         json.dump(cat, open(CATALOG, "w"), ensure_ascii=False, indent=0, sort_keys=True)
         return n
+    if a.relabel:
+        n0 = n1 = 0
+        for k, y in cat.items():
+            if k[0].isdigit():
+                for l in y.values():
+                    for i in l:
+                        n0 += i.get("lang") == "de"
+                        if i.get("lang") != "de" and looks_german(i["title"]): i["lang"] = "de"
+                        n1 += i.get("lang") == "de"
+        print(f"Deutsch erkannt: {n0} -> {n1}"); save(); return
     years, srcs, cats = list(parse_years(a.years)), a.sources.split(","), a.categories.split(",")
     added = 0
     def put(y, c, items):

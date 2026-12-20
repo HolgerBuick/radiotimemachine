@@ -16,6 +16,7 @@ body{margin:0;min-height:100vh;padding-bottom:205px;font-family:Georgia,'Times N
 .stn{position:absolute;transform:translateX(-50%);font-size:.7rem;text-align:center;color:var(--ink);white-space:nowrap;line-height:1.05}
 .stn.row0{top:6px}.stn.row1{top:36px}.stn small{display:block;font-size:.54rem;opacity:.65;letter-spacing:.04em}
 .scale.dense .stn{font-size:.62rem}.scale.dense .stn small{display:none}.scale.dense .stn.row0{top:4px}.scale.dense .stn.row1{top:24px}.scale.dense .stn.row2{top:44px}
+.stn.de{font-weight:700}.stn.de small{opacity:.9}
 .stn::after{content:"";position:absolute;left:50%;top:100%;height:6px;width:1px;background:var(--ink);opacity:.5}
 .needle{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--needle);box-shadow:0 0 6px var(--needle);left:0}
 .glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#fff7 0,#fff2 22%,#fff0 40%)}

@@ -6,13 +6,13 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const KHZ = v => Math.round(520 + v * 1090) + " kHz", MTR = v => Math.round(600 - v * 400) + " m";
 const MHZ = v => (87.5 + v * 20.5).toFixed(1) + " MHz", MHZ2 = v => (87.5 + v * 20.5).toFixed(2) + " MHz";
 const ERAS = [
-  {key: "1920", from: 1920, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 8, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
-  {key: "1931", from: 1931, name: "Kathedral-Radio", brand: "Nordlicht", max: 10, unit: MTR, range: [600, 200], hp: 300, lp: 2800, noise: .10},
-  {key: "1939", from: 1939, name: "Bakelit-Kleinsuper", brand: "Weltklang", max: 14, unit: KHZ, range: [520, 1610], hp: 220, lp: 3600, noise: .08},
-  {key: "1949", from: 1949, name: "Superhet mit magischem Auge", brand: "Orion", max: 20, unit: KHZ, range: [520, 1610], hp: 150, lp: 5500, noise: .055},
-  {key: "1960", from: 1960, name: "Transistor-Koffergerät", brand: "Sonett", max: 14, unit: MHZ, range: [88, 108], hp: 200, lp: 5000, noise: .05},
-  {key: "1970", from: 1970, name: "Stereo-Receiver, Teakgehäuse", brand: "Tonmeister", max: 26, unit: MHZ, range: [88, 108], hp: 60, lp: 13000, noise: .022},
-  {key: "1980", from: 1980, name: "Digital-Tuner", brand: "T U N E R", max: 30, unit: MHZ2, range: [88, 108], hp: 30, lp: 17000, noise: .01}];
+  {key: "1920", from: 1920, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 10, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
+  {key: "1931", from: 1931, name: "Kathedral-Radio", brand: "Nordlicht", max: 14, unit: MTR, range: [600, 200], hp: 300, lp: 2800, noise: .10},
+  {key: "1939", from: 1939, name: "Bakelit-Kleinsuper", brand: "Weltklang", max: 20, unit: KHZ, range: [520, 1610], hp: 220, lp: 3600, noise: .08},
+  {key: "1949", from: 1949, name: "Superhet mit magischem Auge", brand: "Orion", max: 28, unit: KHZ, range: [520, 1610], hp: 150, lp: 5500, noise: .055},
+  {key: "1960", from: 1960, name: "Transistor-Koffergerät", brand: "Sonett", max: 18, unit: MHZ, range: [88, 108], hp: 200, lp: 5000, noise: .05},
+  {key: "1970", from: 1970, name: "Stereo-Receiver, Teakgehäuse", brand: "Tonmeister", max: 32, unit: MHZ, range: [88, 108], hp: 60, lp: 13000, noise: .022},
+  {key: "1980", from: 1980, name: "Digital-Tuner", brand: "T U N E R", max: 36, unit: MHZ2, range: [88, 108], hp: 30, lp: 17000, noise: .01}];
 const eraOf = y => ERAS.filter(e => y >= e.from).pop();
 const CATS = {politik: "Politik", nachrichten: "Nachrichten", geschichte: "Zeitgeschichte", kultur: "Kultur"};
 const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum", "London", "Paris", "Luxemburg", "Beromünster", "Prag", "Warschau", "Rom",
@@ -26,17 +26,23 @@ const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294
 function buildStations() {
   const E = ERAS.find(e => e.key === shownEra), r = seeded(year * 7919 + 13);
   const cap = Math.max(4, Math.round(E.max * (innerWidth < 720 ? .55 : 1)));   // auf dem Handy passen weniger Namen auf die Skala
-  const total = Object.keys(CATS).reduce((a, k) => a + (catalog[year]?.[k] || []).length, 0);
-  const chunk = Math.max(3, Math.ceil(total / cap));   // zu viele Aufnahmen: längere Playlists statt weggeworfener Sender
-  const groups = [];
-  Object.keys(CATS).forEach(k => { const t = catalog[year]?.[k] || []; for (let i = 0; i < t.length; i += chunk) groups.push({k, tracks: t.slice(i, i + chunk)}); });
+  // Deutschsprachige Aufnahmen bekommen eigene Sender (je 1 Aufnahme), der Rest wird zu kleinen Playlists gebündelt.
+  const per = {}, groups = []; let nDe = 0, nOther = 0;
+  Object.keys(CATS).forEach(k => { const t = catalog[year]?.[k] || []; per[k] = {de: t.filter(x => x.lang === "de"), other: t.filter(x => x.lang !== "de")}; nDe += per[k].de.length; nOther += per[k].other.length; });
+  const deStations = Math.min(nDe, Math.round(cap * .5)), chunk = Math.max(2, Math.ceil(nOther / Math.max(4, cap - deStations)));
+  Object.keys(CATS).forEach(k => {
+    per[k].de.forEach(t => groups.push({k, de: true, tracks: [t]}));
+    for (let i = 0; i < per[k].other.length; i += chunk) groups.push({k, de: false, tracks: per[k].other.slice(i, i + chunk)});
+  });
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }
-  if (groups.length > cap) groups.length = cap;   // nur Rundungsreste (höchstens ein paar Gruppen)
+  groups.sort((a, b) => b.de - a.de);   // beim Kürzen bleiben deutsche Sender zuerst erhalten
+  if (groups.length > cap) groups.length = cap;
+  for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }   // Reihenfolge auf der Skala mischen
   const cities = CITIES.slice(); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
   const n = groups.length;
-  STATIONS = groups.map((g, i) => ({k: g.k, tag: CATS[g.k], tracks: g.tracks, name: cities[i % cities.length], pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = groups.map((g, i) => ({k: g.k, de: g.de, tag: CATS[g.k], tracks: g.tracks, name: cities[i % cities.length], pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: r() * g.tracks.length | 0}));
-  STATIONS.W = n > 1 ? Math.max(.014, Math.min(.045, .45 * .80 / (n - 1))) : .045;
+  STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
 function stopAll() {
   STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { s.el.pause(); s.el = null; } if (s.gain) { s.gain.disconnect(); s.gain = null; } });
@@ -81,7 +87,7 @@ function buildScale() {
   const E = ERAS.find(e => e.key === shownEra); let h = "";
   for (let i = 0; i <= 50; i++) h += `<i class="tick${i % 5 === 0 ? " maj" : ""}" style="left:${i * 2}%"></i>`;
   for (let i = 0; i <= 5; i++) { const x = E.range[0] + (E.range[1] - E.range[0]) * i / 5; h += `<span class="num${i === 0 ? " first" : i === 5 ? " last" : ""}" style="left:${i * 20}%">${Math.round(x)}</span>`; }
-  STATIONS.forEach((s, i) => h += `<span class="stn row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.tag}">${s.name}<small>${s.tag}</small></span>`);
+  STATIONS.forEach((s, i) => h += `<span class="stn${s.de ? " de" : ""} row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.tag}">${s.name}<small>${s.tag}${s.de ? " · DE" : ""}</small></span>`);
   $("scale").classList.toggle("dense", STATIONS.length > 12); $("scale").innerHTML = h;
   const keys = $("keys"); keys.innerHTML = "";
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
@@ -160,7 +166,7 @@ function update() {
   $("freq").textContent = E.unit(tune); $("year").textContent = year;
   $("yearSlider").value = year; $("dockEra").textContent = E.name;
   const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
-  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
+  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}${near.de ? " · 🇩🇪" : ""}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
     s.d = Math.abs(tune - s.pos); s.q = s.d >= W ? 0 : Math.pow(1 - s.d / W, 1.6); s.sig = s.tracks.length ? s.q : 0;
@@ -212,7 +218,7 @@ function info(best, bq) {
   const T = $("title"), M = $("meta");
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
-    const t = best.track; T.textContent = `${best.name} · ${best.tag} – ${t.title}`;
+    const t = best.track; T.textContent = `${best.name} · ${best.tag}${best.de ? " · 🇩🇪 deutsch" : ""} – ${t.title}`;
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
     M.innerHTML = `<span class="lic">${licenseBadge(t.license)}</span>`; M.append(a, " · " + (best.status || ""));
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
