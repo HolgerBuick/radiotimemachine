@@ -244,6 +244,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:Prevention_of_War_(James_M._Cox).ogg",
 "title": "Prevention of War (James M. Cox)",
 "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Prevention_of_War_%28James_M._Cox%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650664/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650664/",
+"title": "Nationalism and Americanism",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000051.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650659/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650659/",
+"title": "The duty of government",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000048.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2004650653/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2004650653/",
+"title": "Recognition of the Republic of Ireland",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000043.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/2016655161/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/2016655161/",
+"title": "Peace, progress, and prosperity",
+"url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000020.mp3"
 }
 ]
 },
@@ -433,6 +465,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:Chant_b%C3%A9arnais,_2_-_Archives_de_la_Parole.mp3",
 "title": "Chant béarnais, 2 - Archives de la Parole",
 "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Chant_b%C3%A9arnais%2C_2_-_Archives_de_la_Parole.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-69207/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-69207/",
+"title": "Mr. Radio Man",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_19262_01_b29405_03:ucsb_victor_19262_01_b29405_03/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-672848/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-672848/",
+"title": "Mr. Radio Man",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_col_79d_01_81525_02:ucsb_col_79d_01_81525_02/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-672919/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-672919/",
+"title": "Mr. Radio Man",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_col_82d_01_81545_02:ucsb_col_82d_01_81545_02/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-69974/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-69974/",
+"title": "Mr. Radio Man (Tell my mammy to come back home)",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_19330_01_b29932_04:ucsb_victor_19330_01_b29932_04/full/full/0/full/default.mp3"
 }
 ],
 "nachrichten": [],
@@ -680,6 +744,38 @@
 "source": "https://archive.org/details/russian-lullaby_202611",
 "title": "Russian Lullaby",
 "url": "https://archive.org/download/russian-lullaby_202611/RussianLullaby.mp3"
+},
+{
+"id": "ia:silver-threads-among-the-gold-the-artist-ensemble",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/silver-threads-among-the-gold-the-artist-ensemble",
+"title": "Silver Threads Among The Gold - The Artist Ensemble (1927)",
+"url": "https://archive.org/download/silver-threads-among-the-gold-the-artist-ensemble/SilverThreadsAmongTheGold-TheArtistEnsemble.mp3"
+},
+{
+"id": "ia:mystery-of-night-1927-the-a-p-gypsies",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/mystery-of-night-1927-the-a-p-gypsies",
+"title": "Mystery of Night 1927 The A.& P. Gypsies",
+"url": "https://archive.org/download/mystery-of-night-1927-the-a-p-gypsies/Mystery%20Of%20Night%201927%20The%20A%20%26%20P%20Gypsies.mp3"
+},
+{
+"id": "ia:temple-bells-ring-on",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/temple-bells-ring-on",
+"title": "Temple Bells Ring On",
+"url": "https://archive.org/download/temple-bells-ring-on/TempleBellsRingOn1927APGypsies.mp3"
+},
+{
+"id": "ia:someday-sweetheart-gene-austin-1927",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/someday-sweetheart-gene-austin-1927",
+"title": "Someday, Sweetheart - Gene Austin (1927)",
+"url": "https://archive.org/download/someday-sweetheart-gene-austin-1927/SomedaySweetheart1927GeneAustin-Victor20561.mp3"
 }
 ],
 "kultur": [
@@ -708,7 +804,24 @@
 "url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ed_ed_52096_01_11868_0a:ed_ed_52096_01_11868_0a/full/full/0/full/default.mp3"
 }
 ],
-"nachrichten": [],
+"nachrichten": [
+{
+"id": "loc:https://www.loc.gov/item/jukebox-783163/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-783163/",
+"title": "Good news",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ed_ed_52106_01_11907_0c:ed_ed_52106_01_11907_0c/full/full/0/full/default.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/jukebox-778566/",
+"lang": "",
+"license": "unklar",
+"source": "https://www.loc.gov/item/jukebox-778566/",
+"title": "The varsity drag",
+"url": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ed_ed_52109_01_11913_0b:ed_ed_52109_01_11913_0b/full/full/0/full/default.mp3"
+}
+],
 "politik": [
 {
 "id": "ia:russian-lullaby_202611",
@@ -906,6 +1019,38 @@
 "source": "https://archive.org/details/st.-louis-blues-eddie-peabody-and-his-banjo-1929",
 "title": "St. Louis Blues - Eddie Peabody and his Banjo (1929)",
 "url": "https://archive.org/download/st.-louis-blues-eddie-peabody-and-his-banjo-1929/St.%20Louis%20Blues%201929%20Eddie%20Peabody.mp3"
+},
+{
+"id": "ia:misery-farm-1929-fred-elizalde-his-music-v.-al-bowlly-brunswick-206",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/misery-farm-1929-fred-elizalde-his-music-v.-al-bowlly-brunswick-206",
+"title": "Misery Farm 1929 Fred Elizalde & His Music (v. Al Bowlly) Brunswick 206",
+"url": "https://archive.org/download/misery-farm-1929-fred-elizalde-his-music-v.-al-bowlly-brunswick-206/Misery%20Farm%201929%20Fred%20Elizalde%20%26%20His%20Music%20%28v.%20Al%20Bowlly%29%20-%20Brunswick%20206.mp3"
+},
+{
+"id": "ia:coquette-1929-rudy-vallee-orchestra",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/coquette-1929-rudy-vallee-orchestra",
+"title": "Coquette - Rudy Vallée and his Connecticut Yankees",
+"url": "https://archive.org/download/coquette-1929-rudy-vallee-orchestra/Coquette1929RudyValleeOrchestra.mp3"
+},
+{
+"id": "ia:painting-the-clouds-with-sunshine-1929-art-crippen",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/painting-the-clouds-with-sunshine-1929-art-crippen",
+"title": "Painting The Clouds With Sunshine - Roy Fox and his Orchestra (v. Art Crippen)",
+"url": "https://archive.org/download/painting-the-clouds-with-sunshine-1929-art-crippen/Painting%20The%20Clouds%20With%20Sunshine%201929%20Art%20Crippen.mp3"
+},
+{
+"id": "ia:happy-go-lucky-you-and-broken-hearted-me_202611",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/happy-go-lucky-you-and-broken-hearted-me_202611",
+"title": "Happy-go-lucky You (and Broken Hearted Me)",
+"url": "https://archive.org/download/happy-go-lucky-you-and-broken-hearted-me_202611/HappyGoLuckyYou1932-RuthEtting.mp3"
 }
 ],
 "kultur": [
@@ -1011,6 +1156,38 @@
 "source": "https://archive.org/details/hangin-on-the-garden-gate-sayin-good-night-en-el-porton-del-jardin",
 "title": "Hangin' on the Garden Gate Sayin', \"Good Night!\" (En el porton del jardin)",
 "url": "https://archive.org/download/hangin-on-the-garden-gate-sayin-good-night-en-el-porton-del-jardin/HanginOnTheGardenGate1930JackDennyOrch.mp3"
+},
+{
+"id": "ia:blue-is-the-night-1930-nat-shilkret",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/blue-is-the-night-1930-nat-shilkret",
+"title": "Blue Is The Night 1930 Nat Shilkret",
+"url": "https://archive.org/download/blue-is-the-night-1930-nat-shilkret/BlueIsTheNight1929NatShilkret.mp3"
+},
+{
+"id": "ia:1930-sam-lanin-exactly-like-you-smith-ballew-vocal",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/1930-sam-lanin-exactly-like-you-smith-ballew-vocal",
+"title": "1930 Sam Lanin - Exactly Like You (Smith Ballew, vocal)",
+"url": "https://archive.org/download/1930-sam-lanin-exactly-like-you-smith-ballew-vocal/ZExactlyLikeYou1930SamLaninOrchestraV.SmithBallew.mp3"
+},
+{
+"id": "ia:georgia-on-my-mind-hoagy-carmichael-and-his-pals-1930",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/georgia-on-my-mind-hoagy-carmichael-and-his-pals-1930",
+"title": "Georgia On My Mind - Hoagy Carmichael and his Pals (1930)",
+"url": "https://archive.org/download/georgia-on-my-mind-hoagy-carmichael-and-his-pals-1930/Georgia%20on%20my%20Mind%20%28Hoagy%20Carmichael_.mp3"
+},
+{
+"id": "ia:blue-is-the-night_202612",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/blue-is-the-night_202612",
+"title": "Blue is the Night",
+"url": "https://archive.org/download/blue-is-the-night_202612/blue%20is%20the%20night_jack%20payne%20and%20his%20band.mp3"
 }
 ],
 "kultur": [
@@ -1088,6 +1265,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:M._K._Gandhi%27s_public_message_on_satyagraha.oga",
 "title": "M. K. Gandhi's public message on satyagraha",
 "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/M._K._Gandhi%27s_public_message_on_satyagraha.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:36cddaea-b788-40c9-ad28-f6969e041d3d",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/36cddaea-b788-40c9-ad28-f6969e041d3d",
+"title": "Air Castle 1930 President Pip's Purple Beard",
+"url": "https://archive.org/download/36cddaea-b788-40c9-ad28-f6969e041d3d/Air%20Castle%20President%20Pip%27s%20Radio%20-%202ea8d2452cb4f57f.mp3"
+},
+{
+"id": "ia:17091779-a77f-4a7f-89f3-9dc09357e5fd",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/17091779-a77f-4a7f-89f3-9dc09357e5fd",
+"title": "Air Castle 1930 President Pip's Dirigible Tour",
+"url": "https://archive.org/download/17091779-a77f-4a7f-89f3-9dc09357e5fd/Air%20Castle%20xx-xx-xx%20%28188%29%20episode%20188%20-%20990e8d1b7a920031.mp3"
+},
+{
+"id": "ia:95db0a94-8e14-4567-975b-a11fcc0ef293",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/95db0a94-8e14-4567-975b-a11fcc0ef293",
+"title": "Air Castle 1930 President Pip's Green Beard",
+"url": "https://archive.org/download/95db0a94-8e14-4567-975b-a11fcc0ef293/Air%20Castle%20xx-xx-xx%20%28143%29%20episode%20143%20-%203deba122387dd9ce.mp3"
+},
+{
+"id": "ia:07fc0904-5536-4392-b3bd-f50606bb594e",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/07fc0904-5536-4392-b3bd-f50606bb594e",
+"title": "Air Castle 1930 President Pip's Diving Bell",
+"url": "https://archive.org/download/07fc0904-5536-4392-b3bd-f50606bb594e/Air%20Castle%20President%20Pip%27s%20Diving%20Bell%20-%202f7ca555a938728c.mp3"
 }
 ]
 },
@@ -1140,6 +1349,38 @@
 "source": "https://archive.org/details/maria-farneti-mascagni-iris-io-pingo-flat",
 "title": "Mascagni Iris Io Pingo",
 "url": "https://archive.org/download/maria-farneti-mascagni-iris-io-pingo-flat/Maria%20Farneti%20-%20Mascagni%20-%20Iris%20-%20Io%20pingo%20-%20flat.mp3"
+},
+{
+"id": "ia:norma-shearer-louella-parsons-flexo-interview-remastered",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/norma-shearer-louella-parsons-flexo-interview-remastered",
+"title": "Norma Shearer Louella Parsons - Sunkist Radio Interview (03/25/1931)",
+"url": "https://archive.org/download/norma-shearer-louella-parsons-flexo-interview-remastered/Norma%20Shearer%20Louella%20Parsons%20Flexo%20Interview%20REMASTERED.mp3"
+},
+{
+"id": "ia:star-dust-1931-victor-salon-orchestra-victor-22848",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/star-dust-1931-victor-salon-orchestra-victor-22848",
+"title": "Star Dust 1931 Victor Salon Orchestra (Victor 22848)",
+"url": "https://archive.org/download/star-dust-1931-victor-salon-orchestra-victor-22848/StarDust1931VictorSalonOrchestra-Victor22848.mp3"
+},
+{
+"id": "ia:1931-isham-jones-was-it-wrong-art-jarrett-vocal",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/1931-isham-jones-was-it-wrong-art-jarrett-vocal",
+"title": "1931 Isham Jones - Was It Wrong? (Art Jarrett, vocal)",
+"url": "https://archive.org/download/1931-isham-jones-was-it-wrong-art-jarrett-vocal/Was%20It%20Wrong%201931%20Isham%20Jones%20Orchestra.mp3"
+},
+{
+"id": "ia:got-a-date-with-an-angel-ray-noble-his-new-mayfair-dance-orchestra",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/got-a-date-with-an-angel-ray-noble-his-new-mayfair-dance-orchestra",
+"title": "Got A Date With An Angel - Ray Noble & His New Mayfair Dance Orchestra",
+"url": "https://archive.org/download/got-a-date-with-an-angel-ray-noble-his-new-mayfair-dance-orchestra/Got%20A%20Date%20With%20An%20Angel%20%28Al%20Bowlly%29.mp3"
 }
 ],
 "kultur": [],
@@ -1248,6 +1489,30 @@
 "source": "https://commons.wikimedia.org/wiki/File:M._K._Gandhi%27s_spiritual_message.oga",
 "title": "M. K. Gandhi's spiritual message",
 "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/M._K._Gandhi%27s_spiritual_message.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:b6ea4bc4-c0ab-4412-84cd-dbf7178ef20a",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/b6ea4bc4-c0ab-4412-84cd-dbf7178ef20a",
+"title": "The Mis-Adventures of Si and Elmer 1931 Elmer Practices Speech",
+"url": "https://archive.org/download/b6ea4bc4-c0ab-4412-84cd-dbf7178ef20a/10d4daf33fd77bdd4d5d73dbbbcf61b6326e65a203d0bfabbae4a089700eac03.mp3"
+},
+{
+"id": "ia:1931-ben-selvin-high-and-low-rondoliers-vocal",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/1931-ben-selvin-high-and-low-rondoliers-vocal",
+"title": "1931 Ben Selvin - High And Low (Rondoliers, vocal)",
+"url": "https://archive.org/download/1931-ben-selvin-high-and-low-rondoliers-vocal/High%20And%20Low%201931%20Ben%20Selvin%20Orchestra%20-%20Columbia%202473-D%20%282%29.mp3"
+},
+{
+"id": "ia:29875ebd-539a-4b95-8e28-cbfc8f46f3d0",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/29875ebd-539a-4b95-8e28-cbfc8f46f3d0",
+"title": "Chase and Sanborn Hour 1931-01-02 Eddie Cantor for President",
+"url": "https://archive.org/download/29875ebd-539a-4b95-8e28-cbfc8f46f3d0/Eddie%20Cantor%20-%20Chase%20And%20Sanborn%20Hour%2031-12-xx%20%28xx%29%20First%20Song%20-%20Carolina%20Moon%20-%2041550ec1ee6fdbaa.mp3"
 }
 ]
 },
@@ -1348,6 +1613,38 @@
 "source": "https://www.loc.gov/item/afc1984011_afs25657a/",
 "title": "Interview with Ann Scott, St. Helena Island, South Carolina, June 27, 1932 (part 1 of 2)",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25657/afc1984011_afs25657a.mp3"
+},
+{
+"id": "ia:say-it-isnt-so-1932-sam-coslow",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/say-it-isnt-so-1932-sam-coslow",
+"title": "Say It Isnt So 1932 Sam Coslow",
+"url": "https://archive.org/download/say-it-isnt-so-1932-sam-coslow/SayItIsntSo1932SamCoslow.mp3"
+},
+{
+"id": "ia:57daefc1-064b-4efb-a42b-990ae4b00d52",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/57daefc1-064b-4efb-a42b-990ae4b00d52",
+"title": "Air Stories of the World War 1932-02-09 American Pursuit Pilots",
+"url": "https://archive.org/download/57daefc1-064b-4efb-a42b-990ae4b00d52/air_stories_of_the_world_war_1932-02-09_american_pursuit_pilots%20-%2098ca1a9b65fe5445.mp3"
+},
+{
+"id": "ia:f7d15795-cde7-41ba-8727-f250c0c51a71",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/f7d15795-cde7-41ba-8727-f250c0c51a71",
+"title": "Air Stories of the World War 1932-02-16 The Three Inseparables",
+"url": "https://archive.org/download/f7d15795-cde7-41ba-8727-f250c0c51a71/air_stories_of_the_world_war_1932-02-16_the_three_inseperables%20-%20aed781630d1c7aac.mp3"
+},
+{
+"id": "ia:home-1932-maurice-elwin",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/home-1932-maurice-elwin",
+"title": "Home 1932 Maurice Elwin",
+"url": "https://archive.org/download/home-1932-maurice-elwin/Home%201932%20Maurice%20Elwin.mp3"
 }
 ],
 "kultur": [
@@ -1425,6 +1722,38 @@
 "source": "https://archive.org/details/141fa2e2-047c-481d-9435-0e16ddaf2180",
 "title": "Historical News and Speeches 1932-07-20 Chancellor Franz Von Papen",
 "url": "https://archive.org/download/141fa2e2-047c-481d-9435-0e16ddaf2180/ww2_news_and_sound_files_from_1932_1932-07-20_chancellor_franz_von_papen.mp3"
+},
+{
+"id": "ia:6b245e7e-12ee-4625-ab8f-c5d732becc49",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/6b245e7e-12ee-4625-ab8f-c5d732becc49",
+"title": "Historical News and Speeches 1932-08-13 Chancellor Franz Von Papen Address",
+"url": "https://archive.org/download/6b245e7e-12ee-4625-ab8f-c5d732becc49/ww2_news_and_sound_files_from_1932_1932-08-13_chancellor_franz_von_papen.mp3"
+},
+{
+"id": "ia:a3b762ab-d956-4299-ad0e-32bca48fc2c8",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/a3b762ab-d956-4299-ad0e-32bca48fc2c8",
+"title": "Historical News and Speeches 1932-11-06 Chancellor Franz von Papen Reichstag Election Address",
+"url": "https://archive.org/download/a3b762ab-d956-4299-ad0e-32bca48fc2c8/1932-11-06_DRF_Franz_von_Papen_-_Rundfunkansprache_des_Reichskanzlers_zur_Reichstagswahl%20-%20b36e3a50ea1cee72.mp3"
+},
+{
+"id": "ia:68fdc550-f963-4c2a-acd7-f5b71990a551",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/68fdc550-f963-4c2a-acd7-f5b71990a551",
+"title": "WWII News 1932-04-24 Johannes Engel Election Speech",
+"url": "https://archive.org/download/68fdc550-f963-4c2a-acd7-f5b71990a551/ww2_news_and_sound_files_from_1932_1932-04-24_ernst_heilman_election_speech.mp3"
+},
+{
+"id": "ia:4b37e23f-1a93-4517-baf6-8083540ec066",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/4b37e23f-1a93-4517-baf6-8083540ec066",
+"title": "Historical News and Speeches 1932-04-24 Drf Johannes Engel Nsdap Election Speech",
+"url": "https://archive.org/download/4b37e23f-1a93-4517-baf6-8083540ec066/1932-04-24_DRF_Ernst_Heilmann_SPD_-_Election_Speech%20-%20d88430507c6f1ad7.mp3"
 }
 ]
 },
@@ -1477,6 +1806,70 @@
 "source": "https://archive.org/details/dont-blame-me-rudy-vallee-and-his-connecticut-yankees-1933-1934",
 "title": "Don't Blame Me - Rudy Vallée and his Connecticut Yankees (1933-1934)",
 "url": "https://archive.org/download/dont-blame-me-rudy-vallee-and-his-connecticut-yankees-1933-1934/DontBlameMe1933RudyValleeOrchestra.mp3"
+},
+{
+"id": "ia:memories-from-the-mayfair-medley",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/memories-from-the-mayfair-medley",
+"title": "Memories from the Mayfair (Medley)",
+"url": "https://archive.org/download/memories-from-the-mayfair-medley/Ambrose%20-%20Memories%20from%20the%20Mayfair%20%28Medley%29.mp3"
+},
+{
+"id": "ia:how-do-you-do-honolulu",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/how-do-you-do-honolulu",
+"title": "How do you do Honolulu",
+"url": "https://archive.org/download/how-do-you-do-honolulu/How%20do%20you%20do%20Honolulu.mp3"
+},
+{
+"id": "ia:victor-arden-phil-ohman-orchestra-the-wedding-of-the-painted-doll-1933",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/victor-arden-phil-ohman-orchestra-the-wedding-of-the-painted-doll-1933",
+"title": "Victor Arden & Phil Ohman Orchestra - The Wedding of The Painted Doll (1933)",
+"url": "https://archive.org/download/victor-arden-phil-ohman-orchestra-the-wedding-of-the-painted-doll-1933/Victor%20Arden%20%26%20Phil%20Ohman%20Orchestra%20-%20The%20Wedding%20Of%20The%20Painted%20Doll%20%281933%29.mp3"
+},
+{
+"id": "ia:jack-paynes-memories",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/jack-paynes-memories",
+"title": "Jack Payne's Memories",
+"url": "https://archive.org/download/jack-paynes-memories/Jack%20Payne%27s%20memories.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25665a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25665a/",
+"title": "Interview with Wallace Quarterman, St. Simons Island, Georgia, August 5, 1933 (part 1 of 2)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25665/afc1984011_afs25665a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25666b/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25666b/",
+"title": "Interview with Dave White, St. Simons Island, Georgia, July 26, 1933 (part 2 of 2)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25666/afc1984011_afs25666b.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25665b/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25665b/",
+"title": "Interview with Wallace Quarterman, St. Simons Island, Georgia, August 5, 1933 (part 2 of 2)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25665/afc1984011_afs25665b.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25666a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25666a/",
+"title": "Interview with Dave White, St. Simons Island, Georgia, July 26, 1933 (part 1 of 2)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25666/afc1984011_afs25666a.mp3"
 }
 ],
 "kultur": [],
@@ -1538,6 +1931,38 @@
 "source": "https://archive.org/details/02a44f72-7608-461e-aaf8-3e53ac07e852",
 "title": "Franklin D. Roosevelt 1933-03-04 First Inaugural Address",
 "url": "https://archive.org/download/02a44f72-7608-461e-aaf8-3e53ac07e852/franklin_d_roosevelt_1933-03-04_first_inaugural_address%20-%20b8e919c167b7a3dd.mp3"
+},
+{
+"id": "ia:68ba413b-59d1-4671-a0ac-d106fd07e015",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/68ba413b-59d1-4671-a0ac-d106fd07e015",
+"title": "FDR Fireside Chat 1933-03-04 First Inaugural Address",
+"url": "https://archive.org/download/68ba413b-59d1-4671-a0ac-d106fd07e015/AHTER_xx-xx-xx_1933_0304_F_D_R_-_Inaugural_Address%20-%20967a001cf8da10f8.mp3"
+},
+{
+"id": "ia:2b648675-d4c1-4d4e-ba8c-70c5d55f0481",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/2b648675-d4c1-4d4e-ba8c-70c5d55f0481",
+"title": "Historical News and Speeches 1933-01-30 Ansprache an SA and SS",
+"url": "https://archive.org/download/2b648675-d4c1-4d4e-ba8c-70c5d55f0481/ww2_news_and_sound_files_from_1933_1933-01-30_ansprache_an_sa_and_ss.mp3"
+},
+{
+"id": "ia:4d1dfa3e-a9c3-4c7f-8591-d6051edaaafc",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/4d1dfa3e-a9c3-4c7f-8591-d6051edaaafc",
+"title": "Historical News and Speeches 1933-03-12 Election Speech to Prussian Landtag",
+"url": "https://archive.org/download/4d1dfa3e-a9c3-4c7f-8591-d6051edaaafc/ww2_news_and_sound_files_from_1933_1933-03-12_election_speech_to_prussian_landtag.mp3"
+},
+{
+"id": "ia:0b0d6aa0-57bf-4180-9ab0-0acc564a9d08",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/0b0d6aa0-57bf-4180-9ab0-0acc564a9d08",
+"title": "Historical News and Speeches 1933-03-04 Franklin D. Roosevelt First Inaugural Address",
+"url": "https://archive.org/download/0b0d6aa0-57bf-4180-9ab0-0acc564a9d08/921e455a42940b79aa4b8b4588dbe4bb6f802410c1a0607de31d4f7d4499ff4c.mp3"
 }
 ]
 },
@@ -1606,6 +2031,38 @@
 "source": "https://www.loc.gov/item/afc1984011_afs25465a/",
 "title": "Interview with Sarah Ashton Brooks, Albemarle County, Virginia, Summer or Fall 1934",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25465/afc1984011_afs25465a.mp3"
+},
+{
+"id": "ia:radio-times",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/radio-times",
+"title": "Radio Times",
+"url": "https://archive.org/download/radio-times/Radio%20Times-%20Henry%20Hall.mp3"
+},
+{
+"id": "ia:riptide_202612",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/riptide_202612",
+"title": "Riptide",
+"url": "https://archive.org/download/riptide_202612/Lew%20Stone%20-%20Riptide%20%28Al%20Bowlly%29.mp3"
+},
+{
+"id": "ia:its-all-forgotten-now_202611",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/its-all-forgotten-now_202611",
+"title": "It's All Forgotten Now",
+"url": "https://archive.org/download/its-all-forgotten-now_202611/It%27s%20All%20Forgotten%20Now%20%282%29.mp3"
+},
+{
+"id": "ia:c7339d8d-e101-4e7d-843d-ce2040457339",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/c7339d8d-e101-4e7d-843d-ce2040457339",
+"title": "Pepper Young's Family 1934 WEBO Interview",
+"url": "https://archive.org/download/c7339d8d-e101-4e7d-843d-ce2040457339/pepper_youngs_family_19xx-xx-xx_w_e_b_o_interview%20-%205095a24ff76e2f5f.mp3"
 }
 ],
 "kultur": [
@@ -1759,6 +2216,70 @@
 "source": "https://www.loc.gov/item/afc1984011_afs25736a/",
 "title": "Interview with Susanna Rebecca Wright Thompson, Oldhams, Virginia, 1935 (part 5 of 6)",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25736/afc1984011_afs25736a.mp3"
+},
+{
+"id": "ia:clouds-ray-noble-and-his-orchestra-1935",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/clouds-ray-noble-and-his-orchestra-1935",
+"title": "Clouds - Ray Noble and his Orchestra (1935)",
+"url": "https://archive.org/download/clouds-ray-noble-and-his-orchestra-1935/Clouds%201935%20Al%20Bowlly.mp3"
+},
+{
+"id": "ia:ill-take-the-south",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/ill-take-the-south",
+"title": "I'll Take The South",
+"url": "https://archive.org/download/ill-take-the-south/I%27ll%20take%20the%20south.mp3"
+},
+{
+"id": "ia:without-a-word-of-warning-1935-bing-crosby_202612",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/without-a-word-of-warning-1935-bing-crosby_202612",
+"title": "Without A Word Of Warning 1935 Bing Crosby",
+"url": "https://archive.org/download/without-a-word-of-warning-1935-bing-crosby_202612/Without%20A%20Word%20Of%20Warning%201935%20Bing%20Crosby.mp3"
+},
+{
+"id": "ia:hows-chances",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/hows-chances",
+"title": "How's Chances",
+"url": "https://archive.org/download/hows-chances/How%27s%20Chances%20-%20Henry%20Hall%20and%20The%20B.B.C%20Dance%20Orchestra%20%281935%29.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25749a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25749a/",
+"title": "Interview with Aunt Phoebe Boyd, Dunnsville, Virginia, 1935 (part 1 of 8)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25749/afc1984011_afs25749a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25735a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25735a/",
+"title": "Interview with Susanna Rebecca Wright Thompson, Oldhams, Virginia, 1935 (part 3 of 6)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25735/afc1984011_afs25735a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25745a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25745a/",
+"title": "Interview with Sarah Garner, Virginia, May 7, 1935 (part 1 of 4)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25745/afc1984011_afs25745a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1984011_afs25746a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1984011_afs25746a/",
+"title": "Interview with Sarah Garner, Virginia, May 7, 1935 (part 3 of 4)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1984011/afc1984011_afs25746/afc1984011_afs25746a.mp3"
 }
 ],
 "kultur": [],
@@ -1811,6 +2332,38 @@
 "source": "https://archive.org/details/4ffd43f8-4c58-4407-bb83-2556f142995c",
 "title": "Will Rogers 1935 Nominates Henry Ford for President",
 "url": "https://archive.org/download/4ffd43f8-4c58-4407-bb83-2556f142995c/fa7142a26904b3d9cb0cdc2f3bac6c767fa032f3baf4787d224e708233a3bdd3.mp3"
+},
+{
+"id": "ia:813ed233-bcc0-4435-90e8-62b41ae8e94b",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/813ed233-bcc0-4435-90e8-62b41ae8e94b",
+"title": "Franklin D. Roosevelt 1935-05-22 The President Vetoes the Bonus Bill",
+"url": "https://archive.org/download/813ed233-bcc0-4435-90e8-62b41ae8e94b/franklin_d_roosevelt_1935-05-22_the_president_vetoes_the_bonus_bill%20-%20a150fb07ff9ac772.mp3"
+},
+{
+"id": "ia:f7cc5189-b521-4f67-addd-4f67335aa694",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/f7cc5189-b521-4f67-addd-4f67335aa694",
+"title": "Lum and Abner 1935-09-17 Speech on Honesty at School",
+"url": "https://archive.org/download/f7cc5189-b521-4f67-addd-4f67335aa694/350917_197_Speech_on_Honesty_at_School%20-%20899e7c4cd46a0b28.mp3"
+},
+{
+"id": "ia:6691f7f5-adb9-4a51-afb3-677605897293",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/6691f7f5-adb9-4a51-afb3-677605897293",
+"title": "Lum and Abner 1935-04-17 Speech on Honesty at the Schoolhouse",
+"url": "https://archive.org/download/6691f7f5-adb9-4a51-afb3-677605897293/La1935-04-17LumGivesSpeechOnHonestyAtSchoolhouse%20-%20ff53e61dc0c5d549.mp3"
+},
+{
+"id": "ia:47cb4932-cc1c-4c16-bcbe-f465c6024415",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/47cb4932-cc1c-4c16-bcbe-f465c6024415",
+"title": "Lum and Abner 1935-02-15 Campaign Posters in Pine Ridge",
+"url": "https://archive.org/download/47cb4932-cc1c-4c16-bcbe-f465c6024415/350215_Campaign_Posters%20-%2093b3000838eb6437.mp3"
 }
 ]
 },
@@ -1863,6 +2416,14 @@
 "source": "https://archive.org/details/the-glory-of-love",
 "title": "The Glory of Love",
 "url": "https://archive.org/download/the-glory-of-love/The%20glory%20of%20love.mp3"
+},
+{
+"id": "ia:ray-noble-and-his-london-orchestra-ray-noble-medley-part-1-and-2",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/ray-noble-and-his-london-orchestra-ray-noble-medley-part-1-and-2",
+"title": "Ray Noble and his London Orchestra - Ray Noble Medley (Part 1 and 2)",
+"url": "https://archive.org/download/ray-noble-and-his-london-orchestra-ray-noble-medley-part-1-and-2/Ray%20Noble%20%26%20His%20London%20Orchestra%20-%20Ray%20Noble%20Medley%20-%20Part%201.mp3"
 }
 ],
 "kultur": [
@@ -1948,6 +2509,14 @@
 "source": "https://commons.wikimedia.org/wiki/File:New_York_City_-_Madison_Square_Garden_address_on_American_desire_for_peace_-_DPLA_-_6bbf6e60bd78c0a1d7b9829264dd7056.mp3",
 "title": "New York City - Madison Square Garden address on American desire for peace - DPLA - 6bbf6e60bd78c0a1d7b9829264dd7056",
 "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/New_York_City_-_Madison_Square_Garden_address_on_American_desire_for_peace_-_DPLA_-_6bbf6e60bd78c0a1d7b9829264dd7056.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:night-and-day-1936-conrad-thibault",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/night-and-day-1936-conrad-thibault",
+"title": "Night And Day 1936 Conrad Thibault",
+"url": "https://archive.org/download/night-and-day-1936-conrad-thibault/Night%20And%20Day%201936%20Conrad%20Thibault.mp3"
 }
 ]
 },
@@ -2024,6 +2593,14 @@
 "source": "https://www.loc.gov/item/afc1948015_afs08301b/",
 "title": "Interview with unidentified former slaves from Virginia, Petersburg, Virginia, ca. 1937-1940",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1948015/afc1948015_afs08301/afc1948015_afs08301b.mp3"
+},
+{
+"id": "ia:all-alone-in-vienna-mantovani-and-his-orchestra-v.-george-barclay",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/all-alone-in-vienna-mantovani-and-his-orchestra-v.-george-barclay",
+"title": "All Alone in Vienna - Mantovani and his Orchestra (v. George Barclay)",
+"url": "https://archive.org/download/all-alone-in-vienna-mantovani-and-his-orchestra-v.-george-barclay/z%20All%20Alone%20In%20Vienna%201937%20Mantovani%20Orchestra%20%28v.%20George%20Barclay%29.mp3"
 }
 ],
 "kultur": [
@@ -2126,6 +2703,38 @@
 "source": "https://archive.org/details/stalinism-w-siurv-3-ntc",
 "title": "\"Stalinism!\"",
 "url": "https://archive.org/download/stalinism-w-siurv-3-ntc/Stalinism%20W_SIUrv3NTc.mp3"
+},
+{
+"id": "ia:035c2f37-eb4f-49c9-af15-95a912411e59",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/035c2f37-eb4f-49c9-af15-95a912411e59",
+"title": "Justice Hugo Black 1937-10-01 Address to the Nation",
+"url": "https://archive.org/download/035c2f37-eb4f-49c9-af15-95a912411e59/justice_hugo_black_1937-10-01_intolerance%20-%20205009fcb14202df.mp3"
+},
+{
+"id": "ia:646ded4e-512f-4d95-a768-6ff8c428d5fe",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/646ded4e-512f-4d95-a768-6ff8c428d5fe",
+"title": "Historical News and Speeches 1937-11-26 Joseph Goebbels Cultural Address",
+"url": "https://archive.org/download/646ded4e-512f-4d95-a768-6ff8c428d5fe/ww2_news_and_sound_files_from_1937_1937-11-26_joseph_g.mp3"
+},
+{
+"id": "ia:611a0973-c846-4990-b50f-50fb1036bd7b",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/611a0973-c846-4990-b50f-50fb1036bd7b",
+"title": "Franklin D. Roosevelt 1937-01-20 Second Inaugural Speech",
+"url": "https://archive.org/download/611a0973-c846-4990-b50f-50fb1036bd7b/9f53709883d9e70d85db3960127a53ac6c3338d4ee2a0aba4440b5b60f0ae4b8.mp3"
+},
+{
+"id": "ia:365b2609-822d-46f9-88fc-2b84141591e9",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/365b2609-822d-46f9-88fc-2b84141591e9",
+"title": "Franklin D. Roosevelt 1937-03-04 Address at the Democratic Victory Dinner",
+"url": "https://archive.org/download/365b2609-822d-46f9-88fc-2b84141591e9/5db543d7c06af4849ddfa0b2dff5fedec1339e4a33ca0c8d093ca911e892f37f.mp3"
 }
 ]
 },
@@ -2178,6 +2787,30 @@
 "source": "https://archive.org/details/FDRAddressAtTreasureIsland",
 "title": "President Franklin Roosevelt's Address At Treasure Island, San Francisco, California, 07/14/1938",
 "url": "https://archive.org/download/FDRAddressAtTreasureIsland/President%20Franklin%20Roosevelt%2527s%20Address%20at%20Treasure%20Island%2CSan%20Francisco%2C%20California%2C%2007%3A14%3A1938.mp3"
+},
+{
+"id": "ia:a-foggy-day",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/a-foggy-day",
+"title": "A Foggy Day",
+"url": "https://archive.org/download/a-foggy-day/A%20foggy%20day.mp3"
+},
+{
+"id": "ia:georgia-on-my-mind_202611",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/georgia-on-my-mind_202611",
+"title": "Georgia On My Mind",
+"url": "https://archive.org/download/georgia-on-my-mind_202611/Georgia%20on%20my%20mind.mp3"
+},
+{
+"id": "ia:alexanders-ragtime-band_202611",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/alexanders-ragtime-band_202611",
+"title": "Alexander's Ragtime Band",
+"url": "https://archive.org/download/alexanders-ragtime-band_202611/AlexandersRagtimeBand%20%281%29.mp3"
 }
 ],
 "kultur": [
@@ -2252,6 +2885,14 @@
 "source": "https://commons.wikimedia.org/wiki/File:Clara_de_Vries_%26_Juultje_Cambre_-_De_Vrolijke_Ruiters.ogg",
 "title": "Clara de Vries & Juultje Cambre - De Vrolijke Ruiters",
 "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Clara_de_Vries_%26_Juultje_Cambre_-_De_Vrolijke_Ruiters.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:ghost-of-radio-shadow-1938-02-13-the-house-of-horror",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/zero/1.0/",
+"source": "https://archive.org/details/ghost-of-radio-shadow-1938-02-13-the-house-of-horror",
+"title": "The House Of Horror | The Shadow | Ghost of Radio",
+"url": "https://archive.org/download/ghost-of-radio-shadow-1938-02-13-the-house-of-horror/1938-02-13%20-%20The%20House%20Of%20Horror.mp3"
 }
 ],
 "nachrichten": [
@@ -2310,6 +2951,30 @@
 "source": "https://www.loc.gov/item/afcnye000053/",
 "title": "Take a Trip on the Canal; We're Going to Pump Out Lake Erie",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1937002/sr27b.mp3"
+},
+{
+"id": "ia:7aa7c4a9-f86e-4e20-9091-a7928b8b59ec",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/7aa7c4a9-f86e-4e20-9091-a7928b8b59ec",
+"title": "Radio News 1938-09-13 Czechoslovakia Declares Martial Law",
+"url": "https://archive.org/download/7aa7c4a9-f86e-4e20-9091-a7928b8b59ec/1938_radio_news_1938-09-13_mbs_-_fulton_lewis_-_czechoslovakia_declares_martial_law%20-%2072672f8b9d1f29ce.mp3"
+},
+{
+"id": "ia:ab1e13f4-31be-49c1-8d4d-d1d4feccaf87",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/ab1e13f4-31be-49c1-8d4d-d1d4feccaf87",
+"title": "Radio News 1938-08-03 MBS Tribute to Irving Berlin",
+"url": "https://archive.org/download/ab1e13f4-31be-49c1-8d4d-d1d4feccaf87/1938_radio_news_1938-08-03_mbs_-_tribute_to_irving_berlin%20-%203e689243d286c5f5.mp3"
+},
+{
+"id": "ia:dbbfc744-8cd0-4010-90e7-8bcdb148da32",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/dbbfc744-8cd0-4010-90e7-8bcdb148da32",
+"title": "Radio News 1938-02-22 Gov. A. Harry Moore Speaks During National Defense Week",
+"url": "https://archive.org/download/dbbfc744-8cd0-4010-90e7-8bcdb148da32/1938_radio_news_1938-02-22_gov_a_harry_moore_speaks_during_national_defense_week%20-%204ee06d0c30c03ef9.mp3"
 }
 ],
 "politik": [
@@ -2368,6 +3033,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:Another_talk_with_the_German_Chancellor,_Herr_Hitler.ogg",
 "title": "Another talk with the German Chancellor, Herr Hitler",
 "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Another_talk_with_the_German_Chancellor%2C_Herr_Hitler.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:HindSwaraj-Speech-02-3",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/HindSwaraj-Speech-02-3",
+"title": "Congress Presidential Address (Hindi)",
+"url": "https://archive.org/download/HindSwaraj-Speech-02-3/disk02/track_3.mp3"
+},
+{
+"id": "ia:HindSwaraj-Speech-02-2",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/HindSwaraj-Speech-02-2",
+"title": "Congress Presidential Address (English)",
+"url": "https://archive.org/download/HindSwaraj-Speech-02-2/disk02/track_2.mp3"
+},
+{
+"id": "ia:HindSwaraj-Speech-02-5",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/HindSwaraj-Speech-02-5",
+"title": "Resignation as Congress President",
+"url": "https://archive.org/download/HindSwaraj-Speech-02-5/disk02/track_5.mp3"
+},
+{
+"id": "ia:381027-air-raid",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/381027-air-raid",
+"title": "381027 Air Raid",
+"url": "https://archive.org/download/381027-air-raid/381027_Air_Raid.mp3"
 }
 ]
 },
@@ -2468,6 +3165,70 @@
 "source": "https://www.loc.gov/item/flwpa000139/",
 "title": "I'm Going to Georgia Introduction",
 "url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcflwpa.3524a5.mp3"
+},
+{
+"id": "ia:bob-crosby-the-answer-is-love",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/bob-crosby-the-answer-is-love",
+"title": "Bob Crosby - The Answer Is Love",
+"url": "https://archive.org/download/bob-crosby-the-answer-is-love/Bob%20Crosby%20-%20The%20Answer%20Is%20Love.mp3"
+},
+{
+"id": "ia:windsorradio-46",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/windsorradio-46",
+"title": "Dana Reynolds interviews potato specialist A. E. Mercker on U.S. + German potato crop, 1939 | WTIC disc, dub of USDA Radio Service",
+"url": "https://archive.org/download/windsorradio-46/A.E.%20Mercker%20potato%20crop%20interview-%201939-%20WTIC%20disc-%20dub%20of%20USDA%20Radio%20Service%20rec.mp3"
+},
+{
+"id": "ia:the-moon-is-a-silver-dollar-la-luna-es-un-peso-de-plata",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/the-moon-is-a-silver-dollar-la-luna-es-un-peso-de-plata",
+"title": "The Moon Is A Silver Dollar (La Luna Es Un Peso de Plata)",
+"url": "https://archive.org/download/the-moon-is-a-silver-dollar-la-luna-es-un-peso-de-plata/THE%20MOON%20IS%20A%20SILVER%20DOLLAR%20-%20Wayne%20King%20and%20his%20Orchestra.mp3"
+},
+{
+"id": "ia:016db225-9449-4add-a306-d12fe97834ea",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/016db225-9449-4add-a306-d12fe97834ea",
+"title": "Father Coughlin 1939-09-03 The Good Samaritan Discourse on the Eve of World War II",
+"url": "https://archive.org/download/016db225-9449-4add-a306-d12fe97834ea/AHTER_xx-xx-xx_1939_0903_Father_Coughlin_-_Good_Samaritan%20-%209fe6bf66053b43fb.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/flwpa000154/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/flwpa000154/",
+"title": "All You Rounders Better Lie Down Comment",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcflwpa.3526b1.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/flwpa000167/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/flwpa000167/",
+"title": "Witches",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcflwpa.3528a2.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/flwpa000168/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/flwpa000168/",
+"title": "Witches and Ghosts",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcflwpa.3528a3.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/flwpa000140/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/flwpa000140/",
+"title": "I'm Going to Georgia",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcflwpa.3524b1.mp3"
 }
 ],
 "kultur": [
@@ -2518,6 +3279,30 @@
 "source": "https://archive.org/details/48c7feed-7afb-4fa6-bd19-54c4e200602d",
 "title": "Classic Radio Drama Showcase 1939-03-31 Show Boat",
 "url": "https://archive.org/download/48c7feed-7afb-4fa6-bd19-54c4e200602d/0947dba320cd2571d0fd0464a68ab8795faea1a75c79399890b5e565cb298bea.mp3"
+},
+{
+"id": "ia:406b8cac-c3b2-48fa-832c-2e068c08c2b4",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/406b8cac-c3b2-48fa-832c-2e068c08c2b4",
+"title": "CBS Special Broadcasts 1939-09-21 Arrow News and Edwin C. Hill Commentary",
+"url": "https://archive.org/download/406b8cac-c3b2-48fa-832c-2e068c08c2b4/WJSV%20Complete%20Broadcast%20Day%20390921%20%280800-0805%29%20-%20Arrow%20News%20-%202d3047bc354a733e.mp3"
+},
+{
+"id": "ia:a4bab7b5-8bd0-4ed6-a9ba-acf25fed04b3",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/a4bab7b5-8bd0-4ed6-a9ba-acf25fed04b3",
+"title": "CBS Special Broadcasts 1939-09-21 Commentary and Analysis on the President's Address",
+"url": "https://archive.org/download/a4bab7b5-8bd0-4ed6-a9ba-acf25fed04b3/2b5cf350cb546e8607bd691fdd3332483924daae9e33350ab27a250c070eacde.mp3"
+},
+{
+"id": "ia:be25c404-0c76-46d4-b87d-62cc41dc5a03",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/be25c404-0c76-46d4-b87d-62cc41dc5a03",
+"title": "Columbia Workshop 1939-08-10 Radio Play",
+"url": "https://archive.org/download/be25c404-0c76-46d4-b87d-62cc41dc5a03/Columbia%20Workshop%201939-08-10%20%28148%29%20Radio%20Play%20-%20c62e37efc3754991.mp3"
 }
 ],
 "nachrichten": [
@@ -2618,6 +3403,22 @@
 "source": "https://commons.wikimedia.org/wiki/File:%E5%85%A9%E7%A8%AE%E6%87%B7%E7%96%91%E5%BF%83%E7%90%86%E4%B9%8B%E8%A7%A3%E9%87%8B_%E6%B1%AA%E7%B2%BE%E8%A1%9B_%E8%A5%BF%E5%8D%97%E5%AE%98%E8%A9%B1.mp3",
 "title": "兩種懷疑心理之解釋 汪精衛 西南官話",
 "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/%E5%85%A9%E7%A8%AE%E6%87%B7%E7%96%91%E5%BF%83%E7%90%86%E4%B9%8B%E8%A7%A3%E9%87%8B_%E6%B1%AA%E7%B2%BE%E8%A1%9B_%E8%A5%BF%E5%8D%97%E5%AE%98%E8%A9%B1.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:MarianAnderson1939",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/MarianAnderson1939",
+"title": "Marian Anderson Performs On The Steps Of The Lincoln Memorial, With An Introduction By Harold Ickes, 04/09/1939",
+"url": "https://archive.org/download/MarianAnderson1939/Marian%20Anderson%20Performs%20on%20the%20Steps%20of%20the%20Lincoln%20Memorial%2CWith%20an%20Introduction%20by%20Harold%20Ickes%2C%2004%3A09%3A1939%20.mp3"
+},
+{
+"id": "ia:HitlerAntwortetRooseveltInReichstagrede1939-04-28",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/HitlerAntwortetRooseveltInReichstagrede1939-04-28",
+"title": "Hitler antwortet Roosevelt in Reichstagrede 1939-04-28",
+"url": "https://archive.org/download/HitlerAntwortetRooseveltInReichstagrede1939-04-28/HitlerAnRoosevelt1939.mp3"
 }
 ]
 },
@@ -2718,6 +3519,70 @@
 "source": "https://www.loc.gov/item/toddbib000204/",
 "title": "Interview about the Johnson's wedding day",
 "url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4152a1.mp3"
+},
+{
+"id": "ia:FiresideChatOnNationalSecurity",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FiresideChatOnNationalSecurity",
+"title": "Fireside Chat On National Security, 12/29/1940",
+"url": "https://archive.org/download/FiresideChatOnNationalSecurity/Fireside%20Chat%20on%20National%20Security%2C%2012%3A29%3A1940.mp3"
+},
+{
+"id": "ia:RadioAddressByCharlesALindbergh",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/RadioAddressByCharlesALindbergh",
+"title": "Radio Address By Charles A Lindbergh, 05/19/1940",
+"url": "https://archive.org/download/RadioAddressByCharlesALindbergh/Radio%20Address%20by%20Charles%20A%20Lindbergh%2C%2005%3A19%3A1940.mp3"
+},
+{
+"id": "ia:itma-gregorym101",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/itma-gregorym101",
+"title": "ITMA : 93 Recordings : The Collection of GregoryM101",
+"url": "https://archive.org/download/itma-gregorym101/ITMA%20-%201943.06.03%20s06e08.mp3"
+},
+{
+"id": "ia:FDRFiresideChat06261940",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDRFiresideChat06261940",
+"title": "President Franklin D. Roosevelt's Fireside Chat on National Defense, 06/26/1940",
+"url": "https://archive.org/download/FDRFiresideChat06261940/President%20Franklin%20D.%20Roosevelt%2527s%20Fireside%20Chat%20on%20National%20Defense%2C%2006%3A26%3A1940.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/toddbib000206/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/toddbib000206/",
+"title": "Interview about hog-killings in Arkansas",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4153a1.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/toddbib000091/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/toddbib000091/",
+"title": "Interview about dust storms in Oklahoma",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4120a1.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/toddbib000181/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/toddbib000181/",
+"title": "Interview about life in the government camp",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4143a1.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/toddbib000182/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/toddbib000182/",
+"title": "Interview about life in the government camp",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.4143b1.mp3"
 }
 ],
 "kultur": [
@@ -2784,6 +3649,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:Wilhelmina_15_mei_Zeeland.ogg",
 "title": "Wilhelmina 15 mei Zeeland",
 "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Wilhelmina_15_mei_Zeeland.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:d1be3d30-21d4-4638-9e8c-5e7f0c09cbdd",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/d1be3d30-21d4-4638-9e8c-5e7f0c09cbdd",
+"title": "Robert Arden News Commentary 1940-04-15 Prewar Commentary and War News",
+"url": "https://archive.org/download/d1be3d30-21d4-4638-9e8c-5e7f0c09cbdd/1940_radio_news_1940-04-15_kfwb_-_robert_arden_news_commentary_-_war_news%20-%202fa7a48f0d2b3db8.mp3"
+},
+{
+"id": "ia:31366c35-6e22-4176-bac5-cf2778f03b7c",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/31366c35-6e22-4176-bac5-cf2778f03b7c",
+"title": "Robert Arden News Commentary 1940-05-28 Address to Police Officers",
+"url": "https://archive.org/download/31366c35-6e22-4176-bac5-cf2778f03b7c/a98302e35b33e03f84d932eee57785db9134893fec9c233d3a2e989c74f1aeaa.mp3"
+},
+{
+"id": "ia:6ed2dc0b-c519-4f3e-bb64-8476d775fef9",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/6ed2dc0b-c519-4f3e-bb64-8476d775fef9",
+"title": "Robert Arden News Commentary 1940-05-28 Address to Police Officers",
+"url": "https://archive.org/download/6ed2dc0b-c519-4f3e-bb64-8476d775fef9/7f65d1525c8dcb77a77cf88c2cc4143a8bbbbee00cc2aebc6cae7e287b07b4d2.mp3"
+},
+{
+"id": "ia:1c1743fc-2b25-449b-98bd-f8e8a72f90ef",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1c1743fc-2b25-449b-98bd-f8e8a72f90ef",
+"title": "Robert Arden News Commentary 1940-04-15 Pre War Commentary and War News",
+"url": "https://archive.org/download/1c1743fc-2b25-449b-98bd-f8e8a72f90ef/Robert%20Arden%20News%20Commentary%2040-04-15%20Pre-War%20Commentary%20and%20War%20News%20-%20b30b90e146b9da4b.mp3"
 }
 ],
 "nachrichten": [
@@ -2818,6 +3715,14 @@
 "source": "https://archive.org/details/16918fb6-3a4b-49fe-b295-71cfa26fd0ac",
 "title": "CBS World News Today 1940-07-01 CBS News Report",
 "url": "https://archive.org/download/16918fb6-3a4b-49fe-b295-71cfa26fd0ac/AHTER_xx-xx-xx_1940_0701_CBS_News_Report%20-%209b9607235ae0baff.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/raelbib000070/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/raelbib000070/",
+"title": "El tecolotito (The Little Owl) [Audio]",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1940002/afc1940002_3922b4.mp3"
 }
 ],
 "politik": [
@@ -2924,6 +3829,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E6%B0%91%E6%94%BF%E5%BA%9C%E9%82%84%E9%83%BD%E5%B0%8D%E6%97%A5%E5%BB%A3%E6%92%AD%E8%A9%9E_%E6%B1%AA%E7%B2%BE%E8%A1%9E.mp3",
 "title": "國民政府還都對日廣播詞 汪精衞",
 "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/%E5%9C%8B%E6%B0%91%E6%94%BF%E5%BA%9C%E9%82%84%E9%83%BD%E5%B0%8D%E6%97%A5%E5%BB%A3%E6%92%AD%E8%A9%9E_%E6%B1%AA%E7%B2%BE%E8%A1%9E.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:winstonchurchillweshallfightonthebeachesfull",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/winstonchurchillweshallfightonthebeachesfull",
+"title": "Winston Churchill We Shall Fight On The Beaches ( FULL)",
+"url": "https://archive.org/download/winstonchurchillweshallfightonthebeachesfull/Winston%20Churchill%20%20%20We%20Shall%20Fight%20on%20the%20Beaches%20%28FULL%29.mp3"
+},
+{
+"id": "ia:fdrpc678",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/fdrpc678",
+"title": "Franklin D. Roosevelt Press Conference 678",
+"url": "https://archive.org/download/fdrpc678/fdr_05_1940_0906_press_conference_678.mp3"
+},
+{
+"id": "ia:FiresideChatOnNationalSecurity",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FiresideChatOnNationalSecurity",
+"title": "Fireside Chat On National Security, 12/29/1940",
+"url": "https://archive.org/download/FiresideChatOnNationalSecurity/Fireside%20Chat%20on%20National%20Security%2C%2012%3A29%3A1940.mp3"
+},
+{
+"id": "ia:fdrpc694",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/fdrpc694",
+"title": "Franklin D. Roosevelt Press Conference 694",
+"url": "https://archive.org/download/fdrpc694/fdr_23_1940_1108_press_conference_694.mp3"
 }
 ]
 },
@@ -2976,6 +3913,70 @@
 "source": "https://archive.org/details/PropagandaBroadcastByPaulRevere",
 "title": "Propaganda Broadcast by \"Paul Revere\", 09/09/1941",
 "url": "https://archive.org/download/PropagandaBroadcastByPaulRevere/Propaganda%20Broadcast%20by%20%22Paul%20Revere%22%2C%2009%3A09%3A1941%20.mp3"
+},
+{
+"id": "ia:WinstonChurchillCongress12261941",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/WinstonChurchillCongress12261941",
+"title": "Prime Minister Winston Churchill's Address To A Joint Session Of Congress, 12-26-1941",
+"url": "https://archive.org/download/WinstonChurchillCongress12261941/Prime%20Minister%20Winston%20Churchill%2527s%20Address%20to%20a%20Joint%20Session%20of%20Congress%2C%2012%3A26%3A1941.mp3"
+},
+{
+"id": "ia:ChristmasGreetingsBritishRefugeeChildren",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/ChristmasGreetingsBritishRefugeeChildren",
+"title": "Christmas Greetings Between British Refugee Children And Their Parents, 12/25/1941",
+"url": "https://archive.org/download/ChristmasGreetingsBritishRefugeeChildren/Christmas%20Greetings%20between%20British%20Refugee%20Children%20and%20Their%20Parents%2C%2012%3A25%3A1941.mp3"
+},
+{
+"id": "ia:IgnaceJanPaderewski",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/IgnaceJanPaderewski",
+"title": "Public Service Broadcast By Ignace Jan Paderewski, 05/16/1941",
+"url": "https://archive.org/download/IgnaceJanPaderewski/Public%20Service%20Broadcast%20by%20Ignace%20Jan%20Paderewski%2C%2005%3A16%3A1941%20.mp3"
+},
+{
+"id": "ia:FDROnFreedomOfTheSeas",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDROnFreedomOfTheSeas",
+"title": "FDR On Freedom Of The Seas",
+"url": "https://archive.org/download/FDROnFreedomOfTheSeas/President%20Roosevelt%2527s%20Fireside%20Chat%20on%20Freedom%20of%20the%20Seas%2C%2009%3A11%3A1941.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/toddbib000345/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/toddbib000345/",
+"title": "Interview about a party",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5140b1.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/toddbib000346/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/toddbib000346/",
+"title": "Interview about a party",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5140b2.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/toddbib000337/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/toddbib000337/",
+"title": "Interview with Roy Turner",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5137b3.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/toddbib000334/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/toddbib000334/",
+"title": "Interview about coming to California",
+"url": "https://tile.loc.gov/storage-services/media/ingested/api/loc.afc.afcts.5137a1.mp3"
 }
 ],
 "kultur": [
@@ -3074,6 +4075,38 @@
 "source": "https://www.loc.gov/item/afc1941004_sr14/",
 "title": "\"Man-on-the-Street,\" Austin, Texas, December 9, 1941",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1941004/afc1941004_sr14a/afc1941004_sr14a.mp3"
+},
+{
+"id": "ia:6fbabdc7-534c-4d00-9f18-1edb22c56c59",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/6fbabdc7-534c-4d00-9f18-1edb22c56c59",
+"title": "Historical News and Speeches 1941-09-01 Robert Arden News Commentary on Labor Day and European Defense",
+"url": "https://archive.org/download/6fbabdc7-534c-4d00-9f18-1edb22c56c59/1941-09-01-KFWB-Robert-Arden-News-Commentary-Labor-Day%20-%20fa278e7a39054964.mp3"
+},
+{
+"id": "ia:82797fab-f50c-4a34-bb5f-cd56e7ef487d",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/82797fab-f50c-4a34-bb5f-cd56e7ef487d",
+"title": "Robert Arden News Commentary 1941-04-09 The Balkan Situation",
+"url": "https://archive.org/download/82797fab-f50c-4a34-bb5f-cd56e7ef487d/170f93472f05de04ae4250726dd0c96ac3ef73798426dcdb5e26369372c93577.mp3"
+},
+{
+"id": "ia:55cdc6a8-4d3d-481f-88b2-501bd824436f",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/55cdc6a8-4d3d-481f-88b2-501bd824436f",
+"title": "WWII News 1941-12-07 Drew Pearson and Robert S. Allen Commentary",
+"url": "https://archive.org/download/55cdc6a8-4d3d-481f-88b2-501bd824436f/ww2_news_and_sound_files_from_1941_1941-12-07_drew_pearson_and_robert_s_allen_commentary%20-%20cbc93b817a103f76.mp3"
+},
+{
+"id": "ia:7d2edb6f-d2fb-466f-8d13-29523c93e119",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/7d2edb6f-d2fb-466f-8d13-29523c93e119",
+"title": "Robert Arden News Commentary 1941-09-12 FDR's Warning to the Axis Powers",
+"url": "https://archive.org/download/7d2edb6f-d2fb-466f-8d13-29523c93e119/1941_radio_news_1941-09-12_kfwb_-_robert_arden_news_commentary_-_fdr_warning_to_the_axis_powers%20-%201eff77b5ccbe36b0.mp3"
 }
 ],
 "nachrichten": [
@@ -3164,6 +4197,22 @@
 "source": "https://www.loc.gov/item/afc1941004_sr17/",
 "title": "\"Man-on-the-Street,\" Dallas, Texas, December 9, 1941",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1941004/afc1941004_sr17a/afc1941004_sr17a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1941016_afs05500a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1941016_afs05500a/",
+"title": "Interview with Aunt Harriet Smith, Hempstead, Texas, 1941 (part 3 of 4)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1941016/afc1941016_afs05500/afc1941016_afs05500a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1941004_sr02/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1941004_sr02/",
+"title": "\"Man-on-the-Street,\" Washington, D.C., December 8, 1941",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1941004/afc1941004_sr02a/afc1941004_sr02a.mp3"
 }
 ],
 "politik": [
@@ -3302,6 +4351,70 @@
 "source": "https://commons.wikimedia.org/wiki/File:Roosevelt_Pearl_Harbor.ogg",
 "title": "Roosevelt Pearl Harbor",
 "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Roosevelt_Pearl_Harbor.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:WinstonChurchillCongress12261941",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/WinstonChurchillCongress12261941",
+"title": "Prime Minister Winston Churchill's Address To A Joint Session Of Congress, 12-26-1941",
+"url": "https://archive.org/download/WinstonChurchillCongress12261941/Prime%20Minister%20Winston%20Churchill%2527s%20Address%20to%20a%20Joint%20Session%20of%20Congress%2C%2012%3A26%3A1941.mp3"
+},
+{
+"id": "ia:AdolfHitlerSprichtNachDemBalkanfeldzugImReichstag1941-05-04",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/AdolfHitlerSprichtNachDemBalkanfeldzugImReichstag1941-05-04",
+"title": "Adolf Hitler spricht nach dem Balkanfeldzug im Reichstag 1941-05-04",
+"url": "https://archive.org/download/AdolfHitlerSprichtNachDemBalkanfeldzugImReichstag1941-05-04/HitlerBalkanfeldzug.mp3"
+},
+{
+"id": "ia:nhk-tojo-speech",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/nhk-tojo-speech",
+"title": "NHK Tojo Speech",
+"url": "https://archive.org/download/nhk-tojo-speech/NHK-Tojo-Speech.mp3"
+},
+{
+"id": "ia:IgnaceJanPaderewski",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/IgnaceJanPaderewski",
+"title": "Public Service Broadcast By Ignace Jan Paderewski, 05/16/1941",
+"url": "https://archive.org/download/IgnaceJanPaderewski/Public%20Service%20Broadcast%20by%20Ignace%20Jan%20Paderewski%2C%2005%3A16%3A1941%20.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1941004_sr11/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1941004_sr11/",
+"title": "\"Man-on-the-Street,\" Madison, Wisconsin, December 9, 1941",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1941004/afc1941004_sr11a/afc1941004_sr11a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1941016_afs05500a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1941016_afs05500a/",
+"title": "Interview with Aunt Harriet Smith, Hempstead, Texas, 1941 (part 3 of 4)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1941016/afc1941016_afs05500/afc1941016_afs05500a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1941002_afs04778a/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1941002_afs04778a/",
+"title": "Interview with George Johnson, Mound Bayou, Mississippi, September 1941 (part 3 of 6)",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1941002/afc1941002_afs04778/afc1941002_afs04778a.mp3"
+},
+{
+"id": "loc:https://www.loc.gov/item/afc1941004_sr02/",
+"lang": "",
+"license": "publicdomain (LoC: keine bekannten Einschraenkungen)",
+"source": "https://www.loc.gov/item/afc1941004_sr02/",
+"title": "\"Man-on-the-Street,\" Washington, D.C., December 8, 1941",
+"url": "https://tile.loc.gov/storage-services/service/afc/afc1941004/afc1941004_sr02a/afc1941004_sr02a.mp3"
 }
 ]
 },
@@ -3402,6 +4515,38 @@
 "source": "https://www.loc.gov/item/afc1942003_sr59/",
 "title": "\"Dear Mr. President,\" Detroit, Michigan, January 13, 1942",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1942003/afc1942003_sr59a/afc1942003_sr59a.mp3"
+},
+{
+"id": "ia:EzraPound1942",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/EzraPound1942",
+"title": "Ezra Pound's Remarks During An Italian Radio Broadcast, 1942-02-19",
+"url": "https://archive.org/download/EzraPound1942/262-24390-R1of2%20Pounds%20Remarks%20During%20an%20Italian%20Radio%20Broadcast%2002-19-1942.mp3"
+},
+{
+"id": "ia:19420222PSA",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/19420222PSA",
+"title": "Public Service Broadcast Promoting Homefront Support Of The War Effort, 02/22/1942",
+"url": "https://archive.org/download/19420222PSA/Public%20Service%20Broadcast%20Promoting%20Homefront%20Support%20of%20the%20War%20Effort%2C%2002%3A22%3A1942%20.mp3"
+},
+{
+"id": "ia:FDRProgressOfTheWar",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDRProgressOfTheWar",
+"title": "President Franklin Roosevelt's Fireside Chat On The Progress Of The War, 02/23/1942",
+"url": "https://archive.org/download/FDRProgressOfTheWar/President%20Franklin%20Roosevelt%2527s%20Fireside%20Chat%20on%20the%20Progress%20of%20the%20War%2C%2002%3A23%3A1942.mp3"
+},
+{
+"id": "ia:GasRationingInDetroit",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/GasRationingInDetroit",
+"title": "Radio Discussion Of Gas Rationing In Detroit, 11-08-1942",
+"url": "https://archive.org/download/GasRationingInDetroit/Radio%20Discussion%20of%20Gas%20Rationing%20in%20Detroit%2C%2011-08-1942.mp3"
 }
 ],
 "kultur": [
@@ -3484,6 +4629,30 @@
 "source": "https://www.loc.gov/item/afc1942003_sr63/",
 "title": "The people speak to the president, or, Dear, Mr. President, radio broadcast version",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1942003/afc1942003_sr63a/afc1942003_sr63a.mp3"
+},
+{
+"id": "ia:3ed36ad1-387c-48a1-ab7f-8133ddc083d3",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/3ed36ad1-387c-48a1-ab7f-8133ddc083d3",
+"title": "Rita Murray Commentary 1942-01-20 Wartime Cooperation",
+"url": "https://archive.org/download/3ed36ad1-387c-48a1-ab7f-8133ddc083d3/Rita%20Murray%20commentary%2042-01-20%20%2804%29%20Rita%20Chats%20about%20Wartime%20Co%20-%2038538a1155bc787e.mp3"
+},
+{
+"id": "ia:314dc4af-e254-449e-9541-85d354c3c91d",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/314dc4af-e254-449e-9541-85d354c3c91d",
+"title": "Robert Arden News Commentary 1942-12-16 Roundtable Discussion on W W 2",
+"url": "https://archive.org/download/314dc4af-e254-449e-9541-85d354c3c91d/e63cdff3bf2ec28358a00a2faf2f8c011c9ab23f056f1cda9edaf74ebdd429df.mp3"
+},
+{
+"id": "ia:6db545e1-c868-4e26-b269-10083b4077a4",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/6db545e1-c868-4e26-b269-10083b4077a4",
+"title": "Robert Arden News Commentary 1942-12-16 Roundtable Discussion on WW2",
+"url": "https://archive.org/download/6db545e1-c868-4e26-b269-10083b4077a4/1942-12-16-KFWB-Robert-Arden-News-Commentary-Roundtable-Discussion%20-%20c3e348411a754268.mp3"
 }
 ],
 "nachrichten": [
@@ -3648,6 +4817,38 @@
 "source": "https://www.loc.gov/item/afc1942003_sr60/",
 "title": "\"Dear Mr. President,\" Minneapolis, Minnesota, January or February 1942",
 "url": "https://tile.loc.gov/storage-services/service/afc/afc1942003/afc1942003_sr60a/afc1942003_sr60a.mp3"
+},
+{
+"id": "ia:EzraPound1942",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/EzraPound1942",
+"title": "Ezra Pound's Remarks During An Italian Radio Broadcast, 1942-02-19",
+"url": "https://archive.org/download/EzraPound1942/262-24390-R1of2%20Pounds%20Remarks%20During%20an%20Italian%20Radio%20Broadcast%2002-19-1942.mp3"
+},
+{
+"id": "ia:19420222PSA",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/19420222PSA",
+"title": "Public Service Broadcast Promoting Homefront Support Of The War Effort, 02/22/1942",
+"url": "https://archive.org/download/19420222PSA/Public%20Service%20Broadcast%20Promoting%20Homefront%20Support%20of%20the%20War%20Effort%2C%2002%3A22%3A1942%20.mp3"
+},
+{
+"id": "ia:FDRProgressOfTheWar",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDRProgressOfTheWar",
+"title": "President Franklin Roosevelt's Fireside Chat On The Progress Of The War, 02/23/1942",
+"url": "https://archive.org/download/FDRProgressOfTheWar/President%20Franklin%20Roosevelt%2527s%20Fireside%20Chat%20on%20the%20Progress%20of%20the%20War%2C%2002%3A23%3A1942.mp3"
+},
+{
+"id": "ia:SpeechOnEqualPay",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/SpeechOnEqualPay",
+"title": "Speech On Equal Pay And Women's Contribution To The War Effort, 02/22/1942",
+"url": "https://archive.org/download/SpeechOnEqualPay/Speech%20on%20Equal%20Pay%20and%20Women%2527s%20Contribution%20to%20the%20War%20Effort%2C%2002%3A22%3A1942%20.mp3"
 }
 ]
 },
@@ -3700,6 +4901,38 @@
 "source": "https://archive.org/details/MenAtSea4307183LandLockedShipyards",
 "title": "Men At Sea",
 "url": "https://archive.org/download/MenAtSea4307183LandLockedShipyards/Men%20At%20Sea%2043-07-11%202%20The%20Story%20of%20a%20Convoy.mp3"
+},
+{
+"id": "ia:JB430214469FromOntarioCanada",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/JB430214469FromOntarioCanada",
+"title": "Jack Benny Show (2-14-1943)",
+"url": "https://archive.org/download/JB430214469FromOntarioCanada/JB43-02-14%20469%20From%20Ontario%2C%20Canada.mp3"
+},
+{
+"id": "ia:22Dec201820h22m39s1.57MHzSAM",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/22Dec201820h22m39s1.57MHzSAM",
+"title": "22 Dec 2018 20h 22m 39s 1.57 MHz, SAM",
+"url": "https://archive.org/download/22Dec201820h22m39s1.57MHzSAM/ChristmasEveAtTheHomeFront-inAM-1943%20NBC.mp3"
+},
+{
+"id": "ia:FB-89",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FB-89",
+"title": "War Dept Film Bulletin 89: War Bonds, 1943 (Audio)",
+"url": "https://archive.org/download/FB-89/FB-89%20War%20Bond%20Audio.mp3"
+},
+{
+"id": "ia:FDRChristmasEveFiresideChat",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDRChristmasEveFiresideChat",
+"title": "Franklin D. Roosevelt's Christmas Eve Fireside Chat On The Teheran And Cairo Conferences, 12-24-1943",
+"url": "https://archive.org/download/FDRChristmasEveFiresideChat/Franklin%20D%20Roosevelt%2527s%20Christmas%20Eve%20Fireside%20Chat%20on%20the%20Teheran%20and%20Cairo%20Conferences%2C%2012-24-1943.mp3"
 }
 ],
 "kultur": [
@@ -3882,6 +5115,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E6%9D%B1%E4%BA%9E%E5%85%B1%E5%90%8C%E5%AE%A3%E8%A8%80.opus",
 "title": "大東亞共同宣言",
 "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/%E5%A4%A7%E6%9D%B1%E4%BA%9E%E5%85%B1%E5%90%8C%E5%AE%A3%E8%A8%80.opus?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:HindSwaraj-Speech-02-7",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/HindSwaraj-Speech-02-7",
+"title": "Tokyo Press Conference",
+"url": "https://archive.org/download/HindSwaraj-Speech-02-7/disk02/track_7.mp3"
+},
+{
+"id": "ia:HindSwaraj-Speech-02-10",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/HindSwaraj-Speech-02-10",
+"title": "Address to Indian Independence League",
+"url": "https://archive.org/download/HindSwaraj-Speech-02-10/disk02/track_10.mp3"
+},
+{
+"id": "ia:HindSwaraj-Speech-02-11",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/HindSwaraj-Speech-02-11",
+"title": "Speech at Greater East Asia Conference",
+"url": "https://archive.org/download/HindSwaraj-Speech-02-11/disk02/track_11.mp3"
+},
+{
+"id": "ia:car_00007",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/car_00007",
+"title": "Audio from Earl Warren Papers",
+"url": "https://archive.org/download/car_00007/car_00007_t1_p1_access.mp3"
 }
 ]
 },
@@ -3934,6 +5199,38 @@
 "source": "https://archive.org/details/BerlinBroadcast",
 "title": "Berlin Broadcast to Allied Forces, 07/27/1944",
 "url": "https://archive.org/download/BerlinBroadcast/Berlin%20Broadcast%20to%20Allied%20Forces%2007-27-1944.mp3"
+},
+{
+"id": "ia:WeWillNeverDieBenHechtKurtWeill",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/WeWillNeverDieBenHechtKurtWeill",
+"title": "We Will Never Die: Ben Hecht & Kurt Weill",
+"url": "https://archive.org/download/WeWillNeverDieBenHechtKurtWeill/1944-07-21-NBC-We-WIll-Never-Die-Ben-Hecht-Kurt-Weill.mp3"
+},
+{
+"id": "ia:WingsOverJordanJune181944episode366",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/WingsOverJordanJune181944episode366",
+"title": "Wings Over Jordan (episode 366)",
+"url": "https://archive.org/download/WingsOverJordanJune181944episode366/1944-06-18WingsInterrupt.mp3"
+},
+{
+"id": "ia:GeneralAnthonyCMcAuliffe",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/GeneralAnthonyCMcAuliffe",
+"title": "General Anthony C. McAuliffe Recounting The German Demand To Surrender Bastogne, 12/29/1944",
+"url": "https://archive.org/download/GeneralAnthonyCMcAuliffe/General%20Anthony%20C%20McAuliffe%20Recounting%20the%20German%20Demand%20to%20Surrender%20Bastogne%2012%3A29%3A1944.mp3"
+},
+{
+"id": "ia:LandingOfUSTroopsOnPalau",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/LandingOfUSTroopsOnPalau",
+"title": "John Cooper's Report On The First Landing Of U.S. Troops On Palau, 09-22-1944",
+"url": "https://archive.org/download/LandingOfUSTroopsOnPalau/John%20Cooper%2527s%20Report%20on%20the%20First%20Landing%20of%20US%20Troops%20on%20Palau%2C%2009-22-1944.mp3"
 }
 ],
 "kultur": [
@@ -4016,6 +5313,14 @@
 "source": "https://commons.wikimedia.org/wiki/File:De_Londenaar_AJ_Fransella_-_Nov_1944.ogg",
 "title": "De Londenaar AJ Fransella - Nov 1944",
 "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/De_Londenaar_AJ_Fransella_-_Nov_1944.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:1b3e25c6-1907-4588-8957-2746d15f8017",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1b3e25c6-1907-4588-8957-2746d15f8017",
+"title": "Classic Radio Drama Showcase 1944-09-19 Porgy and Bess",
+"url": "https://archive.org/download/1b3e25c6-1907-4588-8957-2746d15f8017/the_greatest_old_time_radio_shows_19xx-xx-xx_porgy_and_bess_-_1944%20-%2096d18f87e42aaf37.mp3"
 }
 ],
 "nachrichten": [
@@ -4066,6 +5371,22 @@
 "source": "https://archive.org/details/2f1c9bb7-ed07-42ae-911f-2b2955db47ec",
 "title": "Radio News 1944-06-06 CBS D Day Broadcast",
 "url": "https://archive.org/download/2f1c9bb7-ed07-42ae-911f-2b2955db47ec/1944_radio_news_1944-06-06_cbs_0330_-_d_day_broadcast%20-%20680f112787293a5f.mp3"
+},
+{
+"id": "ia:8fc05f3e-0be2-415a-bd97-9e882fe3fd79",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/8fc05f3e-0be2-415a-bd97-9e882fe3fd79",
+"title": "NBC News 1944-06-08 News Report from London",
+"url": "https://archive.org/download/8fc05f3e-0be2-415a-bd97-9e882fe3fd79/ww2_news_and_sound_files_from_1944_1944-06-08_news_report_from_london%20-%200ea77d4a23d8b397.mp3"
+},
+{
+"id": "ia:493b5e0f-e3f8-4092-864b-b1c2f8f2d3f1",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/493b5e0f-e3f8-4092-864b-b1c2f8f2d3f1",
+"title": "Historical News and Speeches 1944-02-29 Crisco Radio News",
+"url": "https://archive.org/download/493b5e0f-e3f8-4092-864b-b1c2f8f2d3f1/44-02-29_Crisco_Radio_News%20-%205ee5730ed1a13f8f.mp3"
 }
 ],
 "politik": [
@@ -4116,6 +5437,38 @@
 "source": "https://archive.org/details/OrsonWelles_EversharpAlmanac",
 "title": "Orson Welles: Eversharp Almanac (1944)",
 "url": "https://archive.org/download/OrsonWelles_EversharpAlmanac/01%20Lobbying.mp3"
+},
+{
+"id": "ia:bna-dig-audio-bg-wilhelmina-rede-westindie-1944-03-31",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/bna-dig-audio-bg-wilhelmina-rede-westindie-1944-03-31",
+"title": "Rede koningin Wilhelmina tot West-Indië (31 maart 1944)",
+"url": "https://archive.org/download/bna-dig-audio-bg-wilhelmina-rede-westindie-1944-03-31/BNA-DIG-AUDIO-BG-WILHELMINA-REDE-WESTINDIE-1944-03-31.mp3"
+},
+{
+"id": "ia:FDRDNC1944",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDRDNC1944",
+"title": "Franklin Roosevelt's Address To The Democratic National Convention, 07-20-1944",
+"url": "https://archive.org/download/FDRDNC1944/Franklin%20Roosevelt%2527s%20Address%20to%20the%20Democratic%20National%20Convention%2C%2007-20-1944.mp3"
+},
+{
+"id": "ia:FDRFPA10211944",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDRFPA10211944",
+"title": "Franklin D. Roosevelt's Radio Address At The Foreign Policy Association, 10/21/1944",
+"url": "https://archive.org/download/FDRFPA10211944/Franklin%20D%20Roosevelt%2527s%20Radio%20Address%20at%20the%20Foreign%20Policy%20Association%2C%2010%3A21%3A1944.mp3"
+},
+{
+"id": "ia:FDRFourFreedomsAward",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDRFourFreedomsAward",
+"title": "Franklin D. Roosevelt's Address On Accepting The Four Freedoms Award, 10-12-1944",
+"url": "https://archive.org/download/FDRFourFreedomsAward/Franklin%20D%20Roosevelt%2527s%20Address%20on%20Accepting%20the%20Four%20Freedoms%20Award%2C%2010-12-1944.mp3"
 }
 ]
 },
@@ -4168,6 +5521,38 @@
 "source": "https://archive.org/details/1945-06-05WNEWGlennMillerDay",
 "title": "1945-06-05 WNEW Glenn Miller Day Paramount Theatre, NYC, Hour 2",
 "url": "https://archive.org/download/1945-06-05WNEWGlennMillerDay/1945-06-05%20WNEW%20Glenn%20Miller%20Day%20Paramount%20Theatre%2C%20NYC%20Hour%202.mp3"
+},
+{
+"id": "ia:1945WticTheWarGoesOn",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/1945WticTheWarGoesOn",
+"title": "1945 WTIC The War Goes On",
+"url": "https://archive.org/download/1945WticTheWarGoesOn/1945-06-xxWticTheWarGoesOn-UssFranklinSurvivorsAlfredEAmosOfHartfordStanleyJOlander.mp3"
+},
+{
+"id": "ia:1945WgnHallicraftersHour",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1945WgnHallicraftersHour",
+"title": "WGN Hallicrafters Hour",
+"url": "https://archive.org/download/1945WgnHallicraftersHour/1945-04-02-WGN-Hallicrafters-Hour-W9WZE-Hildegarde.mp3"
+},
+{
+"id": "ia:SurrenderOfGermanForcesInItaly",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/SurrenderOfGermanForcesInItaly",
+"title": "The Surrender Of German Forces In Italy, 05/02/1945",
+"url": "https://archive.org/download/SurrenderOfGermanForcesInItaly/The%20Surrender%20of%20German%20Forces%20in%20Italy%2C%2005%3A02%3A1945.mp3"
+},
+{
+"id": "ia:1-the-surender-of-japan-1945",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1-the-surender-of-japan-1945",
+"title": "The Surender Of Japan 1945",
+"url": "https://archive.org/download/1-the-surender-of-japan-1945/1%20The%20Surender%20of%20Japan%201945.mp3"
 }
 ],
 "kultur": [
@@ -4242,6 +5627,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%90.%D0%9D._%D0%A2%D0%B0%D0%BB%D0%B0%D0%BD%D1%82%D1%8B_%D0%B8_%D0%BF%D0%BE%D0%BA%D0%BB%D0%BE%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8._%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C_%D0%9C%D0%A5%D0%90%D0%A2_(1945).opus",
 "title": "Островский А.Н. Таланты и поклонники. Радиоспектакль МХАТ (1945)",
 "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%90.%D0%9D._%D0%A2%D0%B0%D0%BB%D0%B0%D0%BD%D1%82%D1%8B_%D0%B8_%D0%BF%D0%BE%D0%BA%D0%BB%D0%BE%D0%BD%D0%BD%D0%B8%D0%BA%D0%B8._%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C_%D0%9C%D0%A5%D0%90%D0%A2_%281945%29.opus?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:WWII_News_19450506_Drew_Pearson",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/WWII_News_19450506_Drew_Pearson",
+"title": "WWII News 1945-05-06 Drew Pearson",
+"url": "https://archive.org/download/WWII_News_19450506_Drew_Pearson/WWII_News_19450506_Drew_Pearson.mp3"
+},
+{
+"id": "ia:1945WgnHallicraftersHour",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1945WgnHallicraftersHour",
+"title": "WGN Hallicrafters Hour",
+"url": "https://archive.org/download/1945WgnHallicraftersHour/1945-04-02-WGN-Hallicrafters-Hour-W9WZE-Hildegarde.mp3"
+},
+{
+"id": "ia:OrsonWelles_ThisIsMyBest",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/OrsonWelles_ThisIsMyBest",
+"title": "Orson Welles: This Is My Best (1945)",
+"url": "https://archive.org/download/OrsonWelles_ThisIsMyBest/27%2045-03-13%20Heart%20of%20Darkness%20%28Welles%27%20first%20episode%20as%20producer%20and%20host%29.mp3"
+},
+{
+"id": "ia:the-sealed-book-1945-radio-program",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/zero/1.0/",
+"source": "https://archive.org/details/the-sealed-book-1945-radio-program",
+"title": "The Sealed Book (1945 Radio Program)",
+"url": "https://archive.org/download/the-sealed-book-1945-radio-program/01%20The%20Hands%20of%20Death%20%2803-18-45%29.mp3"
 }
 ],
 "nachrichten": [
@@ -4292,6 +5709,38 @@
 "source": "https://archive.org/details/WWII_News_19450422_Drew_Pearson",
 "title": "WWII News 1945-04-22 Drew Pearson",
 "url": "https://archive.org/download/WWII_News_19450422_Drew_Pearson/WWII_News_19450422_Drew_Pearson.mp3"
+},
+{
+"id": "ia:WWII_News_19450506_Drew_Pearson",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/WWII_News_19450506_Drew_Pearson",
+"title": "WWII News 1945-05-06 Drew Pearson",
+"url": "https://archive.org/download/WWII_News_19450506_Drew_Pearson/WWII_News_19450506_Drew_Pearson.mp3"
+},
+{
+"id": "ia:WWII_News_19450816_Richard_Harkness",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/WWII_News_19450816_Richard_Harkness",
+"title": "WWII News 1945-08-16 Richard Harkness",
+"url": "https://archive.org/download/WWII_News_19450816_Richard_Harkness/WWII_News_19450816_Richard_Harkness.mp3"
+},
+{
+"id": "ia:WWII_News_19450814_1830_Japanese_Surrender",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/WWII_News_19450814_1830_Japanese_Surrender",
+"title": "WWII News 1945-08-14 18:30 Japanese Surrender",
+"url": "https://archive.org/download/WWII_News_19450814_1830_Japanese_Surrender/WWII_News_19450814_1830_Japanese_Surrender.mp3"
+},
+{
+"id": "ia:WWII_News_19450814_2030_Japanese_Surrender",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/WWII_News_19450814_2030_Japanese_Surrender",
+"title": "WWII News 1945-08-14 20:30 Japanese Surrender",
+"url": "https://archive.org/download/WWII_News_19450814_2030_Japanese_Surrender/WWII_News_19450814_2030_Japanese_Surrender.mp3"
 }
 ],
 "politik": [
@@ -4382,6 +5831,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:King_George_VI%27s_VE_Day_speech.ogg",
 "title": "King George VI's VE Day speech",
 "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/King_George_VI%27s_VE_Day_speech.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:OrsonWelles_ThisIsMyBest",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/OrsonWelles_ThisIsMyBest",
+"title": "Orson Welles: This Is My Best (1945)",
+"url": "https://archive.org/download/OrsonWelles_ThisIsMyBest/27%2045-03-13%20Heart%20of%20Darkness%20%28Welles%27%20first%20episode%20as%20producer%20and%20host%29.mp3"
+},
+{
+"id": "ia:1-the-surender-of-japan-1945",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1-the-surender-of-japan-1945",
+"title": "The Surender Of Japan 1945",
+"url": "https://archive.org/download/1-the-surender-of-japan-1945/1%20The%20Surender%20of%20Japan%201945.mp3"
+},
+{
+"id": "ia:AddressOfAdmiralChesterWNimitz",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/AddressOfAdmiralChesterWNimitz",
+"title": "Address Of Admiral Chester W. Nimitz, 05-30-1945",
+"url": "https://archive.org/download/AddressOfAdmiralChesterWNimitz/Address%20of%20Admiral%20Chester%20W%20Nimitz%2C%2005-30-1945.mp3"
+},
+{
+"id": "ia:FDR4thInauguralAddress",
+"lang": "",
+"license": "http://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/FDR4thInauguralAddress",
+"title": "Franklin Roosevelt's Fourth Inaugural Address, 01-20-1945",
+"url": "https://archive.org/download/FDR4thInauguralAddress/Franklin%20Roosevelt%2527s%20Fourth%20Inaugural%20Address%2C%2001-20-1945.mp3"
 }
 ]
 },
@@ -4434,6 +5915,38 @@
 "source": "https://archive.org/details/bhs_2014.019_0181_01",
 "title": "Event: Associate Alumnae",
 "url": "https://archive.org/download/bhs_2014.019_0181_01/bhs_2014.019_0181_01.mp3"
+},
+{
+"id": "ia:just-say-forever-sung-by-Anthony-Bollotta",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/just-say-forever-sung-by-Anthony-Bollotta",
+"title": "Just Say Forever sung by Anthony Bollotta",
+"url": "https://archive.org/download/just-say-forever-sung-by-Anthony-Bollotta/01%20Just%20Say%20Forever.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-514-3b5w669w7p",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-514-3b5w669w7p",
+"title": "Palestine Report",
+"url": "https://archive.org/download/aapb-cpb-aacip-514-3b5w669w7p/cpb-aacip-514-3b5w669w7p_Palestine%20Report.mp3"
+},
+{
+"id": "ia:someone-to-watch-over-me_202610",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/someone-to-watch-over-me_202610",
+"title": "Someone To Watch Over Me (w/ Introduction) (Vocals by Nancy Evans)",
+"url": "https://archive.org/download/someone-to-watch-over-me_202610/Someone%20To%20Watch%20Over%20Me.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-514-5h7br8n75t",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-514-5h7br8n75t",
+"title": "Some Problems to Face",
+"url": "https://archive.org/download/aapb-cpb-aacip-514-5h7br8n75t/cpb-aacip-514-5h7br8n75t_Some%20Problems%20to%20Face.mp3"
 }
 ],
 "kultur": [
@@ -4572,6 +6085,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:Willem_(Wim)_Schermerhorn.ogg",
 "title": "Willem (Wim) Schermerhorn",
 "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Willem_%28Wim%29_Schermerhorn.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:from-this-window-46-03-14",
+"lang": "",
+"license": "https://creativecommons.org/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/from-this-window-46-03-14",
+"title": "Spotlight Playhouse - From this Window (46-03-14)",
+"url": "https://archive.org/download/from-this-window-46-03-14/Spotlight%20Playhouse%20460314%20xxx%20From%20This%20Window%20%2864-44%29_OTRRPG.mp3"
+},
+{
+"id": "ia:holberg-suite-commentary-part-1",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/holberg-suite-commentary-part-1",
+"title": "HOLBERG SUITE Commentary Part 1",
+"url": "https://archive.org/download/holberg-suite-commentary-part-1/HOLBERG%20SUITE%20Commentary-Part%201.mp3"
+},
+{
+"id": "ia:holberg-suite-commentary-conclusion",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/holberg-suite-commentary-conclusion",
+"title": "HOLBERG SUITE Commentary Conclusion",
+"url": "https://archive.org/download/holberg-suite-commentary-conclusion/HOLBERG%20SUITE%20Commentary-Conclusion.mp3"
+},
+{
+"id": "ia:5f99d5ea-6d0c-4451-98a6-be283cf6c196",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/5f99d5ea-6d0c-4451-98a6-be283cf6c196",
+"title": "Classic Radio Drama Showcase 1946-07-03 The Maltese Falcon",
+"url": "https://archive.org/download/5f99d5ea-6d0c-4451-98a6-be283cf6c196/the_greatest_old_time_radio_shows_19xx-xx-xx_maltese_falcon_-_1946%20-%20bd1c5d8e0f384fe9.mp3"
 }
 ],
 "nachrichten": [
@@ -4648,6 +6193,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:KaltenbrunnerNuremberg.ogg",
 "title": "KaltenbrunnerNuremberg",
 "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/KaltenbrunnerNuremberg.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:1946WccoStayAtHomeCampaign",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/1946WccoStayAtHomeCampaign",
+"title": "1946 WCCO Stay At Home Campaign",
+"url": "https://archive.org/download/1946WccoStayAtHomeCampaign/1946-08-18WccoStayAtHomeCampaign-FrankButlerHubertHumphrey.mp3"
+},
+{
+"id": "ia:AVAMS002001_201510",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+"source": "https://archive.org/details/AVAMS002001_201510",
+"title": "Passing in Review, M. D. Anderson Hospital Blood Bank, 1946",
+"url": "https://archive.org/download/AVAMS002001_201510/AVA-MS002-001.mp3"
+},
+{
+"id": "ia:ralppln",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+"source": "https://archive.org/details/ralppln",
+"title": "Raleigh \"Proof Positive Less Nicotine\"",
+"url": "https://archive.org/download/ralppln/Raleigh%20Proof%20Positive%20Less%20Nicotine.mp3"
+},
+{
+"id": "ia:cabc46",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+"source": "https://archive.org/details/cabc46",
+"title": "Chesterfield \"ABC\"",
+"url": "https://archive.org/download/cabc46/Chesterfield%20ABC.mp3"
 }
 ]
 },
@@ -4700,6 +6277,38 @@
 "source": "https://archive.org/details/Swaraj-Gandhi-1947-09-13",
 "title": "Post Prayer Speech 1947-09-13",
 "url": "https://archive.org/download/Swaraj-Gandhi-1947-09-13/prayer_speech_30.mp3"
+},
+{
+"id": "ia:Swaraj-Gandhi-1947-06-06",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1947-06-06",
+"title": "Post Prayer Speech 1947-06-06",
+"url": "https://archive.org/download/Swaraj-Gandhi-1947-06-06/prayer_speech_12.mp3"
+},
+{
+"id": "ia:Swaraj-Gandhi-1947-05-11",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1947-05-11",
+"title": "Post Prayer Speech 1947-05-11",
+"url": "https://archive.org/download/Swaraj-Gandhi-1947-05-11/prayer_speech_1.mp3"
+},
+{
+"id": "ia:sherlock-holmes-lurid-fiction-classic-deductions-radio-col-6",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/sherlock-holmes-lurid-fiction-classic-deductions-radio-col-6",
+"title": "Sherlock Holmes: Lurid Fiction & Classic Deductions (Radio Show Collection 6)",
+"url": "https://archive.org/download/sherlock-holmes-lurid-fiction-classic-deductions-radio-col-6/01.%20The%20Copper%20Beeches%20%2810-06-1940%29.mp3"
+},
+{
+"id": "ia:Swaraj-Gandhi-1947-09-28",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1947-09-28",
+"title": "Post Prayer Speech 1947-09-28",
+"url": "https://archive.org/download/Swaraj-Gandhi-1947-09-28/prayer_speech_39.mp3"
 }
 ],
 "kultur": [
@@ -4758,6 +6367,22 @@
 "source": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%85%D0%BE%D0%B2_%D0%90.%D0%9F._%D0%A2%D1%80%D0%B8_%D1%81%D0%B5%D1%81%D1%82%D1%80%D1%8B._%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C_%D0%9C%D0%A5%D0%90%D0%A2,_1947.opus",
 "title": "Чехов А.П. Три сестры. Радиоспектакль МХАТ, 1947",
 "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/%D0%A7%D0%B5%D1%85%D0%BE%D0%B2_%D0%90.%D0%9F._%D0%A2%D1%80%D0%B8_%D1%81%D0%B5%D1%81%D1%82%D1%80%D1%8B._%D0%A0%D0%B0%D0%B4%D0%B8%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C_%D0%9C%D0%A5%D0%90%D0%A2%2C_1947.opus?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:cbcstagesweeneytodd",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/cbcstagesweeneytodd",
+"title": "Sweeney Todd (CBC, 1947)",
+"url": "https://archive.org/download/cbcstagesweeneytodd/CBC_Stage%2047_19xx-xx-xx_Sweeney%20Todd.mp3"
+},
+{
+"id": "ia:lights-out-radio-program-1936-1947-episodes",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/lights-out-radio-program-1936-1947-episodes",
+"title": "Lights Out (Radio Program 1936-1947) ALL Surviving Episodes",
+"url": "https://archive.org/download/lights-out-radio-program-1936-1947-episodes/01%20Cat%20Wife.mp3"
 }
 ],
 "nachrichten": [
@@ -4978,6 +6603,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:Gv_19470611_06_01.ogg",
 "title": "Gv 19470611 06 01",
 "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Gv_19470611_06_01.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:Swaraj-Gandhi-1947-12-20",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1947-12-20",
+"title": "Post Prayer Speech 1947-12-20",
+"url": "https://archive.org/download/Swaraj-Gandhi-1947-12-20/prayer_speech_134.mp3"
+},
+{
+"id": "ia:Swaraj-Gandhi-1947-11-25",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1947-11-25",
+"title": "Post Prayer Speech 1947-11-25",
+"url": "https://archive.org/download/Swaraj-Gandhi-1947-11-25/prayer_speech_104.mp3"
+},
+{
+"id": "ia:Swaraj-Gandhi-1947-11-28",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1947-11-28",
+"title": "Post Prayer Speech 1947-11-28",
+"url": "https://archive.org/download/Swaraj-Gandhi-1947-11-28/prayer_speech_106.mp3"
+},
+{
+"id": "ia:Swaraj-Gandhi-1947-06-01",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1947-06-01",
+"title": "Post Prayer Speech 1947-06-01",
+"url": "https://archive.org/download/Swaraj-Gandhi-1947-06-01/prayer_speech_4.mp3"
 }
 ]
 },
@@ -5030,6 +6687,22 @@
 "source": "https://archive.org/details/rod-serling-ve-day-remembrance-may-8th-1948-recorded-at-1490-wmrn-marion-ohio",
 "title": "Rod Serling VE Day Remembrance, May 8th 1948 Recorded At 1490 WMRN Marion Ohio",
 "url": "https://archive.org/download/rod-serling-ve-day-remembrance-may-8th-1948-recorded-at-1490-wmrn-marion-ohio/Rod%20Serling%20May%206th%201948%20Recorded%20at1490%20WMRN%20Marion%20Ohio.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-526-1v5bc3tw04",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-526-1v5bc3tw04",
+"title": "City Rent Laws",
+"url": "https://archive.org/download/aapb-cpb-aacip-526-1v5bc3tw04/cpb-aacip-526-1v5bc3tw04_City%20Rent%20Laws.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-526-4m91835459",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-526-4m91835459",
+"title": "Science Under Dictatorship (1948-12-23)",
+"url": "https://archive.org/download/aapb-cpb-aacip-526-4m91835459/cpb-aacip-526-4m91835459_Lectures%20to%20the%20Laity%3B%20Science%20Under%20Dictatorship%3B%20Part%203.mp3"
 }
 ],
 "kultur": [
@@ -5300,6 +6973,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:Gv_19480121_44_01.ogg",
 "title": "Gv 19480121 44 01",
 "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Gv_19480121_44_01.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:Swaraj-Gandhi-1948-01-29",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1948-01-29",
+"title": "Post Prayer Speech 1948-01-29",
+"url": "https://archive.org/download/Swaraj-Gandhi-1948-01-29/prayer_speech_165.mp3"
+},
+{
+"id": "ia:Swaraj-Gandhi-1948-01-27",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1948-01-27",
+"title": "Post Prayer Speech 1948-01-27",
+"url": "https://archive.org/download/Swaraj-Gandhi-1948-01-27/prayer_speech_161.mp3"
+},
+{
+"id": "ia:HindSwaraj-Nehru-aud-17",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/HindSwaraj-Nehru-aud-17",
+"title": "Speech on Hindi Prachar Hindi",
+"url": "https://archive.org/download/HindSwaraj-Nehru-aud-17/audio--17-a-26-7-1948.mp3"
+},
+{
+"id": "ia:Swaraj-Gandhi-1948-01-20",
+"lang": "",
+"license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+"source": "https://archive.org/details/Swaraj-Gandhi-1948-01-20",
+"title": "Post Prayer Speech 1948-01-20",
+"url": "https://archive.org/download/Swaraj-Gandhi-1948-01-20/prayer_speech_156.mp3"
 }
 ]
 },
@@ -5360,6 +7065,38 @@
 "source": "https://archive.org/details/PangeLingua_201704",
 "title": "Pange Lingua - Westminster Cathedral Choir/Malcolm",
 "url": "https://archive.org/download/PangeLingua_201704/Pange%20Lingua.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-510-rn3028qc23",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-510-rn3028qc23",
+"title": "One of our Children Was Crippled (1949-05-01)",
+"url": "https://archive.org/download/aapb-cpb-aacip-510-rn3028qc23/cpb-aacip-510-rn3028qc23_One%20of%20our%20Children%20Was%20Crippled.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-80-278sfqn3",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-80-278sfqn3",
+"title": "The Story of a Japanese Soldier",
+"url": "https://archive.org/download/aapb-cpb-aacip-80-278sfqn3/cpb-aacip_80-278sfqn3_The%20Story%20of%20a%20Japanese%20Soldier.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-510-0p0wp9tp54",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-510-0p0wp9tp54",
+"title": "A Letter to George (Delinquent boy)",
+"url": "https://archive.org/download/aapb-cpb-aacip-510-0p0wp9tp54/cpb-aacip-510-0p0wp9tp54_A%20Letter%20to%20George%20%28Delinquent%20boy%29.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-510-cc0tq5s27c",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-510-cc0tq5s27c",
+"title": "The social implications of modern physics (1949-11-13)",
+"url": "https://archive.org/download/aapb-cpb-aacip-510-cc0tq5s27c/cpb-aacip-510-cc0tq5s27c_The%20social%20implications%20of%20modern%20physics.mp3"
 }
 ],
 "kultur": [
@@ -5494,6 +7231,38 @@
 "source": "https://commons.wikimedia.org/wiki/File:06M_CLG37D10P193_1.ogg",
 "title": "06M CLG37D10P193 1",
 "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/06M_CLG37D10P193_1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+},
+{
+"id": "ia:aapb-cpb-aacip-939d6931ee5",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-939d6931ee5",
+"title": "Speeches by Dr. Ralph Spitzer and Dr. L.R. La Vallee",
+"url": "https://archive.org/download/aapb-cpb-aacip-939d6931ee5/cpb-aacip-939d6931ee5_Speeches%20by%20Dr.%20Ralph%20Spitzer%20and%20Dr.%20L.R.%20La%20Vallee.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-4067b67e506",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-4067b67e506",
+"title": "Speeches by Dr. Ralph Spitzer and Dr. L.R. La Vallee",
+"url": "https://archive.org/download/aapb-cpb-aacip-4067b67e506/cpb-aacip-4067b67e506_Speeches%20by%20Dr.%20Ralph%20Spitzer%20and%20Dr.%20L.R.%20La%20Vallee.mp3"
+},
+{
+"id": "ia:debee9d7-8abf-4e3b-8d5e-f744667aacad",
+"lang": "",
+"license": "unklar",
+"source": "https://archive.org/details/debee9d7-8abf-4e3b-8d5e-f744667aacad",
+"title": "The Adventures of Frank Race 1949-06-05 The Adventure of the Vanishing President",
+"url": "https://archive.org/download/debee9d7-8abf-4e3b-8d5e-f744667aacad/Frank%20Race%20490605%2006%20TAOT%20Vanishing%20President%20-%205687c1fe798bd3e6.mp3"
+},
+{
+"id": "ia:aapb-cpb-aacip-b53531d2445",
+"lang": "",
+"license": "http://creativecommons.org/licenses/by-nc/4.0/",
+"source": "https://archive.org/details/aapb-cpb-aacip-b53531d2445",
+"title": "Speeches by Dr. Ralph Spitzer and Dr. L.R. La Vallee",
+"url": "https://archive.org/download/aapb-cpb-aacip-b53531d2445/cpb-aacip-b53531d2445_Speeches%20by%20Dr.%20Ralph%20Spitzer%20and%20Dr.%20L.R.%20La%20Vallee.mp3"
 }
 ]
 },
@@ -15869,7 +17638,7 @@
 ]
 },
 "_meta": {
-"count": 1899,
-"updated": "2026-12-20T15:14:07+00:00"
+"count": 2120,
+"updated": "2026-12-20T16:39:04+00:00"
 }
 }
