@@ -476,10 +476,10 @@
     "date": "2001-09-17"
    },
    {
-    "id": "ia:IRAQ_20010911_063000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 11, 2001 10:30am-11:00am ADT",
-    "url": "https://archive.org/download/IRAQ_20010911_063000_Iraq_Satellite_Channel/IRAQ_20010911_063000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010911_063000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010911_150000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 11, 2001 7:00pm-7:30pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010911_150000_Iraq_Satellite_Channel/IRAQ_20010911_150000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010911_150000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -542,10 +542,10 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010913_143000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 13, 2001 6:30pm-7:00pm ADT",
-    "url": "https://archive.org/download/IRAQ_20010913_143000_Iraq_Satellite_Channel/IRAQ_20010913_143000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010913_143000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010913_140000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 13, 2001 6:00pm-6:30pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010913_140000_Iraq_Satellite_Channel/IRAQ_20010913_140000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010913_140000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -575,10 +575,10 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010915_140000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 15, 2001 6:00pm-6:30pm ADT",
-    "url": "https://archive.org/download/IRAQ_20010915_140000_Iraq_Satellite_Channel/IRAQ_20010915_140000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010915_140000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010915_083000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 15, 2001 12:30pm-1:00pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010915_083000_Iraq_Satellite_Channel/IRAQ_20010915_083000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010915_083000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -597,10 +597,10 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010916_163000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 16, 2001 8:30pm-9:00pm ADT",
-    "url": "https://archive.org/download/IRAQ_20010916_163000_Iraq_Satellite_Channel/IRAQ_20010916_163000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010916_163000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010916_190000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 16, 2001 11:00pm-11:30pm ADT",
+    "url": "https://archive.org/download/IRAQ_20010916_190000_Iraq_Satellite_Channel/IRAQ_20010916_190000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010916_190000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -619,10 +619,10 @@
     "tv": true
    },
    {
-    "id": "ia:IRAQ_20010917_150000_Iraq_Satellite_Channel",
-    "title": "Iraq Satellite Channel – September 17, 2001 7:00pm-7:30pm ADT",
-    "url": "https://archive.org/download/IRAQ_20010917_150000_Iraq_Satellite_Channel/IRAQ_20010917_150000_Iraq_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/IRAQ_20010917_150000_Iraq_Satellite_Channel",
+    "id": "ia:IRAQ_20010917_000000_Iraq_Satellite_Channel",
+    "title": "Iraq Satellite Channel – September 17, 2001 4:00am-4:30am ADT",
+    "url": "https://archive.org/download/IRAQ_20010917_000000_Iraq_Satellite_Channel/IRAQ_20010917_000000_Iraq_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/IRAQ_20010917_000000_Iraq_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Irak TV (Satellit)",
@@ -641,10 +641,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010914_190000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 14, 2001 10:00pm-10:30pm EEST",
-    "url": "https://archive.org/download/PSC_20010914_190000_Palestine_Satellite_Channel/PSC_20010914_190000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010914_190000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010914_120000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 14, 2001 3:00pm-3:30pm EEST",
+    "url": "https://archive.org/download/PSC_20010914_120000_Palestine_Satellite_Channel/PSC_20010914_120000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010914_120000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -685,10 +685,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010915_153000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 15, 2001 6:30pm-7:00pm EEST",
-    "url": "https://archive.org/download/PSC_20010915_153000_Palestine_Satellite_Channel/PSC_20010915_153000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010915_153000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010915_040000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 15, 2001 7:00am-7:30am EEST",
+    "url": "https://archive.org/download/PSC_20010915_040000_Palestine_Satellite_Channel/PSC_20010915_040000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010915_040000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -718,10 +718,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010916_183000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 16, 2001 9:30pm-10:00pm EEST",
-    "url": "https://archive.org/download/PSC_20010916_183000_Palestine_Satellite_Channel/PSC_20010916_183000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010916_183000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010916_000000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 16, 2001 3:00am-3:30am EEST",
+    "url": "https://archive.org/download/PSC_20010916_000000_Palestine_Satellite_Channel/PSC_20010916_000000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010916_000000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -729,10 +729,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010916_083000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 16, 2001 11:30am-12:00pm EEST",
-    "url": "https://archive.org/download/PSC_20010916_083000_Palestine_Satellite_Channel/PSC_20010916_083000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010916_083000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010916_200000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 16, 2001 11:00pm-11:30pm EEST",
+    "url": "https://archive.org/download/PSC_20010916_200000_Palestine_Satellite_Channel/PSC_20010916_200000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010916_200000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -740,10 +740,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010916_103000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 16, 2001 1:30pm-2:00pm EEST",
-    "url": "https://archive.org/download/PSC_20010916_103000_Palestine_Satellite_Channel/PSC_20010916_103000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010916_103000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010916_123000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 16, 2001 3:30pm-4:00pm EEST",
+    "url": "https://archive.org/download/PSC_20010916_123000_Palestine_Satellite_Channel/PSC_20010916_123000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010916_123000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -773,10 +773,10 @@
     "tv": true
    },
    {
-    "id": "ia:PSC_20010917_163000_Palestine_Satellite_Channel",
-    "title": "Palestine Satellite Channel – September 17, 2001 7:30pm-8:00pm EEST",
-    "url": "https://archive.org/download/PSC_20010917_163000_Palestine_Satellite_Channel/PSC_20010917_163000_Palestine_Satellite_Channel.mp3",
-    "source": "https://archive.org/details/PSC_20010917_163000_Palestine_Satellite_Channel",
+    "id": "ia:PSC_20010917_170000_Palestine_Satellite_Channel",
+    "title": "Palestine Satellite Channel – September 17, 2001 8:00pm-8:30pm EEST",
+    "url": "https://archive.org/download/PSC_20010917_170000_Palestine_Satellite_Channel/PSC_20010917_170000_Palestine_Satellite_Channel.mp3",
+    "source": "https://archive.org/details/PSC_20010917_170000_Palestine_Satellite_Channel",
     "license": "unklar",
     "lang": "ar",
     "station": "Palästina TV (Satellit)",
@@ -806,10 +806,10 @@
     "tv": true
    },
    {
-    "id": "ia:ANT1_20010915_133000_Antenna_1_Greece",
-    "title": "Antenna 1 Greece – September 15, 2001 9:30am-10:00am EDT",
-    "url": "https://archive.org/download/ANT1_20010915_133000_Antenna_1_Greece/ANT1_20010915_133000_Antenna_1_Greece.mp3",
-    "source": "https://archive.org/details/ANT1_20010915_133000_Antenna_1_Greece",
+    "id": "ia:ANT1_20010915_223000_Antenna_1_Greece",
+    "title": "Antenna 1 Greece – September 15, 2001 6:30pm-7:00pm EDT",
+    "url": "https://archive.org/download/ANT1_20010915_223000_Antenna_1_Greece/ANT1_20010915_223000_Antenna_1_Greece.mp3",
+    "source": "https://archive.org/details/ANT1_20010915_223000_Antenna_1_Greece",
     "license": "unklar",
     "lang": "el",
     "station": "Antenna 1 (Griechenland)",
@@ -850,10 +850,10 @@
     "tv": true
    },
    {
-    "id": "ia:MCM_20010911_140000_MCM_France",
-    "title": "MCM (France) – September 11, 2001 4:00pm-4:30pm CEST",
-    "url": "https://archive.org/download/MCM_20010911_140000_MCM_France/MCM_20010911_140000_MCM_France.mp3",
-    "source": "https://archive.org/details/MCM_20010911_140000_MCM_France",
+    "id": "ia:MCM_20010911_030000_MCM_France",
+    "title": "MCM (France) – September 11, 2001 5:00am-5:30am CEST",
+    "url": "https://archive.org/download/MCM_20010911_030000_MCM_France/MCM_20010911_030000_MCM_France.mp3",
+    "source": "https://archive.org/details/MCM_20010911_030000_MCM_France",
     "license": "unklar",
     "lang": "fr",
     "station": "MCM (Frankreich)",
@@ -861,10 +861,10 @@
     "tv": true
    },
    {
-    "id": "ia:MCM_20010912_213000_MCM_France",
-    "title": "MCM (France) – September 12, 2001 11:30pm-12:00am CEST",
-    "url": "https://archive.org/download/MCM_20010912_213000_MCM_France/MCM_20010912_213000_MCM_France.mp3",
-    "source": "https://archive.org/details/MCM_20010912_213000_MCM_France",
+    "id": "ia:MCM_20010912_063000_MCM_France",
+    "title": "MCM (France) – September 12, 2001 8:30am-9:00am CEST",
+    "url": "https://archive.org/download/MCM_20010912_063000_MCM_France/MCM_20010912_063000_MCM_France.mp3",
+    "source": "https://archive.org/details/MCM_20010912_063000_MCM_France",
     "license": "unklar",
     "lang": "fr",
     "station": "MCM (Frankreich)",
@@ -872,10 +872,10 @@
     "tv": true
    },
    {
-    "id": "ia:MCM_20010913_230000_MCM_France",
-    "title": "MCM (France) – September 14, 2001 1:00am-1:30am CEST",
-    "url": "https://archive.org/download/MCM_20010913_230000_MCM_France/MCM_20010913_230000_MCM_France.mp3",
-    "source": "https://archive.org/details/MCM_20010913_230000_MCM_France",
+    "id": "ia:MCM_20010913_113000_MCM_France",
+    "title": "MCM (France) – September 13, 2001 1:30pm-2:00pm CEST",
+    "url": "https://archive.org/download/MCM_20010913_113000_MCM_France/MCM_20010913_113000_MCM_France.mp3",
+    "source": "https://archive.org/details/MCM_20010913_113000_MCM_France",
     "license": "unklar",
     "lang": "fr",
     "station": "MCM (Frankreich)",
@@ -905,10 +905,10 @@
     "tv": true
    },
    {
-    "id": "ia:MCM_20010917_220000_MCM_France",
-    "title": "MCM (France) – September 18, 2001 12:00am-12:30am CEST",
-    "url": "https://archive.org/download/MCM_20010917_220000_MCM_France/MCM_20010917_220000_MCM_France.mp3",
-    "source": "https://archive.org/details/MCM_20010917_220000_MCM_France",
+    "id": "ia:MCM_20010917_003000_MCM_France",
+    "title": "MCM (France) – September 17, 2001 2:30am-3:00am CEST",
+    "url": "https://archive.org/download/MCM_20010917_003000_MCM_France/MCM_20010917_003000_MCM_France.mp3",
+    "source": "https://archive.org/details/MCM_20010917_003000_MCM_France",
     "license": "unklar",
     "lang": "fr",
     "station": "MCM (Frankreich)",
@@ -927,10 +927,10 @@
     "tv": true
    },
    {
-    "id": "ia:NTV_20010912_065000_Rossiyskaya_imperiya",
-    "title": "Rossiyskaya imperiya – September 12, 2001 10:50am-11:50am MSD",
-    "url": "https://archive.org/download/NTV_20010912_065000_Rossiyskaya_imperiya/NTV_20010912_065000_Rossiyskaya_imperiya.mp3",
-    "source": "https://archive.org/details/NTV_20010912_065000_Rossiyskaya_imperiya",
+    "id": "ia:NTV_20010912_052500_Bolnitca_Vseh_Svyatiyih",
+    "title": "Bol'nitca Vseh Svyatiyih – September 12, 2001 9:25am-10:15am MSD",
+    "url": "https://archive.org/download/NTV_20010912_052500_Bolnitca_Vseh_Svyatiyih/NTV_20010912_052500_Bolnitca_Vseh_Svyatiyih.mp3",
+    "source": "https://archive.org/details/NTV_20010912_052500_Bolnitca_Vseh_Svyatiyih",
     "license": "unklar",
     "lang": "ru",
     "station": "NTV (Russland)",
@@ -993,10 +993,10 @@
     "tv": true
    },
    {
-    "id": "ia:NHK_20010912_180000_Japan",
-    "title": "Japan – September 13, 2001 3:00am-3:30am JST",
-    "url": "https://archive.org/download/NHK_20010912_180000_Japan/NHK_20010912_180000_Japan.mp3",
-    "source": "https://archive.org/details/NHK_20010912_180000_Japan",
+    "id": "ia:NHK_20010912_070000_Japan",
+    "title": "Japan – September 12, 2001 4:00pm-4:30pm JST",
+    "url": "https://archive.org/download/NHK_20010912_070000_Japan/NHK_20010912_070000_Japan.mp3",
+    "source": "https://archive.org/details/NHK_20010912_070000_Japan",
     "license": "unklar",
     "lang": "ja",
     "station": "NHK (Japan)",
@@ -1004,10 +1004,10 @@
     "tv": true
    },
    {
-    "id": "ia:NHK_20010913_050000_Japan",
-    "title": "Japan – September 13, 2001 2:00pm-2:30pm JST",
-    "url": "https://archive.org/download/NHK_20010913_050000_Japan/NHK_20010913_050000_Japan.mp3",
-    "source": "https://archive.org/details/NHK_20010913_050000_Japan",
+    "id": "ia:NHK_20010913_230000_Japan",
+    "title": "Japan – September 14, 2001 8:00am-8:30am JST",
+    "url": "https://archive.org/download/NHK_20010913_230000_Japan/NHK_20010913_230000_Japan.mp3",
+    "source": "https://archive.org/details/NHK_20010913_230000_Japan",
     "license": "unklar",
     "lang": "ja",
     "station": "NHK (Japan)",
@@ -1037,10 +1037,10 @@
     "tv": true
    },
    {
-    "id": "ia:NHK_20010917_113000_Japan",
-    "title": "Japan – September 17, 2001 8:30pm-9:00pm JST",
-    "url": "https://archive.org/download/NHK_20010917_113000_Japan/NHK_20010917_113000_Japan.mp3",
-    "source": "https://archive.org/details/NHK_20010917_113000_Japan",
+    "id": "ia:NHK_20010917_153000_Japan",
+    "title": "Japan – September 18, 2001 12:30am-12:59am JST",
+    "url": "https://archive.org/download/NHK_20010917_153000_Japan/NHK_20010917_153000_Japan.mp3",
+    "source": "https://archive.org/details/NHK_20010917_153000_Japan",
     "license": "unklar",
     "lang": "ja",
     "station": "NHK (Japan)",
@@ -1070,10 +1070,10 @@
     "tv": true
    },
    {
-    "id": "ia:CCTV3_20010913_093000_China_Central_TV",
-    "title": "China Central TV – September 13, 2001 5:30pm-6:00pm CST",
-    "url": "https://archive.org/download/CCTV3_20010913_093000_China_Central_TV/CCTV3_20010913_093000_China_Central_TV.mp3",
-    "source": "https://archive.org/details/CCTV3_20010913_093000_China_Central_TV",
+    "id": "ia:CCTV3_20010913_043000_China_Central_TV",
+    "title": "China Central TV – September 13, 2001 12:30pm-1:00pm CST",
+    "url": "https://archive.org/download/CCTV3_20010913_043000_China_Central_TV/CCTV3_20010913_043000_China_Central_TV.mp3",
+    "source": "https://archive.org/details/CCTV3_20010913_043000_China_Central_TV",
     "license": "unklar",
     "lang": "zh",
     "station": "CCTV (China)",
@@ -1081,10 +1081,10 @@
     "tv": true
    },
    {
-    "id": "ia:CCTV3_20010914_140000_China_Central_TV",
-    "title": "China Central TV – September 14, 2001 10:00pm-10:30pm CST",
-    "url": "https://archive.org/download/CCTV3_20010914_140000_China_Central_TV/CCTV3_20010914_140000_China_Central_TV.mp3",
-    "source": "https://archive.org/details/CCTV3_20010914_140000_China_Central_TV",
+    "id": "ia:CCTV3_20010914_153000_China_Central_TV",
+    "title": "China Central TV – September 14, 2001 11:30pm-12:00am CST",
+    "url": "https://archive.org/download/CCTV3_20010914_153000_China_Central_TV/CCTV3_20010914_153000_China_Central_TV.mp3",
+    "source": "https://archive.org/details/CCTV3_20010914_153000_China_Central_TV",
     "license": "unklar",
     "lang": "zh",
     "station": "CCTV (China)",
@@ -1125,10 +1125,10 @@
     "tv": true
    },
    {
-    "id": "ia:WORLDNET_20010912_120000_USA",
-    "title": "USA – September 12, 2001 8:00am-8:30am EDT",
-    "url": "https://archive.org/download/WORLDNET_20010912_120000_USA/WORLDNET_20010912_120000_USA.mp3",
-    "source": "https://archive.org/details/WORLDNET_20010912_120000_USA",
+    "id": "ia:WORLDNET_20010912_093000_USA",
+    "title": "USA – September 12, 2001 5:30am-6:00am EDT",
+    "url": "https://archive.org/download/WORLDNET_20010912_093000_USA/WORLDNET_20010912_093000_USA.mp3",
+    "source": "https://archive.org/details/WORLDNET_20010912_093000_USA",
     "license": "unklar",
     "lang": "en",
     "station": "WorldNet (US-Regierung)",
@@ -1169,10 +1169,10 @@
     "tv": true
    },
    {
-    "id": "ia:WORLDNET_20010917_190000_USA",
-    "title": "USA – September 17, 2001 3:00pm-3:30pm EDT",
-    "url": "https://archive.org/download/WORLDNET_20010917_190000_USA/WORLDNET_20010917_190000_USA.mp3",
-    "source": "https://archive.org/details/WORLDNET_20010917_190000_USA",
+    "id": "ia:WORLDNET_20010917_130000_USA",
+    "title": "USA – September 17, 2001 9:00am-9:30am EDT",
+    "url": "https://archive.org/download/WORLDNET_20010917_130000_USA/WORLDNET_20010917_130000_USA.mp3",
+    "source": "https://archive.org/details/WORLDNET_20010917_130000_USA",
     "license": "unklar",
     "lang": "en",
     "station": "WorldNet (US-Regierung)",
@@ -1191,10 +1191,10 @@
     "tv": true
    },
    {
-    "id": "ia:BBC_20010912_010000_BBC_News",
-    "title": "BBC News – September 12, 2001 2:00am-2:30am BST",
-    "url": "https://archive.org/download/BBC_20010912_010000_BBC_News/BBC_20010912_010000_BBC_News.mp3",
-    "source": "https://archive.org/details/BBC_20010912_010000_BBC_News",
+    "id": "ia:BBC_20010912_230000_BBC_World_News",
+    "title": "BBC World News – September 13, 2001 12:00am-12:30am BST",
+    "url": "https://archive.org/download/BBC_20010912_230000_BBC_World_News/BBC_20010912_230000_BBC_World_News.mp3",
+    "source": "https://archive.org/details/BBC_20010912_230000_BBC_World_News",
     "license": "unklar",
     "lang": "en",
     "station": "BBC World (TV)",
@@ -1244,6 +1244,941 @@
     "station": "BBC World (TV)",
     "date": "2001-09-16",
     "tv": true
+   }
+  ]
+ },
+ "zukunft": {
+  "tracks": [
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne55-12-14029ToTheFuture.mp3",
+    "title": "X Minus One (NBC) – XMinusOne55-12-14029ToTheFuture",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne55-12-14029ToTheFuture.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne55-12-28031ALogicNamedJoe.mp3",
+    "title": "X Minus One (NBC) – XMinusOne55-12-28031ALogicNamedJoe",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne55-12-28031ALogicNamedJoe.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne57-03-27094AtThePost.mp3",
+    "title": "X Minus One (NBC) – XMinusOne57-03-27094AtThePost",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne57-03-27094AtThePost.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne57-01-23085OpenWarfare.mp3",
+    "title": "X Minus One (NBC) – XMinusOne57-01-23085OpenWarfare",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne57-01-23085OpenWarfare.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne57-01-09083SaucerOfLoneliness.mp3",
+    "title": "X Minus One (NBC) – XMinusOne57-01-09083SaucerOfLoneliness",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne57-01-09083SaucerOfLoneliness.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne56-10-10070Colony.mp3",
+    "title": "X Minus One (NBC) – XMinusOne56-10-10070Colony",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne56-10-10070Colony.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne57-07-18103TheMerchantsOfVenus.mp3",
+    "title": "X Minus One (NBC) – XMinusOne57-07-18103TheMerchantsOfVenus",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne57-07-18103TheMerchantsOfVenus.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne57-08-15107AtThePost.mp3",
+    "title": "X Minus One (NBC) – XMinusOne57-08-15107AtThePost",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne57-08-15107AtThePost.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne56-05-15051HallucinationOrbit.mp3",
+    "title": "X Minus One (NBC) – XMinusOne56-05-15051HallucinationOrbit",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne56-05-15051HallucinationOrbit.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne56-01-18034PerigisWonderfulDolls.mp3",
+    "title": "X Minus One (NBC) – XMinusOne56-01-18034PerigisWonderfulDolls",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne56-01-18034PerigisWonderfulDolls.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne57-01-02082TheMoonIsGreen.mp3",
+    "title": "X Minus One (NBC) – XMinusOne57-01-02082TheMoonIsGreen",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne57-01-02082TheMoonIsGreen.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne56-06-26057WhereverYouMayBe.mp3",
+    "title": "X Minus One (NBC) – XMinusOne56-06-26057WhereverYouMayBe",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne56-06-26057WhereverYouMayBe.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne55-05-22005Knock.mp3",
+    "title": "X Minus One (NBC) – XMinusOne55-05-22005Knock",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne55-05-22005Knock.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_X_Minus_One_Singles/XMinusOne55-11-03023HelloTomorrow.mp3",
+    "title": "X Minus One (NBC) – XMinusOne55-11-03023HelloTomorrow",
+    "url": "https://archive.org/download/OTRR_X_Minus_One_Singles/XMinusOne55-11-03023HelloTomorrow.mp3",
+    "source": "https://archive.org/details/OTRR_X_Minus_One_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "X Minus One (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1950-07-01__13_ALogicNamedJoe.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1950-07-01 13 ALogicNamedJoe",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1950-07-01__13_ALogicNamedJoe.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1951-07-26__41_Courtesy.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1951-07-26 41 Courtesy",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1951-07-26__41_Courtesy.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1950-04-29__04_NoContact.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1950-04-29 04 NoContact",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1950-04-29__04_NoContact.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1951-01-07__33_MarsIsHeaven.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1951-01-07 33 MarsIsHeaven",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1951-01-07__33_MarsIsHeaven.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1951-07-12__39_TimeAndTimeAgain.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1951-07-12 39 TimeAndTimeAgain",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1951-07-12__39_TimeAndTimeAgain.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1950-11-26__31_Universe.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1950-11-26 31 Universe",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1950-11-26__31_Universe.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1950-11-12__29_Shanghied.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1950-11-12 29 Shanghied",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1950-11-12__29_Shanghied.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1950-05-20__07_TheLostRace.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1950-05-20 07 TheLostRace",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1950-05-20__07_TheLostRace.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1950-08-25__21_TheParade.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1950-08-25 21 TheParade",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1950-08-25__21_TheParade.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Dimension_X_Singles/Dimension_X_1951-08-30__46_Marrionettes_Inc.mp3",
+    "title": "Dimension X (NBC) – Dimension X 1951-08-30 46 Marrionettes Inc",
+    "url": "https://archive.org/download/OTRR_Dimension_X_Singles/Dimension_X_1951-08-30__46_Marrionettes_Inc.mp3",
+    "source": "https://archive.org/details/OTRR_Dimension_X_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Dimension X (NBC)"
+   },
+   {
+    "id": "ia:OTRR_Space_Patrol_Singles/Space_Patrol_54-05-08_084_Captain_Hacketts_Planetoid.mp3",
+    "title": "Space Patrol – Space Patrol 54-05-08 084 Captain Hacketts Planetoid",
+    "url": "https://archive.org/download/OTRR_Space_Patrol_Singles/Space_Patrol_54-05-08_084_Captain_Hacketts_Planetoid.mp3",
+    "source": "https://archive.org/details/OTRR_Space_Patrol_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Space Patrol"
+   },
+   {
+    "id": "ia:OTRR_Space_Patrol_Singles/Space_Patrol_54-09-04_101_Locating_Tiranna.mp3",
+    "title": "Space Patrol – Space Patrol 54-09-04 101 Locating Tiranna",
+    "url": "https://archive.org/download/OTRR_Space_Patrol_Singles/Space_Patrol_54-09-04_101_Locating_Tiranna.mp3",
+    "source": "https://archive.org/details/OTRR_Space_Patrol_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Space Patrol"
+   },
+   {
+    "id": "ia:OTRR_Space_Patrol_Singles/Space_Patrol_53-12-26_065_The_Lost_Dimension.mp3",
+    "title": "Space Patrol – Space Patrol 53-12-26 065 The Lost Dimension",
+    "url": "https://archive.org/download/OTRR_Space_Patrol_Singles/Space_Patrol_53-12-26_065_The_Lost_Dimension.mp3",
+    "source": "https://archive.org/details/OTRR_Space_Patrol_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Space Patrol"
+   },
+   {
+    "id": "ia:OTRR_Space_Patrol_Singles/Space_Patrol_54-02-20_073_The_Visitor_from_Galaxy_9.mp3",
+    "title": "Space Patrol – Space Patrol 54-02-20 073 The Visitor from Galaxy 9",
+    "url": "https://archive.org/download/OTRR_Space_Patrol_Singles/Space_Patrol_54-02-20_073_The_Visitor_from_Galaxy_9.mp3",
+    "source": "https://archive.org/details/OTRR_Space_Patrol_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Space Patrol"
+   },
+   {
+    "id": "ia:OTRR_Space_Patrol_Singles/Space_Patrol_55-01-01_118_Ambush_in_Space.mp3",
+    "title": "Space Patrol – Space Patrol 55-01-01 118 Ambush in Space",
+    "url": "https://archive.org/download/OTRR_Space_Patrol_Singles/Space_Patrol_55-01-01_118_Ambush_in_Space.mp3",
+    "source": "https://archive.org/details/OTRR_Space_Patrol_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Space Patrol"
+   },
+   {
+    "id": "ia:OTRR_Space_Patrol_Singles/Space_Patrol_54-02-13_072_Revenge_of_Dr_Yeager.mp3",
+    "title": "Space Patrol – Space Patrol 54-02-13 072 Revenge of Dr Yeager",
+    "url": "https://archive.org/download/OTRR_Space_Patrol_Singles/Space_Patrol_54-02-13_072_Revenge_of_Dr_Yeager.mp3",
+    "source": "https://archive.org/details/OTRR_Space_Patrol_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Space Patrol"
+   },
+   {
+    "id": "ia:OTRR_Space_Patrol_Singles/Space_Patrol_54-05-22_086_The_Strange_Voyager.mp3",
+    "title": "Space Patrol – Space Patrol 54-05-22 086 The Strange Voyager",
+    "url": "https://archive.org/download/OTRR_Space_Patrol_Singles/Space_Patrol_54-05-22_086_The_Strange_Voyager.mp3",
+    "source": "https://archive.org/details/OTRR_Space_Patrol_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Space Patrol"
+   },
+   {
+    "id": "ia:OTRR_Space_Patrol_Singles/Space_Patrol_54-01-02_066_The_Wistful_Wizard_of_Neptunes_Moon.mp3",
+    "title": "Space Patrol – Space Patrol 54-01-02 066 The Wistful Wizard of Neptunes Moon",
+    "url": "https://archive.org/download/OTRR_Space_Patrol_Singles/Space_Patrol_54-01-02_066_The_Wistful_Wizard_of_Neptunes_Moon.mp3",
+    "source": "https://archive.org/details/OTRR_Space_Patrol_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Space Patrol"
+   },
+   {
+    "id": "ia:Exploring_Tomorrow/ET_58-05-21_0024_Time_Traveleraka_Meddlers_Moon.mp3",
+    "title": "Exploring Tomorrow – ET 58-05-21 0024 Time Traveleraka Meddlers Moon",
+    "url": "https://archive.org/download/Exploring_Tomorrow/ET_58-05-21_0024_Time_Traveleraka_Meddlers_Moon.mp3",
+    "source": "https://archive.org/details/Exploring_Tomorrow",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Exploring Tomorrow"
+   },
+   {
+    "id": "ia:Exploring_Tomorrow/ET_58-03-12_0014_Made_In_Avack_Aka_Fair_Fight.mp3",
+    "title": "Exploring Tomorrow – ET 58-03-12 0014 Made In Avack Aka Fair Fight",
+    "url": "https://archive.org/download/Exploring_Tomorrow/ET_58-03-12_0014_Made_In_Avack_Aka_Fair_Fight.mp3",
+    "source": "https://archive.org/details/Exploring_Tomorrow",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Exploring Tomorrow"
+   },
+   {
+    "id": "ia:Exploring_Tomorrow/ET_58-02-19_0011_The_Last_Doctor.mp3",
+    "title": "Exploring Tomorrow – ET 58-02-19 0011 The Last Doctor",
+    "url": "https://archive.org/download/Exploring_Tomorrow/ET_58-02-19_0011_The_Last_Doctor.mp3",
+    "source": "https://archive.org/details/Exploring_Tomorrow",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Exploring Tomorrow"
+   },
+   {
+    "id": "ia:Exploring_Tomorrow/ET_58-01-15_0006_First_Contact.mp3",
+    "title": "Exploring Tomorrow – ET 58-01-15 0006 First Contact",
+    "url": "https://archive.org/download/Exploring_Tomorrow/ET_58-01-15_0006_First_Contact.mp3",
+    "source": "https://archive.org/details/Exploring_Tomorrow",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Exploring Tomorrow"
+   },
+   {
+    "id": "ia:Exploring_Tomorrow/ET_58-05-14_0023_Time_Heals.mp3",
+    "title": "Exploring Tomorrow – ET 58-05-14 0023 Time Heals",
+    "url": "https://archive.org/download/Exploring_Tomorrow/ET_58-05-14_0023_Time_Heals.mp3",
+    "source": "https://archive.org/details/Exploring_Tomorrow",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Exploring Tomorrow"
+   },
+   {
+    "id": "ia:Exploring_Tomorrow/ET_58-05-28_0025_The_Trouble_With_Robots_A.mp3",
+    "title": "Exploring Tomorrow – ET 58-05-28 0025 The Trouble With Robots A",
+    "url": "https://archive.org/download/Exploring_Tomorrow/ET_58-05-28_0025_The_Trouble_With_Robots_A.mp3",
+    "source": "https://archive.org/details/Exploring_Tomorrow",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Exploring Tomorrow"
+   },
+   {
+    "id": "ia:Exploring_Tomorrow/ET_58-04-30_0021_The_Stowaway.mp3",
+    "title": "Exploring Tomorrow – ET 58-04-30 0021 The Stowaway",
+    "url": "https://archive.org/download/Exploring_Tomorrow/ET_58-04-30_0021_The_Stowaway.mp3",
+    "source": "https://archive.org/details/Exploring_Tomorrow",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Exploring Tomorrow"
+   },
+   {
+    "id": "ia:Exploring_Tomorrow/ET_58-06-25_0029_The_Adventure_Of_The_Beauty_Queen.MP3",
+    "title": "Exploring Tomorrow – ET 58-06-25 0029 The Adventure Of The Beauty Queen",
+    "url": "https://archive.org/download/Exploring_Tomorrow/ET_58-06-25_0029_The_Adventure_Of_The_Beauty_Queen.MP3",
+    "source": "https://archive.org/details/Exploring_Tomorrow",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Exploring Tomorrow"
+   },
+   {
+    "id": "ia:SpaceCadet2/52-04-08_Sparkling_Meteor_001.mp3",
+    "title": "Tom Corbett, Space Cadet – 52-04-08 Sparkling Meteor 001",
+    "url": "https://archive.org/download/SpaceCadet2/52-04-08_Sparkling_Meteor_001.mp3",
+    "source": "https://archive.org/details/SpaceCadet2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Tom Corbett, Space Cadet"
+   },
+   {
+    "id": "ia:SpaceCadet2/52-02-28_Trial_in_Space_002.MP3",
+    "title": "Tom Corbett, Space Cadet – 52-02-28 Trial in Space 002",
+    "url": "https://archive.org/download/SpaceCadet2/52-02-28_Trial_in_Space_002.MP3",
+    "source": "https://archive.org/details/SpaceCadet2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Tom Corbett, Space Cadet"
+   },
+   {
+    "id": "ia:SpaceCadet2/52-05-06_Danger_in_Deep_Space_001.mp3",
+    "title": "Tom Corbett, Space Cadet – 52-05-06 Danger in Deep Space 001",
+    "url": "https://archive.org/download/SpaceCadet2/52-05-06_Danger_in_Deep_Space_001.mp3",
+    "source": "https://archive.org/details/SpaceCadet2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Tom Corbett, Space Cadet"
+   },
+   {
+    "id": "ia:SpaceCadet2/52-03-11_Giant_of_Mercury_001.MP3",
+    "title": "Tom Corbett, Space Cadet – 52-03-11 Giant of Mercury 001",
+    "url": "https://archive.org/download/SpaceCadet2/52-03-11_Giant_of_Mercury_001.MP3",
+    "source": "https://archive.org/details/SpaceCadet2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Tom Corbett, Space Cadet"
+   },
+   {
+    "id": "ia:SpaceCadet2/52-02-26_Trial_in_Space_001.MP3",
+    "title": "Tom Corbett, Space Cadet – 52-02-26 Trial in Space 001",
+    "url": "https://archive.org/download/SpaceCadet2/52-02-26_Trial_in_Space_001.MP3",
+    "source": "https://archive.org/details/SpaceCadet2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Tom Corbett, Space Cadet"
+   },
+   {
+    "id": "ia:SpaceCadet2/52-04-15_Holiday_of_Terror_001.mp3",
+    "title": "Tom Corbett, Space Cadet – 52-04-15 Holiday of Terror 001",
+    "url": "https://archive.org/download/SpaceCadet2/52-04-15_Holiday_of_Terror_001.mp3",
+    "source": "https://archive.org/details/SpaceCadet2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Tom Corbett, Space Cadet"
+   },
+   {
+    "id": "ia:OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep62_Contacting_the_Mardee.mp3",
+    "title": "Planet Man – Planet Man 50-xx-xx ep62 Contacting the Mardee",
+    "url": "https://archive.org/download/OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep62_Contacting_the_Mardee.mp3",
+    "source": "https://archive.org/details/OTRR_Planet_Man_Ver2_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Planet Man"
+   },
+   {
+    "id": "ia:OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep02_Orbit_the_Moon.mp3",
+    "title": "Planet Man – Planet Man 50-xx-xx ep02 Orbit the Moon",
+    "url": "https://archive.org/download/OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep02_Orbit_the_Moon.mp3",
+    "source": "https://archive.org/details/OTRR_Planet_Man_Ver2_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Planet Man"
+   },
+   {
+    "id": "ia:OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep17_Captives_on_Venus.mp3",
+    "title": "Planet Man – Planet Man 50-xx-xx ep17 Captives on Venus",
+    "url": "https://archive.org/download/OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep17_Captives_on_Venus.mp3",
+    "source": "https://archive.org/details/OTRR_Planet_Man_Ver2_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Planet Man"
+   },
+   {
+    "id": "ia:OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep49_Astrodrive_Broken.mp3",
+    "title": "Planet Man – Planet Man 50-xx-xx ep49 Astrodrive Broken",
+    "url": "https://archive.org/download/OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep49_Astrodrive_Broken.mp3",
+    "source": "https://archive.org/details/OTRR_Planet_Man_Ver2_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Planet Man"
+   },
+   {
+    "id": "ia:OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep35_Judges_Problem.mp3",
+    "title": "Planet Man – Planet Man 50-xx-xx ep35 Judges Problem",
+    "url": "https://archive.org/download/OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep35_Judges_Problem.mp3",
+    "source": "https://archive.org/details/OTRR_Planet_Man_Ver2_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Planet Man"
+   },
+   {
+    "id": "ia:OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep53_Secret_Council.mp3",
+    "title": "Planet Man – Planet Man 50-xx-xx ep53 Secret Council",
+    "url": "https://archive.org/download/OTRR_Planet_Man_Ver2_Singles/Planet_Man_50-xx-xx_ep53_Secret_Council.mp3",
+    "source": "https://archive.org/details/OTRR_Planet_Man_Ver2_Singles",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Planet Man"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-811128__TheLanguageOfLove.mp3",
+    "title": "Mindwebs – Mindwebs-811128 TheLanguageOfLove",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-811128__TheLanguageOfLove.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-780818_TheExhibition.mp3",
+    "title": "Mindwebs – Mindwebs-780818 TheExhibition",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-780818_TheExhibition.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-790610__WastedOnTheYoung.mp3",
+    "title": "Mindwebs – Mindwebs-790610 WastedOnTheYoung",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-790610__WastedOnTheYoung.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-790415__HelenOLoy.mp3",
+    "title": "Mindwebs – Mindwebs-790415 HelenOLoy",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-790415__HelenOLoy.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-830409__TheShowMustGoOn.mp3",
+    "title": "Mindwebs – Mindwebs-830409 TheShowMustGoOn",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-830409__TheShowMustGoOn.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-780623_TheSnake_TheFly.mp3",
+    "title": "Mindwebs – Mindwebs-780623 TheSnake TheFly",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-780623_TheSnake_TheFly.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-830326__AvailableOnTheWarpReaction.mp3",
+    "title": "Mindwebs – Mindwebs-830326 AvailableOnTheWarpReaction",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-830326__AvailableOnTheWarpReaction.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-770624_TheSquirrelCage.mp3",
+    "title": "Mindwebs – Mindwebs-770624 TheSquirrelCage",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-770624_TheSquirrelCage.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-761001_AWalkInTheDark.mp3",
+    "title": "Mindwebs – Mindwebs-761001 AWalkInTheDark",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-761001_AWalkInTheDark.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Mindwebs_230/Mindwebs-780804_They.mp3",
+    "title": "Mindwebs – Mindwebs-780804 They",
+    "url": "https://archive.org/download/Mindwebs_230/Mindwebs-780804_They.mp3",
+    "source": "https://archive.org/details/Mindwebs_230",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Mindwebs"
+   },
+   {
+    "id": "ia:Sci-fiRadio/Sci-fiRadio16-GranthaSightingByAvramDavidsonplay.mp3",
+    "title": "Sci-Fi Radio – Sci-fiRadio16-GranthaSightingByAvramDavidsonplay",
+    "url": "https://archive.org/download/Sci-fiRadio/Sci-fiRadio16-GranthaSightingByAvramDavidsonplay.mp3",
+    "source": "https://archive.org/details/Sci-fiRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Sci-Fi Radio"
+   },
+   {
+    "id": "ia:Sci-fiRadio/Sci-fiRadio07-DiaryOfARoseByUrsulaK.Leguinplay.mp3",
+    "title": "Sci-Fi Radio – Sci-fiRadio07-DiaryOfARoseByUrsulaK.Leguinplay",
+    "url": "https://archive.org/download/Sci-fiRadio/Sci-fiRadio07-DiaryOfARoseByUrsulaK.Leguinplay.mp3",
+    "source": "https://archive.org/details/Sci-fiRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Sci-Fi Radio"
+   },
+   {
+    "id": "ia:Sci-fiRadio/Sci-fiRadio0203-DarkBenedictionByWalterM.Millerplay.mp3",
+    "title": "Sci-Fi Radio – Sci-fiRadio0203-DarkBenedictionByWalterM.Millerplay",
+    "url": "https://archive.org/download/Sci-fiRadio/Sci-fiRadio0203-DarkBenedictionByWalterM.Millerplay.mp3",
+    "source": "https://archive.org/details/Sci-fiRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Sci-Fi Radio"
+   },
+   {
+    "id": "ia:Sci-fiRadio/Sci-fiRadio0809-FrostAndFireByRayBradburyplay.mp3",
+    "title": "Sci-Fi Radio – Sci-fiRadio0809-FrostAndFireByRayBradburyplay",
+    "url": "https://archive.org/download/Sci-fiRadio/Sci-fiRadio0809-FrostAndFireByRayBradburyplay.mp3",
+    "source": "https://archive.org/details/Sci-fiRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Sci-Fi Radio"
+   },
+   {
+    "id": "ia:Sci-fiRadio/Sci-fiRadio11-12-SundanceByRobertSilverbergplay.mp3",
+    "title": "Sci-Fi Radio – Sci-fiRadio11-12-SundanceByRobertSilverbergplay",
+    "url": "https://archive.org/download/Sci-fiRadio/Sci-fiRadio11-12-SundanceByRobertSilverbergplay.mp3",
+    "source": "https://archive.org/details/Sci-fiRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Sci-Fi Radio"
+   },
+   {
+    "id": "ia:Sci-fiRadio/Sci-fiRadio2021-HoustonHoustonDoYouReadByJamesTiptreeakaAliceSheldonplay.mp3",
+    "title": "Sci-Fi Radio – Sci-fiRadio2021-HoustonHoustonDoYouReadByJamesTiptreeakaAliceSheldonplay",
+    "url": "https://archive.org/download/Sci-fiRadio/Sci-fiRadio2021-HoustonHoustonDoYouReadByJamesTiptreeakaAliceSheldonplay.mp3",
+    "source": "https://archive.org/details/Sci-fiRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Sci-Fi Radio"
+   },
+   {
+    "id": "ia:Sci-fiRadio/Sci-fiRadio17-CallMeJoeByPoulAndersonplay.mp3",
+    "title": "Sci-Fi Radio – Sci-fiRadio17-CallMeJoeByPoulAndersonplay",
+    "url": "https://archive.org/download/Sci-fiRadio/Sci-fiRadio17-CallMeJoeByPoulAndersonplay.mp3",
+    "source": "https://archive.org/details/Sci-fiRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Sci-Fi Radio"
+   },
+   {
+    "id": "ia:Sci-fiRadio/Sci-fiRadio06-SalesPitchByPhilipK.Dickplay.mp3",
+    "title": "Sci-Fi Radio – Sci-fiRadio06-SalesPitchByPhilipK.Dickplay",
+    "url": "https://archive.org/download/Sci-fiRadio/Sci-fiRadio06-SalesPitchByPhilipK.Dickplay.mp3",
+    "source": "https://archive.org/details/Sci-fiRadio",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Sci-Fi Radio"
+   },
+   {
+    "id": "ia:philosophie-der-frankfurter-schule-oskar-negt-1989",
+    "title": "Philosophie der Frankfurter Schule – Oskar Negt (1989)",
+    "url": "https://archive.org/download/philosophie-der-frankfurter-schule-oskar-negt-1989/Philosophie%20der%20Frankfurter%20Schule%2001von19%3A%20Was%20ist%20eine%20Denkschule%20%E2%80%93%20Oskar%20Negt%20%281989%29.mp3",
+    "source": "https://archive.org/details/philosophie-der-frankfurter-schule-oskar-negt-1989",
+    "license": "unklar",
+    "lang": "de",
+    "station": "Hörspiel (Zukunft, deutsch)"
+   }
+  ]
+ },
+ "antike": {
+  "tracks": [
+   {
+    "id": "ia:Escape480215AncientSorceries",
+    "title": "Escape – Ancient Sorceries",
+    "url": "https://archive.org/download/Escape480215AncientSorceries/Escape%2048-02-15%20Ancient%20Sorceries.mp3",
+    "source": "https://archive.org/details/Escape480215AncientSorceries",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Escape (CBS)"
+   },
+   {
+    "id": "ia:JuliusCaesar_201711",
+    "title": "Julius Caesar (KSDB Radio Playhouse)",
+    "url": "https://archive.org/download/JuliusCaesar_201711/JuliusCaesar.mp3",
+    "source": "https://archive.org/details/JuliusCaesar_201711",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:c533ea03-0bf4-4d50-95bf-7d560ef64054",
+    "title": "You Are There 1949-04-24 The Assassination of Julius Caesar",
+    "url": "https://archive.org/download/c533ea03-0bf4-4d50-95bf-7d560ef64054/You_Are_There_490424_ep73_Caesar_Is_Assassinated%20-%208393a10818c7a1e5.mp3",
+    "source": "https://archive.org/details/c533ea03-0bf4-4d50-95bf-7d560ef64054",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:8b13d1b8-800a-4b93-9428-985d52f9591f",
+    "title": "You Are There 1949-03-06 Alexander the Great: The Peace Offer",
+    "url": "https://archive.org/download/8b13d1b8-800a-4b93-9428-985d52f9591f/You%20Are%20There%201949-03-06%20%2866%29%20The%20Rise%20of%20Alexander%20the%20Great%20-%20Peace%20Offer%20-%20ad75c587dc2a5b9c.mp3",
+    "source": "https://archive.org/details/8b13d1b8-800a-4b93-9428-985d52f9591f",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:acc982d3-3ba3-48a7-b540-5bdc718b777d",
+    "title": "You Are There 1948-04-25 The Fall of Troy",
+    "url": "https://archive.org/download/acc982d3-3ba3-48a7-b540-5bdc718b777d/You_Are_There_480425_ep27_The_Fall_of_Troy%20-%20f096f4d89c014306.mp3",
+    "source": "https://archive.org/details/acc982d3-3ba3-48a7-b540-5bdc718b777d",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:275b7a7e-2904-4bf5-bc63-2d8184dbbc1e",
+    "title": "You Are There 1949-03-13 Alexander the Great: Battle for Asia",
+    "url": "https://archive.org/download/275b7a7e-2904-4bf5-bc63-2d8184dbbc1e/You%20Are%20There%201949-03-13%20%2867%29%20The%20Rise%20of%20Alexander%20the%20Great%20-%20Battle%20for%20Asia%20-%2035fe0fe1e83a2c69.mp3",
+    "source": "https://archive.org/details/275b7a7e-2904-4bf5-bc63-2d8184dbbc1e",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:8f8f9b78-456f-466b-b078-d6157281c9e5",
+    "title": "You Are There 1948-02-15 The Assassination of Julius Caesar",
+    "url": "https://archive.org/download/8f8f9b78-456f-466b-b078-d6157281c9e5/fae38210f63b002a37e288d5e0bdb2c38d1f371559d85879c53aceb6cac0bf3d.mp3",
+    "source": "https://archive.org/details/8f8f9b78-456f-466b-b078-d6157281c9e5",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:da37ce43-fcba-40f9-83a1-2b5883f734f2",
+    "title": "You Are There 1947-08-25 The Last Day of Pompeii: August 25, 79 A.D.",
+    "url": "https://archive.org/download/da37ce43-fcba-40f9-83a1-2b5883f734f2/you_are_there_1947-08-25_the_last_day_of_pompeii%20-%207a3fcc98089e563e.mp3",
+    "source": "https://archive.org/details/da37ce43-fcba-40f9-83a1-2b5883f734f2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:2db99099-4128-4172-83ae-f1b9a1256409",
+    "title": "You Are There 1948-03-14 The Death of Socrates",
+    "url": "https://archive.org/download/2db99099-4128-4172-83ae-f1b9a1256409/342a005a13ab87b7c3761823ac12c11f1ff072d2c435c337ee9b307342ae5567.mp3",
+    "source": "https://archive.org/details/2db99099-4128-4172-83ae-f1b9a1256409",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:5bc56414-4075-4d7d-8e01-ef93414f755b",
+    "title": "You Are There 1948-04-11 The Last Day of Pompeii",
+    "url": "https://archive.org/download/5bc56414-4075-4d7d-8e01-ef93414f755b/a7d4ca6e13700b24a6e5cdfa38bca428f961a39a89476292326ff2cf89d1feb9.mp3",
+    "source": "https://archive.org/details/5bc56414-4075-4d7d-8e01-ef93414f755b",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:449f8d9a-c1b1-4dec-848a-58242aceec90",
+    "title": "You Are There 1948-10-24 The Fall of Troy",
+    "url": "https://archive.org/download/449f8d9a-c1b1-4dec-848a-58242aceec90/481024_47_The_Fall_of_Troy%20-%2052a865afa8a814aa.mp3",
+    "source": "https://archive.org/details/449f8d9a-c1b1-4dec-848a-58242aceec90",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:348d190e-9d54-485f-97eb-ebfdfaacb17d",
+    "title": "Stroke of Fate 1953-11-15 Julius Caesar Had Wed Cleopatra, Queen of Egypt",
+    "url": "https://archive.org/download/348d190e-9d54-485f-97eb-ebfdfaacb17d/b5b25329c9b01d05462e04c6f8010a35a991f5d2b4b040869b29f26ebf6d695b.mp3",
+    "source": "https://archive.org/details/348d190e-9d54-485f-97eb-ebfdfaacb17d",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:1e1ae3f1-829e-4759-adeb-df034051d6ba",
+    "title": "Let's Have Fun 1935-10-22 Cleopatra",
+    "url": "https://archive.org/download/1e1ae3f1-829e-4759-adeb-df034051d6ba/62a9974eeaa5b321f9571418b689bba3214f6bd0c106833ad1ea5a738d6a8a95.mp3",
+    "source": "https://archive.org/details/1e1ae3f1-829e-4759-adeb-df034051d6ba",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:b63ea69e-d2bd-4adf-ab95-058810784b4f",
+    "title": "Escape 1951-08-01 The Gladiator",
+    "url": "https://archive.org/download/b63ea69e-d2bd-4adf-ab95-058810784b4f/7d725a4695d5e19ff53dc161defffd19f863366caf1158796ba133cc1f5c5cb5.mp3",
+    "source": "https://archive.org/details/b63ea69e-d2bd-4adf-ab95-058810784b4f",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Escape (CBS)"
+   },
+   {
+    "id": "ia:ea214e38-b5d3-4346-acc1-5c920c2d171b",
+    "title": "Frank Watanabe and the Honorable Archie 1934-07-03 Cleopatra Martin Visits",
+    "url": "https://archive.org/download/ea214e38-b5d3-4346-acc1-5c920c2d171b/db67afc2935d30a1d18a75f18c4b8332a7a703b45cfbe406f522221faeeb888b.mp3",
+    "source": "https://archive.org/details/ea214e38-b5d3-4346-acc1-5c920c2d171b",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:8f8f9b78-456f-466b-b078-d6157281c9e5",
+    "title": "You Are There 1948-02-15 The Assassination of Julius Caesar",
+    "url": "https://archive.org/download/8f8f9b78-456f-466b-b078-d6157281c9e5/fae38210f63b002a37e288d5e0bdb2c38d1f371559d85879c53aceb6cac0bf3d.mp3",
+    "source": "https://archive.org/details/8f8f9b78-456f-466b-b078-d6157281c9e5",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:5d6495fe-8f50-40f7-862f-2294d5bf982d",
+    "title": "Rudy Vallee 1940-03-14 Julius Caesar Sketch",
+    "url": "https://archive.org/download/5d6495fe-8f50-40f7-862f-2294d5bf982d/Rudy%20Vallee%20400314%20002%20%5BSealtest%5D%20Julius%20Caesar%20Sketch.%20Guest%20-%20Una%20Merkel%2C%20Arthur%20Q%20Bryan%20%28256-44%29%20-%204ab4b2abef5ccec8.mp3",
+    "source": "https://archive.org/details/5d6495fe-8f50-40f7-862f-2294d5bf982d",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:076069d2-7b65-4607-8425-92e3e0d6d294",
+    "title": "Front Page Drama 1934-05-07 Antony and Cleopatra",
+    "url": "https://archive.org/download/076069d2-7b65-4607-8425-92e3e0d6d294/front_page_drama_1934-05-05_anthony_and_cleopatra%20-%20bdbeeb839220353f.mp3",
+    "source": "https://archive.org/details/076069d2-7b65-4607-8425-92e3e0d6d294",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:8b5020d7-0274-46e6-bb2c-b38cd0599383",
+    "title": "Jack Haley 1938-11-11 Julius Caesar Haley",
+    "url": "https://archive.org/download/8b5020d7-0274-46e6-bb2c-b38cd0599383/the_jack_haley_show_1938-11-11_julius_caesar_haley%20-%20e8eff6c6a91f2d7e.mp3",
+    "source": "https://archive.org/details/8b5020d7-0274-46e6-bb2c-b38cd0599383",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:920e3c6a-95f4-49a2-93ef-1d39ce309ee2",
+    "title": "Mercury Theater 1938-09-11 Julius Caesar",
+    "url": "https://archive.org/download/920e3c6a-95f4-49a2-93ef-1d39ce309ee2/568976f721db6b16ab79fd58101760b49098bccb403dba843131103f932c0699.mp3",
+    "source": "https://archive.org/details/920e3c6a-95f4-49a2-93ef-1d39ce309ee2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:79e6a0c1-96ae-41ce-8f23-e37882eddfb8",
+    "title": "Meet the Meeks 1947-12-13 Socrates Sylvester Fermish",
+    "url": "https://archive.org/download/79e6a0c1-96ae-41ce-8f23-e37882eddfb8/e3f186a8bc4d709b32f479366ffe1c8773dc0803e22540736ad65d471f9cadf2.mp3",
+    "source": "https://archive.org/details/79e6a0c1-96ae-41ce-8f23-e37882eddfb8",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:854ce896-d089-4622-b89a-5ba8f188e682",
+    "title": "Columbia Presents Shakespeare 1937-07-26 Julius Caesar",
+    "url": "https://archive.org/download/854ce896-d089-4622-b89a-5ba8f188e682/columbia_presents_shakespeare_1937-07-26_julius_ceasar%20-%20db2b625358e0d255.mp3",
+    "source": "https://archive.org/details/854ce896-d089-4622-b89a-5ba8f188e682",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:03674f4d-6295-493d-8ca0-aaea45e8a1d4",
+    "title": "The 50 Greatest Old Time Radio Shows 1938 Julius Caesar",
+    "url": "https://archive.org/download/03674f4d-6295-493d-8ca0-aaea45e8a1d4/b126f7f790e9541c19412223add906ee8692b91d2920d6b7b8de86efe8ad48bd.mp3",
+    "source": "https://archive.org/details/03674f4d-6295-493d-8ca0-aaea45e8a1d4",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:2db99099-4128-4172-83ae-f1b9a1256409",
+    "title": "You Are There 1948-03-14 The Death of Socrates",
+    "url": "https://archive.org/download/2db99099-4128-4172-83ae-f1b9a1256409/342a005a13ab87b7c3761823ac12c11f1ff072d2c435c337ee9b307342ae5567.mp3",
+    "source": "https://archive.org/details/2db99099-4128-4172-83ae-f1b9a1256409",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:64483733-7d6c-4df8-b36e-3096158912f8",
+    "title": "Streamlined Shakespeare 1937-07-26 Julius Caesar",
+    "url": "https://archive.org/download/64483733-7d6c-4df8-b36e-3096158912f8/Columbia%20Presents%20Shakespeare%20370726%203%20Julius%20Caesar%20%28128-48%29%20-%20866bb0581462ed84.mp3",
+    "source": "https://archive.org/details/64483733-7d6c-4df8-b36e-3096158912f8",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:f05c75af-de06-4cc9-baba-e91852217345",
+    "title": "Great Plays 1938-11-20 Julius Caesar",
+    "url": "https://archive.org/download/f05c75af-de06-4cc9-baba-e91852217345/c18549465e84aa7e1c45fc7543cde22600d817dc56f5279d168a139bf33e8f1f.mp3",
+    "source": "https://archive.org/details/f05c75af-de06-4cc9-baba-e91852217345",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:2eff4721-52c3-40f6-925a-bb6b669927f3",
+    "title": "Oregon Sharespearian Festival 1952-08-16 Scenes from Julius Caesar",
+    "url": "https://archive.org/download/2eff4721-52c3-40f6-925a-bb6b669927f3/oregon_sharespearian_festival_1952-08-16_scenes_from_julius_caesar%20-%20b5bcff7dce7008b6.mp3",
+    "source": "https://archive.org/details/2eff4721-52c3-40f6-925a-bb6b669927f3",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:79dd6bb3-4d00-4b3a-9f21-0112f3c573c1",
+    "title": "Columbia Presents 1937-07-26 Julius Caesar",
+    "url": "https://archive.org/download/79dd6bb3-4d00-4b3a-9f21-0112f3c573c1/866bb0581462ed841cbfca26aeb218f9bdaff9d52aaa2cd9a1b5632d6a6ec60d.mp3",
+    "source": "https://archive.org/details/79dd6bb3-4d00-4b3a-9f21-0112f3c573c1",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:65b47755-f69e-465d-b580-056a131446a8",
+    "title": "NBC Star Playhouse 1954-03-14 Julius Caesar",
+    "url": "https://archive.org/download/65b47755-f69e-465d-b580-056a131446a8/1d2a23ea6e0dfb6bf850c9800e0e23941e36717b159d47ccf2d75e833124be6b.mp3",
+    "source": "https://archive.org/details/65b47755-f69e-465d-b580-056a131446a8",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
+   },
+   {
+    "id": "ia:da37ce43-fcba-40f9-83a1-2b5883f734f2",
+    "title": "You Are There 1947-08-25 The Last Day of Pompeii: August 25, 79 A.D.",
+    "url": "https://archive.org/download/da37ce43-fcba-40f9-83a1-2b5883f734f2/you_are_there_1947-08-25_the_last_day_of_pompeii%20-%207a3fcc98089e563e.mp3",
+    "source": "https://archive.org/details/da37ce43-fcba-40f9-83a1-2b5883f734f2",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:5bc56414-4075-4d7d-8e01-ef93414f755b",
+    "title": "You Are There 1948-04-11 The Last Day of Pompeii",
+    "url": "https://archive.org/download/5bc56414-4075-4d7d-8e01-ef93414f755b/a7d4ca6e13700b24a6e5cdfa38bca428f961a39a89476292326ff2cf89d1feb9.mp3",
+    "source": "https://archive.org/details/5bc56414-4075-4d7d-8e01-ef93414f755b",
+    "license": "unklar",
+    "lang": "en",
+    "station": "You Are There (CBS)"
+   },
+   {
+    "id": "ia:ea831546-821c-403b-9ca4-1e552d48aa78",
+    "title": "So You Think Its New 1939-05-11 Antique Collectors in Ancient Rome",
+    "url": "https://archive.org/download/ea831546-821c-403b-9ca4-1e552d48aa78/So%20You%20Think%20It%27s%20New%20390511%20001%20Antique%20Collectors%20in%20Ancient%20Rome.%20TransAmerican%20Syndication%20%28192-44%29%20-%20753a017bd02f7a84.mp3",
+    "source": "https://archive.org/details/ea831546-821c-403b-9ca4-1e552d48aa78",
+    "license": "unklar",
+    "lang": "en",
+    "station": "Radio-Theater"
    }
   ]
  }

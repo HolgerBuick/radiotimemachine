@@ -216,3 +216,5 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
 [data-era="1980"] .card{background:#050a06;color:#7dff9d;border:1px solid #1d5a2e;border-radius:3px;font-family:'Courier New',monospace;transform:none;text-shadow:0 0 6px #4dff7a88;box-shadow:0 0 18px #0cff7a22,inset 0 0 20px #0cff7a11}
 [data-era="1980"] .card a{color:#b6ffc8}
 .card #title{line-height:1.35}
+
+.ticks span.ico{display:block!important;font-size:.85rem;opacity:.95}

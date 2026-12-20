@@ -69,5 +69,64 @@ for item in ITEMS + tv_items():
         print("ok", ident, int(f["size"]) // 10**6, "MB")
     except Exception as e:
         print("Fehler", ident, str(e)[:60], file=sys.stderr)
-json.dump({"911": {"from": "2001-09-11", "to": "2001-09-20", "tracks": out}}, open("specials.json", "w"), ensure_ascii=False, indent=1)
+
+# ---------------- Zukunft: Science-Fiction-Hörspiele im Radioformat (je Sendung eine „Station“ mit Playlist) ----------------
+import random, re
+SF = [("OTRR_X_Minus_One_Singles", "X Minus One (NBC)", "en", 14), ("OTRR_Dimension_X_Singles", "Dimension X (NBC)", "en", 10),
+      ("OTRR_Space_Patrol_Singles", "Space Patrol", "en", 8), ("Exploring_Tomorrow", "Exploring Tomorrow", "en", 8),
+      ("SpaceCadet2", "Tom Corbett, Space Cadet", "en", 6), ("OTRR_Planet_Man_Ver2_Singles", "Planet Man", "en", 6),
+      ("Mindwebs_230", "Mindwebs", "en", 10), ("Sci-fiRadio", "Sci-Fi Radio", "en", 8)]
+def sf_tracks():
+    rnd, res = random.Random(2100), []
+    for ident, name, lang, n in SF:
+        try:
+            m = get("https://archive.org/metadata/" + ident)
+            fs = [f for f in m.get("files", []) if f["name"].lower().endswith(".mp3") and 500_000 < int(f.get("size", 0)) <= 40e6]
+            rnd.shuffle(fs)
+            for f in fs[:n]:
+                t = re.sub(r"[_]+", " ", re.sub(r"\.mp3$", "", f["name"], flags=re.I))
+                res.append({"id": f"ia:{ident}/{f['name']}", "title": f"{name} – {t}"[:110], "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(f['name'])}",
+                            "source": "https://archive.org/details/" + ident, "license": "unklar", "lang": lang, "station": name})
+            print("sf", ident, min(n, len(fs)))
+        except Exception as e: print("sf Fehler", ident, str(e)[:50], file=sys.stderr)
+    # deutsche Hörspiele mit Zukunfts-/Weltraum-Thema
+    q = urllib.parse.urlencode({"q": "mediatype:audio AND collection:germanradio AND title:(Zukunft OR Raumschiff OR Weltraum OR Mars OR Roboter OR Utopie OR Planet OR Weltall OR Raumfahrt OR Krieg der Welten OR Atom OR Kybernetik OR 2000)", "fl[]": ["identifier", "title"], "sort[]": "downloads desc", "rows": 12, "output": "json"}, doseq=True)
+    for d in get("https://archive.org/advancedsearch.php?" + q)["response"]["docs"]:
+        try:
+            m = get("https://archive.org/metadata/" + d["identifier"])
+            fs = [f for f in m.get("files", []) if f["name"].lower().endswith(".mp3") and 500_000 < int(f.get("size", 0)) <= 60e6]
+            if fs: res.append({"id": "ia:" + d["identifier"], "title": d["title"][:110], "url": f"https://archive.org/download/{d['identifier']}/{urllib.parse.quote(fs[0]['name'])}",
+                               "source": "https://archive.org/details/" + d["identifier"], "license": "unklar", "lang": "de", "station": "Hörspiel (Zukunft, deutsch)"})
+        except Exception: pass
+    return res
+
+# ---------------- Ferne Vergangenheit: „You Are There“ (CBS, 1947–50: Reporter berichten live aus der Antike) u.a. ----------------
+def antike_tracks():
+    res = []
+    q = urllib.parse.urlencode({"q": 'mediatype:audio AND title:("You Are There") AND (Caesar OR Troy OR Socrates OR Rome OR Pompeii OR Cleopatra OR Alexander OR Hannibal OR Cicero OR Nero OR Carthage OR Pharaoh OR Gladiator OR Athens OR Sparta OR Archimedes OR Olympic OR Caligula OR Moses OR Egypt OR Babylon)',
+                                "fl[]": ["identifier", "title"], "rows": 40, "output": "json"}, doseq=True)
+    docs = get("https://archive.org/advancedsearch.php?" + q)["response"]["docs"]
+    extra = [("hannibal-radio-play-adaptation", "Hannibal (Hörspiel)", "en"), ("atlantis-der-versunkene-kontinent-audito", "Atlantis – Der versunkene Kontinent (Hörspiel, Auditon 1978)", "de"),
+             ("the-odyssey-2004-radio-drama", "Die Odyssee (Radio-Drama)", "en"), ("Escape480215AncientSorceries", "Escape – Ancient Sorceries", "en"),
+             ("william-shakespeare-julius-caesar", "Shakespeare: Julius Caesar", "en"), ("george-bernard-shaw-caesar-and-cleopatra", "Shaw: Caesar and Cleopatra", "en"),
+             ("JuliusCaesar_201711", "Julius Caesar (KSDB Radio Playhouse)", "en")]
+    for d in docs: extra.append((d["identifier"], d["title"], "en"))
+    q2 = urllib.parse.urlencode({"q": 'mediatype:audio AND collection:oldtimeradio AND title:(Gladiator OR "Julius Caesar" OR Cleopatra OR Pompeii OR Spartacus OR Hannibal OR Pharaoh OR "Ancient Rome" OR Socrates OR "Roman Empire" OR Caligula)',
+                                 "fl[]": ["identifier", "title"], "sort[]": "downloads desc", "rows": 40, "output": "json"}, doseq=True)
+    for d in get("https://archive.org/advancedsearch.php?" + q2)["response"]["docs"]:
+        if re.search(r"Gladiator|Caesar|Cleopatra|Pompeii|Spartacus|Hannibal|Pharaoh|Rome|Roman|Socrates|Caligula", d["title"]) and re.search(r"\b(19[2-6]\d)", d["title"]) and not re.search(r"Joan Looks|Nero Wolfe|Passing Parade|Peter Troy|Coin of Cleopatra|Lecter|Gadot|Horse|Freddy|Parenti|TUC Radio|Yangosian|Curious|KGRC|God Rock|Mission Control|Temporada", d["title"]):
+            extra.append((d["identifier"], d["title"], "en"))
+    for ident, title, lang in extra:
+        try:
+            m = get("https://archive.org/metadata/" + ident)
+            fs = [f for f in m.get("files", []) if f["name"].lower().endswith(".mp3") and 300_000 < int(f.get("size", 0)) <= 60e6]
+            if not fs: continue
+            f = max(fs, key=lambda f: int(f.get("size", 0)))
+            station = "You Are There (CBS)" if "You Are There" in title else "Hörspiel" if lang == "de" else "Escape (CBS)" if title.startswith("Escape") else "Radio-Theater"
+            res.append({"id": "ia:" + ident, "title": title[:110], "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(f['name'])}",
+                        "source": "https://archive.org/details/" + ident, "license": "unklar", "lang": lang, "station": station})
+        except Exception as e: print("antike Fehler", ident, str(e)[:40], file=sys.stderr)
+    return res
+
+json.dump({"911": {"from": "2001-09-11", "to": "2001-09-20", "tracks": out}, "zukunft": {"tracks": sf_tracks()}, "antike": {"tracks": antike_tracks()}}, open("specials.json", "w"), ensure_ascii=False, indent=1)
 print(len(out), "Aufnahmen")

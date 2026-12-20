@@ -1,0 +1,146 @@
+{
+ "live": {
+  "tracks": [
+   {
+    "id": "live:Deutschlandfunk",
+    "title": "Deutschlandfunk – Live",
+    "station": "Deutschlandfunk",
+    "url": "https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3",
+    "source": "https://www.deutschlandfunk.de",
+    "license": "Live-Stream",
+    "lang": "de",
+    "live": true
+   },
+   {
+    "id": "live:Deutschlandfunk Kultur",
+    "title": "Deutschlandfunk Kultur – Live",
+    "station": "Deutschlandfunk Kultur",
+    "url": "https://st02.sslstream.dlf.de/dlf/02/128/mp3/stream.mp3",
+    "source": "https://www.deutschlandfunkkultur.de",
+    "license": "Live-Stream",
+    "lang": "de",
+    "live": true
+   },
+   {
+    "id": "live:Deutschlandfunk Nova",
+    "title": "Deutschlandfunk Nova – Live",
+    "station": "Deutschlandfunk Nova",
+    "url": "https://st03.sslstream.dlf.de/dlf/03/128/mp3/stream.mp3",
+    "source": "https://www.deutschlandfunknova.de",
+    "license": "Live-Stream",
+    "lang": "de",
+    "live": true
+   },
+   {
+    "id": "live:WDR 5",
+    "title": "WDR 5 – Live",
+    "station": "WDR 5",
+    "url": "https://wdr-wdr5-live.icecastssl.wdr.de/wdr/wdr5/live/mp3/128/stream.mp3",
+    "source": "https://www1.wdr.de/radio/wdr5/",
+    "license": "Live-Stream",
+    "lang": "de",
+    "live": true
+   },
+   {
+    "id": "live:NDR Info",
+    "title": "NDR Info – Live",
+    "station": "NDR Info",
+    "url": "https://icecast.ndr.de/ndr/ndrinfo/niedersachsen/mp3/128/stream.mp3",
+    "source": "https://www.ndr.de/ndrinfo/",
+    "license": "Live-Stream",
+    "lang": "de",
+    "live": true
+   },
+   {
+    "id": "live:BR24",
+    "title": "BR24 – Live",
+    "station": "BR24",
+    "url": "https://dispatcher.rndfnk.com/br/br24/live/mp3/mid",
+    "source": "https://www.br.de/radio/br24/",
+    "license": "Live-Stream",
+    "lang": "de",
+    "live": true
+   },
+   {
+    "id": "live:hr-info",
+    "title": "hr-info – Live",
+    "station": "hr-info",
+    "url": "https://dispatcher.rndfnk.com/hr/hrinfo/live/mp3/128/stream.mp3",
+    "source": "https://www.hr-inforadio.de",
+    "license": "Live-Stream",
+    "lang": "de",
+    "live": true
+   },
+   {
+    "id": "live:SRF 1 (Schweiz)",
+    "title": "SRF 1 (Schweiz) – Live",
+    "station": "SRF 1 (Schweiz)",
+    "url": "https://stream.srg-ssr.ch/m/drs1/mp3_128",
+    "source": "https://www.srf.ch/radio-srf-1",
+    "license": "Live-Stream",
+    "lang": "de",
+    "live": true
+   },
+   {
+    "id": "live:BBC World Service",
+    "title": "BBC World Service – Live",
+    "station": "BBC World Service",
+    "url": "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
+    "source": "https://www.bbc.co.uk/sounds/play/live:bbc_world_service",
+    "license": "Live-Stream",
+    "lang": "en",
+    "live": true
+   },
+   {
+    "id": "live:BBC Radio 4",
+    "title": "BBC Radio 4 – Live",
+    "station": "BBC Radio 4",
+    "url": "https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourfm",
+    "source": "https://www.bbc.co.uk/sounds/play/live:bbc_radio_fourfm",
+    "license": "Live-Stream",
+    "lang": "en",
+    "live": true
+   },
+   {
+    "id": "live:NPR (USA)",
+    "title": "NPR (USA) – Live",
+    "station": "NPR (USA)",
+    "url": "https://npr-ice.streamguys1.com/live.mp3",
+    "source": "https://www.npr.org",
+    "license": "Live-Stream",
+    "lang": "en",
+    "live": true
+   },
+   {
+    "id": "live:franceinfo",
+    "title": "franceinfo – Live",
+    "station": "franceinfo",
+    "url": "https://icecast.radiofrance.fr/franceinfo-midfi.mp3",
+    "source": "https://www.francetvinfo.fr/radio",
+    "license": "Live-Stream",
+    "lang": "fr",
+    "live": true
+   },
+   {
+    "id": "live:France Culture",
+    "title": "France Culture – Live",
+    "station": "France Culture",
+    "url": "https://icecast.radiofrance.fr/franceculture-midfi.mp3",
+    "source": "https://www.radiofrance.fr/franceculture",
+    "license": "Live-Stream",
+    "lang": "fr",
+    "live": true
+   },
+   {
+    "id": "live:Monte Carlo Doualiya (arabisch)",
+    "title": "Monte Carlo Doualiya (arabisch) – Live",
+    "station": "Monte Carlo Doualiya (arabisch)",
+    "url": "https://montecarlodoualiya128k.ice.infomaniak.ch/montecarlodoualiya-128.mp3",
+    "source": "https://www.mc-doualiya.com",
+    "license": "Live-Stream",
+    "lang": "ar",
+    "live": true
+   }
+  ]
+ }
+}
