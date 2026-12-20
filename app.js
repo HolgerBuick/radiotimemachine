@@ -141,7 +141,7 @@ async function loadStation(s, preload = false) {
     if (window.caches) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
   } catch {}
   if (tok !== s.tok) return;
-  const next = reason => { s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
+  const next = reason => { if (s.el) { s.el.pause(); } s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
   const host = (() => { try { return new URL(t.url, location.href).host; } catch { return ""; } })();
   const start = viaGraph => {
     let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = "auto"; el.src = url;
@@ -158,7 +158,7 @@ async function loadStation(s, preload = false) {
         s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } fetch(t.url).then(r => r.ok ? caches.open("rtm-audio").then(c => c.put(t.url, r)).then(() => { s.status = "📡 gestreamt, lokal gespeichert"; update(); }) : 0).catch(() => {}); }, 12000);
       }
     });
-    el.addEventListener("ended", () => { if (dead) return; s.started = false; s.caching = false; next(); });   // Programm läuft live weiter
+    el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false; s.caching = false; next(); });   // Programm läuft live weiter
     el.addEventListener("error", () => {
       if (tok !== s.tok || dead) return; dead = true; el.pause(); el.removeAttribute("src");
       if (viaGraph && !cached && !s.started) { const n = noCors(); n.add(host); try { localStorage.setItem("rtm-nocors", JSON.stringify([...n])); } catch {} start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
@@ -195,10 +195,14 @@ function update() {
   if (ctx && on) {
     const t = ctx.currentTime;
     nodes.master.gain.setTargetAtTime(vol * vol * 1.3, t, .05);
+    const loud = STATIONS.filter(s => s.sig > .03).sort((a, b) => b.sig - a.sig).slice(0, 2);   // hörbar sind nie mehr als 2 Sender (die beiden nächsten)
     STATIONS.forEach(s => {
-      const g = s.sig * s.sig;
-      if (s.direct && s.el) s.el.volume = clamp(g * vol); else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
-      if (s.el && s.el.paused && (s.q > .03 || (!s.parked && !s.hot))) { s.parked = false; s.el.play().catch(() => {}); }
+      const g = loud.includes(s) ? s.sig * s.sig : 0;
+      if (s.direct && s.el) {   // ohne Klangfilter: iPhones ignorieren .volume, deshalb stumm schalten bzw. pausieren
+        s.el.muted = g === 0; s.el.volume = clamp(g * vol);
+        if (g === 0 && !s.el.paused) { s.el.pause(); s.parked = true; }
+      } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
+      if (s.el && s.el.paused && (s.q > .03 || (!s.parked && !s.hot)) && !(s.direct && g === 0)) { s.parked = false; s.el.play().catch(() => {}); }
     });
     const running = STATIONS.filter(s => s.el && !s.el.paused);   // höchstens 6 Sender laufen parallel
     running.sort((a, b) => b.d - a.d).slice(0, Math.max(0, running.length - 6)).forEach(s => { s.el.pause(); s.parked = true; });
