@@ -330,8 +330,17 @@ function skin() {
   $("brand").textContent = (special && modeTxt(special).brand) || E.brand; $("eraName").textContent = (special && modeTxt(special).era) || E.name;
   document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : E.key === "antike" ? "Rolle" : E.key === "2100" ? "Frequenz" : "Sender";
 }
+function placeRadio(smooth, again) {   // Radio so hinschieben, dass die Sendertasten knapp über der Zeitleiste sichtbar sind
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const t = document.querySelector(".tuner"); if (!t) return;
+    const y = t.getBoundingClientRect().bottom + scrollY - (innerHeight - $("dock").offsetHeight - 10);
+    scrollTo({top: Math.max(0, y), behavior: smooth ? "smooth" : "auto"});
+    if (!again) setTimeout(() => placeRadio(smooth, true), 450);   // nach dem Nachladen von Schrift/Skala noch einmal nachjustieren
+  }));
+}
 function enter(fn) {
-  settling = true; stopAll(); fn(); skin(); buildStations(); buildScale(); applyEra(); update();
+  const was = shownEra; settling = true; stopAll(); fn(); skin(); buildStations(); buildScale(); applyEra(); update();
+  if (shownEra !== was) placeRadio(true);
   clearTimeout(yTimer); yTimer = setTimeout(() => { settling = false; whoosh(); saveHash(); update(); }, 350);
 }
 function setYear(y) {
@@ -379,51 +388,67 @@ $("menuClose").onclick = closeMenu;
 addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 // ---------- Zeitwalze: ein drehbarer Zylinder, mit dem Daumen auf/ab wischen, rastet auf einem Jahr ein ----------
 const DRUM = (() => {
-  const box = $("drum"), inner = $("drumIn"), N = SEQ.length, STEP = 30, IH = 38, R = IH / 2 / Math.tan(STEP / 2 * Math.PI / 180);
+  // höhere Jahre oben; Daumen nach unten = vorwärts in der Zeit. Die ganze Leiste ist Wischfläche.
+  const box = $("drum"), inner = $("drumIn"), area = $("dock"), N = SEQ.length, STEP = 26, IH = 38, R = IH / 2 / Math.tan(STEP / 2 * Math.PI / 180);
   const label = v => typeof v === "number" ? v : {antike: "🏛 Antike", live: "● Live", zukunft: "🚀 Zukunft"}[v];
-  const items = SEQ.map((v, i) => { const d = document.createElement("div"); d.className = "di" + (typeof v === "number" ? (v % 10 ? "" : " dec") : " mode"); d.textContent = label(v); inner.append(d); return d; });
-  let pos = 0, vel = 0, drag = null, raf = 0, lastInt = 0, committed = -1, busy = false, inited = false;
+  const items = SEQ.map(v => { const d = document.createElement("div"); d.className = "di" + (typeof v === "number" ? (v % 10 ? "" : " dec") : " mode"); d.textContent = label(v); inner.append(d); return d; });
+  let pos = 0, vel = 0, drag = null, raf = 0, lastInt = 0, committed = -1, busy = false, inited = false, actx = null;
   const curIdx = () => { if (!special) return SEQ.indexOf(year); if (SEQ.includes(special)) return SEQ.indexOf(special); const m = MOMENTS[special]; return SEQ.indexOf(clamp(m ? +m.from.slice(0, 4) : 1990, 1900, 1990)); };
   const render = () => {
     items.forEach((el, i) => {
-      const a = (i - pos) * STEP;
-      if (Math.abs(a) > 95) { el.style.display = "none"; return; }
-      el.style.display = ""; el.style.transform = `translateY(-50%) rotateX(${-a}deg) translateZ(${R}px)`;
-      el.style.opacity = Math.max(.15, Math.cos(a * Math.PI / 180)).toFixed(2); el.classList.toggle("cur", Math.abs(i - pos) < .5);
+      const a = (i - pos) * STEP;   // positiver Winkel = oben: höhere Jahre liegen oben
+      if (Math.abs(a) > 92) { el.style.display = "none"; return; }
+      const c = Math.cos(a * Math.PI / 180);
+      el.style.display = ""; el.style.transform = `translateY(-50%) rotateX(${a}deg) translateZ(${R}px)`;
+      el.style.filter = `brightness(${(.25 + .85 * c * c).toFixed(2)})`; el.classList.toggle("cur", Math.abs(i - pos) < .5);
     });
     const r = Math.round(pos); if (r !== lastInt) { lastInt = r; click(); }
     box.setAttribute("aria-valuetext", String(label(SEQ[clamp(r, 0, N - 1)])));
   };
-  const click = () => {   // kleines Einrast-Klicken
+  const click = () => {   // Einrast-Klicken – auch bei ausgeschaltetem Radio
     try { navigator.vibrate && navigator.vibrate(4); } catch {}
-    if (!ctx || !on) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "square"; o.frequency.value = 1800; g.gain.setValueAtTime(.025, t); g.gain.exponentialRampToValueAtTime(.0001, t + .03); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .04);
+    try {
+      const c = ctx || (actx ||= new (window.AudioContext || window.webkitAudioContext)()); if (c.state === "suspended") c.resume();
+      const t = c.currentTime, len = Math.floor(c.sampleRate * .012), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 4);
+      const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = buf; f.type = "bandpass"; f.frequency.value = 2400; f.Q.value = 1.2; g.gain.value = Math.abs(vel) > .02 ? .18 : .32;
+      src.connect(f).connect(g).connect(c.destination); src.start(t);
+    } catch {}
   };
   const commit = k => { k = clamp(k, 0, N - 1); if (k === committed && k === curIdx()) return; committed = k; if (k !== curIdx()) goSeq(k); };
   const animate = () => {   // Schwung, dann weich einrasten
     cancelAnimationFrame(raf); let last = performance.now();
     const f = now => {
       const dt = Math.min(40, now - last); last = now;
-      if (Math.abs(vel) > .0025) { pos += vel * dt; vel *= Math.pow(.9965, dt); if (pos < 0 || pos > N - 1) { pos = clamp(pos, 0, N - 1); vel = 0; } }
+      if (Math.abs(vel) > .003) { pos += vel * dt; vel *= Math.pow(.9975, dt); if (pos < 0 || pos > N - 1) { pos = clamp(pos, 0, N - 1); vel = 0; } }
       else { vel = 0; const tg = Math.round(pos), d = tg - pos; if (Math.abs(d) < .004) { pos = tg; render(); busy = false; commit(tg); return; } pos += d * Math.min(1, dt / 70); }
       render(); raf = requestAnimationFrame(f);
     };
     raf = requestAnimationFrame(f);
   };
-  box.addEventListener("pointerdown", e => { cancelAnimationFrame(raf); busy = true; box.setPointerCapture(e.pointerId); drag = {y: e.clientY, p: pos, moved: 0, hist: [[performance.now(), e.clientY]]}; e.preventDefault(); });
-  box.addEventListener("pointermove", e => {
-    if (!drag) return; const dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dy));
-    pos = clamp(drag.p - dy / IH, -.45, N - .55); drag.hist.push([performance.now(), e.clientY]); if (drag.hist.length > 6) drag.hist.shift(); render();
+  area.addEventListener("pointerdown", e => {
+    if (e.target.closest("button,a,.momentmenu")) return;
+    cancelAnimationFrame(raf); busy = true; vel = 0; area.setPointerCapture(e.pointerId);
+    drag = {y: e.clientY, ly: e.clientY, lt: performance.now(), moved: 0, hist: [[performance.now(), pos]], onDrum: !!e.target.closest("#drum")}; e.preventDefault();
+  });
+  area.addEventListener("pointermove", e => {
+    if (!drag) return; const now = performance.now(), dy = e.clientY - drag.ly, sp = Math.abs(dy) / Math.max(8, now - drag.lt);   // px/ms
+    drag.moved = Math.max(drag.moved, Math.abs(e.clientY - drag.y)); drag.ly = e.clientY; drag.lt = now;
+    pos = clamp(pos + dy / IH * (1 + Math.min(4, sp * 1.6)), -.45, N - .55);   // schneller Daumen = beschleunigt
+    drag.hist.push([now, pos]); if (drag.hist.length > 6) drag.hist.shift(); render();
   });
   const up = e => {
-    if (!drag) return; const h = drag.hist, [t0, y0] = h[0], [t1, y1] = h[h.length - 1];
-    if (drag.moved < 5) { const r = box.getBoundingClientRect(), off = (e.clientY - (r.top + r.height / 2)) / IH; pos = Math.round(pos) + (Math.abs(off) > .6 ? Math.sign(off) * Math.min(2, Math.round(Math.abs(off))) : 0); pos = clamp(pos, 0, N - 1); vel = 0; }
-    else vel = performance.now() - t1 > 80 ? 0 : -((y1 - y0) / Math.max(16, t1 - t0)) / IH;
+    if (!drag) return; const h = drag.hist, [t0, p0] = h[0], [t1, p1] = h[h.length - 1];
+    if (drag.moved < 5) {
+      if (drag.onDrum) { const r = box.getBoundingClientRect(), off = (r.top + r.height / 2 - e.clientY) / IH; pos = clamp(Math.round(pos) + (Math.abs(off) > .6 ? Math.sign(off) * Math.min(2, Math.round(Math.abs(off))) : 0), 0, N - 1); }
+      vel = 0;
+    } else vel = performance.now() - t1 > 90 ? 0 : clamp((p1 - p0) / Math.max(16, t1 - t0) * 1.5, -.09, .09);
     drag = null; animate();
   };
-  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
-  let wt = 0; box.addEventListener("wheel", e => { e.preventDefault(); cancelAnimationFrame(raf); vel = 0; busy = true; pos = clamp(pos + e.deltaY / 120, 0, N - 1); render(); clearTimeout(wt); wt = setTimeout(animate, 120); }, {passive: false});
-  box.addEventListener("keydown", e => { const d = {ArrowUp: -1, ArrowDown: 1, PageUp: -10, PageDown: 10}[e.key]; if (d) { e.preventDefault(); busy = true; vel = 0; pos = clamp(Math.round(pos) + d, 0, N - 1); animate(); } });
+  area.addEventListener("pointerup", up); area.addEventListener("pointercancel", up);
+  let wt = 0; area.addEventListener("wheel", e => { if (e.target.closest(".momentmenu")) return; e.preventDefault(); cancelAnimationFrame(raf); busy = true; vel = 0; pos = clamp(pos - e.deltaY / 120, 0, N - 1); render(); clearTimeout(wt); wt = setTimeout(animate, 120); }, {passive: false});
+  box.addEventListener("keydown", e => { const d = {ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10}[e.key]; if (d) { e.preventDefault(); busy = true; vel = 0; pos = clamp(Math.round(pos) + d, 0, N - 1); animate(); } });
   return {sync() { if (busy) return; const k = curIdx(); if (k < 0 || (inited && pos === k)) return; inited = true; cancelAnimationFrame(raf); pos = k; committed = k; lastInt = k; render(); }};
 })();
 $("power").onclick = () => {
@@ -463,4 +488,4 @@ $("share").onclick = async () => {
   if (navigator.share) navigator.share(d).catch(() => {}); else { await navigator.clipboard.writeText(d.url); $("share").textContent = "✔ Link kopiert"; }
 };
 
-readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadCatalog().then(() => { if (startSpecial) { const t = tune; setSpecial(startSpecial).then(() => { tune = t; update(); }); } });
+readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadCatalog().then(() => { placeRadio(false); if (startSpecial) { const t = tune; setSpecial(startSpecial).then(() => { tune = t; update(); }); } });
