@@ -152,6 +152,29 @@ def src_early(years, a, have):
     print(f"Schellack: {len(docs)} Treffer, {sum(len(v) for v in res.values())} mit MP3", flush=True)
     return res
 
+# ---------------- Library of Congress "National Jukebox": gesprochene Schellackplatten 1900–1925 (direkte MP3) ----------------
+def src_jukebox(years, a, have):
+    res, page = {}, 1
+    while page:
+        for wait in (0, 20, 40, 60, 90):   # loc.gov drosselt schnell: geduldig wiederholen
+            time.sleep(wait); j = http_json(f"https://www.loc.gov/collections/national-jukebox/?fo=json&c=100&sp={page}&fa=subject_category:spoken")
+            if j and "results" in j: break
+        if not j or "results" not in j: break
+        for r in j.get("results", []):
+            iid = "loc:" + str(r.get("id", "")).rstrip("/").split("/")[-1]
+            m = re.match(r"(\d{4})", str(r.get("date") or ""))
+            media = next((x.get("media") for x in r.get("resources", []) if str(x.get("media", "")).endswith(".mp3")), None)
+            if not m or not media or int(m.group(1)) not in years or iid in have: continue
+            title = str(r.get("title", "")).strip()
+            c = "politik" if EARLY_POL.search(title) else "geschichte" if EARLY_HIS.search(title) else "kultur"
+            langs = " ".join(r.get("language", []) if isinstance(r.get("language"), list) else [str(r.get("language", ""))])
+            res.setdefault((int(m.group(1)), c), []).append({"id": iid, "title": f"{title[:130]} (Schellack {m.group(1)})", "url": media,
+                "source": str(r.get("id", "")).replace("http://", "https://"), "license": "https://www.loc.gov/collections/national-jukebox/about-this-collection/rights-and-access/",
+                "lang": "de" if re.search("german", langs, re.I) or looks_german(title) else ""})
+        page = page + 1 if (j.get("pagination") or {}).get("next") else 0
+    print(f"National Jukebox: {sum(len(v) for v in res.values())} gesprochene Platten", flush=True)
+    return res
+
 # ---------------- Deutsche Aufnahmen mit Jahr im Titel (ohne Datumsfeld) ----------------
 DATED_Q = ['title:(Rede OR Ansprache OR Reichstag OR Bundestag OR Regierungserklärung OR Weihnachtsansprache OR Neujahrsansprache OR Kanzler OR Reichskanzler)',
            'title:(Wochenschau OR Sondermeldung OR Rundfunk OR Nachrichten OR Reichsrundfunk OR Hörbericht OR Reportage OR Zeitzeuge OR Interview)',
@@ -334,6 +357,9 @@ def main():
     if "dated" in srcs:
         for (y, c), items in src_dated(set(years), a, have).items():
             put(y, c, items[:a.per_category])
+    if "jukebox" in srcs:
+        for (y, c), items in src_jukebox(set(years), a, have).items():
+            if c in cats: put(y, c, items[:a.per_category])
     if "early" in srcs:
         for (y, c), items in src_early(set(years), a, have).items():
             if c in cats: put(y, c, items[:a.per_category])
