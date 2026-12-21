@@ -175,12 +175,30 @@ function whoosh() {
 }
 const noCors = () => { try { return new Set(JSON.parse(localStorage.getItem("rtm-nocors") || "[]")); } catch { return new Set(); } };
 // Streaming: Die Aufnahme beginnt sofort zu spielen. Gespeichert (Cache) wird nur der Sender, den du gerade hörst.
+const cachedSet = new Set(), CACHE_MAX_MB = 25, CACHE_MAX_N = 30;
+async function trimCache() {   // Cache klein halten: nur die letzten Aufnahmen, keine großen Dateien (sonst wird das Handy langsam)
+  if (!window.caches) return;
+  try {
+    const c = await caches.open("rtm-audio"); let ks = await c.keys();
+    for (const k of ks.slice()) { const r = await c.match(k), n = +(r && r.headers.get("content-length") || 0); if (n > CACHE_MAX_MB * 1e6) { await c.delete(k); ks = ks.filter(x => x !== k); } }
+    for (const k of ks.slice(0, Math.max(0, ks.length - CACHE_MAX_N))) { await c.delete(k); ks = ks.filter(x => x !== k); }
+    ks.forEach(k => cachedSet.add(k.url));
+  } catch {}
+}
+async function cacheTrack(url) {   // nur kleine Dateien, nie ganze Sendungen von hunderten MB
+  try {
+    const r = await fetch(url), n = +r.headers.get("content-length") || 0;
+    if (!r.ok || !n || n > CACHE_MAX_MB * 1e6) { try { r.body && r.body.cancel(); } catch {} return false; }
+    await (await caches.open("rtm-audio")).put(url, r); cachedSet.add(url); trimCache(); return true;
+  } catch { return false; }
+}
+setTimeout(trimCache, 3000);
 async function loadStation(s, preload = false) {
   if (!ctx) return;
   s.loading = true; s.live = true; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.status = "lädt …";
   let url = t.url, cached = false;
   try {   // schon lokal gespeichert?
-    if (window.caches) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
+    if (window.caches && cachedSet.has(t.url)) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
   } catch {}
   if (tok !== s.tok) return;
   const next = reason => { if (s.el) { s.el.pause(); } s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
@@ -197,7 +215,7 @@ async function loadStation(s, preload = false) {
     el.addEventListener("playing", () => {
       s.started = true; s.hot = false; s.fail = 0; s.status = cached ? "💾 lokal gespeichert" : viaGraph ? "📡 gestreamt" : "📡 gestreamt (ohne Klangfilter)"; update();
       if (!cached && !s.caching && window.caches && !t.live) {   // im Hintergrund lokal ablegen, aber erst wenn der Stream läuft
-        s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } fetch(t.url).then(r => r.ok ? caches.open("rtm-audio").then(c => c.put(t.url, r)).then(() => { s.status = "📡 gestreamt, lokal gespeichert"; update(); }) : 0).catch(() => {}); }, 12000);
+        s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok) { s.status = "📡 gestreamt, lokal gespeichert"; update(); } }); }, 12000);
       }
     });
     el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false; s.caching = false; next(); });   // Programm läuft live weiter
