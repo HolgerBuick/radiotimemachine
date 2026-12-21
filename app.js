@@ -353,7 +353,7 @@ $("yearSlider").addEventListener("input", e => { const v = +e.target.value, m = 
 document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => goSeq(SEQ.indexOf(special || year) + +b.dataset.d));
 (function ticks() {
   const L = v => (v - 1880) / 140 * 100; let h = "";
-  for (let y = 1910; y <= 1990; y += 10) h += `<span style="left:${L(y)}%">${y}</span>`;
+  for (let y = 1920; y <= 1990; y += 10) h += `<span style="left:${L(y)}%">${y}</span>`;
   [["🏛", 1890], ["●", 1998], ["🚀", 2013]].forEach(([t, v]) => h += `<span class="ico" style="left:${L(v)}%">${t}</span>`);
   $("ticks").innerHTML = h;
 })();

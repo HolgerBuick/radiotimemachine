@@ -55,7 +55,7 @@ IA_DE = {"politik": '(rede OR ansprache OR bundestag OR reichstag OR kanzler OR 
          "kultur": '(hörspiel OR hoerspiel OR kabarett OR lesung OR feature OR rundfunk)'}
 IA_EXCL = 'NOT collection:(etree OR 78rpm OR georgeblood OR audio_music OR netlabels OR librivoxaudio) AND NOT subject:(music OR songs OR concert OR jazz)'
 
-MUSIC_TITLE = re.compile(r"\b(lost-found|bootleg|live and bootlegs|side [ab]|cylinder|score|ballad|album|hits|song|songs|lieder|symphon|sonata|concerto|waltz|ständchen|ouvertüre|overture|melod|jeffersonian|ai narration)", re.I)
+MUSIC_TITLE = re.compile(r"\b(lost-found|bootleg|live and bootlegs|side [ab]|cylinder|score|ballad|album|hits|song|songs|lieder|symphon|sonata|concerto|waltz|ständchen|ouvertüre|overture|melod|jeffersonian|ai narration|springsteen|sonic youth|radio 100 festival|live - \d{4}|live at)", re.I)
 
 def ia_search(y, cat, rows, german):
     q = f"mediatype:audio AND date:[{y}-01-01 TO {y}-12-31] AND {IA_TERMS[cat]} AND {IA_EXCL}"
