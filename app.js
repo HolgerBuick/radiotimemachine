@@ -141,7 +141,8 @@ function buildScale() {
   const E = ERAS.find(e => e.key === shownEra); let h = "";
   for (let i = 0; i <= 50; i++) h += `<i class="tick${i % 5 === 0 ? " maj" : ""}" style="left:${i * 2}%"></i>`;
   for (let i = 0; i <= 5; i++) { const x = E.range[0] + (E.range[1] - E.range[0]) * i / 5; h += `<span class="num${i === 0 ? " first" : i === 5 ? " last" : ""}" style="left:${i * 20}%">${Math.round(x)}</span>`; }
-  STATIONS.forEach((s, i) => h += `<span class="stn${s.de || s.pri ? " de" : ""}${STATIONS.length > 30 && i % 2 && !s.pri ? " lo" : ""} row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.tag}">${s.name}<small>${s.tag}${s.de ? " · DE" : ""}</small></span>`);
+  const nS = STATIONS.length, rows = nS > 12 ? 3 : nS > 6 ? 2 : 1, gw = ($("glass").clientWidth || 360) * (nS > 30 ? 2 : 1), mw = Math.max(34, Math.round(gw * .8 / Math.max(1, nS - 1) * rows - 6));   // Platz pro Name, damit nichts überlappt
+  STATIONS.forEach((s, i) => h += `<span class="stn${s.de || s.pri ? " de" : ""}${STATIONS.length > 30 && i % 2 && !s.pri ? " lo" : ""} row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.name} · ${s.tag}"><span class="sn" style="max-width:${mw}px">${s.name}</span><small style="max-width:${mw}px">${s.tag}${s.de ? " · DE" : ""}</small></span>`);
   $("scale").classList.toggle("dense", STATIONS.length > 12); $("scale").classList.toggle("huge", STATIONS.length > 30); $("scale").innerHTML = h;
   const keys = $("keys"); keys.innerHTML = "";
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
@@ -202,7 +203,7 @@ async function loadStation(s, preload = false) {
     if (window.caches && cachedSet.has(t.url)) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
   } catch {}
   if (tok !== s.tok) return;
-  const next = reason => { if (s.el) { killEl(s.el); } s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
+  const next = reason => { if (s.el) { killEl(s.el); } s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.fail = 0; s.cool = performance.now() + 20000; s.status = "Sender gestört – neuer Versuch gleich"; update(); return; } } loadStation(s); };
   const host = (() => { try { return new URL(t.url, location.href).host; } catch { return ""; } })();
   const start = viaGraph => {
     let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = "auto"; el.src = url;
@@ -238,8 +239,8 @@ function update() {
   const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
   if (near) near.d = Math.abs(near.pos - tune);
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
-  $("freq").textContent = E.unit(tune); $("year").textContent = !special ? year : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? MOMENTS[special].icon + " " + (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown.split("–")[0].split("/")[0].trim().replace(/\.$/, "")) : MODE_TXT[special].year;
-  $("yearSlider").value = special ? MODES[special] : year; $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
+  $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? MOMENTS[special].icon + " " + (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
+  try { DRUM.sync(); } catch {} $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}${near.de ? " · 🇩🇪" : ""}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
@@ -291,7 +292,7 @@ function preloadNearest() {
   STATIONS.forEach(s => { if (s.el && !cand.includes(s) && s.sig <= .03) { s.tok++; killEl(s.el); s.el = null; s.hot = false; s.loading = false; s.started = false; s.parked = false; s.parkedAt = 0; s.caching = false; } });   // Weitentfernte freigeben
   let buffering = cand.filter(s => s.loading || (s.el && s.el.readyState < 3)).length;
   cand.forEach((s, i) => {
-    if (s.el || s.loading) return;
+    if (s.el || s.loading || (s.cool && performance.now() < s.cool)) return;
     if (!(i === 0 && s.d < .05) && buffering >= MAXBUF) return;
     buffering++; loadStation(s, true);
   });
@@ -376,13 +377,54 @@ const closeMenu = () => { $("momentMenu").hidden = true; $("menuBtn").setAttribu
 $("menuBtn").onclick = () => $("momentMenu").hidden ? openMenu() : closeMenu();
 $("menuClose").onclick = closeMenu;
 addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
-$("yearSlider").addEventListener("input", e => { const v = +e.target.value, m = modeAt(v); m ? setSpecial(m) : setYear(v); });
-document.querySelectorAll(".step[data-d]").forEach(b => b.onclick = () => goSeq(SEQ.indexOf(special || year) + +b.dataset.d));
-(function ticks() {
-  const L = v => (v - 1880) / 140 * 100; let h = "";
-  for (let y = 1920; y <= 1990; y += 10) h += `<span style="left:${L(y)}%">${y}</span>`;
-  [["🏛", 1890], ["●", 1998], ["🚀", 2013]].forEach(([t, v]) => h += `<span class="ico" style="left:${L(v)}%">${t}</span>`);
-  $("ticks").innerHTML = h;
+// ---------- Zeitwalze: ein drehbarer Zylinder, mit dem Daumen auf/ab wischen, rastet auf einem Jahr ein ----------
+const DRUM = (() => {
+  const box = $("drum"), inner = $("drumIn"), N = SEQ.length, STEP = 30, IH = 38, R = IH / 2 / Math.tan(STEP / 2 * Math.PI / 180);
+  const label = v => typeof v === "number" ? v : {antike: "🏛 Antike", live: "● Live", zukunft: "🚀 Zukunft"}[v];
+  const items = SEQ.map((v, i) => { const d = document.createElement("div"); d.className = "di" + (typeof v === "number" ? (v % 10 ? "" : " dec") : " mode"); d.textContent = label(v); inner.append(d); return d; });
+  let pos = 0, vel = 0, drag = null, raf = 0, lastInt = 0, committed = -1, busy = false, inited = false;
+  const curIdx = () => { if (!special) return SEQ.indexOf(year); if (SEQ.includes(special)) return SEQ.indexOf(special); const m = MOMENTS[special]; return SEQ.indexOf(clamp(m ? +m.from.slice(0, 4) : 1990, 1900, 1990)); };
+  const render = () => {
+    items.forEach((el, i) => {
+      const a = (i - pos) * STEP;
+      if (Math.abs(a) > 95) { el.style.display = "none"; return; }
+      el.style.display = ""; el.style.transform = `translateY(-50%) rotateX(${-a}deg) translateZ(${R}px)`;
+      el.style.opacity = Math.max(.15, Math.cos(a * Math.PI / 180)).toFixed(2); el.classList.toggle("cur", Math.abs(i - pos) < .5);
+    });
+    const r = Math.round(pos); if (r !== lastInt) { lastInt = r; click(); }
+    box.setAttribute("aria-valuetext", String(label(SEQ[clamp(r, 0, N - 1)])));
+  };
+  const click = () => {   // kleines Einrast-Klicken
+    try { navigator.vibrate && navigator.vibrate(4); } catch {}
+    if (!ctx || !on) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "square"; o.frequency.value = 1800; g.gain.setValueAtTime(.025, t); g.gain.exponentialRampToValueAtTime(.0001, t + .03); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .04);
+  };
+  const commit = k => { k = clamp(k, 0, N - 1); if (k === committed && k === curIdx()) return; committed = k; if (k !== curIdx()) goSeq(k); };
+  const animate = () => {   // Schwung, dann weich einrasten
+    cancelAnimationFrame(raf); let last = performance.now();
+    const f = now => {
+      const dt = Math.min(40, now - last); last = now;
+      if (Math.abs(vel) > .0025) { pos += vel * dt; vel *= Math.pow(.9965, dt); if (pos < 0 || pos > N - 1) { pos = clamp(pos, 0, N - 1); vel = 0; } }
+      else { vel = 0; const tg = Math.round(pos), d = tg - pos; if (Math.abs(d) < .004) { pos = tg; render(); busy = false; commit(tg); return; } pos += d * Math.min(1, dt / 70); }
+      render(); raf = requestAnimationFrame(f);
+    };
+    raf = requestAnimationFrame(f);
+  };
+  box.addEventListener("pointerdown", e => { cancelAnimationFrame(raf); busy = true; box.setPointerCapture(e.pointerId); drag = {y: e.clientY, p: pos, moved: 0, hist: [[performance.now(), e.clientY]]}; e.preventDefault(); });
+  box.addEventListener("pointermove", e => {
+    if (!drag) return; const dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dy));
+    pos = clamp(drag.p - dy / IH, -.45, N - .55); drag.hist.push([performance.now(), e.clientY]); if (drag.hist.length > 6) drag.hist.shift(); render();
+  });
+  const up = e => {
+    if (!drag) return; const h = drag.hist, [t0, y0] = h[0], [t1, y1] = h[h.length - 1];
+    if (drag.moved < 5) { const r = box.getBoundingClientRect(), off = (e.clientY - (r.top + r.height / 2)) / IH; pos = Math.round(pos) + (Math.abs(off) > .6 ? Math.sign(off) * Math.min(2, Math.round(Math.abs(off))) : 0); pos = clamp(pos, 0, N - 1); vel = 0; }
+    else vel = performance.now() - t1 > 80 ? 0 : -((y1 - y0) / Math.max(16, t1 - t0)) / IH;
+    drag = null; animate();
+  };
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+  let wt = 0; box.addEventListener("wheel", e => { e.preventDefault(); cancelAnimationFrame(raf); vel = 0; busy = true; pos = clamp(pos + e.deltaY / 120, 0, N - 1); render(); clearTimeout(wt); wt = setTimeout(animate, 120); }, {passive: false});
+  box.addEventListener("keydown", e => { const d = {ArrowUp: -1, ArrowDown: 1, PageUp: -10, PageDown: 10}[e.key]; if (d) { e.preventDefault(); busy = true; vel = 0; pos = clamp(Math.round(pos) + d, 0, N - 1); animate(); } });
+  return {sync() { if (busy) return; const k = curIdx(); if (k < 0 || (inited && pos === k)) return; inited = true; cancelAnimationFrame(raf); pos = k; committed = k; lastInt = k; render(); }};
 })();
 $("power").onclick = () => {
   on = !on; document.body.classList.toggle("off", !on);

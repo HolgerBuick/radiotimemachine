@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio-Zeitmaschine</title>
-<link rel="stylesheet" href="style.css?v=21"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=23"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><meta name="theme-color" content="#14110d"></head>
 <body data-era="1949" class="off">
 <div class="room">
@@ -35,6 +35,11 @@
    </div>
   </div>
  </div>
+ <div class="tuner" aria-label="Senderwahl">
+  <button class="seek" id="prevStn" aria-label="Voriger Sender">◀</button>
+  <div class="tunerinfo"><small>Sender</small><span class="stnname" id="stnName">–</span></div>
+  <button class="seek" id="nextStn" aria-label="Nächster Sender">▶</button>
+ </div>
  <section class="card" id="info" hidden><div id="title"></div><div id="meta"></div></section>
  <footer class="foot">
   <button id="install" hidden>⬇ App installieren</button><button id="share">🔗 Teilen</button>
@@ -48,18 +53,17 @@
  <ul id="momentList"></ul>
 </div>
 <div class="dock" id="dock">
- <div class="dockin">
-  <div class="dockhead"><button id="menuBtn" class="menubtn" aria-label="Historische Momente" aria-expanded="false" aria-controls="momentMenu">☰</button><span class="dtitle">⟲ Zeitmaschine</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span></div>
-  <div class="dockrow">
-   <button class="step" data-d="-10" aria-label="10 Jahre zurück">« 10</button><button class="step" data-d="-1" aria-label="1 Jahr zurück">‹</button>
-   <div class="sliderwrap"><input type="range" id="yearSlider" min="1880" max="2020" step="1" value="1949" aria-label="Jahr"><div class="ticks" id="ticks"></div></div>
-   <button class="step" data-d="1" aria-label="1 Jahr vor">›</button><button class="step" data-d="10" aria-label="10 Jahre vor">10 »</button>
+ <div class="dockin tm">
+  <button id="menuBtn" class="momentbtn" aria-label="Historische Momente auswählen" aria-expanded="false" aria-controls="momentMenu">
+   <span class="mbicons">🌕<i>✈</i>🧱</span><b>Historische<br>Momente</b><small>auswählen ▸</small>
+  </button>
+  <div class="drumwrap">
+   <div class="drum" id="drum" tabindex="0" role="slider" aria-label="Zeitwalze: Jahr wählen (nach oben/unten wischen)" aria-valuemin="1900" aria-valuemax="1990">
+    <div class="drumin" id="drumIn"></div>
+    <div class="drumshade"></div><div class="drumwin"></div>
+   </div>
   </div>
-  <div class="dockrow stnrow">
-   <button class="step wide" id="prevStn" aria-label="Voriger Sender">◀<span class="lbl"> Voriger Sender</span></button>
-   <span class="stnname" id="stnName">–</span>
-   <button class="step wide" id="nextStn" aria-label="Nächster Sender"><span class="lbl">Nächster Sender </span>▶</button>
-  </div>
+  <div class="tminfo"><span class="dtitle">Zeitwalze</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span><span class="dhint">⇅ wischen</span></div>
  </div>
 </div>
-<script src="app.js?v=21"></script></body></html>
+<script src="app.js?v=23"></script></body></html>

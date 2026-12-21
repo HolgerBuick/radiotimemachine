@@ -322,3 +322,45 @@ body.off .power span{animation:rtmpwr 2s ease-in-out infinite}
 @keyframes rtmpwr{50%{box-shadow:0 0 0 6px #ffd58a55,0 4px 8px #000a}}
 .stnname{white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media(max-width:720px){.step.wide .lbl{display:none}.step.wide{min-width:44px;padding:9px 12px;font-size:.9rem}.stnname{font-size:.78rem}}
+
+/* ===== Zeitwalze (Dock) ===== */
+body{padding-bottom:190px}
+.dock{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.dockin.tm{display:grid;grid-template-columns:minmax(78px,150px) minmax(170px,320px) minmax(70px,150px);justify-content:center;align-items:center;gap:12px}
+.drumwrap{padding:6px;border-radius:14px;background:linear-gradient(#6a5420,#d9b860 18%,#8a6a20 50%,#e6c873 82%,#5a4410);box-shadow:0 4px 10px #000c,inset 0 1px 0 #fff6}
+.drum{position:relative;height:138px;border-radius:9px;overflow:hidden;cursor:ns-resize;touch-action:none;perspective:520px;background:#0b0907;box-shadow:inset 0 0 0 2px #000,inset 0 8px 14px #000,inset 0 -8px 14px #000;outline:none}
+.drum:focus-visible{box-shadow:inset 0 0 0 2px #ffb347}
+.drumin{position:absolute;inset:0;transform-style:preserve-3d;background:linear-gradient(#1a140c,#5a4a30 30%,#8a7550 50%,#5a4a30 70%,#1a140c);}
+.drumin::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 6px,#0000000d 6px 7px)}
+.di{position:absolute;left:0;right:0;top:50%;height:38px;line-height:38px;text-align:center;backface-visibility:hidden;font:700 1.55rem 'Courier New',monospace;color:#f3dfae;text-shadow:0 1px 0 #000,0 -1px 0 #fff3;letter-spacing:.06em;will-change:transform}
+.di.dec{color:#ffd27a}.di.mode{font-size:1.1rem;letter-spacing:.02em}
+.di.cur{color:#ffb347;text-shadow:0 0 12px #ff8c1a,0 1px 0 #000;font-size:2rem}.di.mode.cur{font-size:1.25rem}
+.drumshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000e,#0000 34%,#0000 66%,#000e)}
+.drumwin{position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px;pointer-events:none;border-top:2px solid #c9a24a;border-bottom:2px solid #c9a24a;background:linear-gradient(#ffffff14,#0000 40%,#0000 70%,#ffffff0a);box-shadow:0 0 14px #ffb34733}
+.drumwin::before,.drumwin::after{content:"";position:absolute;top:50%;margin-top:-7px;border:7px solid transparent}
+.drumwin::before{left:2px;border-left-color:#e04a2a}.drumwin::after{right:2px;border-right-color:#e04a2a}
+.tminfo{display:flex;flex-direction:column;gap:4px;min-width:0;color:#e9c46a}
+.tminfo .dtitle{display:block!important;font-size:.6rem;letter-spacing:.25em}
+.tminfo .dyear,.dock.special .tminfo .dyear{font-size:.95rem;min-width:0;white-space:normal;line-height:1.2;color:#ffb347;text-shadow:0 0 8px #ff8c1a88}
+.tminfo .dera{margin:0;text-align:left;font-size:.66rem;line-height:1.25}
+.tminfo .dhint{font-size:.6rem;opacity:.5}
+.momentbtn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:12px;cursor:pointer;color:#f6e2b0;font:inherit;background:radial-gradient(circle at 50% 0,#5a2a1a,#2a120c 70%);border:2px solid #c9a24a;box-shadow:0 4px 10px #000a,inset 0 1px 0 #fff3;text-align:center}
+.momentbtn .mbicons{font-size:1.15rem;letter-spacing:2px;filter:drop-shadow(0 0 4px #ffb34788)}.momentbtn .mbicons i{font-style:normal;display:inline-block;transform:rotate(-20deg)}
+.momentbtn b{font-size:.72rem;line-height:1.15;letter-spacing:.04em}.momentbtn small{font-size:.6rem;opacity:.75;color:#ffb347}
+.momentbtn[aria-expanded="true"]{background:radial-gradient(circle at 50% 0,#8a3a1a,#3a160c 70%);box-shadow:0 0 14px #ffb34788}
+.momentmenu{bottom:172px}
+/* Senderwahl direkt unter dem Radio */
+.tuner{display:flex;align-items:center;gap:12px;max-width:560px;margin:14px auto 4px;padding:6px 8px;border-radius:40px;background:#0008;border:1px solid #fff2;box-shadow:inset 0 1px 0 #fff1}
+.seek{flex:0 0 auto;width:56px;height:56px;border-radius:50%;cursor:pointer;font-size:1.3rem;color:#222;border:0;background:radial-gradient(circle at 35% 30%,#fff,#c9c9c9 45%,#7a7a7a);box-shadow:0 4px 8px #000a,inset 0 -2px 3px #0005}
+.seek:active{transform:translateY(2px);box-shadow:0 1px 3px #000a}
+.tunerinfo{flex:1;min-width:0;text-align:center;display:flex;flex-direction:column}
+.tunerinfo small{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.tuner .stnname{font-size:.95rem;color:inherit;text-shadow:none}
+@media(max-width:720px){
+ .dockin.tm{grid-template-columns:76px 1fr 82px;gap:8px}
+ .drum{height:128px}.di.cur{font-size:1.8rem}
+ .tuner .stnname{font-size:.82rem}.seek{width:52px;height:52px}
+}
+.momentbtn .mbicons{white-space:nowrap;font-size:1rem;letter-spacing:0}.momentbtn b{font-size:.68rem}
+@media(max-width:720px){.momentbtn{padding:8px 4px}.momentbtn b{font-size:.62rem}}
+.stn .sn{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}.stn small{overflow:hidden;text-overflow:ellipsis}
