@@ -120,6 +120,38 @@ def src_curated(y, cat, want, have, a):
                         "lang": "de" if coll == "germanradio" or looks_german(d.get("title", "")) or re.search(r"german|^ger$|deu", str(d.get("language", "")), re.I) else ""})
     return out
 
+# ---------------- Frühe Schellackplatten (Great 78 Project / 78rpm): nur gesprochene Aufnahmen ----------------
+EARLY_POL = re.compile(r"\b(address|speech|president|senator|governor|campaign|liberty loan|league of nations|congress|rede|ansprache|kaiser|wilson|roosevelt|taft|harding|coolidge|bryan|pershing|suffrage|prohibition)\b", re.I)
+EARLY_HIS = re.compile(r"\b(war|troops|battle|army|navy|soldier|front|france|armistice|krieg|front|lincoln|washington|gettysburg|declaration)\b", re.I)
+def src_early(years, a, have):
+    lo, hi = min(years), max(years); res = {}
+    q = (f"(collection:georgeblood OR collection:78rpm) AND date:[{lo}-01-01 TO {hi}-12-31] AND "
+         '(subject:(speech OR "spoken word" OR recitation OR monologue OR comedy OR vaudeville OR address OR talking OR sketch) '
+         "OR title:(address OR speech OR recitation OR monologue OR rede OR ansprache OR vortrag))")
+    p = urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "date", "licenseurl", "subject", "language"], "sort[]": "date asc", "rows": 3000, "output": "json"}, doseq=True)
+    docs = (http_json("https://archive.org/advancedsearch.php?" + p) or {}).get("response", {}).get("docs", [])
+    todo = []
+    for d in docs:
+        ident, title = d["identifier"], str(d.get("title", ""))
+        m = re.match(r"(\d{4})", str(d.get("date") or ""))
+        if not m or int(m.group(1)) not in years or "ia:" + ident in have: continue
+        subj = " ".join(d["subject"]) if isinstance(d.get("subject"), list) else str(d.get("subject") or "")
+        if re.search(r"\b(song|vocal|fox ?trot|waltz|orchestra|band|instrumental|opera|ballad)\b", subj + " " + title, re.I) and not re.search(r"speech|spoken|recitation|monologue|address", subj, re.I): continue
+        c = "politik" if EARLY_POL.search(title) else "geschichte" if EARLY_HIS.search(title) else "kultur"
+        todo.append((int(m.group(1)), c, d))
+    def work(t):
+        y, c, d = t; name = ia_mp3(d["identifier"], a.max_mb)
+        if not name: return None
+        ident = d["identifier"]
+        return y, c, {"id": "ia:" + ident, "title": str(d.get("title", ident))[:140] + " (Schellack " + str(y) + ")",
+                      "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}", "source": "https://archive.org/details/" + ident,
+                      "license": d.get("licenseurl") or "unklar", "lang": "de" if looks_german(d.get("title", "")) or re.search(r"german|ger|deu", str(d.get("language", "")), re.I) else ""}
+    with ThreadPoolExecutor(a.workers) as ex:
+        for r in ex.map(work, todo):
+            if r: res.setdefault((r[0], r[1]), []).append(r[2])
+    print(f"Schellack: {len(docs)} Treffer, {sum(len(v) for v in res.values())} mit MP3", flush=True)
+    return res
+
 # ---------------- Deutsche Aufnahmen mit Jahr im Titel (ohne Datumsfeld) ----------------
 DATED_Q = ['title:(Rede OR Ansprache OR Reichstag OR Bundestag OR Regierungserklärung OR Weihnachtsansprache OR Neujahrsansprache OR Kanzler OR Reichskanzler)',
            'title:(Wochenschau OR Sondermeldung OR Rundfunk OR Nachrichten OR Reichsrundfunk OR Hörbericht OR Reportage OR Zeitzeuge OR Interview)',
@@ -302,6 +334,9 @@ def main():
     if "dated" in srcs:
         for (y, c), items in src_dated(set(years), a, have).items():
             put(y, c, items[:a.per_category])
+    if "early" in srcs:
+        for (y, c), items in src_early(set(years), a, have).items():
+            if c in cats: put(y, c, items[:a.per_category])
     if "arab" in srcs:
         for y, items in src_arab(set(years), a, have).items():
             put(y, "nachrichten", items[:a.per_category])

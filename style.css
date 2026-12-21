@@ -383,3 +383,21 @@ body{padding-bottom:190px}
 .drumwin{border:0;height:46px;margin-top:-23px;background:linear-gradient(#ffd27a26,#ffb34712 45%,#fff0 55%,#ffffff1a);box-shadow:inset 0 2px 0 #c9a24a,inset 0 -2px 0 #c9a24a,0 0 18px #ffb34744}
 .drumwin::before{left:15px}.drumwin::after{right:15px}
 .di.mode.cur{font-size:1.05rem}.di.mode{font-size:.95rem}
+
+/* Sendertasten: Drucktasten im Stil des jeweiligen Radios */
+.tuner{gap:14px;padding:8px 10px;border-radius:46px;background:linear-gradient(#0000004d,#0000002a);border:1px solid #ffffff22;box-shadow:inset 0 2px 6px #0008,0 1px 0 #ffffff14}
+.seek{position:relative;width:62px;height:62px;display:grid;place-items:center;color:var(--mark,#222);background:var(--knobbg,radial-gradient(circle at 35% 30%,#fff,#bbb 45%,#777));
+ border:3px solid #0000;background-clip:padding-box;box-shadow:0 0 0 3px #b8923f,0 6px 10px #000b,inset 0 2px 2px #fff6,inset 0 -4px 6px #0007;transition:transform .08s,box-shadow .08s}
+.seek svg{width:30px;height:30px;fill:currentColor;filter:drop-shadow(0 1px 0 #0009)}
+.seek:hover{box-shadow:0 0 0 3px #e6c873,0 6px 12px #000b,inset 0 2px 2px #fff6,inset 0 -4px 6px #0007}
+.seek:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 3px #b8923f,0 2px 4px #000b,inset 0 3px 6px #0008}
+.seek:focus-visible{outline:2px solid #ffb347;outline-offset:4px}
+.tunerinfo small{display:flex;justify-content:center;gap:8px}.tunerinfo small b{font-weight:400;letter-spacing:.1em;opacity:.9}
+.tuner .stnname{font-size:1rem;font-weight:600;letter-spacing:.02em}
+[data-era="2100"] .seek{box-shadow:0 0 0 2px #0ff,0 0 16px #0ff8,inset 0 0 12px #0ff4}[data-era="2100"] .seek svg{fill:#ff3df2;filter:drop-shadow(0 0 6px #ff3df2)}
+[data-era="2100"] .tuner{border-color:#0ff6;box-shadow:0 0 16px #0ff3,inset 0 0 12px #0ff2;color:#8ff3ff}
+[data-era="antike"] .seek{box-shadow:0 0 0 3px #5a3510,0 6px 10px #0008,inset 0 2px 3px #fff8}[data-era="antike"] .seek svg{fill:#2c1a08;filter:none}
+[data-era="antike"] .tuner{background:linear-gradient(#cdbf9f,#b8a67f);border-color:#8d7a52;color:#2c1a08}
+[data-era="1980"] .seek,[data-era="1970"] .seek{border-radius:12px}
+@media(max-width:720px){.seek{width:58px;height:58px}.seek svg{width:27px;height:27px}.tuner .stnname{font-size:.86rem}}
+[data-era="1900"] .seek svg{fill:#3a2410;filter:drop-shadow(0 1px 0 #fff8)}

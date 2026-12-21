@@ -242,6 +242,7 @@ function update() {
   $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? MOMENTS[special].icon + " " + (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
   try { DRUM.sync(); } catch {} $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
+  { const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : ""; }
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
