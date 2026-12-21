@@ -447,3 +447,14 @@ body.off[data-era="1900"] .disc{animation-play-state:paused}
 [data-era="1900"] .glass::after{right:7%;top:12%;width:110px;height:7px;transform-origin:96% 50%;transform:rotate(-32deg);z-index:6;
  background:linear-gradient(#f3dc9a,#a07a2a 60%,#6a4c14);box-shadow:0 6px 6px #000a}
 [data-era="1900"] .glass{z-index:0}
+
+/* ===== Weltempfänger: Erdkugel im Live-Modus ===== */
+.globebox{display:none}
+body.globe .globebox{display:grid;justify-items:center;gap:6px;align-self:center}
+body.globe #globe{width:250px;height:250px;border-radius:50%;cursor:grab;touch-action:none;background:radial-gradient(circle,#0b1a2a 0 62%,#05080c 70%);
+ box-shadow:0 0 0 6px #2a2a2a,0 0 0 8px #8a8a8a,0 0 0 11px #1a1a1a,0 12px 26px #000c,inset 0 0 30px #000}
+body.globe #globe:active{cursor:grabbing}
+.ginfo{font:600 .72rem system-ui,sans-serif;letter-spacing:.04em;color:#7dff9d;text-shadow:0 0 8px #4dff7a88;min-height:1.2em;text-align:center;max-width:280px}
+body.globe .ginfo::after{content:"↔ Kugel mit dem Daumen drehen";display:block;opacity:.5;font-weight:400}
+@media(min-width:721px){body.globe .panel{grid-template-columns:auto 1fr;column-gap:26px}body.globe .globebox{grid-row:1 / span 3}body.globe #globe{width:290px;height:290px}}
+@media(max-width:720px){body.globe #globe{width:200px;height:200px}}

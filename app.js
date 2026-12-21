@@ -33,7 +33,7 @@ const SEQ = ["antike", ...Array.from({length: 91}, (_, i) => 1900 + i), "live", 
 const MODE_TXT = {
   antike: {brand: "Chronos", era: "Ferne Vergangenheit – Hörspiele", dock: "Ferne Vergangenheit · Radio-Hörspiele", year: "🏛 Antike", era_key: "1920",
     info: "Ferne Vergangenheit – Reporter berichten live aus der Antike („You Are There“) und Hörspiele."},
-  live: {brand: "Live", era: "Jetzt – Internet-Radio", dock: "Jetzt · Live-Sender aus dem Internet", info: "Heute – Live-Sender aus dem Internet."},
+  live: {brand: "Weltempfänger", era: "Jetzt – Erdkugel drehen, Sender rund um das Fadenkreuz", dock: "Jetzt · Weltempfänger: Kugel drehen", info: "Heute – Live-Sender aus aller Welt. Dreh die Erdkugel: die Sender rund um das Fadenkreuz erscheinen auf der Skala."},
   zukunft: {brand: "Futura", era: "Zukunft – Science-Fiction-Hörspiele", dock: "Zukunft · Science-Fiction-Hörspiele", year: "🚀 Zukunft",
     info: "Zukunft – Science-Fiction-Hörspiele aus dem Radio."}
 };
@@ -77,7 +77,23 @@ function buildRecords() {   // Grammophon: jede Aufnahme ist eine eigene Platte 
   STATIONS = all.map(({k, t}, i) => ({k, de: t.lang === "de", tag: CATS[k], tracks: [t], name: recTitle(t).slice(0, 40), rec: true, pos: n > 1 ? .04 + .92 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.004, Math.min(.045, .45 * .92 / (n - 1))) : .045;
 }
+let globeList = [];
+function buildGlobeStations() {   // Weltempfänger: Sender rund um den Mittelpunkt der Erdkugel, von West nach Ost auf der Skala
+  const L = globeList.slice().sort((a, b) => a.lon - b.lon || a.lat - b.lat), n = L.length;
+  STATIONS = L.map((x, i) => ({k: "nachrichten", de: /^de/i.test(x.lang) || x.lang === "german", uuid: x.uuid, tag: [x.cc, x.state].filter(Boolean).join(" · ").slice(0, 26),
+    tracks: [{id: "rb:" + x.uuid, title: `${x.name}${x.tags ? " (" + x.tags.split(",").slice(0, 3).join(", ") + ")" : ""}`, station: x.name, url: x.url, source: x.home, license: "Live-Stream", lang: x.lang, live: true}],
+    name: x.name.slice(0, 26), pos: n > 1 ? .05 + .90 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
+  STATIONS.W = n > 1 ? Math.max(.006, Math.min(.045, .45 * .9 / (n - 1))) : .045;
+}
+function globeArrived(list) {   // neue Senderliste nach dem Drehen der Kugel
+  const first = !globeList.length; globeList = list; if (special !== "live") return;
+  if (first) placeRadio(true);
+  stopAll(); buildStations(); buildScale(); applyEra();
+  const c = GLOBE.near(), s = c && STATIONS.find(x => x.uuid === c.uuid); tune = s ? s.pos : .5; raw = tune;   // auf den Sender am Fadenkreuz einstellen
+  update();
+}
 function buildStations() {
+  if (special === "live") return buildGlobeStations();
   if (special) return buildSpecialStations();
   if (shownEra === "1900") return buildRecords();
   const E = ERAS.find(e => e.key === shownEra), r = seeded(year * 7919 + 13);
@@ -268,9 +284,10 @@ function update() {
   try { DRUM.sync(); } catch {} $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
   if (shownEra === "1900") showRecord(near);
+  if (special === "live") GLOBE.mark(near && Math.abs(near.pos - tune) < .03 ? near.uuid : null);
   $("stnWord").textContent = shownEra === "1900" ? "Platte" : shownEra === "antike" ? "Rolle" : "Sender";
   { const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : ""; }
-  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
+  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : special === "live" ? "hier keine Sender – Kugel weiterdrehen" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
     s.d = Math.abs(tune - s.pos); s.q = s.d >= W ? 0 : Math.pow(1 - s.d / W, 1.6); s.sig = s.tracks.length ? s.q : 0;
@@ -356,6 +373,7 @@ $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 let yTimer;
 function skin() {
   const E = special ? (MOMENTS[special] ? eraOf(clamp(+MOMENTS[special].from.slice(0, 4), 1920, 1990)) : ERAS.find(e => e.key === (special === "antike" ? "antike" : special === "zukunft" ? "2100" : "1980"))) : eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
+  document.body.classList.toggle("globe", special === "live");
   $("brand").textContent = (special && modeTxt(special).brand) || E.brand; $("eraName").textContent = (special && modeTxt(special).era) || E.name;
   document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : E.key === "antike" ? "Rolle" : E.key === "2100" ? "Frequenz" : "Sender";
 }
@@ -368,7 +386,7 @@ function placeRadio(smooth, again) {   // Radio so hinschieben, dass die Sendert
   }));
 }
 function enter(fn) {
-  const was = shownEra; settling = true; stopAll(); fn(); skin(); buildStations(); buildScale(); applyEra(); update();
+  const was = shownEra; settling = true; stopAll(); fn(); if (special !== "live") GLOBE.stop(); skin(); buildStations(); buildScale(); applyEra(); update();
   if (shownEra !== was) placeRadio(true);
   clearTimeout(yTimer); yTimer = setTimeout(() => { settling = false; whoosh(); saveHash(); update(); }, 350);
 }
@@ -394,11 +412,7 @@ async function setSpecial(key) {
   if (!specials[key]) return;
   enter(() => { special = key; });
   tune = STATIONS.length ? STATIONS[0].pos : .5; update();
-  if (key === "live" && !liveExtra.length && !liveTried) {   // zusätzliche Sender aus dem Verzeichnis nachladen (blockiert den Start nicht)
-    liveTried = true;
-    fetchLive().then(t => { const have = new Set((specials.live?.tracks || []).map(x => x.url)); liveExtra = t.filter(x => !have.has(x.url));
-      if (special === "live" && liveExtra.length) { const keep = tune; stopAll(); buildStations(); tune = keep; buildScale(); applyEra(); update(); } });
-  }
+  if (key === "live") GLOBE.start(globeArrived);
 }
 const goSeq = i => { const v = SEQ[clamp(i, 0, SEQ.length - 1)]; typeof v === "number" ? setYear(v) : setSpecial(v); };
 function buildMenu() {

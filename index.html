@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio-Zeitmaschine</title>
-<link rel="stylesheet" href="style.css?v=28"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=29"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><meta name="theme-color" content="#14110d"></head>
 <body data-era="1949" class="off">
 <div class="room">
@@ -14,6 +14,7 @@
     <div class="front">
      <div class="speaker l"><i></i></div>
      <div class="panel">
+      <div class="globebox" id="globeBox"><canvas id="globe" aria-label="Erdkugel: mit dem Daumen drehen, um Sender zu finden"></canvas><div class="ginfo" id="gInfo"></div></div>
       <div class="dialrow">
        <div class="dial">
         <div class="glass" id="glass"><div class="turntable"><div class="platter"><div class="disc empty" id="disc"><div class="dlabel"><b id="discTitle"></b><small id="discSub"></small></div></div></div></div><div class="scale" id="scale"></div><div class="needle" id="needle"></div><div class="glare"></div><div class="lampglow"></div></div>
@@ -68,4 +69,4 @@
   <div class="tminfo"><span class="dtitle">Zeitwalze</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span><span class="dhint">⇅ wischen</span></div>
  </div>
 </div>
-<script src="app.js?v=28"></script></body></html>
+<script src="globe.js?v=29"></script><script src="app.js?v=29"></script></body></html>
