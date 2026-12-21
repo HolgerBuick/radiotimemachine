@@ -449,56 +449,24 @@ body.off[data-era="1900"] .disc{animation-play-state:paused}
 [data-era="1900"] .glass{z-index:0}
 
 /* ===== Weltempfänger: Erdkugel im Live-Modus ===== */
-.globebox,.favbtn{display:none}
-body.globe .globebox{display:grid;justify-items:center;gap:8px;align-self:center}
-.gstage{position:relative;--gs:250px;width:var(--gs);height:var(--gs)}
-.gwin{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#0b1a2a 0 62%,#05080c 70%);
- box-shadow:0 0 0 6px #2a2a2a,0 0 0 8px #9a9a9a,0 0 0 11px #1a1a1a,0 12px 26px #000c,inset 0 0 30px #000}
-#globe{width:100%;height:100%;display:block;cursor:grab;touch-action:none}#globe:active{cursor:grabbing}
-/* Rollklappe aus Metall-Lamellen */
-.flap{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:#ffd27a;text-shadow:0 1px 0 #000,0 0 10px #ffb34788;
- background:repeating-linear-gradient(#5a5a5a 0 2px,#cfcfcf 3px,#9a9a9a 9px,#4a4a4a 12px,#2a2a2a 13px);box-shadow:inset 0 -10px 18px #0009,inset 0 0 40px #0007;
- transform:translateY(-101%);transition:transform .55s cubic-bezier(.5,1.6,.5,1)}
-.flap b{font:700 1.05rem system-ui,sans-serif;letter-spacing:.12em;padding:6px 14px;border-radius:6px;background:#111c;box-shadow:inset 0 1px 3px #000,0 1px 0 #fff3}
-.flap small{font:.68rem system-ui,sans-serif;color:#e9dcc0;background:#111b;padding:2px 8px;border-radius:4px}
-.flapgrip{position:absolute;bottom:18%;width:34%;height:12px;border-radius:6px;background:linear-gradient(#eee,#888);box-shadow:0 2px 3px #000a,inset 0 1px 0 #fff}
-.gwin.closed .flap{transform:translateY(0)}
-.gwin.closed #globe{cursor:default}
-/* Lupe */
-.lens{position:absolute;z-index:4;width:44%;height:44%;border-radius:50%;cursor:move;touch-action:none;
- box-shadow:0 0 0 5px #c9a24a,0 0 0 7px #3a2a0a,0 10px 18px #000c,inset 0 0 18px #0008;background:#000}
-.lens::after{content:""}
-.gctl{display:flex;gap:8px}
-.gbtn{font:600 .7rem system-ui,sans-serif;color:#cfe;background:linear-gradient(#3a3a3a,#161616);border:1px solid #666;border-radius:14px;padding:5px 11px;cursor:pointer;box-shadow:0 2px 0 #000,inset 0 1px 0 #fff3}
-.gbtn.on{color:#111;background:linear-gradient(#ffe08a,#c9a24a);border-color:#ffe08a}
-.gbtn:active{transform:translateY(1px)}
-.ginfo{display:flex;flex-direction:column;align-items:center;gap:5px;font:600 .72rem system-ui,sans-serif;letter-spacing:.03em;color:#7dff9d;text-shadow:0 0 8px #4dff7a88;text-align:center;max-width:300px}
-/* Favoriten-Stern in der Senderwahl */
-body.globe .favbtn{display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid #c9a24a;background:#111a;color:#c9a24a77;font-size:1.25rem;cursor:pointer;margin-right:-6px}
-body.globe .favbtn.on{color:#ffd23a;text-shadow:0 0 10px #ffb347;background:#2a2208}
-body.globe .favbtn:disabled{opacity:.35}
-@media(min-width:721px){body.globe .panel{grid-template-columns:auto 1fr;column-gap:26px}body.globe .globebox{grid-row:1 / span 3}.gstage{--gs:290px}}
-@media(max-width:720px){.gstage{--gs:210px}}
-.gbtn:disabled{opacity:.35;cursor:default}
-
-/* Zoom-Rändelring um die Kugel */
-.gstage{--gs:250px}
-.zring{position:absolute;inset:-22px;border-radius:50%;cursor:grab;touch-action:none;
- background:repeating-conic-gradient(from 0deg,#d8d8d8 0 2deg,#6a6a6a 2deg 4.5deg,#2a2a2a 4.5deg 6deg),#555;
- -webkit-mask:radial-gradient(circle,#0000 calc(50% - 22px),#000 calc(50% - 21px));mask:radial-gradient(circle,#0000 calc(50% - 22px),#000 calc(50% - 21px));
- box-shadow:0 8px 18px #000c}
-.zring::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0000 calc(50% - 22px),#fff3 calc(50% - 20px),#0000 calc(50% - 12px),#0008 50%)}
-.zring:active{cursor:grabbing}
-.gstage::before{content:"＋  ZOOM  −";position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font:700 .55rem system-ui,sans-serif;letter-spacing:.3em;color:#9a9a9a;white-space:nowrap;pointer-events:none}
-.gwin{box-shadow:0 0 0 3px #111,0 0 0 4px #888,inset 0 0 30px #000}
-body.globe .globebox{gap:30px;padding:24px 0 6px}
-/* Jalousie aus Holzleisten */
-.flap{transform:translateY(-84%);transition:none;color:#ffe3a8;
- background:repeating-linear-gradient(#5a3315 0 1px,#b07a43 2px,#d29b5c 7px,#9a6230 13px,#3a1f0a 14px,#24130a 15px);
- box-shadow:inset 0 -6px 10px #0009,inset 0 0 40px #0006;justify-content:center;touch-action:none;cursor:ns-resize}
-.flap b{background:#24130acc;font-family:Georgia,serif;letter-spacing:.14em}
-.flap small{background:#24130abb}
-.flapgrip{position:absolute;bottom:3%;width:30%;height:11px;border-radius:6px;background:linear-gradient(#f3dc9a,#8a6420);box-shadow:0 2px 3px #000a,inset 0 1px 0 #fff8}
+.globebox{display:none}
+body.globe .globebox{display:grid;justify-items:center;gap:10px;align-self:center;padding:8px 0 4px}
+.gstage{position:relative;width:var(--gs,250px);height:var(--gs,250px);border-radius:50%;
+ background:radial-gradient(circle at 50% 50%,#0b1626 0 60%,#04070c 71%);box-shadow:0 0 0 7px #1c1c1c,0 0 0 9px #8a8a8a,0 0 0 10px #2a2a2a,0 14px 30px #000d,inset 0 0 26px #000}
+#globe{width:100%;height:100%;display:block;border-radius:50%;cursor:grab;touch-action:none}#globe:active{cursor:grabbing}
+.ginfo{font:600 .72rem system-ui,sans-serif;letter-spacing:.03em;color:#7dff9d;text-shadow:0 0 8px #4dff7a88;text-align:center;max-width:300px}
+.ginfo::after{content:"1 Finger drehen · 2 Finger zoomen · antippen = Sender";display:block;margin-top:3px;font-weight:400;font-size:.6rem;color:#9a9a9a;text-shadow:none}
+/* Stationstasten (Senderspeicher) */
+body.globe #keys.presets{display:grid!important;grid-template-columns:repeat(6,1fr);gap:5px}
+#keys .preset{height:auto;font-size:inherit;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:7px 3px 6px;border-radius:5px 5px 8px 8px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ background:linear-gradient(#f4efe2,#cfc6b0 70%,#a89e86);color:#2a2418;border:1px solid #6a604a;box-shadow:0 4px 0 #4a4232,0 6px 8px #0008,inset 0 1px 0 #fff;transition:transform .08s,box-shadow .08s}
+#keys .preset i{font:800 .9rem Georgia,serif;font-style:normal}
+#keys .preset span{font:600 .55rem system-ui,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#keys .preset.empty span{color:#7a705a;font-weight:400}
+#keys .preset:active,#keys .preset.on{transform:translateY(3px);box-shadow:0 1px 0 #4a4232,0 2px 4px #0008,inset 0 1px 0 #fff}
+#keys .preset.on{background:linear-gradient(#fff6d0,#e8d58a 70%,#c9a24a)}
+#keys .preset.hold::after{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:3px;border-radius:2px;background:#c0392b;transform-origin:left;animation:hold .65s linear forwards}
+@keyframes hold{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* Skalenwalze (Achteck): Seitenanzeige und Umklappen */
 .pagebar{position:absolute;right:4px;top:6px;bottom:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;pointer-events:none}
 .pagebar[hidden]{display:none}
@@ -512,6 +480,6 @@ body.globe .glass::before{top:0;background:linear-gradient(#000d,#0000)}body.glo
 .scale.flipout-down{animation:fo-down .17s ease-in forwards}.scale.flipin-down{animation:fi-down .19s ease-out}
 @keyframes fo-up{to{transform:rotateX(45deg);opacity:.2}}@keyframes fi-up{from{transform:rotateX(-45deg);opacity:.2}}
 @keyframes fo-down{to{transform:rotateX(-45deg);opacity:.2}}@keyframes fi-down{from{transform:rotateX(45deg);opacity:.2}}
-@media(min-width:721px){.gstage{--gs:280px}}
-@media(max-width:720px){.gstage{--gs:200px}}
-.gstage::before{content:none}body.globe .globebox{gap:26px}
+@media(min-width:721px){.gstage{--gs:290px}}
+@media(max-width:720px){.gstage{--gs:230px}}
+

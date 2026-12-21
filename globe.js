@@ -1,147 +1,112 @@
 // ---------- Weltempfänger: Erdkugel mit dem Daumen drehen, Sender rund um das Fadenkreuz kommen auf die Skala ----------
-// Datenquelle: radio-browser.info (freies Verzeichnis mit Geo-Suche). Landumrisse: Natural Earth 1:110m (land.json).
-// Die Kugel wird Pixel für Pixel berechnet (keine Fehlflächen am Horizont), darauf Gradnetz, Senderpunkte und Fadenkreuz.
+// Datenquelle: radio-browser.info (freies Verzeichnis mit Geo-Suche). Karte: Natural Earth 1:110m (world.json), gezeichnet mit d3-geo.
+// Bedienung: ein Finger dreht, zwei Finger (oder Mausrad) zoomen, Antippen stellt den Sender an der Stelle ein.
+// Senderspeicher: sechs Stationstasten wie am alten Radio – halten = speichern, tippen = Kugel dreht sich dorthin.
 const GLOBE = (() => {
   const $g = id => document.getElementById(id);
-  const cv = $g("globe"), g = cv.getContext("2d"), info = $g("gInfo"), ring = $g("zring"), flap = $g("flap"), win = cv.parentElement;
-  let sound = null; const D = Math.PI / 180, PAGE = 40, SERVERS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
-  let lon0 = 10, lat0 = 50, vx = 0, vy = 0, drag = null, raf = 0, mask = null, MW = 1024, MH = 512, active = false, settleT = 0, onList = () => {}, hot = null;
-  let pool = [], poolAt = null, poolR = 350, page = [], offset = 0, seen = [], closed = false, favs = [], zoom = 1, ringA = 0, glow = 0, pick = null, sorted = [], flapP = 0;
+  const cv = $g("globe"), g = cv.getContext("2d"), info = $g("gInfo");
+  const D = Math.PI / 180, PAGE = 40, SLOTS = 6, SERVERS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
+  let lon0 = 10, lat0 = 50, zoom = 1, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0, sound = null;
+  let pool = [], poolAt = null, poolR = 350, page = [], offset = 0, sorted = [], seen = [], pick = null, wantPick = null, presets = [];
+  const ptr = new Map(); let gest = null;
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } }, SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   { const p = LS("rtm-globe", null); if (p) { lon0 = p[0]; lat0 = p[1]; } }
-  seen = LS("rtm-globe-dots", []).slice(-2000); favs = LS("rtm-favs", []); closed = !!LS("rtm-flap", false);
-  const km = (a, b) => { const p1 = a.lat * D, p2 = b.lat * D, dl = (b.lon - a.lon) * D; return 6371 * Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(dl))); };
-  // Blickrichtung: Mittelpunkt c, Ost e, Nord n (Weltkoordinaten)
-  const basis = (la, lo) => { const p = la * D, l = lo * D; return {c: [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)], e: [-Math.sin(l), Math.cos(l), 0], n: [-Math.sin(p) * Math.cos(l), -Math.sin(p) * Math.sin(l), Math.cos(p)]}; };
-  const vec = (la, lo) => { const p = la * D, l = lo * D; return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)]; };
-  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  // Landmaske (Plattkarte) aus land.json
-  function buildMask(rings) {
-    const c = document.createElement("canvas"); c.width = MW; c.height = MH; const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, MW, MH); x.fillStyle = "#fff";
-    for (const r of rings) {
-      const pts = []; let off = 0, prev = null;
-      for (let i = 0; i < r.length; i += 2) { let lo = r[i]; if (prev !== null && Math.abs(lo + off - prev) > 180) off += lo + off > prev ? -360 : 360; prev = lo + off; pts.push([lo + off, r[i + 1]]); }
-      for (const sh of [-360, 0, 360]) { x.beginPath(); pts.forEach(([lo, la], i) => { const X = (lo + sh + 180) / 360 * MW, Y = (90 - la) / 180 * MH; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.closePath(); x.fill(); }
-    }
-    const d = x.getImageData(0, 0, MW, MH).data; mask = new Uint8Array(MW * MH); for (let i = 0; i < mask.length; i++) mask[i] = d[i * 4] > 127 ? 1 : 0;
-  }
-  // Kugel pixelgenau zeichnen (Mittelpunkt la/lo, Zoom = wie stark vergrößert)
-  function sphere(ctx, S, la, lo, zoom) {
-    const img = ctx.createImageData(S, S), px = img.data, R = S * .44 * zoom, cx = S / 2, B = basis(la, lo), L = [-.45, .55, .7];
-    for (let j = 0; j < S; j++) {
-      const y = (cx - j - .5) / R;
-      for (let i = 0; i < S; i++) {
-        const x = (i + .5 - cx) / R, rr = x * x + y * y; if (rr > 1) continue;
-        const z = Math.sqrt(1 - rr), W0 = x * B.e[0] + y * B.n[0] + z * B.c[0], W1 = x * B.e[1] + y * B.n[1] + z * B.c[1], W2 = x * B.e[2] + y * B.n[2] + z * B.c[2];
-        const lat = Math.asin(Math.max(-1, Math.min(1, W2))) / D, lon = Math.atan2(W1, W0) / D;
-        const shade = .38 + .72 * Math.max(0, x * L[0] + y * L[1] + z * L[2]), k = (j * S + i) * 4;
-        let r, gg, b;
-        if (mask && mask[((90 - lat) / 180 * MH | 0) * MW + ((lon + 180) / 360 * MW | 0)]) {
-          const a = Math.abs(lat);
-          if (lat < -62 || a > 74 || (lat > 59 && lon > -74 && lon < -12)) { r = 228; gg = 236; b = 240; }   // Eis
-          else if (a > 14 && a < 34 && !(lon > 90 && lon < 125 && lat > 0)) { r = 196; gg = 170; b = 110; }   // Trockengürtel
-          else if (a < 14) { r = 70; gg = 128; b = 60; } else { r = 104; gg = 142; b = 72; }
-        } else { r = 22; gg = 78; b = 140; }
-        const rim = 1 - Math.pow(1 - z, 3) * .55;
-        px[k] = r * shade * rim; px[k + 1] = gg * shade * rim; px[k + 2] = b * shade * rim; px[k + 3] = 255;
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-    return {R, cx, B};
-  }
-  const toScreen = (P, la, lo) => { const v = vec(la, lo); return [P.cx + P.R * dot(v, P.B.e), P.cx - P.R * dot(v, P.B.n), dot(v, P.B.c)]; };
-  function overlay(ctx, P, S, small) {
-    ctx.strokeStyle = "#cfe9ff26"; ctx.lineWidth = Math.max(1, S / 420);
-    const line = pts => { ctx.beginPath(); let on = false; pts.forEach(([la, lo]) => { const [x, y, z] = toScreen(P, la, lo); if (z > 0) { on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } else on = false; }); ctx.stroke(); };
-    if (small) { for (let lo = -180; lo < 180; lo += 30) line(Array.from({length: 37}, (_, i) => [-90 + i * 5, lo])); for (let la = -60; la <= 60; la += 30) line(Array.from({length: 73}, (_, i) => [la, -180 + i * 5])); }
-    const dpx = S / 260;
-    ctx.fillStyle = "#ffd27a40"; for (const [la, lo] of seen) { const [x, y, z] = toScreen(P, la, lo); if (z > .05) ctx.fillRect(x - dpx * .5, y - dpx * .5, dpx, dpx); }
-    const list = closed ? favs : pool, inPage = new Set(page.map(s => s.uuid)); let labels = 0;
-    for (const s of list) {
-      const [x, y, z] = toScreen(P, s.lat, s.lon); if (z <= 0 || x < -10 || y < -10 || x > S + 10 || y > S + 10) continue;
-      const on = hot === s.uuid, pg = inPage.has(s.uuid), r = (on ? 5 : pg ? 2.6 : 1.5) * dpx * Math.min(1.8, Math.sqrt(zoom));
-      ctx.fillStyle = on ? "#ff5a3a" : pg ? "#ffcf5a" : "#ffcf5a88"; ctx.shadowColor = on ? "#ff5a3a" : "#ffb347"; ctx.shadowBlur = on ? 14 : pg ? 6 : 0;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-      if (on || (zoom > 2.2 && pg && labels < 12 && Math.hypot(x - S / 2, y - S / 2) < S * .4 && ++labels)) {
-        ctx.font = `${on ? 700 : 500} ${Math.round(S / 26)}px system-ui,sans-serif`; ctx.fillStyle = on ? "#fff" : "#fff4d8"; ctx.textAlign = "left";
-        ctx.shadowColor = "#000"; ctx.shadowBlur = 4; ctx.fillText(s.name.slice(0, on ? 22 : 16), x + r + 3, y + 4); ctx.shadowBlur = 0;
-      }
-    }
-  }
+  seen = LS("rtm-globe-dots", []).slice(-2000);
+  presets = LS("rtm-presets", null) || LS("rtm-favs", []).slice(0, SLOTS); while (presets.length < SLOTS) presets.push(null); presets.length = SLOTS;
+  const km = (a, b) => 6371 * d3.geoDistance([a.lon, a.lat], [b.lon, b.lat]);
+  const proj = d3.geoOrthographic().clipAngle(90).precision(.25), path = d3.geoPath(proj, g), grat = d3.geoGraticule10(), sphere = {type: "Sphere"};
+  // Sonnenstand jetzt: Tag- und Nachtseite der Erde
+  const sun = () => { const n = new Date(), doy = (n - Date.UTC(n.getUTCFullYear(), 0, 0)) / 864e5, dec = -23.44 * Math.cos(2 * Math.PI / 365 * (doy + 10)), h = n.getUTCHours() + n.getUTCMinutes() / 60; return [((180 - h * 15) + 540) % 360 - 180, dec]; };
+  function size() { const w = cv.clientWidth || 220, S = Math.round(w * Math.min(2, devicePixelRatio || 1)); if (cv.width !== S) cv.width = cv.height = S; return S; }
   function draw() {
     if (!active) return;
-    const w = cv.clientWidth || 220, S = Math.round(w * Math.min(1.5, devicePixelRatio || 1)); if (cv.width !== S) cv.width = cv.height = S;
-    const P = sphere(g, S, lat0, lon0, zoom);
-    g.save(); g.beginPath(); g.arc(P.cx, P.cx, P.R, 0, 7); g.clip(); overlay(g, P, S, true); g.restore();
-    let gr = g.createRadialGradient(P.cx - P.R * .45, P.cx - P.R * .5, 0, P.cx - P.R * .45, P.cx - P.R * .5, P.R); gr.addColorStop(0, "#ffffff3a"); gr.addColorStop(1, "#fff0");
-    g.fillStyle = gr; g.beginPath(); g.arc(P.cx, P.cx, P.R, 0, 7); g.fill();
-    gr = g.createRadialGradient(P.cx, P.cx, P.R * .98, P.cx, P.cx, P.R * 1.12); gr.addColorStop(0, "#6fd0ff88"); gr.addColorStop(1, "#6fd0ff00");
-    g.fillStyle = gr; g.beginPath(); g.arc(P.cx, P.cx, P.R * 1.12, 0, 7); g.arc(P.cx, P.cx, P.R, 0, 7, true); g.fill();
-    // Fadenkreuz: Kreis so groß wie das Gebiet der Sender auf der Skala
-    if (!closed) {
-      const far = page.length ? Math.max(...page.map(s => s.dist)) : 300, rr = Math.max(S * .03, P.R * Math.sin(Math.min(far, 3000) / 6371));
-      g.strokeStyle = "#ff5a3acc"; g.lineWidth = Math.max(1.2, S / 260); g.setLineDash([S / 90, S / 120]); g.beginPath(); g.arc(P.cx, P.cx, rr, 0, 7); g.stroke(); g.setLineDash([]);
-      const k = Math.max(rr * .45, S * .04); g.beginPath(); g.moveTo(P.cx - k, P.cx); g.lineTo(P.cx + k, P.cx); g.moveTo(P.cx, P.cx - k); g.lineTo(P.cx, P.cx + k); g.stroke();
+    const S = size(), R = S * .46 * zoom, c = S / 2;
+    proj.translate([c, c]).scale(R).rotate([-lon0, -lat0]);
+    g.clearRect(0, 0, S, S);
+    // Atmosphäre
+    let gr = g.createRadialGradient(c, c, R * .96, c, c, R * 1.09); gr.addColorStop(0, "#7fd4ffaa"); gr.addColorStop(1, "#7fd4ff00");
+    g.fillStyle = gr; g.beginPath(); g.arc(c, c, R * 1.09, 0, 7); g.fill();
+    // Meer
+    gr = g.createRadialGradient(c - R * .35, c - R * .4, R * .1, c, c, R); gr.addColorStop(0, "#3d8fd0"); gr.addColorStop(.7, "#1b5c9c"); gr.addColorStop(1, "#0d3566");
+    g.fillStyle = gr; g.beginPath(); path(sphere); g.fill();
+    g.save(); g.beginPath(); path(sphere); g.clip();
+    g.strokeStyle = "#ffffff1c"; g.lineWidth = S / 500; g.beginPath(); path(grat); g.stroke();
+    if (world) {
+      g.fillStyle = "#86b06a"; g.beginPath(); path(world.land); g.fill();
+      g.strokeStyle = "#3f6b35"; g.lineWidth = S / 420; g.stroke();
+      if (zoom > 1.6) { g.strokeStyle = "#2f4f2a88"; g.lineWidth = S / 700; g.beginPath(); path(world.borders); g.stroke(); }
     }
-    if (glow > .01) { g.fillStyle = `rgba(160,230,255,${glow * .55})`; g.beginPath(); g.arc(P.cx, P.cx, Math.min(P.R, S), 0, 7); g.fill(); }
-    ring.style.transform = `rotate(${ringA}deg)`;
+    // Nacht: weicher Dämmerungsrand
+    const [sl, sd] = sun(), anti = [sl + 180, -sd];
+    for (const [r, a] of [[96, .10], [93, .10], [90, .12], [86, .14]]) { g.fillStyle = `rgba(4,10,30,${a})`; g.beginPath(); path(d3.geoCircle().center(anti).radius(r)()); g.fill(); }
+    // Lichter: gesehene Sender
+    const dp = S / 260, ctr = [lon0, lat0];
+    g.fillStyle = "#ffd27a55"; for (const [la, lo] of seen) { if (d3.geoDistance([lo, la], ctr) > 1.5) continue; const p = proj([lo, la]); g.fillRect(p[0] - dp * .5, p[1] - dp * .5, dp, dp); }
+    const inPage = new Set(page.map(s => s.uuid)), fav = new Set(presets.filter(Boolean).map(s => s.uuid)); let labels = 0;
+    for (const s of pool) {
+      if (d3.geoDistance([s.lon, s.lat], ctr) > 1.54) continue; const [x, y] = proj([s.lon, s.lat]); if (x < -9 || y < -9 || x > S + 9 || y > S + 9) continue;
+      const on = hot === s.uuid, pg = inPage.has(s.uuid), r = (on ? 4.5 : pg ? 2.4 : 1.4) * dp * Math.min(1.7, Math.sqrt(zoom));
+      g.fillStyle = on ? "#ff5a3a" : fav.has(s.uuid) ? "#fff" : pg ? "#ffcf5a" : "#ffcf5a77"; g.shadowColor = on ? "#ff5a3a" : "#ffb347"; g.shadowBlur = on ? 14 : pg ? 6 : 0;
+      g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.shadowBlur = 0;
+      if (on || (zoom > 2.5 && pg && labels < 14 && ++labels)) { g.font = `${on ? 700 : 500} ${Math.round(S / 27)}px system-ui,sans-serif`; g.fillStyle = on ? "#fff" : "#fff4d8"; g.shadowColor = "#000"; g.shadowBlur = 4; g.fillText(s.name.slice(0, on ? 24 : 16), x + r + 3, y + 4); g.shadowBlur = 0; }
+    }
+    g.restore();
+    // Glanzlicht und Kugelschatten
+    gr = g.createRadialGradient(c - R * .45, c - R * .5, 0, c - R * .45, c - R * .5, R * 1.1); gr.addColorStop(0, "#ffffff40"); gr.addColorStop(.5, "#ffffff00"); gr.addColorStop(1, "#00000055");
+    g.fillStyle = gr; g.beginPath(); path(sphere); g.fill();
+    if (glow > .01) { g.fillStyle = `rgba(170,230,255,${glow * .5})`; g.beginPath(); path(sphere); g.fill(); }
+    // Fadenkreuz: Kreis um die Sender auf der Skala
+    const far = page.length ? Math.max(...page.map(s => s.dist || 0)) : 300, rr = Math.max(S * .03, Math.min(S * .45, R * Math.sin(Math.min(far, 5000) / 6371)));
+    g.strokeStyle = "#ff5a3acc"; g.lineWidth = Math.max(1.2, S / 240); g.setLineDash([S / 80, S / 110]); g.beginPath(); g.arc(c, c, rr, 0, 7); g.stroke(); g.setLineDash([]);
+    const k = S * .035; g.beginPath(); g.moveTo(c - k, c); g.lineTo(c + k, c); g.moveTo(c, c - k); g.lineTo(c, c + k); g.stroke();
   }
-  const loop = () => {
-    cancelAnimationFrame(raf);
-    const f = () => {
-      if (!drag && (Math.abs(vx) > .02 || Math.abs(vy) > .02)) { lon0 -= vx; lat0 = Math.max(-75, Math.min(80, lat0 + vy)); vx *= .9; vy *= .9; schedule(); }
-      lon0 = ((lon0 + 540) % 360) - 180; draw();
-      raf = (drag && drag.kind === "spin") || Math.abs(vx) > .02 || Math.abs(vy) > .02 ? requestAnimationFrame(f) : 0;
-    };
-    raf = requestAnimationFrame(f);
-  };
-  const schedule = () => { if (closed) return; clearTimeout(settleT); settleT = setTimeout(query, 600); };
-  cv.addEventListener("pointerdown", e => { if (closed) return; cv.setPointerCapture(e.pointerId); drag = {kind: "spin", x: e.clientX, y: e.clientY, t: performance.now()}; vx = vy = 0; loop(); e.preventDefault(); });
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  function frame() {
+    raf = 0;
+    if (!ptr.size && (Math.abs(vx) > .01 || Math.abs(vy) > .01)) { lon0 -= vx; lat0 = Math.max(-85, Math.min(85, lat0 + vy)); vx *= .92; vy *= .92; schedule(); kick(); }
+    lon0 = ((lon0 + 540) % 360) - 180; draw();
+  }
+  const schedule = () => { clearTimeout(settleT); settleT = setTimeout(query, 550); };
+  // Gesten: ein Finger dreht, zwei Finger zoomen
+  const degPerPx = () => 180 / Math.PI / (cv.clientWidth * .46 * zoom) * .9;
+  cv.addEventListener("pointerdown", e => {
+    cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, {x: e.clientX, y: e.clientY}); vx = vy = 0;
+    gest = ptr.size === 1 ? {kind: "spin", t: performance.now(), moved: 0} : {kind: "pinch", d: dist2(), z: zoom, moved: 99};
+    e.preventDefault();
+  });
+  const dist2 = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
   cv.addEventListener("pointermove", e => {
-    if (!drag || drag.kind !== "spin") return; drag.moved = (drag.moved || 0) + Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y); const k = 180 / Math.PI / (cv.clientWidth * .44 * zoom) * .85, dx = e.clientX - drag.x, dy = e.clientY - drag.y, dt = Math.max(8, performance.now() - drag.t);
-    lon0 -= dx * k; lat0 = Math.max(-75, Math.min(80, lat0 + dy * k)); vx = dx * k * 16 / dt; vy = dy * k * 16 / dt; drag.x = e.clientX; drag.y = e.clientY; drag.t = performance.now(); schedule();
+    const p = ptr.get(e.pointerId); if (!p || !gest) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (gest.kind === "pinch" && ptr.size >= 2) { zoom = Math.max(1, Math.min(10, gest.z * dist2() / gest.d)); kick(); return; }
+    if (gest.kind !== "spin") return;
+    gest.moved += Math.abs(dx) + Math.abs(dy); const k = degPerPx(), now = performance.now(), dt = Math.max(8, now - gest.t); gest.t = now;
+    lon0 -= dx * k; lat0 = Math.max(-85, Math.min(85, lat0 + dy * k)); vx = dx * k * 16 / dt; vy = dy * k * 16 / dt; schedule(); kick();
   });
   const up = e => {
-    if (!drag) return; const tap = (drag.moved || 0) < 6; if (performance.now() - drag.t > 90 || tap) vx = vy = 0; drag = null; loop();
-    if (tap && e && e.clientX !== undefined) { const p = geoAt(e.clientX, e.clientY), list = closed ? favs : pool; if (p && list.length) { const b = list.slice().sort((a, c) => km(a, p) - km(c, p))[0]; if (km(b, p) < 9000 / zoom) choose(b.uuid); } }
+    if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
+    if (!gest) return; const gs = gest;
+    if (ptr.size) { gest = {kind: "none"}; return; }   // nach dem Zoomen: zweiter Finger hebt ab – nicht drehen
+    gest = null;
+    if (gs.kind === "spin" && performance.now() - gs.t > 90) vx = vy = 0;
+    if (gs.kind === "spin" && gs.moved < 6) { vx = vy = 0; tapAt(e.clientX, e.clientY); }
+    kick();
   };
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-  // Antippen der Kugel: Sender an dieser Stelle einstellen
-  const geoAt = (cx0, cy0) => {
-    const r = cv.getBoundingClientRect(), S = cv.width, Rr = S * .44 * zoom, x = ((cx0 - r.left) / r.width * S - S / 2) / Rr, y = (S / 2 - (cy0 - r.top) / r.height * S) / Rr, rr = x * x + y * y;
-    if (rr > 1) return null; const B = basis(lat0, lon0), z = Math.sqrt(1 - rr), W = [0, 1, 2].map(i => x * B.e[i] + y * B.n[i] + z * B.c[i]); return {lat: Math.asin(W[2]) / D, lon: Math.atan2(W[1], W[0]) / D};
-  };
-  // Zoom-Rändelring: im Uhrzeigersinn = näher heran, gegen den Uhrzeigersinn = weiter weg
-  const setZoom = z => { zoom = Math.max(1, Math.min(14, z)); draw(); };
-  let rdrag = null;
-  const angAt = e => { const r = ring.parentElement.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) / D; };
-  ring.addEventListener("pointerdown", e => { ring.setPointerCapture(e.pointerId); rdrag = angAt(e); e.preventDefault(); });
-  ring.addEventListener("pointermove", e => { if (rdrag === null) return; let a = angAt(e), d = a - rdrag; if (d > 180) d -= 360; if (d < -180) d += 360; rdrag = a; ringA += d; setZoom(zoom * Math.exp(d / 90)); tickRing(d); });
-  const rup = () => { rdrag = null; }; ring.addEventListener("pointerup", rup); ring.addEventListener("pointercancel", rup);
-  let ringAcc = 0; const tickRing = d => { ringAcc += Math.abs(d); if (ringAcc > 9) { ringAcc = 0; try { navigator.vibrate && navigator.vibrate(3); } catch {} sound && sound("tick"); } };
-  ring.addEventListener("wheel", e => { e.preventDefault(); ringA -= e.deltaY / 6; setZoom(zoom * Math.exp(-e.deltaY / 500)); }, {passive: false});
-  // Jalousie aus Holzleisten: oben schaut immer ein Stück heraus; mit dem Daumen auf- und zuziehen. Zu = Favoriten.
-  const PEEK = .16, flapY = p => flap.style.transform = `translateY(${(-1 + PEEK + (1 - PEEK) * p) * 100}%)`;
-  const animFlap = (to, ms = 450, done) => {
-    const from = flapP, t0 = performance.now();
-    const f = now => { const k = Math.min(1, (now - t0) / ms), e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1; flapP = from + (to - from) * e; flapY(flapP); if (k < 1) requestAnimationFrame(f); else done && done(); };
-    requestAnimationFrame(f);
-  };
-  const setFlap = (v, animate = true) => {
-    const was = closed; closed = v; SS("rtm-flap", v); win.classList.toggle("closed", v);
-    $g("flapCount").textContent = favs.length ? `${favs.length} Sender` : "noch leer – ☆ beim Sender";
-    animate ? animFlap(v ? 1 : 0) : (flapP = v ? 1 : 0, flapY(flapP));
-    if (was !== v && animate) sound && sound("flap");
-    if (!active || was === v) return; offset = 0; if (!v && !poolAt) { query(); return; } publish();
-  };
-  let fdrag = null;
-  flap.addEventListener("pointerdown", e => { flap.setPointerCapture(e.pointerId); fdrag = {y: e.clientY, p: flapP, t: performance.now(), v: 0, moved: 0}; e.preventDefault(); e.stopPropagation(); });
-  flap.addEventListener("pointermove", e => {
-    if (!fdrag) return; const h = win.clientHeight * (1 - PEEK), dy = e.clientY - fdrag.y; fdrag.moved = Math.max(fdrag.moved, Math.abs(dy));
-    const p = Math.max(0, Math.min(1, fdrag.p + dy / h)), now = performance.now(); fdrag.v = (p - flapP) / Math.max(8, now - fdrag.t); fdrag.t = now; flapP = p; flapY(p);
-  });
-  const fup = () => { if (!fdrag) return; const f = fdrag; fdrag = null; const target = f.moved < 6 ? !closed : (Math.abs(f.v) > .002 ? f.v > 0 : flapP > .5); setFlap(target); };
-  flap.addEventListener("pointerup", fup); flap.addEventListener("pointercancel", fup);
+  cv.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.max(1, Math.min(10, zoom * Math.exp(-e.deltaY / 400))); kick(); }, {passive: false});
+  cv.addEventListener("dblclick", () => { zoom = zoom > 1.5 ? 1 : 3; kick(); });
+  function tapAt(x, y) {
+    const r = cv.getBoundingClientRect(), S = cv.width, ll = proj.invert([(x - r.left) / r.width * S, (y - r.top) / r.height * S]); if (!ll || !pool.length) return;
+    const p = {lon: ll[0], lat: ll[1]}; if (d3.geoDistance(ll, [lon0, lat0]) > 1.57) return;
+    const best = pool.reduce((b, s) => { const d = km(s, p); return d < b[0] ? [d, s] : b; }, [1e9, null]);
+    if (best[1] && best[0] < 2500 / zoom) { pick = best[1].uuid; publish(); }
+  }
+  // sanft zu einem Ort drehen
+  function flyTo(lon, lat, z, then) {
+    const ip = d3.geoInterpolate([lon0, lat0], [lon, lat]), z0 = zoom, t0 = performance.now(), dur = Math.min(1600, 500 + d3.geoDistance([lon0, lat0], [lon, lat]) * 400);
+    const f = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; [lon0, lat0] = ip(e); zoom = z0 + (z - z0) * e; draw(); if (k < 1) requestAnimationFrame(f); else then && then(); };
+    vx = vy = 0; requestAnimationFrame(f);
+  }
   async function api(path) {
     for (const s of SERVERS) { try { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); const r = await fetch(s + path, {signal: c.signal}); clearTimeout(t); if (r.ok) return await r.json(); } catch {} }
     return null;
@@ -155,54 +120,71 @@ const GLOBE = (() => {
       let got = null, ok = false, used = 350;
       const get = r => api(`/json/stations/search?geo_lat=${lat0.toFixed(3)}&geo_long=${lon0.toFixed(3)}&geo_distance=${r * 1000}&has_geo_info=true&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=1200`);
       const moved = () => Math.abs(here.lat - lat0) > .01 || Math.abs(here.lon - lon0) > .01;
-      for (const r of [350, 120, 40]) {   // dichte Gegend (Liste voll): enger suchen, damit wirklich ALLE Sender im Gebiet dabei sind
+      for (const r of [350, 120, 40]) {   // dichte Gegend: enger suchen, damit ALLE Sender im Gebiet dabei sind (nicht nur die beliebten)
         const j = await get(r); if (moved()) return; if (!j) break; got = j; ok = true; used = r; if (j.length < 1200) break;
       }
-      if (ok && got.length < PAGE && used === 350) for (const r of [1200, 3500, 9000]) { const j = await get(r); if (moved()) return; if (!j) break; got = j; used = r; if (j.length >= PAGE) break; }   // leere Gegend: weiter suchen
+      if (ok && got.length < PAGE && used === 350) for (const r of [1200, 3500, 9000]) { const j = await get(r); if (moved()) return; if (!j) break; got = j; used = r; if (j.length >= PAGE) break; }   // leere Gegend: etwas weiter suchen
       if (!ok) { info.textContent = "Senderverzeichnis nicht erreichbar"; return; }
       const names = new Set(); pool = [];
       for (const x of got) { const s = norm(x); const key = s.name.toLowerCase(); if (!s.url || !s.url.startsWith("https://") || !s.name || names.has(key) || /\.m3u8?$|\.pls$/i.test(s.url)) continue; names.add(key); pool.push(s); }
+      if (used > 350) pool = pool.map(s => [km(s, here), s]).sort((a, b) => a[0] - b[0]).slice(0, 160).map(x => x[1]);   // abgelegene Gegend: nur die nächsten Sender, nicht die halbe Welt
       poolAt = here; poolR = used;
       pool.forEach(s => seen.push([+s.lat.toFixed(2), +s.lon.toFixed(2)])); seen = seen.slice(-2000); SS("rtm-globe-dots", seen);
     }
+    if (wantPick && !pool.some(s => s.uuid === wantPick.uuid)) pool.push({...wantPick});
+    if (wantPick) { pick = wantPick.uuid; wantPick = null; }
     pool.forEach(s => s.dist = km(s, here));
-    sorted = pool.slice().sort((a, b) => Math.round(a.dist / 15) - Math.round(b.dist / 15) || b.clicks - a.clicks);   // nach Nähe zum Fadenkreuz; gleich nah: beliebtere zuerst
+    // nach Nähe zum Fadenkreuz – das Fadenkreuz ein Stück verschieben bringt andere Sender auf die Skala, ohne neu zu laden
+    sorted = pool.slice().sort((a, b) => Math.round(a.dist / 10) - Math.round(b.dist / 10) || b.clicks - a.clicks);
     offset = 0; publish();
   }
-  function publish() {   // aktuelle Seite (bis 40 Sender) an das Radio geben
-    const src = closed ? favs : sorted;
-    if (pick && !src.slice(offset, offset + PAGE).some(s => s.uuid === pick)) { const i = src.findIndex(s => s.uuid === pick); if (i >= 0) offset = Math.floor(i / PAGE) * PAGE; }
-    page = src.slice(offset, offset + PAGE);
-    if (closed) info.textContent = favs.length ? `★ Favoriten · ${favs.length} Sender` : "★ Noch keine Favoriten – beim Sender ☆ antippen";
-    else { const nr = src[0]; info.textContent = !src.length ? "Hier sendet niemand – weiterdrehen" : `📍 ${[nr.state, nr.country].filter(Boolean).join(", ")} · ${src.length} Sender`; }
-    onList(page, pick, {page: Math.floor(offset / PAGE), pages: Math.max(1, Math.ceil(src.length / PAGE))}); pick = null; draw();
+  function publish() {
+    if (pick && !sorted.slice(offset, offset + PAGE).some(s => s.uuid === pick)) { const i = sorted.findIndex(s => s.uuid === pick); if (i >= 0) offset = Math.floor(i / PAGE) * PAGE; }
+    page = sorted.slice(offset, offset + PAGE);
+    const nr = sorted[0], far = page.length ? Math.round(Math.max(...page.map(s => s.dist))) : 0;
+    info.textContent = !sorted.length ? "Hier sendet niemand – weiterdrehen" : `📍 ${[nr.state, nr.country].filter(Boolean).join(", ")} · ${page.length} Sender bis ${far < 10 ? "<10" : far} km`;
+    onList(page, pick, {page: Math.floor(offset / PAGE), pages: Math.max(1, Math.ceil(sorted.length / PAGE))}); pick = null; kick();
   }
-  function choose(uuid) { pick = uuid; publish(); }
+  // Stationstasten
+  let keysEl = null;
+  function renderKeys(el) {
+    keysEl = el || keysEl; if (!keysEl) return; keysEl.innerHTML = ""; keysEl.classList.add("presets");
+    presets.forEach((s, i) => {
+      const b = document.createElement("button"); b.className = "preset" + (s ? "" : " empty") + (s && s.uuid === hot ? " on" : "");
+      b.innerHTML = `<i>${i + 1}</i><span>${s ? s.name : "– frei –"}</span>`; b.title = s ? `${s.name} – antippen: hinspringen, lange halten: aktuellen Sender hier speichern` : "Lange halten: den eingestellten Sender hier speichern";
+      let tm = 0, long = false;
+      b.onpointerdown = () => { long = false; b.classList.add("hold"); tm = setTimeout(() => { long = true; b.classList.remove("hold"); store(i); }, 650); };
+      const cancel = () => { clearTimeout(tm); b.classList.remove("hold"); }; b.onpointerleave = cancel; b.onpointercancel = cancel;
+      b.onpointerup = () => { cancel(); if (!long && presets[i]) go(presets[i]); };
+      b.oncontextmenu = e => e.preventDefault();
+      keysEl.append(b);
+    });
+  }
+  function store(i) {
+    const s = pool.find(x => x.uuid === hot); if (!s) { info.textContent = "Erst einen Sender einstellen, dann Taste halten"; return; }
+    presets[i] = {...s, dist: 0}; SS("rtm-presets", presets); try { navigator.vibrate && navigator.vibrate([20, 40, 20]); } catch {} sound && sound("flip");
+    info.textContent = `Taste ${i + 1}: ${s.name} gespeichert`; renderKeys(); kick();
+  }
+  function go(s) {
+    sound && sound("flip");
+    if (page.some(x => x.uuid === s.uuid)) { pick = s.uuid; publish(); return; }
+    wantPick = s; flyTo(s.lon, s.lat, zoom, () => { clearTimeout(settleT); query(); });
+  }
   return {
     start(cb, intro) {
-      onList = cb; active = true; setFlap(intro ? true : closed, false); if (intro) { closed = false; SS("rtm-flap", false); win.classList.remove("closed"); }
-      if (!mask) fetch("land.json").then(r => r.json()).then(d => { buildMask(d); draw(); }).catch(() => {});
-      requestAnimationFrame(draw); if (closed) publish(); else { poolAt = null; query(); }
-      if (intro) setTimeout(() => {   // Vorführung: Jalousie geht auf, Kugel leuchtet, Zoom-Ring dreht hin und zurück
-        sound && sound("flap"); animFlap(0, 1600, () => {
-          const t0 = performance.now(), f = now => { const k = (now - t0) / 2600; if (k >= 1) { glow = 0; zoom = 1; draw(); return; }
-            glow = Math.max(0, 1 - k * 4); const z = Math.sin(Math.min(1, k) * Math.PI); zoom = 1 + 1.6 * z; ringA = 70 * Math.sin(k * Math.PI * 2) ; draw(); requestAnimationFrame(f); };
-          requestAnimationFrame(f);
-        });
-      }, 700);
+      onList = cb; active = true;
+      if (!world) fetch("world.json").then(r => r.json()).then(d => { world = d; kick(); }).catch(() => {});
+      if (intro) {   // Vorführung: die Kugel dreht sich aus der Ferne heran und leuchtet kurz auf
+        const tl = lon0, ta = lat0; lon0 = tl - 140; lat0 = 15; zoom = 1; glow = 0;
+        setTimeout(() => flyTo(tl, ta, 1, () => { const t0 = performance.now(), f = now => { const k = (now - t0) / 900; glow = k < .3 ? k / .3 : Math.max(0, 1 - (k - .3) / .7); draw(); if (k < 1) requestAnimationFrame(f); else { glow = 0; draw(); } }; requestAnimationFrame(f); }), 250);
+        setTimeout(() => { poolAt = null; query(); }, 1900);
+      } else { poolAt = null; query(); }
+      kick();
     },
-    flip(dir) {   // Skalenwalze umklappen: nächste/vorige Seite
-      const src = closed ? favs : sorted, n = Math.ceil(src.length / PAGE); if (n < 2) return false;
-      offset = ((Math.floor(offset / PAGE) + dir + n) % n) * PAGE; publish(); return true;
-    },
+    stop() { active = false; clearTimeout(settleT); },
+    mark(uuid) { if (hot !== uuid) { hot = uuid; kick(); if (keysEl) keysEl.querySelectorAll(".preset").forEach((b, i) => b.classList.toggle("on", !!presets[i] && presets[i].uuid === uuid)); } },
+    keys: renderKeys,
+    flip(dir) { const n = Math.ceil(sorted.length / PAGE); if (n < 2) return false; offset = ((Math.floor(offset / PAGE) + dir + n) % n) * PAGE; publish(); return true; },
     setSound(fn) { sound = fn; },
-    stop() { active = false; clearTimeout(settleT); cancelAnimationFrame(raf); },
-    mark(uuid) { if (hot !== uuid) { hot = uuid; draw(); $g("favBtn").classList.toggle("on", !!uuid && favs.some(f => f.uuid === uuid)); $g("favBtn").disabled = !uuid; } },
-    toggleFav(uuid) {
-      const i = favs.findIndex(f => f.uuid === uuid);
-      if (i >= 0) favs.splice(i, 1); else { const s = pool.find(x => x.uuid === uuid) || page.find(x => x.uuid === uuid); if (!s) return; favs.push({...s, dist: 0}); }
-      SS("rtm-favs", favs); $g("favBtn").classList.toggle("on", i < 0); $g("flapCount").textContent = favs.length ? `${favs.length} Sender` : "noch leer – ☆ beim Sender antippen";
-      if (closed) publish();
-    },
   };
 })();

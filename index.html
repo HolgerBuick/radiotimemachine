@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio-Zeitmaschine</title>
-<link rel="stylesheet" href="style.css?v=32"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=33"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><meta name="theme-color" content="#14110d"></head>
 <body data-era="1949" class="off">
 <div class="room">
@@ -15,9 +15,7 @@
      <div class="speaker l"><i></i></div>
      <div class="panel">
       <div class="globebox" id="globeBox">
-       <div class="gstage"><div class="zring" id="zring" title="Ring drehen: zoomen"></div><div class="gwin"><canvas id="globe" aria-label="Erdkugel: mit dem Daumen drehen, antippen stellt den Sender ein"></canvas>
-        <div class="flap" id="flap" title="Jalousie ziehen: zu = Favoriten"><b>★ Favoriten</b><small id="flapCount"></small><span class="flapgrip"></span></div>
-       </div></div>
+       <div class="gstage"><canvas id="globe" aria-label="Erdkugel: mit einem Finger drehen, mit zwei Fingern zoomen, antippen stellt den Sender ein"></canvas></div>
        <div class="ginfo"><span id="gInfo"></span></div>
       </div>
       <div class="dialrow">
@@ -45,7 +43,7 @@
  </div>
  <div class="tuner" aria-label="Senderwahl">
   <button class="seek" id="prevStn" aria-label="Voriger Sender"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 10 9 20l12 10zM33 10 21 20l12 10z"/></svg></button>
-  <button id="favBtn" class="favbtn" aria-label="Als Favorit speichern">★</button><div class="tunerinfo"><small><span id="stnWord">Sender</span> <b id="stnIdx"></b></small><span class="stnname" id="stnName">–</span></div>
+  <div class="tunerinfo"><small><span id="stnWord">Sender</span> <b id="stnIdx"></b></small><span class="stnname" id="stnName">–</span></div>
   <button class="seek" id="nextStn" aria-label="Nächster Sender"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 10l12 10-12 10zM7 10l12 10L7 30z"/></svg></button>
  </div>
  <section class="card" id="info" hidden><div id="title"></div><div id="meta"></div></section>
@@ -74,4 +72,4 @@
   <div class="tminfo"><span class="dtitle">Zeitwalze</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span><span class="dhint">⇅ wischen</span></div>
  </div>
 </div>
-<script src="globe.js?v=32"></script><script src="app.js?v=32"></script></body></html>
+<script src="lib/d3-geo.min.js?v=33"></script><script src="globe.js?v=33"></script><script src="app.js?v=33"></script></body></html>

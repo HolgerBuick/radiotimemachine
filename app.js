@@ -219,7 +219,8 @@ function buildScale() {
     b.title = recTitle(s.tracks[0]); b.onclick = () => goTo(s.pos); s.sleeve = b; st.append(b);
   });
   lastRec = null;
-  const keys = $("keys"); keys.innerHTML = "";
+  const keys = $("keys"); keys.innerHTML = ""; keys.classList.remove("presets");
+  if (special === "live") { GLOBE.keys(keys); return; }   // Weltempfänger: Stationstasten zum Speichern
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
   picks.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.onclick = () => goTo(s.pos); keys.append(b); });
 }
@@ -403,7 +404,6 @@ function jump(dir) {
   const e = .004, next = dir > 0 ? list.find(s => s.pos > tune + e) : [...list].reverse().find(s => s.pos < tune - e);
   goTo((next || (dir > 0 ? list[0] : list[list.length - 1])).pos);   // am Ende springt es auf der anderen Seite weiter
 }
-$("favBtn").onclick = () => { const s = STATIONS.find(x => x.uuid && Math.abs(x.pos - tune) < .03 && x.sig > .3); if (s) GLOBE.toggleFav(s.uuid); };
 $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
