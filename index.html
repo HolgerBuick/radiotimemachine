@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio-Zeitmaschine</title>
-<link rel="stylesheet" href="style.css?v=26"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=27"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><meta name="theme-color" content="#14110d"></head>
 <body data-era="1949" class="off">
 <div class="room">
@@ -10,18 +10,20 @@
   <div class="radio" id="radio">
    <div class="cabinet">
     <div class="topline"><span id="brand" class="brand"></span><span id="eraName" class="eraname"></span></div>
+    <div class="bevel"></div>
     <div class="front">
      <div class="speaker l"><i></i></div>
      <div class="panel">
       <div class="dialrow">
        <div class="dial">
-        <div class="glass" id="glass"><div class="scale" id="scale"></div><div class="needle" id="needle"></div><div class="glare"></div><div class="lampglow"></div></div>
+        <div class="glass" id="glass"><div class="turntable"><div class="platter"><div class="disc empty" id="disc"><div class="dlabel"><b id="discTitle"></b><small id="discSub"></small></div></div></div></div><div class="scale" id="scale"></div><div class="needle" id="needle"></div><div class="glare"></div><div class="lampglow"></div></div>
         <div class="readout"><span id="freq" class="freq"></span><span id="status" class="statusled"></span></div>
        </div>
        <div class="eye" id="eye"><b></b><i></i></div>
        <div class="smeter" id="smeter"><span>S</span><i></i></div>
        <div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
+      <div class="stack" id="stack" aria-label="Plattenstapel"></div>
       <div class="controls">
        <div class="kw"><div class="knob" id="kTune" role="slider" tabindex="0" aria-label="Sendersuche"><div class="cap"></div></div><label>Sender</label></div>
        <div class="kw tonekw"><div class="knob small" id="kTone" role="slider" tabindex="0" aria-label="Klang"><div class="cap"></div></div><label>Klang</label></div>
@@ -37,7 +39,7 @@
  </div>
  <div class="tuner" aria-label="Senderwahl">
   <button class="seek" id="prevStn" aria-label="Voriger Sender"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 10 9 20l12 10zM33 10 21 20l12 10z"/></svg></button>
-  <div class="tunerinfo"><small>Sender <b id="stnIdx"></b></small><span class="stnname" id="stnName">–</span></div>
+  <div class="tunerinfo"><small><span id="stnWord">Sender</span> <b id="stnIdx"></b></small><span class="stnname" id="stnName">–</span></div>
   <button class="seek" id="nextStn" aria-label="Nächster Sender"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 10l12 10-12 10zM7 10l12 10L7 30z"/></svg></button>
  </div>
  <section class="card" id="info" hidden><div id="title"></div><div id="meta"></div></section>
@@ -66,4 +68,4 @@
   <div class="tminfo"><span class="dtitle">Zeitwalze</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span><span class="dhint">⇅ wischen</span></div>
  </div>
 </div>
-<script src="app.js?v=26"></script></body></html>
+<script src="app.js?v=27"></script></body></html>

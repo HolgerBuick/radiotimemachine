@@ -69,8 +69,17 @@ function buildSpecialStations() {
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
+const recTitle = t => String(t.title || "").replace(/\s*\(Schellack \d{4}\)\s*$/, "").replace(/\s+/g, " ").trim();
+function buildRecords() {   // Grammophon: jede Aufnahme ist eine eigene Platte im Stapel – alle Aufnahmen des Jahres
+  const all = []; Object.keys(CATS).forEach(k => (catalog[year]?.[k] || []).forEach(t => all.push({k, t})));
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [all[i], all[j]] = [all[j], all[i]]; }
+  const n = all.length;
+  STATIONS = all.map(({k, t}, i) => ({k, de: t.lang === "de", tag: CATS[k], tracks: [t], name: recTitle(t).slice(0, 40), rec: true, pos: n > 1 ? .04 + .92 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
+  STATIONS.W = n > 1 ? Math.max(.004, Math.min(.045, .45 * .92 / (n - 1))) : .045;
+}
 function buildStations() {
   if (special) return buildSpecialStations();
+  if (shownEra === "1900") return buildRecords();
   const E = ERAS.find(e => e.key === shownEra), r = seeded(year * 7919 + 13);
   const cap = Math.max(4, Math.round(E.max * (innerWidth < 720 ? .55 : 1)));   // auf dem Handy passen weniger Namen auf die Skala
   // Deutschsprachige Aufnahmen bekommen eigene Sender (je 1 Aufnahme), der Rest wird zu kleinen Playlists gebündelt.
@@ -137,6 +146,13 @@ $("glass").addEventListener("pointerdown", e => {
 });
 
 // ---------- Skala ----------
+let lastRec = null;
+function showRecord(near) {   // aufgelegte Platte beschriften und im Stapel markieren
+  const s = near && near.rec && Math.abs(near.pos - tune) < .002 ? near : null; if (s === lastRec) return; lastRec = s;
+  STATIONS.forEach(x => x.sleeve && x.sleeve.classList.toggle("out", x === s));
+  $("disc").classList.toggle("empty", !s);
+  if (s) { const t = s.tracks[0]; $("discTitle").textContent = recTitle(t); $("discSub").textContent = `${year} · ${s.tag}`; $("disc").style.setProperty("--h", s.sleeve ? s.sleeve.style.getPropertyValue("--h") : 0); s.sleeve && s.sleeve.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"}); }
+}
 function buildScale() {
   const E = ERAS.find(e => e.key === shownEra); let h = "";
   for (let i = 0; i <= 50; i++) h += `<i class="tick${i % 5 === 0 ? " maj" : ""}" style="left:${i * 2}%"></i>`;
@@ -144,6 +160,13 @@ function buildScale() {
   const nS = STATIONS.length, rows = nS > 12 ? 3 : nS > 6 ? 2 : 1, gw = ($("glass").clientWidth || 360) * (nS > 30 ? 2 : 1), mw = Math.max(34, Math.round(gw * .8 / Math.max(1, nS - 1) * rows - 6));   // Platz pro Name, damit nichts überlappt
   STATIONS.forEach((s, i) => h += `<span class="stn${s.de || s.pri ? " de" : ""}${STATIONS.length > 30 && i % 2 && !s.pri ? " lo" : ""} row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${s.name} · ${s.tag}"><span class="sn" style="max-width:${mw}px">${s.name}</span><small style="max-width:${mw}px">${s.tag}${s.de ? " · DE" : ""}</small></span>`);
   $("scale").classList.toggle("dense", STATIONS.length > 12); $("scale").classList.toggle("huge", STATIONS.length > 30); $("scale").innerHTML = h;
+  const st = $("stack"); st.innerHTML = "";
+  if (shownEra === "1900") STATIONS.slice().sort((a, b) => a.pos - b.pos).forEach((s, i) => {
+    const b = document.createElement("button"), hue = [...s.tracks[0].id].reduce((h, c) => h * 31 + c.charCodeAt(0) >>> 0, 7) % 360;
+    b.className = "sleeve"; b.style.setProperty("--h", hue); b.innerHTML = `<i>${i + 1}</i><span>${s.name}</span><small>${s.tag}${s.de ? " · deutsch" : ""}</small>`;
+    b.title = recTitle(s.tracks[0]); b.onclick = () => goTo(s.pos); s.sleeve = b; st.append(b);
+  });
+  lastRec = null;
   const keys = $("keys"); keys.innerHTML = "";
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
   picks.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.onclick = () => goTo(s.pos); keys.append(b); });
@@ -220,7 +243,9 @@ async function loadStation(s, preload = false) {
         s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok) { s.status = "📡 gestreamt, lokal gespeichert"; update(); } }); }, 60000);
       }
     });
-    el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false; s.caching = false; next(); });   // Programm läuft live weiter
+    el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false; s.caching = false;
+      if (s.rec) { if (s.sig > .5) setTimeout(() => { if (s.sig > .5) jump(1); }, 1500); s.done = true; s.el.currentTime = 0; return; }   // Plattenwechsler: nächste Platte auflegen
+      next(); });   // Programm läuft live weiter
     el.addEventListener("error", () => {
       if (tok !== s.tok || dead) return; dead = true; el.pause(); el.removeAttribute("src");
       if (viaDirect && !cached && !s.started) { viaDirect = false; url = t.url; start(viaGraph); return; }   // direkter Link veraltet: normalen Link nehmen
@@ -242,6 +267,8 @@ function update() {
   $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? MOMENTS[special].icon + " " + (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
   try { DRUM.sync(); } catch {} $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
+  if (shownEra === "1900") showRecord(near);
+  $("stnWord").textContent = shownEra === "1900" ? "Platte" : shownEra === "antike" ? "Rolle" : "Sender";
   { const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : ""; }
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
@@ -266,8 +293,9 @@ function update() {
         s.el.muted = g === 0; s.el.volume = clamp(g * vol);
       } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
       if (!s.el) return;
+      if (g === 0) s.done = false;
       if (g === 0 && !s.el.paused) { s.el.pause(); s.parked = true; s.parkedAt = performance.now(); }   // nicht hörbar: anhalten, damit die Leitung frei bleibt
-      else if (g > 0 && s.el.paused) {   // wieder hörbar: Programm "lief weiter" – um die verstrichene Zeit vorspulen
+      else if (g > 0 && s.el.paused && !s.done) {   // wieder hörbar: Programm "lief weiter" – um die verstrichene Zeit vorspulen
         if (s.parkedAt && s.started && isFinite(s.el.duration)) { const p = s.el.currentTime + (performance.now() - s.parkedAt) / 1000; if (p < s.el.duration - 5) s.el.currentTime = p; }
         s.parked = false; s.parkedAt = 0; s.el.play().catch(() => {});
       }

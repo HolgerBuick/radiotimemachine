@@ -401,3 +401,49 @@ body{padding-bottom:190px}
 [data-era="1980"] .seek,[data-era="1970"] .seek{border-radius:12px}
 @media(max-width:720px){.seek{width:58px;height:58px}.seek svg{width:27px;height:27px}.tuner .stnname{font-size:.86rem}}
 [data-era="1900"] .seek svg{fill:#3a2410;filter:drop-shadow(0 1px 0 #fff8)}
+
+/* ===== Grammophon als Plattenwechsler: 3D-Teller mit beschrifteter Platte + Plattenstapel ===== */
+.turntable,.stack{display:none}
+[data-era="1900"] .glass::before{content:none}
+[data-era="1900"] .glass{height:190px;overflow:hidden}
+[data-era="1900"] .turntable{display:block;position:absolute;inset:0;perspective:520px;perspective-origin:50% 0}
+[data-era="1900"] .platter{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-112px 0 0 -100px;border-radius:50%;transform:rotateX(52deg);transform-style:preserve-3d;
+ background:radial-gradient(circle,#3a2a18 0 60%,#1a1108 61% 66%,#5a4020 67% 69%,#0a0604 70%);box-shadow:0 26px 30px #000c}
+[data-era="1900"] .disc{position:absolute;inset:8px;border-radius:50%;animation:rtmspin 1.8s linear infinite;
+ background:radial-gradient(circle,#0000 0 30%,#0000 30.5%),repeating-radial-gradient(circle,#0b0b0b 0 1.6px,#1d1d1d 1.6px 3px);
+ box-shadow:0 0 0 2px #000,inset 0 0 0 4px #050505}
+[data-era="1900"] .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,#fff0,#ffffff30 8%,#fff0 18%,#fff0 50%,#ffffff26 58%,#fff0 68%)}
+body.off[data-era="1900"] .disc{animation-play-state:paused}
+[data-era="1900"] .dlabel{position:absolute;left:50%;top:50%;width:40%;height:40%;margin:-20% 0 0 -20%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ background:radial-gradient(circle,#111 0 6%,#e8d9b0 6.5% 9%,hsl(var(--h,0) 55% 32%) 9.5%);color:#f3e3b8;padding:6px;box-shadow:inset 0 0 0 2px #d9b860aa}
+[data-era="1900"] .dlabel b{font:700 .5rem/1.1 Georgia,serif;max-height:3.4em;overflow:hidden;letter-spacing:.02em;margin-bottom:2px;padding:0 4px}
+[data-era="1900"] .dlabel small{font:.4rem Georgia,serif;opacity:.85;letter-spacing:.08em;text-transform:uppercase}
+[data-era="1900"] .disc.empty{animation:none;opacity:.0}
+[data-era="1900"] .glass::after{right:6%;top:8%;width:120px;height:6px;transform:rotate(62deg);z-index:3}
+/* Plattenstapel: Hüllen zum Durchblättern, die aufgelegte Platte fehlt in ihrer Hülle */
+[data-era="1900"] .stack{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 4px 10px;margin:0 -4px;border-radius:4px;
+ background:linear-gradient(#1a1008,#2a1a0c);box-shadow:inset 0 3px 8px #000,inset 0 -1px 0 #a7793c55;scrollbar-width:thin}
+.sleeve{flex:0 0 92px;height:104px;position:relative;scroll-snap-align:center;cursor:pointer;border:0;padding:8px 6px 6px;text-align:left;display:flex;flex-direction:column;gap:3px;font:inherit;color:#2a1c0a;
+ background:linear-gradient(160deg,#efe2bf,#cdb98a);border-radius:2px;box-shadow:0 3px 6px #000a,inset 0 0 0 1px #8a6a2a;transform:perspective(300px) rotateY(-8deg);transition:transform .2s,opacity .2s}
+.sleeve::before{content:"";position:absolute;right:-10px;top:12px;width:68px;height:68px;border-radius:50%;z-index:-1;background:radial-gradient(circle,hsl(var(--h) 55% 32%) 0 26%,#111 27%,#222 60%,#111 100%)}
+.sleeve::after{content:"";position:absolute;left:50%;top:44px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle,#efe2bf 0 30%,#0000 31%),hsl(var(--h) 45% 40%);opacity:.35}
+.sleeve i{font:700 .6rem Georgia,serif;font-style:normal;color:#8a3a14}
+.sleeve span{font:700 .62rem/1.15 Georgia,serif;max-height:4.6em;overflow:hidden;z-index:1}
+.sleeve small{font-size:.5rem;opacity:.7;margin-top:auto;z-index:1}
+.sleeve:hover{transform:perspective(300px) rotateY(0) translateY(-3px)}
+.sleeve.out{transform:perspective(300px) rotateY(0) translateY(-6px);box-shadow:0 0 0 2px #e0bb6a,0 6px 12px #000c;background:linear-gradient(160deg,#fff6dc,#e2cf9e)}
+.sleeve.out::before{opacity:0}
+.sleeve.out i::after{content:" ▶ läuft";color:#a81e14}
+@media(max-width:720px){[data-era="1900"] .glass{height:170px}[data-era="1900"] .platter{width:180px;height:180px;margin:-100px 0 0 -90px}.sleeve{flex-basis:84px;height:98px}}
+/* Alle Radios: gewölbte Kanten (Licht oben/links, Schatten unten/rechts) für mehr Tiefe */
+.bevel{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+ box-shadow:inset 3px 3px 2px -1px #ffffff40,inset 10px 12px 18px -10px #ffffff2a,inset -4px -5px 3px -1px #00000066,inset -16px -18px 26px -12px #000000a0}
+[data-era="2100"] .bevel{box-shadow:inset 0 1px 0 #fff5,inset 0 0 30px #0ff2}
+[data-era="antike"] .bevel{box-shadow:inset 4px 0 6px -2px #fff6,inset -10px 0 16px -6px #0006}
+.sleeve::before{content:none}
+.sleeve::after{left:auto;right:8px;top:auto;bottom:8px;margin:0;width:26px;height:26px;opacity:.5}
+[data-era="1900"] .dlabel{width:48%;height:48%;margin:-24% 0 0 -24%}
+[data-era="1900"] .dlabel b{font-size:.6rem}[data-era="1900"] .dlabel small{font-size:.45rem}
+[data-era="1900"] .glass::after{right:7%;top:12%;width:110px;height:7px;transform-origin:96% 50%;transform:rotate(-32deg);z-index:6;
+ background:linear-gradient(#f3dc9a,#a07a2a 60%,#6a4c14);box-shadow:0 6px 6px #000a}
+[data-era="1900"] .glass{z-index:0}
