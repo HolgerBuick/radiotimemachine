@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio-Zeitmaschine</title>
-<link rel="stylesheet" href="style.css?v=29"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=31"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><meta name="theme-color" content="#14110d"></head>
 <body data-era="1949" class="off">
 <div class="room">
@@ -14,7 +14,14 @@
     <div class="front">
      <div class="speaker l"><i></i></div>
      <div class="panel">
-      <div class="globebox" id="globeBox"><canvas id="globe" aria-label="Erdkugel: mit dem Daumen drehen, um Sender zu finden"></canvas><div class="ginfo" id="gInfo"></div></div>
+      <div class="globebox" id="globeBox">
+       <div class="gstage"><div class="gwin"><canvas id="globe" aria-label="Erdkugel: mit dem Daumen drehen, um Sender zu finden"></canvas>
+        <div class="flap" id="flap" title="Klappe öffnen"><span class="flapgrip"></span><b>★ Favoriten</b><small id="flapCount"></small></div>
+       </div>
+       <canvas id="lens" class="lens" hidden aria-label="Lupe: verschieben, antippen stellt den Sender ein"></canvas></div>
+       <div class="gctl"><button id="flapBtn" class="gbtn">▼ Klappe zu · Favoriten</button><button id="lensBtn" class="gbtn" aria-label="Lupe">🔍 Lupe</button></div>
+       <div class="ginfo"><span id="gInfo"></span><button id="gMore" class="gbtn" hidden>↻ weitere Sender</button></div>
+      </div></div>
       <div class="dialrow">
        <div class="dial">
         <div class="glass" id="glass"><div class="turntable"><div class="platter"><div class="disc empty" id="disc"><div class="dlabel"><b id="discTitle"></b><small id="discSub"></small></div></div></div></div><div class="scale" id="scale"></div><div class="needle" id="needle"></div><div class="glare"></div><div class="lampglow"></div></div>
@@ -40,7 +47,7 @@
  </div>
  <div class="tuner" aria-label="Senderwahl">
   <button class="seek" id="prevStn" aria-label="Voriger Sender"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 10 9 20l12 10zM33 10 21 20l12 10z"/></svg></button>
-  <div class="tunerinfo"><small><span id="stnWord">Sender</span> <b id="stnIdx"></b></small><span class="stnname" id="stnName">–</span></div>
+  <button id="favBtn" class="favbtn" aria-label="Als Favorit speichern">★</button><div class="tunerinfo"><small><span id="stnWord">Sender</span> <b id="stnIdx"></b></small><span class="stnname" id="stnName">–</span></div>
   <button class="seek" id="nextStn" aria-label="Nächster Sender"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 10l12 10-12 10zM7 10l12 10L7 30z"/></svg></button>
  </div>
  <section class="card" id="info" hidden><div id="title"></div><div id="meta"></div></section>
@@ -69,4 +76,4 @@
   <div class="tminfo"><span class="dtitle">Zeitwalze</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span><span class="dhint">⇅ wischen</span></div>
  </div>
 </div>
-<script src="globe.js?v=29"></script><script src="app.js?v=29"></script></body></html>
+<script src="globe.js?v=31"></script><script src="app.js?v=31"></script></body></html>

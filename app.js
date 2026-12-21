@@ -85,11 +85,13 @@ function buildGlobeStations() {   // Weltempfänger: Sender rund um den Mittelpu
     name: x.name.slice(0, 26), pos: n > 1 ? .05 + .90 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.006, Math.min(.045, .45 * .9 / (n - 1))) : .045;
 }
-function globeArrived(list) {   // neue Senderliste nach dem Drehen der Kugel
-  const first = !globeList.length; globeList = list; if (special !== "live") return;
+function globeArrived(list, pick) {   // neue Senderliste nach dem Drehen der Kugel (oder Favoriten bei geschlossener Klappe)
+  const first = !globeList.length; if (special !== "live") return;
+  const same = list.length === globeList.length && list.every((x, i) => x.uuid === globeList[i].uuid); globeList = list;
   if (first) placeRadio(true);
-  stopAll(); buildStations(); buildScale(); applyEra();
-  const c = GLOBE.near(), s = c && STATIONS.find(x => x.uuid === c.uuid); tune = s ? s.pos : .5; raw = tune;   // auf den Sender am Fadenkreuz einstellen
+  if (!same) { stopAll(); buildStations(); buildScale(); applyEra(); }
+  const want = pick || (list[0] && list[0].uuid), s = STATIONS.find(x => x.uuid === want);   // Sender am Fadenkreuz bzw. angetippter Sender
+  if (s && (pick || !same)) { tune = s.pos; raw = tune; }
   update();
 }
 function buildStations() {
@@ -367,6 +369,7 @@ function jump(dir) {
   const e = .004, next = dir > 0 ? list.find(s => s.pos > tune + e) : [...list].reverse().find(s => s.pos < tune - e);
   goTo((next || (dir > 0 ? list[0] : list[list.length - 1])).pos);   // am Ende springt es auf der anderen Seite weiter
 }
+$("favBtn").onclick = () => { const s = STATIONS.find(x => x.uuid && Math.abs(x.pos - tune) < .03 && x.sig > .3); if (s) GLOBE.toggleFav(s.uuid); };
 $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
