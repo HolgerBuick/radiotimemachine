@@ -97,7 +97,7 @@ function buildStations() {
 }
 const killEl = el => { try { el.pause(); el.removeAttribute("src"); el.load(); } catch {} };   // Verbindung wirklich schließen (pause() lässt den Download weiterlaufen)
 function stopAll() {
-  STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; } if (s.gain) { s.gain.disconnect(); s.gain = null; } });
+  STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; } s.started = false; s.parked = false; s.parkedAt = 0; s.waitSince = 0; s.hot = false; s.loading = false; s.caching = false; if (s.gain) { s.gain.disconnect(); s.gain = null; } });
 }
 
 let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
@@ -197,7 +197,7 @@ setTimeout(trimCache, 3000);
 async function loadStation(s, preload = false) {
   if (!ctx) return;
   s.loading = true; s.live = true; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.status = "lädt …";
-  let url = t.url, cached = false;
+  let url = t.u2 || t.url, cached = false, viaDirect = !!t.u2;   // u2 = direkte Server-Adresse (spart die langsame archive.org-Weiterleitung)
   try {   // schon lokal gespeichert?
     if (window.caches && cachedSet.has(t.url)) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
   } catch {}
@@ -214,14 +214,15 @@ async function loadStation(s, preload = false) {
     el.addEventListener("loadedmetadata", () => { if (preload && s.d > .05 && isFinite(el.duration) && el.duration > 240 && !s.started) el.currentTime = Math.random() * el.duration * .6; });
     el.addEventListener("canplay", () => { if (s.hot) s.status = "⏩ vorgeladen"; preloadNearest(); });   // nächsten in die Reihe holen
     el.addEventListener("playing", () => {
-      s.started = true; s.hot = false; s.fail = 0; s.status = cached ? "💾 lokal gespeichert" : viaGraph ? "📡 gestreamt" : "📡 gestreamt (ohne Klangfilter)"; update();
+      s.started = true; s.hot = false; s.fail = 0; s.waitSince = 0; s.status = cached ? "💾 lokal gespeichert" : viaGraph ? "📡 gestreamt" : "📡 gestreamt (ohne Klangfilter)"; update();
       if (!cached && !s.caching && window.caches && !t.live) {   // im Hintergrund lokal ablegen, aber erst wenn der Stream läuft
-        s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok) { s.status = "📡 gestreamt, lokal gespeichert"; update(); } }); }, 12000);
+        s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok) { s.status = "📡 gestreamt, lokal gespeichert"; update(); } }); }, 60000);
       }
     });
     el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false; s.caching = false; next(); });   // Programm läuft live weiter
     el.addEventListener("error", () => {
       if (tok !== s.tok || dead) return; dead = true; el.pause(); el.removeAttribute("src");
+      if (viaDirect && !cached && !s.started) { viaDirect = false; url = t.url; start(viaGraph); return; }   // direkter Link veraltet: normalen Link nehmen
       if (viaGraph && !cached && !s.started) { const n = noCors(); n.add(host); try { localStorage.setItem("rtm-nocors", JSON.stringify([...n])); } catch {} start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
       s.started = false; s.caching = false; next("Datei nicht abrufbar – nächste Aufnahme");
     });
@@ -261,12 +262,19 @@ function update() {
       const g = loud.includes(s) ? s.sig * s.sig : 0;
       if (s.direct && s.el) {   // ohne Klangfilter: iPhones ignorieren .volume, deshalb stumm schalten bzw. pausieren
         s.el.muted = g === 0; s.el.volume = clamp(g * vol);
-        if (g === 0 && !s.el.paused) { s.el.pause(); s.parked = true; }
       } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
-      if (s.el && s.el.paused && (s.q > .03 || (!s.parked && !s.hot)) && !(s.direct && g === 0)) { s.parked = false; s.el.play().catch(() => {}); }
+      if (!s.el) return;
+      if (g === 0 && !s.el.paused) { s.el.pause(); s.parked = true; s.parkedAt = performance.now(); }   // nicht hörbar: anhalten, damit die Leitung frei bleibt
+      else if (g > 0 && s.el.paused) {   // wieder hörbar: Programm "lief weiter" – um die verstrichene Zeit vorspulen
+        if (s.parkedAt && s.started && isFinite(s.el.duration)) { const p = s.el.currentTime + (performance.now() - s.parkedAt) / 1000; if (p < s.el.duration - 5) s.el.currentTime = p; }
+        s.parked = false; s.parkedAt = 0; s.el.play().catch(() => {});
+      }
     });
-    const running = STATIONS.filter(s => s.el && !s.el.paused);   // höchstens 6 Sender laufen parallel
-    running.sort((a, b) => b.d - a.d).slice(0, Math.max(0, running.length - 6)).forEach(s => { s.el.pause(); s.parked = true; });
+    if (best && bq > .5 && on) {   // Wächter: kommt der eingestellte Sender nach 9 s nicht, nächste Aufnahme versuchen
+      if (best.started || !best.tracks.length) best.waitSince = 0;
+      else if (!best.waitSince) best.waitSince = performance.now();
+      else if (performance.now() - best.waitSince > 9000 && best.tracks.length > 1) { best.waitSince = 0; best.tok++; if (best.el) killEl(best.el); best.el = null; best.loading = false; best.hot = false; best.idx++; loadStation(best); best.status = "Server zu langsam – nächste Aufnahme"; }
+    }
     const boost = nodes.boost && performance.now() < nodes.boost ? 2.5 : 1;
     nodes.noise.gain.setTargetAtTime(E.noise * (1 - .92 * bq * bq) * boost + .002, t, .05);
     const w = bq > .02 && bq < .55 ? Math.sin(Math.PI * bq / .55) * .02 : 0; // Pfeifen beim Abstimmen
@@ -276,11 +284,11 @@ function update() {
 }
 // Die nächstgelegenen Sender werden schon angestreamt (pausiert), damit sie beim Abstimmen sofort spielen.
 // Die Nadel-Nähe entscheidet: der nächste Sender startet ohne Wartezeit, weitere höchstens 3 gleichzeitig im Puffer.
-const MAXHOT = 10, MAXBUF = 3; let settling = false;
+const MAXHOT = 6, MAXBUF = 2; let settling = false;
 function preloadNearest() {
   if (!ctx || settling) return;
   const cand = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.d - b.d).slice(0, special === "live" ? 3 : MAXHOT);
-  STATIONS.forEach(s => { if (s.hot && s.el && !cand.includes(s)) { s.tok++; killEl(s.el); s.el = null; s.hot = false; s.loading = false; } });   // Weitentfernte freigeben
+  STATIONS.forEach(s => { if (s.el && !cand.includes(s) && s.sig <= .03) { s.tok++; killEl(s.el); s.el = null; s.hot = false; s.loading = false; s.started = false; s.parked = false; s.parkedAt = 0; s.caching = false; } });   // Weitentfernte freigeben
   let buffering = cand.filter(s => s.loading || (s.el && s.el.readyState < 3)).length;
   cand.forEach((s, i) => {
     if (s.el || s.loading) return;
