@@ -85,8 +85,13 @@ function buildGlobeStations() {   // Weltempfänger: Sender rund um den Mittelpu
     name: x.name.slice(0, 26), pos: n > 1 ? .05 + .90 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.006, Math.min(.045, .45 * .9 / (n - 1))) : .045;
 }
-function globeArrived(list, pick) {   // neue Senderliste nach dem Drehen der Kugel (oder Favoriten bei geschlossener Klappe)
-  const first = !globeList.length; if (special !== "live") return;
+function pagebar(pg) {   // Achteck-Walze: welche Seite oben liegt
+  const b = $("pagebar"); if (!pg || pg.pages < 2) { b.innerHTML = ""; b.hidden = true; return; }
+  b.hidden = false; const n = Math.min(pg.pages, 12), cur = Math.round(pg.page * (n - 1) / Math.max(1, pg.pages - 1));
+  b.innerHTML = Array.from({length: n}, (_, i) => `<i class="${i === cur ? "on" : ""}"></i>`).join("") + `<b>${pg.page + 1}/${pg.pages}</b>`;
+}
+function globeArrived(list, pick, pg) {   // neue Senderliste nach dem Drehen der Kugel (oder Favoriten bei geschlossener Klappe)
+  const first = !globeList.length; if (special !== "live") return; pagebar(pg);
   const same = list.length === globeList.length && list.every((x, i) => x.uuid === globeList[i].uuid); globeList = list;
   if (first) placeRadio(true);
   if (!same) { stopAll(); buildStations(); buildScale(); applyEra(); }
@@ -157,12 +162,41 @@ const drawTune = knob($("kTune"), () => snapOn() ? raw : tune, setTune, {step: .
 const drawTone = knob($("kTone"), () => tone, v => { tone = v; applyEra(); update(); }, {step: .05});
 const drawVol = knob($("kVol"), () => vol, v => { vol = v; update(); }, {step: .04});
 $("glass").addEventListener("pointerdown", e => {
-  const g = $("glass"), mv = ev => { const r = g.getBoundingClientRect(); setTune((ev.clientX - r.left) / r.width); };
-  g.setPointerCapture(e.pointerId); mv(e);
+  const g = $("glass"), x0 = e.clientX, y0 = e.clientY; let axis = special === "live" ? null : "x";   // im Weltempfänger: hoch/runter wischen klappt die Skalenwalze um
+  const mv = ev => {
+    if (!axis) { const dx = Math.abs(ev.clientX - x0), dy = Math.abs(ev.clientY - y0); if (dx < 8 && dy < 8) return; axis = dy > dx ? "y" : "x"; }
+    if (axis === "y") { if (Math.abs(ev.clientY - y0) > 26) { flipScale(ev.clientY < y0 ? 1 : -1); axis = "done"; } return; }
+    if (axis === "x") { const r = g.getBoundingClientRect(); setTune((ev.clientX - r.left) / r.width); }
+  };
+  g.setPointerCapture(e.pointerId); if (axis === "x") mv(e);
   const up = () => { g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up); };
   g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up);
 });
 
+let flipping = false;
+function flipScale(dir) {   // Skalenwalze (Achteck) eine Seite weiter klappen – mit Geräusch
+  if (flipping || special !== "live") return; const sc = $("scale"); flipping = true;
+  sc.className = sc.className.replace(/ ?flip\S*/g, "") + (dir > 0 ? " flipout-up" : " flipout-down"); sfx("flip");
+  setTimeout(() => {
+    if (!GLOBE.flip(dir)) { sc.className = sc.className.replace(/ ?flip\S*/g, ""); flipping = false; return; }
+    const s2 = $("scale"); s2.className = s2.className.replace(/ ?flip\S*/g, "") + (dir > 0 ? " flipin-up" : " flipin-down");
+    setTimeout(() => { s2.className = s2.className.replace(/ ?flip\S*/g, ""); flipping = false; }, 190);
+  }, 170);
+}
+function sfx(kind) {   // kleine mechanische Geräusche: Walze klappt, Jalousie rattert, Rändelring tickt
+  try {
+    if (!ctx) return; if (ctx.state === "suspended") ctx.resume(); const t = ctx.currentTime, sr = ctx.sampleRate;
+    const burst = (at, dur, freq, q, gain) => {
+      const len = Math.floor(sr * dur), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3);
+      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q; g.gain.value = gain;
+      s.connect(f).connect(g).connect(ctx.destination); s.start(t + at);
+    };
+    if (kind === "flip") { burst(0, .04, 900, 1.5, .5); burst(.12, .05, 500, 1.2, .6); }
+    else if (kind === "flap") { for (let i = 0; i < 9; i++) burst(i * .07, .03, 1400 + Math.random() * 600, 2, .22); }
+    else if (kind === "tick") burst(0, .012, 3200, 3, .18);
+  } catch {}
+}
 // ---------- Skala ----------
 let lastRec = null;
 function showRecord(near) {   // aufgelegte Platte beschriften und im Stapel markieren
@@ -289,7 +323,7 @@ function update() {
   if (special === "live") GLOBE.mark(near && Math.abs(near.pos - tune) < .03 ? near.uuid : null);
   $("stnWord").textContent = shownEra === "1900" ? "Platte" : shownEra === "antike" ? "Rolle" : "Sender";
   { const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : ""; }
-  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : special === "live" ? "hier keine Sender – Kugel weiterdrehen" : "keine Sender in diesem Jahr";
+  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : special === "live" ? (document.querySelector(".gwin.closed") ? "noch keine Favoriten – ☆ antippen" : "hier keine Sender – Kugel weiterdrehen") : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
     s.d = Math.abs(tune - s.pos); s.q = s.d >= W ? 0 : Math.pow(1 - s.d / W, 1.6); s.sig = s.tracks.length ? s.q : 0;
@@ -415,7 +449,7 @@ async function setSpecial(key) {
   if (!specials[key]) return;
   enter(() => { special = key; });
   tune = STATIONS.length ? STATIONS[0].pos : .5; update();
-  if (key === "live") GLOBE.start(globeArrived);
+  if (key === "live") { GLOBE.setSound(sfx); GLOBE.start(globeArrived, introNext); introNext = false; }
 }
 const goSeq = i => { const v = SEQ[clamp(i, 0, SEQ.length - 1)]; typeof v === "number" ? setYear(v) : setSpecial(v); };
 function buildMenu() {
@@ -503,10 +537,14 @@ $("power").onclick = () => {
   else { ctx && nodes.master.gain.setTargetAtTime(0, ctx.currentTime, .1); STATIONS.forEach(s => s.el && s.el.pause()); }
   update();
 };
-let startSpecial = false;
+let startSpecial = false, introNext = false;
+function powerOn(quiet) {   // Radio einschalten; Browser erlauben Ton erst nach der ersten Berührung – dann geht es von selbst los
+  if (on) return; if (quiet) vol = .3; $("power").onclick();
+  if (ctx && ctx.state !== "running") { const go = () => { ctx.resume(); update(); removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true); }; addEventListener("pointerdown", go, true); addEventListener("keydown", go, true); }
+}
 function saveHash() { history.replaceState(null, "", `#${special || year}/${Math.round(tune * 1000)}`); }
 function readHash() {
-  const m = location.hash.match(/^#(\d{3,4}|[a-z][a-z0-9-]*)(?:\/(\d{1,4}))?/); if (!m) return;
+  const m = location.hash.match(/^#(\d{3,4}|[a-z][a-z0-9-]*)(?:\/(\d{1,4}))?/); if (!m) { startSpecial = "live"; introNext = true; return; }   // ohne Link: Start im Weltempfänger mit kleiner Vorführung
   if (m[1] === "911" || /^[a-z]/.test(m[1])) { startSpecial = m[1]; if (m[2]) tune = clamp(+m[2] / 1000); return; }
   year = clamp(+m[1], 1900, 1990); if (m[2]) tune = clamp(+m[2] / 1000);
 }
@@ -534,4 +572,4 @@ $("share").onclick = async () => {
   if (navigator.share) navigator.share(d).catch(() => {}); else { await navigator.clipboard.writeText(d.url); $("share").textContent = "✔ Link kopiert"; }
 };
 
-readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadCatalog().then(() => { placeRadio(false); if (startSpecial) { const t = tune; setSpecial(startSpecial).then(() => { tune = t; update(); }); } });
+readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadCatalog().then(() => { placeRadio(false); if (startSpecial) { const t = tune, intro = introNext; setSpecial(startSpecial).then(() => { if (!intro) { tune = t; update(); } if (intro) setTimeout(() => powerOn(true), 2400); }); } });
