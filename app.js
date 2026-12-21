@@ -95,8 +95,9 @@ function buildStations() {
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
+const killEl = el => { try { el.pause(); el.removeAttribute("src"); el.load(); } catch {} };   // Verbindung wirklich schließen (pause() lässt den Download weiterlaufen)
 function stopAll() {
-  STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { s.el.pause(); s.el = null; } if (s.gain) { s.gain.disconnect(); s.gain = null; } });
+  STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; } if (s.gain) { s.gain.disconnect(); s.gain = null; } });
 }
 
 let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
@@ -201,7 +202,7 @@ async function loadStation(s, preload = false) {
     if (window.caches && cachedSet.has(t.url)) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
   } catch {}
   if (tok !== s.tok) return;
-  const next = reason => { if (s.el) { s.el.pause(); } s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
+  const next = reason => { if (s.el) { killEl(s.el); } s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.tracks = []; s.sig = 0; update(); return; } } loadStation(s); };
   const host = (() => { try { return new URL(t.url, location.href).host; } catch { return ""; } })();
   const start = viaGraph => {
     let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = "auto"; el.src = url;
@@ -279,7 +280,7 @@ const MAXHOT = 10, MAXBUF = 3; let settling = false;
 function preloadNearest() {
   if (!ctx || settling) return;
   const cand = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.d - b.d).slice(0, special === "live" ? 3 : MAXHOT);
-  STATIONS.forEach(s => { if (s.hot && s.el && !cand.includes(s)) { s.tok++; s.el.pause(); s.el = null; s.hot = false; s.loading = false; } });   // Weitentfernte freigeben
+  STATIONS.forEach(s => { if (s.hot && s.el && !cand.includes(s)) { s.tok++; killEl(s.el); s.el = null; s.hot = false; s.loading = false; } });   // Weitentfernte freigeben
   let buffering = cand.filter(s => s.loading || (s.el && s.el.readyState < 3)).length;
   cand.forEach((s, i) => {
     if (s.el || s.loading) return;
