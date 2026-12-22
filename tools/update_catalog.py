@@ -8,6 +8,8 @@ Quellen:  archive  = Internet Archive (inkl. deutschsprachiger Suche)
           curated  = Archive.org-Sammlungen: germanradio, audio_news, oldtimeradio, audio_bookspoetry, pacifica_radio_archives, audio_foreign, shortwave-airchecks, radioprograms
           loc      = Library of Congress (Audio, meist gemeinfrei)
           commons  = Wikimedia Commons (Reden-Kategorien, Jahr aus Metadaten)
+          otr      = Lückenjahre mit alten Radiosendungen (Old Time Radio u. a.) bis --target auffüllen
+          shellac  = Lückenjahre bis 1935 mit den meistgehörten Schellackplatten des Jahres auffüllen (auch Musik)
 Bereits bekannte Aufnahmen werden uebersprungen: jeder Lauf ergaenzt den Katalog.
 """
 import argparse, datetime, json, os, re, sys, threading, time, urllib.parse, urllib.request, urllib.error
@@ -232,6 +234,43 @@ def src_arab(years, a, have):
             if r: res.setdefault(r[0], []).append(r[1])
     return res
 
+# ---------------- Lückenjahre auffüllen: alte Radiosendungen (Old Time Radio) und Schellackplatten der Zeit ----------------
+OTR_COLLS = "(oldtimeradio OR radioprograms OR radioindex OR otrr OR old_time_radio OR radioshowarchive)"
+def year_count(cat, y): return sum(len(l) for l in cat.get(str(y), {}).values())
+def cat_of(title):
+    t = str(title)
+    if re.search(r"\b(speech|address|president|senator|congress|election|campaign|rede|ansprache|truman|eisenhower|churchill|roosevelt|kennedy|politic)\w*", t, re.I): return "politik"
+    if re.search(r"\b(news|report|bulletin|commentary|nachrichten|world today|headlines|correspondent)\w*", t, re.I): return "nachrichten"
+    if re.search(r"\b(war|history|documentary|interview|eyewitness|oral history|krieg|anniversary)\b", t, re.I): return "geschichte"
+    return "kultur"
+def src_fill(years, a, have, cat, kind):
+    """kind = otr: Radiosendungen mit Datum; kind = shellac: meistgehörte Schellackplatten (auch Musik) des Jahres."""
+    res = {}
+    def one(y):
+        need = a.target - year_count(cat, y)
+        if need <= 0: return y, []
+        if kind == "otr": q = f"mediatype:audio AND date:[{y}-01-01 TO {y}-12-31] AND collection:{OTR_COLLS}"
+        else: q = f"mediatype:audio AND date:[{y}-01-01 TO {y}-12-31] AND (collection:georgeblood OR collection:78rpm)"
+        p = urllib.parse.urlencode({"q": q, "fl[]": ["identifier", "title", "licenseurl", "language"], "sort[]": "downloads desc", "rows": min(600, need * 4), "output": "json"}, doseq=True)
+        docs = (http_json("https://archive.org/advancedsearch.php?" + p) or {}).get("response", {}).get("docs", [])
+        out = []
+        for d in docs:
+            if len(out) >= min(need, a.fill_max): break
+            ident, t = d["identifier"], str(d.get("title", ""))
+            if "ia:" + ident in have or (kind == "otr" and MUSIC_TITLE.search(t)): continue
+            name = ia_mp3(ident, a.max_mb)
+            if not name: continue
+            have.add("ia:" + ident)
+            out.append((cat_of(t) if kind == "otr" else "kultur", {"id": "ia:" + ident, "title": (t[:140] + (f" (Schellack {y})" if kind == "shellac" else "")),
+                "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(name)}", "source": "https://archive.org/details/" + ident,
+                "license": d.get("licenseurl") or "unklar", "lang": "de" if looks_german(t) or re.search(r"german|^ger$|deu", str(d.get("language", "")), re.I) else ""}))
+        return y, out
+    with ThreadPoolExecutor(a.workers) as ex:
+        for y, out in ex.map(one, sorted(years)):
+            for c, i in out: res.setdefault((y, c), []).append(i)
+            if out: print(f"{kind} {y}: +{len(out)}", flush=True)
+    return res
+
 # ---------------- Library of Congress ----------------
 LOC_Q = {"politik": "speech", "nachrichten": "news", "geschichte": "interview", "kultur": "radio"}
 def src_loc(y, cat, want, have, a):
@@ -310,6 +349,8 @@ def main():
     p.add_argument("--max-mb", type=float, default=40); p.add_argument("--only-free", action="store_true")
     p.add_argument("--only-german", action="store_true", help="nur deutschsprachige Suche (Archive + germanradio)")
     p.add_argument("--relabel", action="store_true", help="nur Sprache der vorhandenen Eintraege neu erkennen, kein Netzwerk")
+    p.add_argument("--target", type=int, default=150, help="otr/shellac: Jahre bis zu dieser Gesamtzahl auffüllen")
+    p.add_argument("--fill-max", type=int, default=80, help="otr/shellac: höchstens so viele neue je Jahr und Lauf")
     p.add_argument("--workers", type=int, default=6); p.add_argument("--commons-limit", type=int, default=1500)
     a = p.parse_args()
     cat = json.load(open(CATALOG)) if os.path.exists(CATALOG) else {}
@@ -366,6 +407,11 @@ def main():
     if "arab" in srcs:
         for y, items in src_arab(set(years), a, have).items():
             put(y, "nachrichten", items[:a.per_category])
+    for kind in ("otr", "shellac"):
+        if kind in srcs:
+            yrs = {y for y in years if kind == "otr" or y <= 1935}
+            for (y, c), items in src_fill(yrs, a, have, cat, kind).items(): put(y, c, items)
+            save()
     n = save()
     print(f"Fertig: +{added} neue Aufnahmen, gesamt {n}")
 
