@@ -207,6 +207,7 @@ function sfx(kind) {   // kleine mechanische Geräusche: Walze klappt, Jalousie 
 }
 // ---------- Skala ----------
 let lastRec = null;
+const labelIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const b = e.target; b.style.setProperty("--lab", `url("${b.dataset.lab}")`); b.classList.add("photo"); labelIO.unobserve(b); } }), {rootMargin: "200px"});
 // Tonarm: fährt beim Abspielen von außen nach innen; mit dem Daumen ziehen = andere Stelle anspielen
 const ARM = (() => {
   const arm = $("arm"), rod = $("armRod"); let G = null, ang = null, drag = false, loadUntil = 0;
@@ -310,6 +311,10 @@ function showRecord(near) {   // aufgelegte Platte beschriften und im Stapel mar
   STATIONS.forEach(x => x.sleeve && x.sleeve.classList.toggle("out", x === s));
   $("disc").classList.toggle("empty", !s);
   if (s) { dl.classList.remove("loading"); void dl.offsetWidth; dl.classList.add("loading"); ARM.load(had ? 2300 : 1300); }
+  if (s) {   // echtes Etikettenfoto der Schellackplatte, falls vorhanden – es dreht sich mit
+    const t = s.tracks[0], d = $("disc"), id = t.img && t.id.slice(3);
+    d.classList.toggle("photo", !!t.img); d.style.backgroundImage = t.img ? `url("${t.img}"), url("https://archive.org/services/img/${id}")` : "";
+  }
   if (s) { const t = s.tracks[0]; $("discTitle").textContent = recTitle(t); $("discSub").textContent = `${year} · ${s.tag}`; $("disc").style.setProperty("--h", s.sleeve ? s.sleeve.style.getPropertyValue("--h") : 0); s.sleeve && s.sleeve.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"}); }
 }
 function buildScale() {
@@ -328,6 +333,7 @@ function buildScale() {
     [["--h", hue], ["--ph", 28 + r(1) * 18 | 0], ["--sx", 15 + r(2) * 70 + "%"], ["--sy", 15 + r(3) * 70 + "%"], ["--rot", (r(4) - .5) * 4 + "deg"], ["--st", .1 + r(7) * .25]].forEach(([k, v]) => b.style.setProperty(k, v));
     b.innerHTML = `<em>${heads[hue % heads.length]}</em><i>${i + 1}</i><span>${s.name}</span><small>${s.tag}${s.de ? " · deutsch" : ""}</small>`;
     b.title = recTitle(s.tracks[0]); b.onclick = () => goTo(s.pos); s.sleeve = b; st.append(b);
+    if (s.tracks[0].img) { b.dataset.lab = `https://archive.org/services/img/${s.tracks[0].id.slice(3)}`; labelIO.observe(b); }   // Etikett im Hüllenloch, erst laden wenn sichtbar
   });
   lastRec = null;
   const keys = $("keys"); keys.innerHTML = ""; keys.classList.remove("presets");

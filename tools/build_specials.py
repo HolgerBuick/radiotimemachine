@@ -72,19 +72,23 @@ for item in ITEMS + tv_items():
 
 # ---------------- Zukunft: Science-Fiction-Hörspiele im Radioformat (je Sendung eine „Station“ mit Playlist) ----------------
 import random, re
-SF = [("OTRR_X_Minus_One_Singles", "X Minus One (NBC)", "en", 14), ("OTRR_Dimension_X_Singles", "Dimension X (NBC)", "en", 10),
-      ("OTRR_Space_Patrol_Singles", "Space Patrol", "en", 8), ("Exploring_Tomorrow", "Exploring Tomorrow", "en", 8),
-      ("SpaceCadet2", "Tom Corbett, Space Cadet", "en", 6), ("OTRR_Planet_Man_Ver2_Singles", "Planet Man", "en", 6),
-      ("Mindwebs_230", "Mindwebs", "en", 10), ("Sci-fiRadio", "Sci-Fi Radio", "en", 8)]
+SF = [("OTRR_X_Minus_One_Singles", "X Minus One (NBC)", "en", 60), ("OTRR_Dimension_X_Singles", "Dimension X (NBC)", "en", 40),
+      ("OTRR_2000_Plus_Singles", "2000 Plus (Mutual)", "en", 30), ("beyondtomorrow_201707", "Beyond Tomorrow (CBS)", "en", 10),
+      ("OTRR_Space_Patrol_Singles", "Space Patrol", "en", 30), ("Exploring_Tomorrow", "Exploring Tomorrow", "en", 25),
+      ("SpaceCadet", "Tom Corbett, Space Cadet", "en", 20), ("OTRR_Planet_Man_Ver2_Singles", "Planet Man", "en", 15),
+      ("otr_buckrogers", "Buck Rogers im 25. Jahrhundert", "en", 25), ("Flash_Gordon1935", "Flash Gordon", "en", 20),
+      ("journey-into-space-the-world-in-peril", "Journey into Space (BBC)", "en", 20), ("journey-into-space-operation-luna-1958", "Journey into Space – Operation Luna (BBC)", "en", 15),
+      ("Mindwebs_230", "Mindwebs", "en", 30), ("Sci-fiRadio", "Sci-Fi Radio", "en", 25),
+      ("der-wachter", "Der Wächter (Science-Fiction-Hörspiel)", "de", 10), ("slughunters", "Slughunters (Science-Fiction-Hörspiel)", "de", 10)]
 def sf_tracks():
     rnd, res = random.Random(2100), []
     for ident, name, lang, n in SF:
         try:
             m = get("https://archive.org/metadata/" + ident)
-            fs = [f for f in m.get("files", []) if f["name"].lower().endswith(".mp3") and 500_000 < int(f.get("size", 0)) <= 40e6]
+            fs = [f for f in m.get("files", []) if f["name"].lower().endswith((".mp3", ".m4a")) and 500_000 < int(f.get("size", 0)) <= 80e6]
             rnd.shuffle(fs)
             for f in fs[:n]:
-                t = re.sub(r"[_]+", " ", re.sub(r"\.mp3$", "", f["name"], flags=re.I))
+                t = re.sub(r"[_]+", " ", re.sub(r"\.(mp3|m4a)$", "", f["name"], flags=re.I))
                 res.append({"id": f"ia:{ident}/{f['name']}", "title": f"{name} – {t}"[:110], "url": f"https://archive.org/download/{ident}/{urllib.parse.quote(f['name'])}",
                             "source": "https://archive.org/details/" + ident, "license": "unklar", "lang": lang, "station": name})
             print("sf", ident, min(n, len(fs)))

@@ -644,3 +644,8 @@ body.off[data-era="1900"] .crank{animation-play-state:paused}
 @media(max-width:720px){[data-era="1900"] .gbox{top:104px;width:244px;height:186px;margin-left:-122px}[data-era="1900"] .gbox .platter{width:166px;height:166px;margin:-86px 0 0 -83px}}
 [data-era="1900"] .horn{z-index:0}[data-era="1900"] .gbox{z-index:1}
 [data-era="1900"] .gbox .platter{top:46%}@media(max-width:720px){[data-era="1900"] .gbox{height:198px}}
+/* echte Etikettenfotos der Schellackplatten */
+[data-era="1900"] .disc.photo{background-size:104%,104%;background-position:center;background-repeat:no-repeat;background-color:#111}
+[data-era="1900"] .disc.photo .dlabel{display:none}
+.sleeve.photo::before{background:var(--lab) center/235% no-repeat,#222}
+.sleeve.photo.out::before{background:radial-gradient(circle,#2a1a08,#140c04)}

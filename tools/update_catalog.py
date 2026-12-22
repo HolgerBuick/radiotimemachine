@@ -363,6 +363,11 @@ def main():
                     if ":" not in i["id"]: i["id"] = "ia:" + i["id"]
     def save():
         n = sum(len(l) for k, y in cat.items() if k[0].isdigit() for l in y.values())
+        for k, y in cat.items():   # Etikettenfoto der Schellackplatte (George-Blood-Digitalisate haben eins)
+            if k[0].isdigit():
+                for l in y.values():
+                    for i in l:
+                        if "gbia" in i["id"] and "/" not in i["id"] and "img" not in i: i["img"] = f"https://archive.org/download/{i['id'][3:]}/{i['id'][3:]}_itemimage.jpg"
         cat["_meta"] = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "count": n}
         json.dump(cat, open(CATALOG, "w"), ensure_ascii=False, indent=0, sort_keys=True)
         return n
