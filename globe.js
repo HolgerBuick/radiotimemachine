@@ -7,7 +7,7 @@ const GLOBE = (() => {
   const cv = $g("globe"), g = cv.getContext("2d"), info = $g("gInfo");
   const D = Math.PI / 180, PAGE = 40, SLOTS = 6, SERVERS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
   let lon0 = 10, lat0 = 50, zoom = 1, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0, sound = null;
-  let pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
+  let home = null, flyT = 0, pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
   const ptr = new Map(); let gest = null;
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } }, SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   { const p = LS("rtm-globe", null); if (p) { lon0 = p[0]; lat0 = p[1]; } }
@@ -140,7 +140,7 @@ const GLOBE = (() => {
   }
   function publish() {
     const pages = 1 + Math.ceil(favs.length / PAGE); if (fpage >= pages) fpage = 0;
-    if (fpage) { page = favs.slice((fpage - 1) * PAGE, fpage * PAGE); info.textContent = `★ Favoriten${pages > 2 ? ` · Seite ${fpage}` : ""} · ${favs.length} Sender`; }
+    if (fpage) { const a0 = (fpage - 1) * PAGE; page = favs.slice(a0, a0 + PAGE); info.textContent = `★ Favoriten · ${favs.length > PAGE ? `${a0 + 1}–${a0 + page.length} von ${favs.length}` : `${favs.length} Sender`}`; }
     else {
       page = sorted.slice(0, PAGE); const nr = sorted[0], far = page.length ? Math.round(Math.max(...page.map(s => s.dist))) : 0;
       info.textContent = !sorted.length ? "Hier sendet niemand – weiterdrehen" : `📍 ${[nr.state, nr.country].filter(Boolean).join(", ")} · bis ${far < 10 ? "<10" : far} km`;
@@ -165,13 +165,26 @@ const GLOBE = (() => {
       kick();
     },
     stop() { active = false; clearTimeout(settleT); },
-    mark(uuid) { if (hot !== uuid) { hot = uuid; kick(); } favState(); },
+    mark(uuid) {
+      if (hot !== uuid) {
+        hot = uuid; kick();
+        const f = fpage && uuid && favs.find(x => x.uuid === uuid);   // Favorit eingestellt: die Kugel dreht sich dorthin, wo er sendet
+        if (f && !ptr.size) { clearTimeout(flyT); flyT = setTimeout(() => flyTo(f.lon, f.lat, zoom), 250); }
+      }
+      favState();
+    },
     toggleFav() {
       if (!hot) return; const i = favs.findIndex(f => f.uuid === hot);
       if (i >= 0) favs.splice(i, 1); else { const s = pool.find(x => x.uuid === hot) || page.find(x => x.uuid === hot); if (!s) return; favs.push({...s, dist: 0}); try { navigator.vibrate && navigator.vibrate(15); } catch {} }
       SS("rtm-favs", favs); favState(); if (fpage) publish(); else { const pages = 1 + Math.ceil(favs.length / PAGE); onList(page, null, {page: 0, pages}); }
     },
-    flip(dir) { const n = 1 + Math.ceil(favs.length / PAGE); if (n < 2) { info.textContent = "★ Noch keine Favoriten – beim Sender ☆ antippen"; return false; } fpage = (fpage + dir + n) % n; publish(); return true; },
+    flip(dir) {
+      const n = 1 + Math.ceil(favs.length / PAGE); if (n < 2) { info.textContent = "★ Noch keine Favoriten – beim Sender ☆ antippen"; return false; }
+      const was = fpage; fpage = (fpage + dir + n) % n;
+      if (!was && fpage) home = {lon: lon0, lat: lat0, zoom};   // Blick merken …
+      if (was && !fpage && home) { clearTimeout(flyT); flyTo(home.lon, home.lat, home.zoom); }   // … und beim Zurückklappen wieder dorthin drehen
+      publish(); return true;
+    },
     setSound(fn) { sound = fn; },
   };
 })();

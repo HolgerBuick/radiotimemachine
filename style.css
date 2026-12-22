@@ -593,3 +593,25 @@ body.globe .wpeek{height:21px;font-size:.66rem}
 .sleeve.out i::after{content:" ▶ läuft";color:#a81e14}
 @media(max-width:720px){.sleeve{flex-basis:98px;height:106px}}
 .sleeve.out::before{opacity:1!important}.sleeve i{top:19px}
+/* ===== Skalenwalze als sichtbarer Zylinder mit Rändelrad ===== */
+.dwheel{display:none}
+body.globe .dial{position:relative}
+body.globe .glass,body.globe .wpeek{margin-right:34px!important;width:auto}
+body.globe .wpeek{margin-left:6px!important}
+body.globe .dwheel{display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:absolute;right:0;top:-2px;width:26px;bottom:var(--rh,38px);border-radius:13px/22px;cursor:ns-resize;touch-action:none;z-index:4;padding:3px 0;
+ font-size:.55rem;color:#0c1a10;text-shadow:0 1px 0 #fff6;
+ background:linear-gradient(90deg,#000a,#0000 30%,#fff3 45%,#0000 60%,#000c),linear-gradient(#000c,#0000 22%,#0000 78%,#000c),
+  repeating-linear-gradient(180deg,#e9e9e9 0 2px,#8a8a8a 2px 4px,#3a3a3a 4px 6px);background-position:0 0,0 0,0 var(--wp,0px);
+ box-shadow:0 0 0 1px #111,0 3px 6px #000a}
+body.globe .dwheel.spin{transition:background-position .35s cubic-bezier(.3,1.4,.5,1)}
+body.globe .dwheel span{background:#7dff9d;border-radius:50%;width:13px;height:13px;display:grid;place-items:center;box-shadow:0 0 6px #4dff7a}
+/* Zylinder-Schattierung der Skala: gewölbt, oben und unten im Dunkel verschwindend */
+body.globe .glass::before{height:28%!important;background:linear-gradient(#000e,#0000)!important}
+body.globe .glass::after{height:28%!important;background:linear-gradient(#0000,#000e)!important}
+body.globe .glass{box-shadow:inset 0 0 0 1px #7dff9d22,inset 0 10px 14px -8px #fff2,0 0 0 3px #111,0 4px 10px #000c}
+body.globe .glass .scale::after{content:"";position:absolute;left:0;right:0;top:46%;height:9%;background:linear-gradient(#fff0,#ffffff0d,#fff0);pointer-events:none}
+/* Favoriten-Seite der Walze: goldene Fläche */
+body.globe .glass.favface{background-color:#1d1606}
+body.globe .glass.favface .scale{filter:sepia(1) saturate(3) hue-rotate(-12deg) brightness(1.05)}
+body.globe .pagebar{right:4px}
+body.globe .wpeek{width:calc(100% - 46px)!important;align-self:flex-start}body.globe .glass.favface ~ .wpeek,body.globe .glass.favface + .wpeek{color:#ffd23a}

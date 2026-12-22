@@ -92,9 +92,9 @@ function pagebar(pg) {   // Achteck-Walze: welche Seite oben liegt; oben und unt
   $("wpDn").innerHTML = `<span>▼ ${pages < 2 ? "★ Favoriten" : lab((cur0 + 1) % pages)}</span>`;
   $("wpUp").classList.toggle("dim", pages < 2); $("wpDn").classList.toggle("dim", pages < 2);
   if (!nudged) { nudged = true; setTimeout(() => { const d = $("dialWrap") || $("glass"); d.classList.add("nudge"); setTimeout(() => d.classList.remove("nudge"), 1700); }, 2600); }   // einmal kurz anwippen: zeigt, dass sich die Walze drehen lässt
-  const b = $("pagebar"); if (!pg || pg.pages < 2) { b.innerHTML = ""; b.hidden = true; return; }
-  b.hidden = false; const n = Math.min(pg.pages, 12), cur = Math.round(pg.page * (n - 1) / Math.max(1, pg.pages - 1));
-  b.innerHTML = `<b>${pg.page ? "★" : "🌍"}</b>` + Array.from({length: n}, (_, i) => `<i class="${i === cur ? "on" : ""}${i ? " f" : ""}"></i>`).join("");
+  const b = $("pagebar"); b.hidden = false; const n = Math.min(pages, 12), cur = Math.round(cur0 * (n - 1) / Math.max(1, pages - 1));
+  b.innerHTML = Array.from({length: Math.max(2, n)}, (_, i) => `<i class="${i === cur ? "on" : ""}${i ? " f" : ""}"></i>`).join("");
+  $("glass").classList.toggle("favface", cur0 > 0);
 }
 function globeArrived(list, pick, pg) {   // neue Senderliste nach dem Drehen der Kugel (oder Favoriten bei geschlossener Klappe)
   const first = !globeList.length; if (special !== "live") return; pagebar(pg);
@@ -181,8 +181,11 @@ $("glass").addEventListener("pointerdown", e => {
 });
 
 let flipping = false;
+let wheelPos = 0;
+function turnWheel(px) { wheelPos += px; $("dwheel").style.setProperty("--wp", wheelPos + "px"); }
 function flipScale(dir) {   // Skalenwalze (Achteck) eine Seite weiter klappen – mit Geräusch
   if (flipping || special !== "live") return; const sc = $("scale"); flipping = true;
+  const w = $("dwheel"); w.classList.add("spin"); turnWheel(dir * -36); setTimeout(() => w.classList.remove("spin"), 380);
   sc.className = sc.className.replace(/ ?flip\S*/g, "") + (dir > 0 ? " flipout-up" : " flipout-down"); sfx("flip");
   setTimeout(() => {
     if (!GLOBE.flip(dir)) { sc.className = sc.className.replace(/ ?flip\S*/g, ""); flipping = false; return; }
@@ -483,6 +486,14 @@ function jump(dir) {
 }
 $("favBtn").onclick = () => GLOBE.toggleFav();
 $("wpUp").onclick = () => flipScale(-1); $("wpDn").onclick = () => flipScale(1);
+{ // Rändelrad rechts an der Skalenwalze: mit dem Daumen hoch/runter drehen, oder oben/unten antippen
+  const w = $("dwheel"); let y0 = null, acc = 0, moved = 0;
+  w.addEventListener("pointerdown", e => { e.stopPropagation(); w.setPointerCapture(e.pointerId); y0 = e.clientY; acc = 0; moved = 0; });
+  w.addEventListener("pointermove", e => { if (y0 === null) return; const d = e.clientY - y0; y0 = e.clientY; acc += d; moved += Math.abs(d); turnWheel(d);
+    if (Math.abs(acc) > 34) { flipScale(acc < 0 ? 1 : -1); acc = 0; } });
+  w.addEventListener("pointerup", e => { if (y0 === null) return; y0 = null; if (moved < 6) { const r = w.getBoundingClientRect(); flipScale(e.clientY < r.top + r.height / 2 ? -1 : 1); } });
+  w.addEventListener("pointercancel", () => { y0 = null; });
+}
 $("volSlider").oninput = e => { vol = +e.target.value; update(); };
 $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 
