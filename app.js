@@ -312,7 +312,7 @@ function showRecord(near) {   // aufgelegte Platte beschriften und im Stapel mar
   $("disc").classList.toggle("empty", !s);
   if (s) { dl.classList.remove("loading"); void dl.offsetWidth; dl.classList.add("loading"); ARM.load(had ? 2300 : 1300); }
   if (s) {   // echtes Etikettenfoto der Schellackplatte, falls vorhanden – es dreht sich mit
-    const t = s.tracks[0], d = $("disc"), id = t.img && t.id.slice(3);
+    const t = s.tracks[0], d = document.querySelector("#disc .dlabel"), id = t.img && t.id.slice(3);   // das Foto zeigt nur das Etikett: es kommt in die Mitte der Platte
     d.classList.toggle("photo", !!t.img); d.style.backgroundImage = t.img ? `url("${t.img}"), url("https://archive.org/services/img/${id}")` : "";
   }
   if (s) { const t = s.tracks[0]; $("discTitle").textContent = recTitle(t); $("discSub").textContent = `${year} · ${s.tag}`; $("disc").style.setProperty("--h", s.sleeve ? s.sleeve.style.getPropertyValue("--h") : 0); s.sleeve && s.sleeve.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"}); }
