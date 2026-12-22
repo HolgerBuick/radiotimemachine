@@ -247,20 +247,21 @@ const ARM = (() => {
     const s = rec(), now = performance.now();
     if (!drag) {
       let target = G.aRest;
-      if (s && on && now > loadUntil) { const d = s.el.duration, p = isFinite(d) && d > 0 ? s.el.currentTime / d : 0; target = G.aOut + (G.aIn - G.aOut) * Math.min(1, p); }
+      if (s && on && now > loadUntil && !s.done) { const d = s.el.duration, p = isFinite(d) && d > 0 ? s.el.currentTime / d : 0; target = G.aOut + (G.aIn - G.aOut) * Math.min(1, p); }
       setA(target, true); arm.classList.toggle("down", target !== G.aRest);
     }
     requestAnimationFrame(frame);
   }
   // Stelle auf der Platte: außen = Anfang, innen am Etikett = Ende
-  const pAt = e => { const r = $("glass").getBoundingClientRect(), q = Math.hypot((e.clientX - r.left - G.cx) / G.rx, (e.clientY - r.top - G.cy) / G.ry); return Math.max(0, Math.min(.97, (.96 - q) / (.96 - .44))); };
+  const pAt = e => { const r = $("glass").getBoundingClientRect(), q = Math.hypot((e.clientX - r.left - G.cx) / G.rx, (e.clientY - r.top - G.cy) / G.ry); return Math.max(0, Math.min(1, (.96 - q) / (.96 - .44))); };
   // Daumen irgendwo auf Platte oder Arm: der Arm folgt dem Daumen (kein Plattenwechsel durch Antippen)
   const gl = $("glass");
   gl.addEventListener("pointerdown", e => { if (shownEra !== "1900" || !G || !rec()) return; e.stopImmediatePropagation(); e.preventDefault(); gl.setPointerCapture(e.pointerId); drag = true; arm.classList.add("lift"); setA(G.aOut + (G.aIn - G.aOut) * pAt(e), false); }, true);
   gl.addEventListener("pointermove", e => { if (!drag) return; setA(G.aOut + (G.aIn - G.aOut) * pAt(e), false); });
   const up = e => {
     if (!drag) return; drag = false; arm.classList.remove("lift"); const s = rec(), p = pAt(e);
-    if (s) { const go = () => { const d = s.el.duration; if (isFinite(d) && d > 0) s.el.currentTime = p * d; }; s.el.readyState ? go() : s.el.addEventListener("loadedmetadata", go, {once: true}); sfx("flip"); }
+    // Arm ans Ende (aufs Etikett) gesetzt = Platte ist zu Ende: kurz vor Schluss anspielen, dann wechselt der Plattenwechsler wie sonst auch
+    if (s) { const go = () => { const d = s.el.duration; if (!(isFinite(d) && d > 0)) return; s.el.currentTime = p > .96 ? Math.max(0, d - .4) : p * d; if (s.el.paused && on) s.el.play().catch(() => {}); }; s.el.readyState ? go() : s.el.addEventListener("loadedmetadata", go, {once: true}); sfx("flip"); }
   };
   gl.addEventListener("pointerup", up); gl.addEventListener("pointercancel", up);
   addEventListener("resize", () => G && (G.stale = true));
@@ -430,7 +431,7 @@ function update() {
       if (g === 0) s.done = false;
       if (g === 0 && !s.el.paused) { s.el.pause(); s.parked = true; s.parkedAt = performance.now(); }   // nicht hörbar: anhalten, damit die Leitung frei bleibt
       else if (g > 0 && s.el.paused && !s.done) {   // wieder hörbar: Programm "lief weiter" – um die verstrichene Zeit vorspulen
-        if (s.parkedAt && s.started && isFinite(s.el.duration)) { const p = s.el.currentTime + (performance.now() - s.parkedAt) / 1000; if (p < s.el.duration - 5) s.el.currentTime = p; }
+        if (s.parkedAt && s.started && !s.rec && isFinite(s.el.duration)) { const p = s.el.currentTime + (performance.now() - s.parkedAt) / 1000; if (p < s.el.duration - 5) s.el.currentTime = p; }
         s.parked = false; s.parkedAt = 0; s.el.play().catch(() => {});
       }
     });
