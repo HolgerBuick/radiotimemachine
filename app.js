@@ -775,10 +775,11 @@ function airInfo(s, ti) {   // „läuft gerade“ bzw. nächste Sendezeit
   const p = clockPos(s), a = startOf(s, ti), T = total(s), d = dur(s.tracks[ti]);
   return p >= a && p < a + d ? `● läuft gerade, noch ${Math.max(1, Math.round((a + d - p) / 60))} min` : `${hhmm(Date.now() + ((a - p + T) % T) * 1000)} Uhr · ${Math.max(1, Math.round(d / 60))} min`;
 }
-function openProg() {
+function openProg(overview = false) {   // Programm des eingestellten Senders; overview: alle Sender mit dem, was dort gerade läuft
   const ul = $("progList"), esc = x => String(x || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); ul.innerHTML = "";
   const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), cur = L.find(s => Math.abs(s.pos - tune) < .03);
   const li = (html, cls, fn) => { const e = document.createElement("li"); if (fn) { const b = document.createElement("button"); b.innerHTML = html; b.onclick = () => { fn(); closeProg(); }; e.append(b); } else e.innerHTML = html; if (cls) e.className = cls; ul.append(e); return e; };
+  const tab = $("progTab"); tab.hidden = true; ul.scrollTop = 0;
   if (special === "live") {
     const {all, page, fav} = GLOBE.list(), onScale = new Set(page.map(x => x.uuid));
     $("progHead").textContent = fav ? "★ Favoriten" : "Sender in Reichweite";
@@ -789,18 +790,30 @@ function openProg() {
         cur && cur.uuid === x.uuid ? "on" : "", () => { const s = STATIONS.find(t => t.uuid === x.uuid); if (s) goTo(s.pos); else GLOBE.go(x); });
       if (cur && cur.uuid === x.uuid) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
     });
-  } else {
-    const n = L.reduce((k, s) => k + s.tracks.length, 0), single = L.every(s => s.tracks.length === 1), what = special ? modeTxt(special).dock : year;
-    $("progHead").textContent = shownEra === "1900" ? `Plattenstapel ${what}` : `Programm ${what}`;
-    $("progInfo").textContent = single ? `${n} Aufnahmen. Antippen spielt sie ab.` : `${n} Aufnahmen auf ${L.length} Sendern. Jeder Sender spielt seine Beiträge nacheinander ab – auch wenn die App zu ist. Antippen spielt eine Aufnahme sofort von vorn.`;
+  } else if (shownEra === "1900") {   // Grammophon: der ganze Plattenstapel
+    $("progHead").textContent = `Plattenstapel ${year}`; $("progInfo").textContent = `${L.length} Platten. Antippen legt sie auf.`;
     L.forEach((s, si) => {
-      if (!single) li(`<b>${esc(s.name)}</b> · ${esc(s.tag)} <small>${s.tracks.length} Beiträge</small>`, "pg" + (s === cur ? " on" : ""));
-      s.tracks.forEach((t, ti) => {
-        const playing = s === cur && s.track === t;
-        const e = li(`<span class="pn">${single ? `<i>${si + 1}</i> ` : ""}${esc(single ? recTitle(t) : t.title)}</span><small>${[clocked(s) ? airInfo(s, ti) : "", t.lang && t.lang !== "de" ? esc(LANGS[t.lang] || t.lang) : ""].filter(Boolean).join(" · ")}</small>`, playing ? "on" : "", () => playTrack(s, ti));
-        if (playing) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
-      });
+      const t = s.tracks[0], e = li(`<span class="pn"><i>${si + 1}</i> ${esc(recTitle(t))}</span>${t.lang && t.lang !== "de" ? `<small>${esc(LANGS[t.lang] || t.lang)}</small>` : ""}`, s === cur ? "on" : "", () => playTrack(s, 0));
+      if (s === cur) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
     });
+  } else {
+    const what = special ? modeTxt(special).dock : year; overview = overview || !cur;
+    tab.hidden = !cur; tab.textContent = overview ? `‹ Programm von ${cur ? cur.name : ""}` : `☰ Alle ${L.length} Sender`; tab.onclick = () => openProg(!overview);
+    if (overview) {
+      $("progHead").textContent = `Alle Sender · ${what}`; $("progInfo").textContent = L.length ? "Das läuft gerade. Antippen stellt den Sender ein." : "Hier gibt es keine Sender.";
+      L.forEach(s => {
+        const i = onAir(s).i, e = li(`<span class="pn"><b>${esc(s.name)}</b> · ${esc(s.tag)}</span><span>${esc(s.tracks[i].title)}</span><small>${airInfo(s, i)} · ${s.tracks.length === 1 ? "1 Beitrag" : s.tracks.length + " Beiträge"}</small>`, s === cur ? "on" : "", () => goTo(s.pos));
+        if (s === cur) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
+      });
+    } else {
+      const n = cur.tracks.length, now = onAir(cur).i, h = total(cur) / 3600;
+      $("progHead").textContent = `${cur.name} · ${cur.tag}`;
+      $("progInfo").textContent = n === 1 ? "Dieser Sender hat eine Aufnahme und wiederholt sie. Antippen spielt sie von vorn." : `${n} Beiträge, zusammen ${h < 1 ? Math.round(h * 60) + " Minuten" : h.toFixed(1).replace(".", ",") + " Stunden"}, dann beginnt das Programm neu. Antippen spielt einen Beitrag sofort von vorn.`;
+      for (let k = 0; k < n; k++) {   // ab jetzt in Sendereihenfolge
+        const i = (now + k) % n, t = cur.tracks[i];
+        li(`<span class="pn">${esc(t.title)}</span><small>${airInfo(cur, i)}${t.lang && t.lang !== "de" ? " · " + esc(LANGS[t.lang] || t.lang) : ""}</small>`, k ? "" : "on", () => playTrack(cur, i));
+      }
+    }
   }
   $("progSheet").hidden = false;
 }

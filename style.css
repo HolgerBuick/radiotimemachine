@@ -719,3 +719,4 @@ body.off[data-era="1900"] .crank{animation-play-state:paused}
 body.globe .restartbtn,[data-era="1900"] .restartbtn{display:none}
 .tunerinfo small{white-space:nowrap;align-items:center;letter-spacing:.12em;gap:6px}.tunerinfo small b{letter-spacing:.04em}
 @media(max-width:720px){.tuner{gap:6px}.restartbtn{width:28px;height:28px;font-size:.7rem}body:not(.globe):not([data-era="1900"]) #stnWord{display:none}}
+.progtab{align-self:flex-start;margin:0 0 8px;padding:6px 12px;border-radius:14px;border:1px solid #c9a24a88;background:#241c12;color:#f0d78a;font:.76rem system-ui,sans-serif;cursor:pointer}.progtab[hidden]{display:none}
