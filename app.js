@@ -408,7 +408,7 @@ async function loadStation(s, preload = false) {
       }
     });
     el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false; s.caching = false;
-      if (s.rec) { if (s.sig > .5) setTimeout(() => { if (s.sig > .5) jump(1); }, 1500); s.done = true; s.el.currentTime = 0; return; }   // Plattenwechsler: nächste Platte auflegen
+      if (s.rec) { if (s.sig > .5) setTimeout(() => { if (s.sig > .5) jump(1); }, 1500); s.done = true; return; }   // Plattenwechsler: nächste Platte auflegen
       next(); });   // Programm läuft live weiter
     el.addEventListener("error", () => {
       if (tok !== s.tok || dead) return; dead = true; el.pause(); el.removeAttribute("src");
@@ -459,7 +459,7 @@ function update() {
         s.el.muted = g === 0; s.el.volume = clamp(g * vol);
       } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
       if (!s.el) return;
-      if (g === 0) s.done = false;
+      if (!loud.includes(s)) s.done = false;   // erst wenn die Platte nicht mehr aufliegt, darf sie wieder von vorn spielen
       if (g === 0 && !s.el.paused) { s.el.pause(); s.parked = true; s.parkedAt = performance.now(); }   // nicht hörbar: anhalten, damit die Leitung frei bleibt
       else if (g > 0 && s.el.paused && !s.done) {   // wieder hörbar: Programm "lief weiter" – um die verstrichene Zeit vorspulen
         if (s.parkedAt && s.started && !s.rec && isFinite(s.el.duration)) { const p = s.el.currentTime + (performance.now() - s.parkedAt) / 1000; if (p < s.el.duration - 5) s.el.currentTime = p; }
