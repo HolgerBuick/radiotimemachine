@@ -86,12 +86,13 @@ function buildGlobeStations() {   // Weltempfänger: Sender rund um den Mittelpu
   STATIONS.W = n > 1 ? Math.max(.006, Math.min(.045, .45 * .9 / (n - 1))) : .045;
 }
 let nudged = false;
+function nudgeDrum() {   // Skalenwalze dreht sich ein Stück an und federt zurück – mit Klack-Geräusch
+  if (special !== "live") return; const g = $("glass"); g.classList.remove("nudge"); void g.offsetWidth; g.classList.add("nudge");
+  sfx("flip"); setTimeout(() => special === "live" && sfx("flip"), 700); setTimeout(() => g.classList.remove("nudge"), 1500);
+}
 function pagebar(pg) {   // Achteck-Walze: welche Seite oben liegt; oben und unten schauen die Nachbarflächen heraus
   const pages = pg ? pg.pages : 1, cur0 = pg ? pg.page : 0, lab = i => i ? `★ Favoriten${pages > 2 ? " " + i : ""}` : "🌍 Sender in der Nähe";
-  $("wpUp").innerHTML = `<span>▲ ${pages < 2 ? "★ Favoriten" : lab((cur0 - 1 + pages) % pages)}</span>`;
-  $("wpDn").innerHTML = `<span>▼ ${pages < 2 ? "★ Favoriten" : lab((cur0 + 1) % pages)}</span>`;
-  $("wpUp").classList.toggle("dim", pages < 2); $("wpDn").classList.toggle("dim", pages < 2);
-  if (!nudged) { nudged = true; setTimeout(() => { const d = $("dialWrap") || $("glass"); d.classList.add("nudge"); setTimeout(() => d.classList.remove("nudge"), 1700); }, 2600); }   // einmal kurz anwippen: zeigt, dass sich die Walze drehen lässt
+  if (!nudged) { nudged = true; setTimeout(nudgeDrum, 2200); }   // beim Öffnen kurz anwippen: zeigt, dass sich die Walze drehen lässt
   const b = $("pagebar"); b.hidden = false; const n = Math.min(pages, 12), cur = Math.round(cur0 * (n - 1) / Math.max(1, pages - 1));
   b.innerHTML = Array.from({length: Math.max(2, n)}, (_, i) => `<i class="${i === cur ? "on" : ""}${i ? " f" : ""}"></i>`).join("");
   $("glass").classList.toggle("favface", cur0 > 0);
@@ -181,11 +182,8 @@ $("glass").addEventListener("pointerdown", e => {
 });
 
 let flipping = false;
-let wheelPos = 0;
-function turnWheel(px) { wheelPos += px; $("dwheel").style.setProperty("--wp", wheelPos + "px"); }
 function flipScale(dir) {   // Skalenwalze (Achteck) eine Seite weiter klappen – mit Geräusch
   if (flipping || special !== "live") return; const sc = $("scale"); flipping = true;
-  const w = $("dwheel"); w.classList.add("spin"); turnWheel(dir * -36); setTimeout(() => w.classList.remove("spin"), 380);
   sc.className = sc.className.replace(/ ?flip\S*/g, "") + (dir > 0 ? " flipout-up" : " flipout-down"); sfx("flip");
   setTimeout(() => {
     if (!GLOBE.flip(dir)) { sc.className = sc.className.replace(/ ?flip\S*/g, ""); flipping = false; return; }
@@ -486,15 +484,7 @@ function jump(dir) {
   goTo((next || (dir > 0 ? list[0] : list[list.length - 1])).pos);   // am Ende springt es auf der anderen Seite weiter
 }
 $("favBtn").onclick = () => GLOBE.toggleFav();
-$("wpUp").onclick = () => flipScale(-1); $("wpDn").onclick = () => flipScale(1);
-{ // Rändelrad rechts an der Skalenwalze: mit dem Daumen hoch/runter drehen, oder oben/unten antippen
-  const w = $("dwheel"); let y0 = null, acc = 0, moved = 0;
-  w.addEventListener("pointerdown", e => { e.stopPropagation(); w.setPointerCapture(e.pointerId); y0 = e.clientY; acc = 0; moved = 0; });
-  w.addEventListener("pointermove", e => { if (y0 === null) return; const d = e.clientY - y0; y0 = e.clientY; acc += d; moved += Math.abs(d); turnWheel(d);
-    if (Math.abs(acc) > 34) { flipScale(acc < 0 ? 1 : -1); acc = 0; } });
-  w.addEventListener("pointerup", e => { if (y0 === null) return; y0 = null; if (moved < 6) { const r = w.getBoundingClientRect(); flipScale(e.clientY < r.top + r.height / 2 ? -1 : 1); } });
-  w.addEventListener("pointercancel", () => { y0 = null; });
-}
+
 $("volSlider").oninput = e => { vol = +e.target.value; update(); };
 $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 
@@ -542,7 +532,7 @@ async function setSpecial(key) {
   if (!specials[key]) return;
   enter(() => { special = key; });
   tune = STATIONS.length ? STATIONS[0].pos : .5; update();
-  if (key === "live") { GLOBE.setSound(sfx); GLOBE.start(globeArrived, introNext); introNext = false; }
+  if (key === "live") { nudged = false; GLOBE.setSound(sfx); GLOBE.start(globeArrived, introNext); introNext = false; }
 }
 const goSeq = i => { const v = SEQ[clamp(i, 0, SEQ.length - 1)]; typeof v === "number" ? setYear(v) : setSpecial(v); };
 function buildMenu() {

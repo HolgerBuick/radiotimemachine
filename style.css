@@ -596,8 +596,6 @@ body.globe .wpeek{height:21px;font-size:.66rem}
 /* ===== Skalenwalze als sichtbarer Zylinder mit Rändelrad ===== */
 .dwheel{display:none}
 body.globe .dial{position:relative}
-body.globe .glass,body.globe .wpeek{margin-right:34px!important;width:auto}
-body.globe .wpeek{margin-left:6px!important}
 body.globe .dwheel{display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:absolute;right:0;top:-2px;width:26px;bottom:var(--rh,38px);border-radius:13px/22px;cursor:ns-resize;touch-action:none;z-index:4;padding:3px 0;
  font-size:.55rem;color:#0c1a10;text-shadow:0 1px 0 #fff6;
  background:linear-gradient(90deg,#000a,#0000 30%,#fff3 45%,#0000 60%,#000c),linear-gradient(#000c,#0000 22%,#0000 78%,#000c),
@@ -614,4 +612,8 @@ body.globe .glass .scale::after{content:"";position:absolute;left:0;right:0;top:
 body.globe .glass.favface{background-color:#1d1606}
 body.globe .glass.favface .scale{filter:sepia(1) saturate(3) hue-rotate(-12deg) brightness(1.05)}
 body.globe .pagebar{right:4px}
-body.globe .wpeek{width:calc(100% - 46px)!important;align-self:flex-start}body.globe .glass.favface ~ .wpeek,body.globe .glass.favface + .wpeek{color:#ffd23a}
+body.globe .glass.favface ~ .wpeek,body.globe .glass.favface + .wpeek{color:#ffd23a}
+
+/* Skalenwalze: beim Öffnen des Weltempfängers einmal anwippen */
+body.globe .glass.nudge .scale{animation:nudge2 1.4s cubic-bezier(.4,0,.3,1)}
+@keyframes nudge2{0%{transform:rotateX(0)}22%{transform:rotateX(55deg);opacity:.45}45%{transform:rotateX(-6deg);opacity:1}62%{transform:rotateX(-40deg);opacity:.5}85%{transform:rotateX(4deg);opacity:1}100%{transform:rotateX(0)}}
