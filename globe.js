@@ -186,5 +186,7 @@ const GLOBE = (() => {
       publish(); return true;
     },
     setSound(fn) { sound = fn; },
+    list() { return {all: fpage ? favs : sorted, page, fav: !!fpage}; },   // für die lesbare Senderliste
+    go,
   };
 })();

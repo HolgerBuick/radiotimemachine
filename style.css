@@ -702,3 +702,14 @@ body.off[data-era="1900"] .crank{animation-play-state:paused}
 .infosheet .legal{color:#e0bb6a}
 .updtoast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:26;padding:7px 14px;border-radius:20px;background:#14110df2;border:1px solid #c9a24a;color:#e9dcc0;font:.78rem system-ui,sans-serif}
 .updtoast[hidden]{display:none}.updtoast a{color:#e0bb6a}
+
+/* Senderliste */
+.tunerinfo{cursor:pointer}.tunerinfo:hover{box-shadow:inset 0 2px 8px #000,inset 0 0 0 1px #ffffff30,0 1px 0 #ffffff1a}
+.listchip{letter-spacing:.05em;text-transform:none;border:1px solid currentColor;border-radius:8px;padding:0 5px;margin-right:4px;opacity:.85}
+.progsheet{top:auto;bottom:178px;left:0;right:0;margin:0 auto;width:min(560px,calc(100vw - 16px));max-height:62vh;display:flex;flex-direction:column}
+.progsheet[hidden]{display:none}
+.progsheet ul{list-style:none;margin:0;padding:0;overflow:auto;display:grid;gap:3px}
+.progsheet li button{width:100%;text-align:left;display:flex;flex-direction:column;gap:1px;background:#241c12;color:#f0e2bd;border:1px solid #3a2e1c;border-radius:6px;padding:6px 9px;cursor:pointer;font:.8rem/1.3 system-ui,sans-serif}
+.progsheet li button:hover{border-color:#c9a24a}.progsheet li small{opacity:.6;font-size:.68rem}.progsheet .pn i{font-style:normal;opacity:.5}
+.progsheet li.on button{border-color:#ffb347;background:#3a2a14;box-shadow:0 0 8px #ffb34755}
+.progsheet li.pg{margin-top:8px;padding:2px 2px;color:#f0d78a;font-size:.8rem}.progsheet li.pg.on{color:#ffb347}

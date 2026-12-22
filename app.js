@@ -454,7 +454,7 @@ function update() {
   if (shownEra === "1900") showRecord(near);
   if (special === "live") GLOBE.mark(near && Math.abs(near.pos - tune) < .03 ? near.uuid : null);
   $("stnWord").textContent = shownEra === "1900" ? "Platte" : shownEra === "antike" ? "Rolle" : "Sender";
-  { const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : ""; }
+  { const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = (i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : "") + (i >= 0 && near.tracks.length > 1 ? ` · Beitrag ${near.idx % near.tracks.length + 1}/${near.tracks.length}` : ""); }
   $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : special === "live" ? (document.querySelector(".gwin.closed") ? "noch keine Favoriten – ☆ antippen" : "hier keine Sender – Kugel weiterdrehen") : "keine Sender in diesem Jahr";
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
@@ -718,3 +718,43 @@ readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadCa
 // Info-Fenster (Teilen, Katalog, Impressum) hinter dem kleinen i-Knopf
 $("infoBtn").onclick = () => { const s = $("infoSheet"); s.hidden = !s.hidden; $("infoBtn").setAttribute("aria-expanded", String(!s.hidden)); };
 $("infoClose").onclick = () => { $("infoSheet").hidden = true; $("infoBtn").setAttribute("aria-expanded", "false"); };
+
+// ---------- Senderliste: alle Sender bzw. alle Beiträge lesbar, Antippen stellt ein ----------
+function playTrack(s, i) {
+  s.tok++; clearTimeout(s.timer); if (s.el) killEl(s.el); s.el = null; s.loading = false; s.started = false; s.hot = false; s.done = false; s.parked = false; s.parkedAt = 0; s.idx = i;
+  if (s.gain) { s.gain.disconnect(); s.gain = null; }
+  goTo(s.pos); if (on) loadStation(s);
+}
+function openProg() {
+  const ul = $("progList"), esc = x => String(x || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); ul.innerHTML = "";
+  const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), cur = L.find(s => Math.abs(s.pos - tune) < .03);
+  const li = (html, cls, fn) => { const e = document.createElement("li"); if (fn) { const b = document.createElement("button"); b.innerHTML = html; b.onclick = () => { fn(); closeProg(); }; e.append(b); } else e.innerHTML = html; if (cls) e.className = cls; ul.append(e); return e; };
+  if (special === "live") {
+    const {all, page, fav} = GLOBE.list(), onScale = new Set(page.map(x => x.uuid));
+    $("progHead").textContent = fav ? "★ Favoriten" : "Sender in Reichweite";
+    $("progInfo").textContent = fav ? `${all.length} Favoriten. Antippen stellt den Sender ein.` : `${all.length} Sender rund um das Fadenkreuz, nach Entfernung sortiert. Die nächsten ${Math.min(40, all.length)} stehen auf der Skala; bei weiter entfernten dreht sich die Kugel hin.`;
+    all.slice(0, 400).forEach(x => {
+      const where = [x.state, x.country].filter(Boolean).join(", "), tags = (x.tags || "").split(",").filter(Boolean).slice(0, 3).join(", ");
+      const e = li(`<span class="pn">${esc(x.name)}</span><small>${esc(where)}${tags ? " · " + esc(tags) : ""}${!fav && x.dist != null ? ` · ${Math.round(x.dist)} km` : ""}${onScale.has(x.uuid) ? "" : " · ↻ Kugel dreht hin"}</small>`,
+        cur && cur.uuid === x.uuid ? "on" : "", () => { const s = STATIONS.find(t => t.uuid === x.uuid); if (s) goTo(s.pos); else GLOBE.go(x); });
+      if (cur && cur.uuid === x.uuid) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
+    });
+  } else {
+    const n = L.reduce((k, s) => k + s.tracks.length, 0), single = L.every(s => s.tracks.length === 1), what = special ? modeTxt(special).dock : year;
+    $("progHead").textContent = shownEra === "1900" ? `Plattenstapel ${what}` : `Programm ${what}`;
+    $("progInfo").textContent = single ? `${n} Aufnahmen. Antippen spielt sie ab.` : `${n} Aufnahmen auf ${L.length} Sendern. Jeder Sender spielt seine Beiträge nacheinander ab – hier kannst du jeden direkt wählen.`;
+    L.forEach((s, si) => {
+      if (!single) li(`<b>${esc(s.name)}</b> · ${esc(s.tag)} <small>${s.tracks.length} Beiträge</small>`, "pg" + (s === cur ? " on" : ""));
+      s.tracks.forEach((t, ti) => {
+        const playing = s === cur && s.track === t;
+        const e = li(`<span class="pn">${single ? `<i>${si + 1}</i> ` : ""}${esc(single ? recTitle(t) : t.title)}</span>${t.lang && t.lang !== "de" ? `<small>${esc(LANGS[t.lang] || t.lang)}</small>` : ""}`, playing ? "on" : "", () => playTrack(s, ti));
+        if (playing) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
+      });
+    });
+  }
+  $("progSheet").hidden = false;
+}
+const closeProg = () => { $("progSheet").hidden = true; };
+$("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet").hidden ? openProg() : closeProg(); };
+$("tunerInfo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProg(); } };
+$("progClose").onclick = closeProg;
