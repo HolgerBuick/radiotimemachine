@@ -642,3 +642,5 @@ body.off[data-era="1900"] .crank{animation-play-state:paused}
 [data-era="1900"] .gbox{top:112px;width:262px;height:196px;margin-left:-131px}
 [data-era="1900"] .gbox .platter{width:176px;height:176px;margin:-90px 0 0 -88px}
 @media(max-width:720px){[data-era="1900"] .gbox{top:104px;width:244px;height:186px;margin-left:-122px}[data-era="1900"] .gbox .platter{width:166px;height:166px;margin:-86px 0 0 -83px}}
+[data-era="1900"] .horn{z-index:0}[data-era="1900"] .gbox{z-index:1}
+[data-era="1900"] .gbox .platter{top:46%}@media(max-width:720px){[data-era="1900"] .gbox{height:198px}}

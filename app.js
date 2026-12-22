@@ -257,6 +257,8 @@ const ARM = (() => {
       <ellipse cx="${M[0]}" cy="${M[1]}" rx="${R - 2.5}" ry="${ry - 2}" transform="rotate(${rot} ${M[0]} ${M[1]})" fill="none" stroke="#5a3a08" stroke-width="1"/>
       </g>`;
   }
+  let wasDown = false;
+  const isDown = () => !!G && ang !== null && performance.now() > loadUntil && Math.abs(ang - G.aRest) > .2;
   const rec = () => lastRec && lastRec.el && lastRec.sig > .3 ? lastRec : null;
   function setA(a, smooth) { if (ang === null || !smooth) ang = a; else ang += (a - ang) * .18; rod.style.transform = `rotate(${ang}rad)`; }
   function frame() {
@@ -267,6 +269,7 @@ const ARM = (() => {
       let target = G.aRest;
       if (s && on && now > loadUntil && !s.done) { const d = s.el.duration, p = isFinite(d) && d > 0 ? s.el.currentTime / d : 0; target = G.aOut + (G.aIn - G.aOut) * Math.min(1, p); }
       setA(target, true); arm.classList.toggle("down", target !== G.aRest);
+      const dn = isDown(); if (dn !== wasDown) { wasDown = dn; update(); }   // Nadel setzt auf bzw. hebt ab: Ton an/aus
     }
     requestAnimationFrame(frame);
   }
@@ -293,7 +296,7 @@ const ARM = (() => {
   };
   gl.addEventListener("pointerup", up); gl.addEventListener("pointercancel", up);
   addEventListener("resize", () => G && (G.stale = true));
-  return {start() { G = null; ang = null; requestAnimationFrame(frame); }, load(ms) { loadUntil = performance.now() + ms; }};
+  return {start() { G = null; ang = null; requestAnimationFrame(frame); }, load(ms) { loadUntil = performance.now() + ms; wasDown = false; }, isDown: () => drag || isDown()};
 })();
 function showRecord(near) {   // aufgelegte Platte beschriften und im Stapel markieren
   const s = near && near.rec && Math.abs(near.pos - tune) < .002 ? near : null; if (s === lastRec) return; const prev = lastRec; lastRec = s;
@@ -444,14 +447,14 @@ function update() {
   $("eye").style.setProperty("--w", (1 - lvl) * 95 + "deg"); $("eye").style.setProperty("--lvl", lvl);
   $("smeter").style.setProperty("--s", (-48 + lvl * 96) + "deg");
   document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", on && bq * a.length > a.length - 1 - k));
-  $("status").textContent = !on ? "AUS" : bq > .5 ? "● EMPFANG" : bq > .05 ? "~ schwach" : "Rauschen";
+  $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? "● EMPFANG" : bq > .05 ? "~ schwach" : "Rauschen";
   preloadNearest();
   if (ctx && on) {
     const t = ctx.currentTime;
     nodes.master.gain.setTargetAtTime(vol * vol * 1.3, t, .05);
     const loud = STATIONS.filter(s => s.sig > .03).sort((a, b) => b.sig - a.sig).slice(0, 2);   // hörbar sind nie mehr als 2 Sender (die beiden nächsten)
     STATIONS.forEach(s => {
-      const g = loud.includes(s) ? s.sig * s.sig : 0;
+      const g = loud.includes(s) && !(s.rec && !ARM.isDown()) ? s.sig * s.sig : 0;   // Grammophon: erst hörbar, wenn die Nadel aufsitzt
       if (s.direct && s.el) {   // ohne Klangfilter: iPhones ignorieren .volume, deshalb stumm schalten bzw. pausieren
         s.el.muted = g === 0; s.el.volume = clamp(g * vol);
       } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
@@ -469,9 +472,10 @@ function update() {
       else if (performance.now() - best.waitSince > 9000 && best.tracks.length > 1) { best.waitSince = 0; best.tok++; if (best.el) killEl(best.el); best.el = null; best.loading = false; best.hot = false; best.idx++; loadStation(best); best.status = "Server zu langsam – nächste Aufnahme"; }
     }
     const boost = nodes.boost && performance.now() < nodes.boost ? 2.5 : 1;
-    nodes.noise.gain.setTargetAtTime(E.noise * (1 - .92 * bq * bq) * boost + .002, t, .05);
+    const gram = shownEra === "1900";   // Grammophon: kein Senderrauschen
+    nodes.noise.gain.setTargetAtTime(gram ? 0 : E.noise * (1 - .92 * bq * bq) * boost + .002, t, .05);
     const w = bq > .02 && bq < .55 ? Math.sin(Math.PI * bq / .55) * .02 : 0; // Pfeifen beim Abstimmen
-    nodes.whistle.gain.setTargetAtTime(w, t, .03); nodes.osc.frequency.setTargetAtTime(300 + (1 - bq) * 2800, t, .03);
+    nodes.whistle.gain.setTargetAtTime(gram ? 0 : w, t, .03); nodes.osc.frequency.setTargetAtTime(300 + (1 - bq) * 2800, t, .03);
   }
   info(best, bq);
 }
