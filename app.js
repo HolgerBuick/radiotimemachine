@@ -516,6 +516,9 @@ function licenseBadge(l = "") {
   l = l.toLowerCase(); if (l.includes("live")) return "Live-Stream";
   return /publicdomain|public domain|gemeinfrei|^pd/.test(l) ? "gemeinfrei" : /creativecommons|^cc[ -]/.test(l) ? "Creative Commons" : "Lizenz unklar";
 }
+// Aufnahmen aus der NS-Zeit (und Propaganda) als historisches Dokument kennzeichnen
+const NS_RE = /hitler|goebbels|himmler|g[öo]e?ring|\bhe(ß|ss)\b|nsdap|reichsparteitag|sportpalast|f[üu]hrer|reichsminister|reichsrundfunk|reichskanzler|horst.wessel|gro(ß|ss)deutsch|endsieg|wehrmacht|\bss-|volkssturm|nazi|third reich|drittes reich|propaganda/i;
+function isNsDoc(t) { const y = special && MOMENTS[special] ? +String(MOMENTS[special].from).slice(0, 4) : year; return NS_RE.test(t.title || "") || (!special || MOMENTS[special]) && y >= 1933 && y <= 1945 && t.lang === "de"; }
 function info(best, bq) {
   const T = $("title"), M = $("meta");
   $("info").hidden = !(on && ((best && bq > .5) || STATIONS.length === 0));   // Karte nur beim Empfang (oder wenn ein Jahr leer ist)
@@ -524,6 +527,8 @@ function info(best, bq) {
     const t = best.track; T.textContent = `${best.name} · ${best.tag}${best.de ? " · deutsch" : ""} – ${t.title}`;
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
     M.innerHTML = `<span class="lic">${licenseBadge(t.license)}</span>`; M.append(a, " · " + (best.status || ""));
+    if (!t.live) { const r = document.createElement("a"); r.href = "hinweise.html#rechte"; r.textContent = "Rechte / melden"; r.className = "report"; M.append(" · ", r); }
+    if (isNsDoc(t)) { const n = document.createElement("div"); n.className = "nsnote"; n.innerHTML = `⚠ Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder. <a href="hinweise.html#geschichte">Mehr</a>`; M.append(n); }
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
   else if (special) { T.textContent = modeTxt(special).info + " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."; M.textContent = special === "911" ? "Arabisch: Irak- und Palästina-Fernsehen sowie Al Jazeera (nur Ton). Archivmaterial, Lizenz unklar." : special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
   else if (STATIONS.length === 0) { T.textContent = `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
