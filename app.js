@@ -85,7 +85,13 @@ function buildGlobeStations() {   // Weltempfänger: Sender rund um den Mittelpu
     name: x.name.slice(0, 26), pos: n > 1 ? .05 + .90 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.006, Math.min(.045, .45 * .9 / (n - 1))) : .045;
 }
-function pagebar(pg) {   // Achteck-Walze: welche Seite oben liegt
+let nudged = false;
+function pagebar(pg) {   // Achteck-Walze: welche Seite oben liegt; oben und unten schauen die Nachbarflächen heraus
+  const pages = pg ? pg.pages : 1, cur0 = pg ? pg.page : 0, lab = i => i ? `★ Favoriten${pages > 2 ? " " + i : ""}` : "🌍 Sender in der Nähe";
+  $("wpUp").innerHTML = `<span>▲ ${pages < 2 ? "★ Favoriten" : lab((cur0 - 1 + pages) % pages)}</span>`;
+  $("wpDn").innerHTML = `<span>▼ ${pages < 2 ? "★ Favoriten" : lab((cur0 + 1) % pages)}</span>`;
+  $("wpUp").classList.toggle("dim", pages < 2); $("wpDn").classList.toggle("dim", pages < 2);
+  if (!nudged) { nudged = true; setTimeout(() => { const d = $("dialWrap") || $("glass"); d.classList.add("nudge"); setTimeout(() => d.classList.remove("nudge"), 1700); }, 2600); }   // einmal kurz anwippen: zeigt, dass sich die Walze drehen lässt
   const b = $("pagebar"); if (!pg || pg.pages < 2) { b.innerHTML = ""; b.hidden = true; return; }
   b.hidden = false; const n = Math.min(pg.pages, 12), cur = Math.round(pg.page * (n - 1) / Math.max(1, pg.pages - 1));
   b.innerHTML = `<b>${pg.page ? "★" : "🌍"}</b>` + Array.from({length: n}, (_, i) => `<i class="${i === cur ? "on" : ""}${i ? " f" : ""}"></i>`).join("");
@@ -199,10 +205,48 @@ function sfx(kind) {   // kleine mechanische Geräusche: Walze klappt, Jalousie 
 }
 // ---------- Skala ----------
 let lastRec = null;
+// Tonarm: fährt beim Abspielen von außen nach innen; mit dem Daumen ziehen = andere Stelle anspielen
+const ARM = (() => {
+  const arm = $("arm"), rod = $("armRod"); let G = null, ang = null, drag = false, loadUntil = 0;
+  function layout() {
+    const gl = $("glass"), gr = gl.getBoundingClientRect(), pr = document.querySelector(".platter").getBoundingClientRect(); if (!pr.width) return null;
+    const cx = pr.left + pr.width / 2 - gr.left, cy = pr.top + pr.height / 2 - gr.top, rx = pr.width / 2 * .9, ry = pr.height / 2 * .9;
+    const px = Math.min(gr.width - 16, cx + rx * 1.22), py = Math.max(16, cy - ry * 1.05), L = Math.hypot(px - cx, py - cy) * .93;
+    const e = a => Math.hypot((px + L * Math.cos(a) - cx) / rx, (py + L * Math.sin(a) - cy) / ry), ac = Math.atan2(cy - py, cx - px);
+    const solve = t => { let lo = 0, hi = Math.PI * .7; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; e(ac - m) < t ? lo = m : hi = m; } return ac - lo; };
+    const aOut = solve(.96), aIn = Math.min(ac, solve(.44));
+    arm.style.left = px + "px"; arm.style.top = py + "px"; rod.style.width = L + 18 + "px";
+    return G = {aOut, aIn, aRest: aOut - .38};
+  }
+  const rec = () => lastRec && lastRec.el && lastRec.sig > .3 ? lastRec : null;
+  function setA(a, smooth) { if (ang === null || !smooth) ang = a; else ang += (a - ang) * .18; rod.style.transform = `rotate(${ang}rad)`; }
+  function frame() {
+    if (shownEra !== "1900") return;
+    if (!G || G.stale) layout(); if (!G) return requestAnimationFrame(frame);
+    const s = rec(), now = performance.now();
+    if (!drag) {
+      let target = G.aRest;
+      if (s && on && now > loadUntil) { const d = s.el.duration, p = isFinite(d) && d > 0 ? s.el.currentTime / d : 0; target = G.aOut + (G.aIn - G.aOut) * Math.min(1, p); }
+      setA(target, true); arm.classList.toggle("down", target !== G.aRest);
+    }
+    requestAnimationFrame(frame);
+  }
+  const pAt = e => { const r = arm.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top, e.clientX - r.left); return Math.max(0, Math.min(1, (a - G.aOut) / (G.aIn - G.aOut))); };
+  arm.addEventListener("pointerdown", e => { e.stopPropagation(); e.preventDefault(); if (!G) return; arm.setPointerCapture(e.pointerId); drag = true; arm.classList.add("lift"); });
+  arm.addEventListener("pointermove", e => { if (!drag) return; setA(G.aOut + (G.aIn - G.aOut) * pAt(e), false); });
+  const up = e => {
+    if (!drag) return; drag = false; arm.classList.remove("lift"); const s = rec(), p = pAt(e);
+    if (s) { const go = () => { const d = s.el.duration; if (isFinite(d) && d > 0) s.el.currentTime = p * d; }; s.el.readyState ? go() : s.el.addEventListener("loadedmetadata", go, {once: true}); sfx("flip"); }
+  };
+  arm.addEventListener("pointerup", up); arm.addEventListener("pointercancel", up);
+  addEventListener("resize", () => G && (G.stale = true));
+  return {start() { G = null; ang = null; requestAnimationFrame(frame); }, load() { loadUntil = performance.now() + 1300; if (G) setA(G.aRest, false); }};
+})();
 function showRecord(near) {   // aufgelegte Platte beschriften und im Stapel markieren
   const s = near && near.rec && Math.abs(near.pos - tune) < .002 ? near : null; if (s === lastRec) return; lastRec = s;
   STATIONS.forEach(x => x.sleeve && x.sleeve.classList.toggle("out", x === s));
   $("disc").classList.toggle("empty", !s);
+  if (s) { const dl = $("dload"); dl.classList.remove("loading"); void dl.offsetWidth; dl.classList.add("loading"); ARM.load(); }
   if (s) { const t = s.tracks[0]; $("discTitle").textContent = recTitle(t); $("discSub").textContent = `${year} · ${s.tag}`; $("disc").style.setProperty("--h", s.sleeve ? s.sleeve.style.getPropertyValue("--h") : 0); s.sleeve && s.sleeve.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"}); }
 }
 function buildScale() {
@@ -316,6 +360,7 @@ function update() {
   const E = ERAS.find(e => e.key === shownEra);
   const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
   if (near) near.d = Math.abs(near.pos - tune);
+  if (document.activeElement !== $("volSlider")) $("volSlider").value = vol;
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
   $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? MOMENTS[special].icon + " " + (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
   try { DRUM.sync(); } catch {} $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
@@ -405,6 +450,8 @@ function jump(dir) {
   goTo((next || (dir > 0 ? list[0] : list[list.length - 1])).pos);   // am Ende springt es auf der anderen Seite weiter
 }
 $("favBtn").onclick = () => GLOBE.toggleFav();
+$("wpUp").onclick = () => flipScale(-1); $("wpDn").onclick = () => flipScale(1);
+$("volSlider").oninput = e => { vol = +e.target.value; update(); };
 $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
@@ -412,6 +459,7 @@ let yTimer;
 function skin() {
   const E = special ? (MOMENTS[special] ? eraOf(clamp(+MOMENTS[special].from.slice(0, 4), 1920, 1990)) : ERAS.find(e => e.key === (special === "antike" ? "antike" : special === "zukunft" ? "2100" : "1980"))) : eraOf(year); shownEra = E.key; document.body.dataset.era = E.key;
   document.body.classList.toggle("globe", special === "live");
+  if (E.key === "1900") setTimeout(() => ARM.start(), 60);
   $("brand").textContent = (special && modeTxt(special).brand) || E.brand; $("eraName").textContent = (special && modeTxt(special).era) || E.name;
   document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : E.key === "antike" ? "Rolle" : E.key === "2100" ? "Frequenz" : "Sender";
 }

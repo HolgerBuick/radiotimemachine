@@ -503,3 +503,43 @@ body.globe .readout{margin-top:2px}
 body.globe .panel{--gs:min(230px,calc(100dvh - 520px),calc(100vw - 150px))}
 body.globe .gstage{min-width:170px;min-height:170px}
 @media(min-width:721px){body.globe .panel{--gs:min(280px,calc(100dvh - 520px))}body.globe .controls{left:calc(50% - var(--gs) / 2 - 120px);right:calc(50% - var(--gs) / 2 - 120px)}}
+/* ===== Grammophon: Platte wird aufgelegt, beweglicher Tonarm ===== */
+[data-era="1900"] .glass::after{content:none!important}
+.arm{display:none}
+[data-era="1900"] .arm{display:block;position:absolute;width:0;height:0;z-index:7;touch-action:none}
+.armbase{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6e2a6,#a07a2a 55%,#4a3208);box-shadow:0 4px 8px #000c,inset 0 0 0 3px #6a4c14}
+.armrod{position:absolute;left:0;top:-4px;height:8px;transform-origin:0 50%;cursor:grab;
+ background:linear-gradient(#fbe6a8,#b08a38 55%,#6a4c14);border-radius:4px;box-shadow:0 7px 6px #0009;transition:box-shadow .2s}
+.armrod::before{content:"";position:absolute;left:-14px;top:-2px;width:18px;height:12px;border-radius:3px;background:linear-gradient(#555,#222)}   /* Gegengewicht */
+.armhead{position:absolute;right:-4px;top:-6px;width:24px;height:20px;border-radius:4px 9px 9px 4px;background:linear-gradient(#e8d18a,#7a5818);box-shadow:0 5px 5px #000a}
+.armhead::after{content:"";position:absolute;right:6px;bottom:-5px;width:3px;height:7px;background:#ddd;border-radius:1px}   /* Nadel */
+.arm.lift .armrod{cursor:grabbing;box-shadow:0 16px 12px #0007}
+.arm::after{content:"";position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%}
+/* Platte gleitet aus dem Stapel auf den Teller */
+.dload{position:absolute;inset:0;transform-style:preserve-3d}
+.dload .disc{inset:8px}
+.dload.loading{animation:dropin 1.15s cubic-bezier(.3,.7,.3,1)}
+@keyframes dropin{0%{transform:translate3d(-35%,120%,90px) rotate(-40deg);opacity:0}18%{opacity:1}62%{transform:translate3d(0,0,46px) rotate(-6deg)}82%{transform:translate3d(0,0,4px)}100%{transform:translate3d(0,0,0)}}
+/* ===== Weltempfänger: Lautstärke als Schieberegler im Anzeigefeld ===== */
+.volslider{display:none}
+body.globe .controls .kw{display:none!important}
+body.globe .volslider{display:flex;align-items:center;gap:6px;flex:1;margin:0 10px;font-size:.8rem;opacity:.9}
+.volslider input{flex:1;min-width:60px;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,#1f5a2e,#7dff9d);box-shadow:inset 0 1px 2px #000;outline:0}
+.volslider input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:26px;border-radius:3px;cursor:pointer;background:repeating-linear-gradient(#ddd 0 2px,#888 2px 4px);border:1px solid #333;box-shadow:0 2px 4px #000c}
+.volslider input::-moz-range-thumb{width:16px;height:26px;border-radius:3px;cursor:pointer;background:repeating-linear-gradient(#ddd 0 2px,#888 2px 4px);border:1px solid #333}
+body.globe .readout{display:flex;align-items:center}
+/* ===== Skalenwalze: Nachbarflächen schauen oben und unten heraus ===== */
+.wpeek{display:none}
+body.globe .wpeek{display:flex;justify-content:center;align-items:center;width:92%;margin:0 auto;height:17px;border:0;cursor:pointer;padding:0;
+ font:700 .58rem system-ui,sans-serif;letter-spacing:.08em;color:#7dff9dcc;text-shadow:0 0 6px #4dff7a66;
+ background:linear-gradient(#0c1a10,#16301c);box-shadow:inset 0 0 0 1px #7dff9d33,0 2px 4px #0008}
+body.globe .wpeek.up{transform:perspective(160px) rotateX(48deg);transform-origin:50% 100%;border-radius:6px 6px 0 0;margin-bottom:-1px}
+body.globe .wpeek.dn{transform:perspective(160px) rotateX(-48deg);transform-origin:50% 0;border-radius:0 0 6px 6px;margin-top:-1px}
+body.globe .wpeek.dim{color:#7dff9d77}
+body.globe .wpeek:active{filter:brightness(1.5)}
+body.globe .wpeek span{animation:peekpulse 2.6s ease-in-out 3}
+@keyframes peekpulse{50%{text-shadow:0 0 12px #7dff9d;color:#c8ffd6}}
+body.globe .glass.nudge .scale{animation:nudge 1.6s ease-in-out}
+@keyframes nudge{20%{transform:rotateX(22deg)}45%{transform:rotateX(0)}65%{transform:rotateX(-14deg)}85%{transform:rotateX(0)}}
+body.globe .readout .freq{white-space:nowrap;font-size:1.15rem}body.globe .volslider{margin:0 6px}
+body.globe .wpeek{height:21px;font-size:.66rem}
