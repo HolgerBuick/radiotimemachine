@@ -85,6 +85,7 @@ function onAir(s) {   // → {i: Nummer der laufenden Aufnahme, off: Sekunden se
   for (let n = 0; n < s.tracks.length && s.tracks[i].bad; n++) { i = (i + 1) % s.tracks.length; p = 0; }   // nicht abrufbare Aufnahmen überspringen
   return {i, off: p};
 }
+const nearest = () => STATIONS.filter(s => s.tracks.length && Math.abs(s.pos - tune) < .03).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];   // eingestellter Sender
 function airNow(s, i) { s.shift = (s.shift || 0) + startOf(s, i) - clockPos(s); }   // Uhr dieses Senders so stellen, dass Aufnahme i jetzt beginnt
 const seededShuffle = (l, seed) => { const r = seeded(seed), a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL", it: "IT", pl: "PL", el: "EL", fr: "FR", ru: "RU", ja: "JA", zh: "ZH"};
@@ -167,16 +168,16 @@ const killEl = el => { try { el.pause(); el.removeAttribute("src"); el.load(); }
 let cacheAbort = null;
 function release(s) {   // Sender loslassen: Verbindung schließen, damit die Leitung für den nächsten frei ist
   s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; }
-  s.started = s.parked = s.loading = s.caching = s.done = false; s.parkedAt = 0; s.waitSince = 0; s.from = 0;
+  s.started = s.loading = s.caching = s.done = false; s.heard = false; s.waitSince = 0; s.from = 0;
   if (s.gain) { s.gain.disconnect(); s.gain = null; }
 }
 function stopAll() {
-  if (cacheAbort) { cacheAbort.abort(); cacheAbort = null; } STATIONS.forEach(release);
+  if (cacheAbort) { cacheAbort.abort(); cacheAbort = null; } STATIONS.forEach(release); goal = null; want = null;
 }
 
 let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
 const snapOn = () => (shownEra === "1900" || shownEra === "antike") && STATIONS.some(s => s.tracks.length);
-const setTune = v => { raw = clamp(v); tune = snapOn() ? STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - raw) - Math.abs(b.pos - raw))[0].pos : raw; update(); };
+const setTune = v => { goal = null; goalRun++; if (Math.abs(v - raw) > .001) dir = v > raw ? 1 : -1; raw = clamp(v); tune = snapOn() ? STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - raw) - Math.abs(b.pos - raw))[0].pos : raw; update(); };
 
 // ---------- Knöpfe (Drehen im Kreis) ----------
 function knob(el, get, set, {step = .01, spin = 270}) {
@@ -389,9 +390,11 @@ function buildScale() {
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
   picks.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.onclick = () => goTo(s.pos); keys.append(b); });
 }
-function goTo(pos) {
-  const from = tune, t0 = performance.now();
-  (function step(t) { const p = clamp((t - t0) / 600); tune = from + (pos - from) * (1 - Math.pow(1 - p, 3)); raw = tune; update(); if (p < 1) requestAnimationFrame(step); })(t0);
+let goal = null, goalRun = 0, dir = 1;
+function goTo(pos) {   // der Zielsender lädt schon, während die Nadel noch wandert
+  const from = tune, t0 = performance.now(), run = ++goalRun; if (pos !== from) dir = pos > from ? 1 : -1;
+  goal = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - pos) - Math.abs(b.pos - pos))[0] || null;
+  (function step(t) { if (run !== goalRun) return; const p = clamp((t - t0) / 450); if (p >= 1) goal = null; tune = from + (pos - from) * (1 - Math.pow(1 - p, 3)); raw = tune; update(); if (p < 1) requestAnimationFrame(step); })(t0);
 }
 
 // ---------- Audio ----------
@@ -439,7 +442,7 @@ setTimeout(trimCache, 3000);
 async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von vorn; sonst dort einsteigen, wo die Sendeuhr steht
   if (!ctx) return; let seek = 0;
   if (!cont && clocked(s)) { const a = onAir(s); s.idx = a.i; seek = a.off < 4 ? 0 : a.off; }
-  s.loading = true; s.live = true; s.from = seek; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length], t0 = performance.now(); s.track = t; s.status = "lädt …";
+  s.loading = true; s.live = true; s.from = seek; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.t0 = performance.now(); s.status = "lädt …";
   let url = t.u2 || t.url, cached = false, viaDirect = !!t.u2;   // u2 = direkte Server-Adresse (spart die langsame archive.org-Weiterleitung)
   try {   // schon lokal gespeichert?
     if (window.caches && cachedSet.has(t.url)) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
@@ -466,9 +469,9 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       try { el.currentTime = seek; } catch {}
       el.addEventListener("loadedmetadata", () => { if (s.from && Math.abs(el.currentTime - at()) > 3) try { el.currentTime = at(); } catch {} });
     }
-    let ready = 0; el.addEventListener("canplay", () => { ready ||= performance.now(); });   // Platten: Wartezeit auf die Nadel zählt nicht als Ladezeit
+    let ready = 0; el.addEventListener("canplay", () => { if (!ready) { ready = performance.now(); setTimeout(update, 0); } });   // Platten: Wartezeit auf die Nadel zählt nicht als Ladezeit
     el.addEventListener("playing", () => {
-      if (!s.started) { const sec = (((s.rec && ready || performance.now()) - t0) / 1000).toFixed(1).replace(".", ","); s.status = cached ? "💾 lokal" : `📡 ${sec} s`; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
+      if (!s.started) { const w = Math.max(0, (s.rec && ready || performance.now()) - (cont ? s.t0 : wantAt)) / 1000, sec = w.toFixed(1).replace(".", ","); s.status = cached ? "💾 lokal" : w < .15 ? "⚡ sofort" : `📡 ${sec} s`; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
       s.started = true; s.fail = 0; s.waitSince = 0; update();
       if (!cached && !s.caching && window.caches && !t.live) {   // im Hintergrund lokal ablegen, aber erst wenn der Stream läuft
         s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok && s.el === el) { s.status = "💾 lokal"; update(); } }); }, 60000);
@@ -483,7 +486,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       if (viaGraph && !cached && !s.started) { const n = noCors(); n.add(host); try { localStorage.setItem("rtm-nocors", JSON.stringify([...n])); } catch {} start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
       s.started = false; s.caching = false; next("Datei nicht abrufbar – nächste Aufnahme");
     });
-    if (!s.rec || ARM.isDown()) el.play().catch(() => {});   // Platten startet erst die aufgesetzte Nadel
+    if (on && s === want && s.sig > .03 && (!s.rec || ARM.isDown())) { s.heard = true; el.play().catch(() => {}); }   // sonst startet ihn update(), sobald er hörbar wird
     update();
   };
   start(!noCors().has(host));
@@ -528,11 +531,8 @@ function update() {
       } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
       if (!s.el) return;
       if (!loud.includes(s)) s.done = false;   // erst wenn die Platte nicht mehr aufliegt, darf sie wieder von vorn spielen
-      if (g === 0 && !s.el.paused) { s.el.pause(); s.parked = true; s.parkedAt = performance.now(); }   // nicht hörbar: anhalten, damit die Leitung frei bleibt
-      else if (g > 0 && s.el.paused && !s.done) {   // wieder hörbar: Programm "lief weiter" – um die verstrichene Zeit vorspulen
-        if (s.parkedAt && s.started && !s.rec && isFinite(s.el.duration)) { const p = s.el.currentTime + (performance.now() - s.parkedAt) / 1000; if (p < s.el.duration - 5) s.el.currentTime = p; }
-        s.parked = false; s.parkedAt = 0; s.el.play().catch(() => {});
-      }
+      if (g === 0 && !s.el.paused) s.el.pause();   // nicht hörbar: anhalten, damit die Leitung frei bleibt
+      else if (g > 0 && s.el.paused && !s.done) { if (clocked(s) && s.el.readyState) catchUp(s); s.heard = true; if (s.el) s.el.play().catch(() => {}); }
     });
     if (best && bq > .5 && on) {   // Wächter: kommt der eingestellte Sender nach 9 s nicht, nächste Aufnahme versuchen
       if (best.started || !best.tracks.length) best.waitSince = 0;
@@ -550,14 +550,34 @@ function update() {
   }
   info(best, bq);
 }
-// Kein Vorladen: Es lädt immer nur der eine Sender, auf dem die Nadel steht – und erst, wenn sie kurz stehen bleibt.
-// So konkurrieren keine Downloads um die Leitung. Alles, was nicht mehr hörbar ist, wird sofort geschlossen.
-const DWELL = 250; let settling = false, want = null, wantAt = 0;
+// Zurück auf einem schon geladenen Sender: nach kurzer Pause (oder frisch vorgeladen) geht es sofort weiter und die Sendeuhr richtet
+// sich danach; nach längerer Pause springt er dorthin, wo das Programm inzwischen steht.
+function catchUp(s) {
+  const pos = startOf(s, s.idx) + s.el.currentTime, T = total(s), late = ((clockPos(s) - pos) % T + T) % T, a = onAir(s);
+  if (!s.heard || late < 90 || late > T - 30) { s.shift = (s.shift || 0) + pos - clockPos(s); return; }
+  s.started = false; s.t0 = performance.now();
+  if (a.i === s.idx) { s.from = a.off; try { s.el.currentTime = a.off; } catch {} } else { release(s); loadStation(s); }
+}
+// Gezieltes Vorladen: Der eingestellte Sender hat Vorrang. Erst wenn er spielt, werden nacheinander die Nachbarn an ihrer
+// Sendestelle geladen – zuerst in der Richtung, in die zuletzt geschaltet wurde. Alles andere wird geschlossen.
+const DWELL = 120; let settling = false, want = null, wantAt = 0, everOn = false;
+function neighbours(b) {
+  const L = STATIONS.filter(s => s.tracks.length).sort((x, y) => x.pos - y.pos), i = L.indexOf(b), n = L.length;
+  const steps = navigator.connection?.saveData ? [dir] : special === "live" ? [dir, -dir] : [dir, -dir, 2 * dir];
+  return [...new Set(steps.map(k => L[((i + k) % n + n) % n]))].filter(s => s !== b);
+}
 function tuneIn(best, bq) {
-  if (!ctx) return; const b = on && !settling && bq > .5 ? best : null;
-  STATIONS.forEach(s => { if ((s.el || s.loading) && s !== b && (s.sig <= .03 || !s.started || !on && !s.rec)) release(s); });   // ausgeschaltet: das Programm läuft auf der Uhr weiter
-  if (b !== want) { if (cacheAbort) { cacheAbort.abort(); cacheAbort = null; } want = b; wantAt = performance.now(); if (b) setTimeout(update, DWELL + 10); }
-  if (b && !b.el && !b.loading && performance.now() - wantAt >= DWELL && !(b.cool && performance.now() < b.cool)) loadStation(b);
+  if (!ctx) return; everOn ||= on;
+  const idle = settling || (!on && everOn), b = idle ? null : goal || (bq > .5 ? best : null);
+  const near = b ? neighbours(b) : idle ? [] : STATIONS.filter(s => s.tracks.length).sort((x, y) => x.d - y.d).slice(0, 2),   // zwischen zwei Sendern: beide bereithalten
+    cooling = s => s.cool && performance.now() < s.cool;
+  if (b !== want) { if (cacheAbort) { cacheAbort.abort(); cacheAbort = null; } want = b; wantAt = performance.now(); setTimeout(update, DWELL + 10); }
+  const busy = s => s.loading || (s.el && s.el.readyState < 3), ok = !b ? !idle : (b.started || b.done || (!on && b.el && !busy(b)));
+  STATIONS.forEach(s => { if ((s.el || s.loading) && s !== b && !(s.sig > .03 && s.started && on) && !(near.includes(s) && (ok || !busy(s)))) release(s); });
+  if (idle || (!b && performance.now() - wantAt < DWELL)) return;
+  if (b && !b.el && !b.loading) { if (!cooling(b) && (goal || performance.now() - wantAt >= DWELL)) loadStation(b); return; }
+  if (!ok || near.some(busy)) return;
+  const nx = near.find(s => !s.el && !cooling(s)); if (nx) loadStation(nx);
 }
 function licenseBadge(l = "") {
   l = l.toLowerCase(); if (l.includes("live")) return "Live-Stream";
@@ -777,7 +797,7 @@ function airInfo(s, ti) {   // „läuft gerade“ bzw. nächste Sendezeit
 }
 function openProg(overview = false) {   // Programm des eingestellten Senders; overview: alle Sender mit dem, was dort gerade läuft
   const ul = $("progList"), esc = x => String(x || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); ul.innerHTML = "";
-  const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), cur = L.find(s => Math.abs(s.pos - tune) < .03);
+  const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), cur = nearest();
   const li = (html, cls, fn) => { const e = document.createElement("li"); if (fn) { const b = document.createElement("button"); b.innerHTML = html; b.onclick = () => { fn(); closeProg(); }; e.append(b); } else e.innerHTML = html; if (cls) e.className = cls; ul.append(e); return e; };
   const tab = $("progTab"); tab.hidden = true; ul.scrollTop = 0;
   if (special === "live") {
@@ -799,12 +819,13 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
   } else {
     const what = special ? modeTxt(special).dock : year; overview = overview || !cur;
     tab.hidden = !cur; tab.textContent = overview ? `‹ Programm von ${cur ? cur.name : ""}` : `☰ Alle ${L.length} Sender`; tab.onclick = () => openProg(!overview);
+    const all = scroll => L.forEach(s => {
+      const i = onAir(s).i, e = li(`<span class="pn"><b>${esc(s.name)}</b> · ${esc(s.tag)}</span><span>${esc(s.tracks[i].title)}</span><small>${airInfo(s, i)} · ${s.tracks.length === 1 ? "1 Beitrag" : s.tracks.length + " Beiträge"}</small>`, s === cur ? "on" : "", () => goTo(s.pos));
+      if (scroll && s === cur) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
+    });
     if (overview) {
       $("progHead").textContent = `Alle Sender · ${what}`; $("progInfo").textContent = L.length ? "Das läuft gerade. Antippen stellt den Sender ein." : "Hier gibt es keine Sender.";
-      L.forEach(s => {
-        const i = onAir(s).i, e = li(`<span class="pn"><b>${esc(s.name)}</b> · ${esc(s.tag)}</span><span>${esc(s.tracks[i].title)}</span><small>${airInfo(s, i)} · ${s.tracks.length === 1 ? "1 Beitrag" : s.tracks.length + " Beiträge"}</small>`, s === cur ? "on" : "", () => goTo(s.pos));
-        if (s === cur) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
-      });
+      all(true);
     } else {
       const n = cur.tracks.length, now = onAir(cur).i, h = total(cur) / 3600;
       $("progHead").textContent = `${cur.name} · ${cur.tag}`;
@@ -813,6 +834,7 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
         const i = (now + k) % n, t = cur.tracks[i];
         li(`<span class="pn">${esc(t.title)}</span><small>${airInfo(cur, i)}${t.lang && t.lang !== "de" ? " · " + esc(LANGS[t.lang] || t.lang) : ""}</small>`, k ? "" : "on", () => playTrack(cur, i));
       }
+      if (n <= 5) { tab.hidden = true; li(`Das läuft auf allen ${L.length} Sendern`, "pg"); all(false); }   // kurzes Programm: die anderen Sender gleich darunter
     }
   }
   $("progSheet").hidden = false;
@@ -821,7 +843,7 @@ const closeProg = () => { $("progSheet").hidden = true; };
 $("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet").hidden ? openProg() : closeProg(); };
 $("tunerInfo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProg(); } };
 $("progClose").onclick = closeProg;
-$("restartBtn").onclick = () => { const s = STATIONS.filter(clocked).sort((x, y) => Math.abs(x.pos - tune) - Math.abs(y.pos - tune))[0]; if (s && Math.abs(s.pos - tune) < .03) playTrack(s, s.idx % s.tracks.length); };
+$("restartBtn").onclick = () => { const s = nearest(); if (clocked(s)) playTrack(s, s.idx % s.tracks.length); };
 setInterval(() => {   // Sekundentakt: hängende Sender anstoßen (Wächter) und gehörte Platten merken
   if (!on) return; let b = null; STATIONS.forEach(s => { if (s.sig > .5 && (!b || s.sig > b.sig)) b = s; });
   if (b && !b.started && !b.done) update();
