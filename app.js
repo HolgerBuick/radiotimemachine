@@ -168,6 +168,7 @@ const drawTune = knob($("kTune"), () => snapOn() ? raw : tune, setTune, {step: .
 const drawTone = knob($("kTone"), () => tone, v => { tone = v; applyEra(); update(); }, {step: .05});
 const drawVol = knob($("kVol"), () => vol, v => { vol = v; update(); }, {step: .04});
 $("glass").addEventListener("pointerdown", e => {
+  if (shownEra === "1900") return;   // Grammophon: Platten wählt man im Stapel oder mit den Tasten
   const g = $("glass"), x0 = e.clientX, y0 = e.clientY; let axis = special === "live" ? null : "x";   // im Weltempfänger: hoch/runter wischen klappt die Skalenwalze um
   const mv = ev => {
     if (!axis) { const dx = Math.abs(ev.clientX - x0), dy = Math.abs(ev.clientY - y0); if (dx < 8 && dy < 8) return; axis = dy > dx ? "y" : "x"; }
@@ -216,7 +217,7 @@ const ARM = (() => {
     const solve = t => { let lo = 0, hi = Math.PI * .7; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; e(ac - m) < t ? lo = m : hi = m; } return ac - lo; };
     const aOut = solve(.96), aIn = Math.min(ac, solve(.44));
     arm.style.left = px + "px"; arm.style.top = py + "px"; rod.style.width = L + 18 + "px";
-    return G = {aOut, aIn, aRest: aOut - .38};
+    return G = {aOut, aIn, aRest: aOut - .38, cx, cy, rx, ry};
   }
   const rec = () => lastRec && lastRec.el && lastRec.sig > .3 ? lastRec : null;
   function setA(a, smooth) { if (ang === null || !smooth) ang = a; else ang += (a - ang) * .18; rod.style.transform = `rotate(${ang}rad)`; }
@@ -231,22 +232,32 @@ const ARM = (() => {
     }
     requestAnimationFrame(frame);
   }
-  const pAt = e => { const r = arm.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top, e.clientX - r.left); return Math.max(0, Math.min(1, (a - G.aOut) / (G.aIn - G.aOut))); };
-  arm.addEventListener("pointerdown", e => { e.stopPropagation(); e.preventDefault(); if (!G) return; arm.setPointerCapture(e.pointerId); drag = true; arm.classList.add("lift"); });
-  arm.addEventListener("pointermove", e => { if (!drag) return; setA(G.aOut + (G.aIn - G.aOut) * pAt(e), false); });
+  // Stelle auf der Platte: außen = Anfang, innen am Etikett = Ende
+  const pAt = e => { const r = $("glass").getBoundingClientRect(), q = Math.hypot((e.clientX - r.left - G.cx) / G.rx, (e.clientY - r.top - G.cy) / G.ry); return Math.max(0, Math.min(.97, (.96 - q) / (.96 - .44))); };
+  // Daumen irgendwo auf Platte oder Arm: der Arm folgt dem Daumen (kein Plattenwechsel durch Antippen)
+  const gl = $("glass");
+  gl.addEventListener("pointerdown", e => { if (shownEra !== "1900" || !G || !rec()) return; e.stopImmediatePropagation(); e.preventDefault(); gl.setPointerCapture(e.pointerId); drag = true; arm.classList.add("lift"); setA(G.aOut + (G.aIn - G.aOut) * pAt(e), false); }, true);
+  gl.addEventListener("pointermove", e => { if (!drag) return; setA(G.aOut + (G.aIn - G.aOut) * pAt(e), false); });
   const up = e => {
     if (!drag) return; drag = false; arm.classList.remove("lift"); const s = rec(), p = pAt(e);
     if (s) { const go = () => { const d = s.el.duration; if (isFinite(d) && d > 0) s.el.currentTime = p * d; }; s.el.readyState ? go() : s.el.addEventListener("loadedmetadata", go, {once: true}); sfx("flip"); }
   };
-  arm.addEventListener("pointerup", up); arm.addEventListener("pointercancel", up);
+  gl.addEventListener("pointerup", up); gl.addEventListener("pointercancel", up);
   addEventListener("resize", () => G && (G.stale = true));
-  return {start() { G = null; ang = null; requestAnimationFrame(frame); }, load() { loadUntil = performance.now() + 1300; if (G) setA(G.aRest, false); }};
+  return {start() { G = null; ang = null; requestAnimationFrame(frame); }, load(ms) { loadUntil = performance.now() + ms; }};
 })();
 function showRecord(near) {   // aufgelegte Platte beschriften und im Stapel markieren
-  const s = near && near.rec && Math.abs(near.pos - tune) < .002 ? near : null; if (s === lastRec) return; lastRec = s;
+  const s = near && near.rec && Math.abs(near.pos - tune) < .002 ? near : null; if (s === lastRec) return; const prev = lastRec; lastRec = s;
+  const dl = $("dload"), had = prev && !$("disc").classList.contains("empty");
+  if (had) {   // alte Platte abnehmen: sie hebt sich vom Teller und gleitet zurück in den Stapel
+    document.querySelectorAll(".dload.leaving").forEach(x => x.remove());
+    const old = dl.cloneNode(true); old.removeAttribute("id"); old.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+    old.classList.remove("loading"); old.classList.add("leaving"); dl.parentNode.append(old); setTimeout(() => old.remove(), 1300);
+  }
+  dl.classList.toggle("after", !!had);
   STATIONS.forEach(x => x.sleeve && x.sleeve.classList.toggle("out", x === s));
   $("disc").classList.toggle("empty", !s);
-  if (s) { const dl = $("dload"); dl.classList.remove("loading"); void dl.offsetWidth; dl.classList.add("loading"); ARM.load(); }
+  if (s) { dl.classList.remove("loading"); void dl.offsetWidth; dl.classList.add("loading"); ARM.load(had ? 2300 : 1300); }
   if (s) { const t = s.tracks[0]; $("discTitle").textContent = recTitle(t); $("discSub").textContent = `${year} · ${s.tag}`; $("disc").style.setProperty("--h", s.sleeve ? s.sleeve.style.getPropertyValue("--h") : 0); s.sleeve && s.sleeve.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"}); }
 }
 function buildScale() {

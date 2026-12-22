@@ -543,3 +543,9 @@ body.globe .glass.nudge .scale{animation:nudge 1.6s ease-in-out}
 @keyframes nudge{20%{transform:rotateX(22deg)}45%{transform:rotateX(0)}65%{transform:rotateX(-14deg)}85%{transform:rotateX(0)}}
 body.globe .readout .freq{white-space:nowrap;font-size:1.15rem}body.globe .volslider{margin:0 6px}
 body.globe .wpeek{height:21px;font-size:.66rem}
+/* alte Platte abnehmen, dann neue auflegen */
+.dload.leaving{animation:dropout 1.05s cubic-bezier(.5,0,.7,.4) forwards;pointer-events:none}
+.dload.leaving .disc{animation-play-state:paused}
+@keyframes dropout{0%{transform:translate3d(0,0,0)}30%{transform:translate3d(0,0,50px) rotate(4deg)}100%{transform:translate3d(45%,125%,95px) rotate(35deg);opacity:0}}
+.dload.loading.after{animation-delay:.95s;animation-fill-mode:both}
+[data-era="1900"] .glass{touch-action:none}
