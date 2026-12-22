@@ -207,6 +207,12 @@ function sfx(kind) {   // kleine mechanische Geräusche: Walze klappt, Jalousie 
 }
 // ---------- Skala ----------
 let lastRec = null;
+function showLabel(t) {   // Etikettenfoto groß ansehen; Antippen schließt
+  if (!t || !t.img) return; const id = t.id.slice(3), box = $("labelBox");
+  $("lbImg").style.backgroundImage = `url("${t.img}"), url("https://archive.org/services/img/${id}")`;
+  $("lbTitle").textContent = recTitle(t); $("lbSrc").href = t.source || "#"; box.hidden = false; requestAnimationFrame(() => box.classList.add("open"));
+}
+$("labelBox").onclick = e => { if (e.target.id === "lbSrc") return; const box = $("labelBox"); box.classList.remove("open"); setTimeout(() => box.hidden = true, 250); };
 const labelIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const b = e.target; b.style.setProperty("--lab", `url("${b.dataset.lab}")`); b.classList.add("photo"); labelIO.unobserve(b); } }), {rootMargin: "200px"});
 // Tonarm: fährt beim Abspielen von außen nach innen; mit dem Daumen ziehen = andere Stelle anspielen
 const ARM = (() => {
@@ -286,7 +292,9 @@ const ARM = (() => {
   const clampA = a => { const lo = Math.min(G.aOut, G.aIn) - .02, hi = Math.max(G.aOut, G.aIn) + .02; return Math.max(lo, Math.min(hi, a)); };
   const moveTo = e => setA(grip !== null ? clampA(fAng(e) - grip) : G.aOut + (G.aIn - G.aOut) * pAt(e), false);
   gl.addEventListener("pointerdown", e => {
-    if (shownEra !== "1900" || !G || !rec()) return; e.stopImmediatePropagation(); e.preventDefault(); gl.setPointerCapture(e.pointerId);
+    if (shownEra !== "1900" || !G || !rec()) return; e.stopImmediatePropagation(); e.preventDefault();
+    if (!onArm(e) && rec().tracks[0].img) { const r = gl.getBoundingClientRect(), q = Math.hypot((e.clientX - r.left - G.cx) / G.rx, (e.clientY - r.top - G.cy) / G.ry); if (q < .42) { showLabel(rec().tracks[0]); return; } }   // aufs Etikett getippt: groß zeigen
+    gl.setPointerCapture(e.pointerId);
     grip = onArm(e) ? fAng(e) - (ang ?? G.aRest) : null; drag = true; arm.classList.add("lift"); moveTo(e);
   }, true);
   gl.addEventListener("pointermove", e => { if (drag) moveTo(e); });
@@ -333,7 +341,12 @@ function buildScale() {
     [["--h", hue], ["--ph", 28 + r(1) * 18 | 0], ["--sx", 15 + r(2) * 70 + "%"], ["--sy", 15 + r(3) * 70 + "%"], ["--rot", (r(4) - .5) * 4 + "deg"], ["--st", .1 + r(7) * .25]].forEach(([k, v]) => b.style.setProperty(k, v));
     b.innerHTML = `<em>${heads[hue % heads.length]}</em><i>${i + 1}</i><span>${s.name}</span><small>${s.tag}${s.de ? " · deutsch" : ""}</small>`;
     b.title = recTitle(s.tracks[0]); b.onclick = () => goTo(s.pos); s.sleeve = b; st.append(b);
-    if (s.tracks[0].img) { b.dataset.lab = `https://archive.org/services/img/${s.tracks[0].id.slice(3)}`; labelIO.observe(b); }   // Etikett im Hüllenloch, erst laden wenn sichtbar
+    if (s.tracks[0].img) {
+      b.dataset.lab = `https://archive.org/services/img/${s.tracks[0].id.slice(3)}`; labelIO.observe(b);
+      let tm = 0; b.addEventListener("pointerdown", () => { tm = setTimeout(() => { tm = -1; showLabel(s.tracks[0]); }, 550); });   // lange drücken: Etikett groß
+      const stop = () => { if (tm > 0) clearTimeout(tm); }; b.addEventListener("pointerup", stop); b.addEventListener("pointerleave", stop); b.addEventListener("pointercancel", stop);
+      b.addEventListener("click", e => { if (tm === -1) { e.stopImmediatePropagation(); tm = 0; } }, true); b.addEventListener("contextmenu", e => e.preventDefault());
+    }   // Etikett im Hüllenloch, erst laden wenn sichtbar
   });
   lastRec = null;
   const keys = $("keys"); keys.innerHTML = ""; keys.classList.remove("presets");
