@@ -549,3 +549,47 @@ body.globe .wpeek{height:21px;font-size:.66rem}
 @keyframes dropout{0%{transform:translate3d(0,0,0)}30%{transform:translate3d(0,0,50px) rotate(4deg)}100%{transform:translate3d(45%,125%,95px) rotate(35deg);opacity:0}}
 .dload.loading.after{animation-delay:.95s;animation-fill-mode:both}
 [data-era="1900"] .glass{touch-action:none}
+.momentmenu .mi{font:700 .8rem Georgia,serif;color:#c9a24a;min-width:3.2em;text-align:center;border-right:1px solid #4a3a22;padding-right:8px}
+
+/* ===== Grammophon aufgehübscht: Holzkasten, Filzteller, Nickel-Tonarm ===== */
+[data-era="1900"] .glass{height:200px;border:0;border-radius:10px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='400' height='200' filter='url(%23w)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 35%,#7a3f1c,#4a2210 70%,#2a1206);
+ box-shadow:inset 0 0 0 3px #2a1206,inset 0 0 0 5px #b8893c,inset 0 0 0 7px #3a1a08,inset 0 0 30px #0009,0 3px 6px #000a}
+[data-era="1900"] .platter{background:radial-gradient(circle,#5a6a2a 0 4%,#b8893c 4.5% 6%,#1f3a22 6.5% 62%,#16301a 63% 66%,#d9d9d9 67% 68.5%,#6a6a6a 69% 70.5%,#0006 71%);box-shadow:0 18px 26px #000d}
+[data-era="1900"] .platter::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#aaa 50%,#444);z-index:5;transform:translateZ(6px)}
+.armbase{left:-19px;top:-19px;width:38px;height:38px;background:radial-gradient(circle at 38% 34%,#fff 0 8%,#cfcfcf 30%,#6a6a6a 70%,#2a2a2a);box-shadow:0 5px 9px #000c,inset 0 0 0 4px #8a8a8a,inset 0 0 0 6px #3a3a3a}
+.armbase::after{content:"";position:absolute;inset:11px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#999 60%,#333);box-shadow:0 1px 2px #000}
+.armrod{top:-28px;height:56px;background:none!important;box-shadow:none!important;border-radius:0}
+.armrod::before,.armhead{display:none}
+.armrod svg{display:block}
+.arm.lift .armrod{filter:drop-shadow(0 8px 6px #0006)}
+/* kleine Zierteile: Bremse und Geschwindigkeitshebel */
+[data-era="1900"] .turntable::before{content:"";position:absolute;left:12px;bottom:14px;width:34px;height:10px;border-radius:5px;background:linear-gradient(#fff,#999 50%,#444);box-shadow:0 3px 4px #000a}
+[data-era="1900"] .turntable::after{content:"";position:absolute;left:18px;bottom:28px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#aaa 45%,#333);box-shadow:0 3px 4px #000a}
+@media(max-width:720px){[data-era="1900"] .glass{height:190px}}
+/* ===== Plattenhüllen wie vom Flohmarkt ===== */
+.sleeve{flex:0 0 106px;height:112px;padding:6px 7px 7px;border-radius:1px;transform:rotate(var(--rot,0deg));color:#3a2610;overflow:visible;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .1 0 0 0 -2.2 1.3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23b)'/%3E%3C/svg%3E"),
+  radial-gradient(circle at var(--sx) var(--sy),#0000 0 9px,rgba(110,70,25,var(--st)) 10px 11.5px,rgba(130,90,40,calc(var(--st) * .5)) 12px 15px,#0000 16px),
+  radial-gradient(circle at 50% 44%,#0000 0 41%,rgba(70,45,15,.22) 42% 43.5%,rgba(255,250,230,.16) 44.5% 46%,#0000 47%),
+  radial-gradient(ellipse at 30% 20%,rgba(255,250,235,.35),#0000 60%),
+  linear-gradient(165deg,hsl(var(--ph) 45% 76%),hsl(var(--ph) 38% 62%));
+ background-size:120px 120px,220px 220px,auto,auto,auto,auto;background-position:calc(var(--h) * 1px) 0,calc(var(--h) * -2px) calc(var(--h) * 1px),0 0,0 0,0 0,0 0;
+ box-shadow:inset 0 0 14px rgba(90,55,15,.55),inset 0 0 2px rgba(60,35,10,.6),2px 4px 7px #000b}
+.sleeve.dark{--ph:24;filter:saturate(.8) brightness(.9)}
+.sleeve.torn{clip-path:polygon(0 0,100% 0,100% 82%,94% 86%,97% 91%,90% 100%,0 100%,0 30%,3% 26%,0 22%)}
+.sleeve::before{content:"";position:absolute;left:50%;top:44%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;z-index:0;
+ background:radial-gradient(circle,#111 0 7%,#e8d9b0 7.5% 11%,hsl(var(--h) 50% 30%) 12% 68%,#d9b860 69% 71%,#141414 72%);
+ box-shadow:inset 0 2px 3px #000a,0 0 0 1px rgba(80,50,15,.5),0 1px 0 rgba(255,245,220,.5);opacity:1}
+.sleeve::after{content:none}
+.sleeve em{display:block;font:italic 700 .46rem Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(130,40,20,.55);text-align:center;margin-bottom:1px;border-bottom:1px solid rgba(130,40,20,.25);padding-bottom:1px}
+.sleeve i{position:absolute;left:6px;top:15px;font:700 .55rem Georgia,serif;color:rgba(100,30,10,.7)}
+.sleeve span{position:absolute;left:5px;right:5px;bottom:15px;z-index:1;max-height:2.4em;overflow:hidden;padding:2px 4px;font:600 .62rem/1.15 "Segoe Script","Bradley Hand","Comic Neue",cursive;color:#1f2a55;
+ background:linear-gradient(rgba(255,252,238,.92),rgba(238,228,200,.92));box-shadow:0 1px 2px rgba(0,0,0,.35);transform:rotate(calc(var(--rot,0deg) * -1.6))}
+.sleeve small{position:absolute;left:7px;bottom:3px;font:.46rem Georgia,serif;opacity:.65;letter-spacing:.06em}
+.sleeve:hover{transform:rotate(0) translateY(-3px)}
+.sleeve.out{transform:rotate(0) translateY(-7px);background-color:transparent;box-shadow:inset 0 0 14px rgba(90,55,15,.55),0 0 0 2px #e0bb6a,0 8px 14px #000c}
+.sleeve.out::before{background:radial-gradient(circle,#2a1a08,#140c04);box-shadow:inset 0 3px 6px #000}
+.sleeve.out i::after{content:" ▶ läuft";color:#a81e14}
+@media(max-width:720px){.sleeve{flex-basis:98px;height:106px}}
+.sleeve.out::before{opacity:1!important}.sleeve i{top:19px}

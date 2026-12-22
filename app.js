@@ -41,7 +41,7 @@ let liveExtra = [], liveTried = false, MOMENTS = {};
 function modeTxt(k) {
   if (MODE_TXT[k]) return MODE_TXT[k];
   const m = MOMENTS[k]; if (!m) return {};
-  return {brand: undefined, era: m.title, dock: "Historischer Moment · " + m.title, year: m.icon + " " + m.shown, info: `${m.title} (${m.shown}) – dreh an der Sendersuche.`};
+  return {brand: undefined, era: m.title, dock: "Historischer Moment · " + m.title, year: m.shown, info: `${m.title} (${m.shown}) – dreh an der Sendersuche.`};
 }
 async function fetchLive() {   // aktuelle Nachrichten-/Talk-Sender (arabisch, deutsch, englisch) aus dem Radio-Browser-Verzeichnis
   const out = [], seen = new Set(), servers = ["https://de1.api.radio-browser.info", "https://nl1.api.radio-browser.info", "https://at1.api.radio-browser.info"];
@@ -212,12 +212,29 @@ const ARM = (() => {
   function layout() {
     const gl = $("glass"), gr = gl.getBoundingClientRect(), pr = document.querySelector(".platter").getBoundingClientRect(); if (!pr.width) return null;
     const cx = pr.left + pr.width / 2 - gr.left, cy = pr.top + pr.height / 2 - gr.top, rx = pr.width / 2 * .9, ry = pr.height / 2 * .9;
-    const px = Math.min(gr.width - 16, cx + rx * 1.22), py = Math.max(16, cy - ry * 1.05), L = Math.hypot(px - cx, py - cy) * .93;
+    const px = Math.min(gr.width - 30, cx + rx * 1.18), py = Math.max(30, cy - ry * 1.05), L = Math.hypot(px - cx, py - cy) * .93;
     const e = a => Math.hypot((px + L * Math.cos(a) - cx) / rx, (py + L * Math.sin(a) - cy) / ry), ac = Math.atan2(cy - py, cx - px);
     const solve = t => { let lo = 0, hi = Math.PI * .7; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; e(ac - m) < t ? lo = m : hi = m; } return ac - lo; };
     const aOut = solve(.96), aIn = Math.min(ac, solve(.44));
-    arm.style.left = px + "px"; arm.style.top = py + "px"; rod.style.width = L + 18 + "px";
+    arm.style.left = px + "px"; arm.style.top = py + "px"; rod.style.width = L + 24 + "px"; rod.innerHTML = armSvg(L);
     return G = {aOut, aIn, aRest: aOut - .38, cx, cy, rx, ry};
+  }
+  // Tonarm im Stil alter Grammophone: vernickeltes, sich verjüngendes Rohr mit Schwanenhals und runder Schalldose
+  function armSvg(L) {
+    const W = L + 24, t = (x, w) => `${x},${-w}`;
+    return `<svg width="${W}" height="56" viewBox="-2 -28 ${W} 56" overflow="visible" aria-hidden="true"><defs>
+      <linearGradient id="nk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".25" stop-color="#fdfdfd"/><stop offset=".5" stop-color="#b9b9b9"/><stop offset=".85" stop-color="#4a4a4a"/><stop offset="1" stop-color="#2a2a2a"/></linearGradient>
+      <radialGradient id="sb" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c8c8c8"/><stop offset="1" stop-color="#3c3c3c"/></radialGradient>
+      <radialGradient id="mica" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e9d9a2"/><stop offset=".6" stop-color="#8a6a2a"/><stop offset="1" stop-color="#3a2a10"/></radialGradient></defs>
+      <g filter="drop-shadow(0 6px 4px rgba(0,0,0,.55))">
+      <path d="M0,-7 L${L - 30},-4.5 Q${L - 18},-4.5 ${L - 14},-1 L${L - 14},5 Q${L - 20},4.5 ${L - 30},4.5 L0,7 Z" fill="url(#nk)" stroke="#222" stroke-width=".6"/>
+      <rect x="10" y="-8.5" width="6" height="17" rx="2" fill="url(#nk)" stroke="#222" stroke-width=".5"/>
+      <rect x="${L * .55}" y="-6.5" width="4" height="13" rx="1.5" fill="url(#nk)" stroke="#222" stroke-width=".5"/>
+      <circle cx="${L - 4}" cy="-2" r="15" fill="url(#sb)" stroke="#2a2a2a" stroke-width="1"/>
+      <circle cx="${L - 4}" cy="-2" r="11.5" fill="#1a1a1a"/><circle cx="${L - 4}" cy="-2" r="10" fill="url(#mica)"/>
+      <circle cx="${L - 4}" cy="-2" r="6" fill="none" stroke="#5a4214" stroke-width=".7"/><circle cx="${L - 4}" cy="-2" r="2.2" fill="url(#sb)" stroke="#222" stroke-width=".5"/>
+      <path d="M${L + 1},10 L${L},16" stroke="#ddd" stroke-width="1.6" stroke-linecap="round"/><rect x="${L - 2}" y="9" width="5" height="4" fill="url(#nk)"/>
+      </g></svg>`;
   }
   const rec = () => lastRec && lastRec.el && lastRec.sig > .3 ? lastRec : null;
   function setA(a, smooth) { if (ang === null || !smooth) ang = a; else ang += (a - ang) * .18; rod.style.transform = `rotate(${ang}rad)`; }
@@ -270,7 +287,11 @@ function buildScale() {
   const st = $("stack"); st.innerHTML = "";
   if (shownEra === "1900") STATIONS.slice().sort((a, b) => a.pos - b.pos).forEach((s, i) => {
     const b = document.createElement("button"), hue = [...s.tracks[0].id].reduce((h, c) => h * 31 + c.charCodeAt(0) >>> 0, 7) % 360;
-    b.className = "sleeve"; b.style.setProperty("--h", hue); b.innerHTML = `<i>${i + 1}</i><span>${s.name}</span><small>${s.tag}${s.de ? " · deutsch" : ""}</small>`;
+    // alte Papierhülle vom Flohmarkt: vergilbt, Ringabdruck der Platte, Flecken, eingerissene Ecke – jede etwas anders
+    const r = k => ((hue * 9301 + k * 49297) % 233280) / 233280, heads = ["Schallplatte", "Sprechplatte", "Neueste Aufnahmen", "Disque", "Record", "Sprechmaschinen-Platte", "Phono-Haus"];
+    b.className = "sleeve" + (r(5) < .35 ? " torn" : "") + (r(6) < .3 ? " dark" : "");
+    [["--h", hue], ["--ph", 28 + r(1) * 18 | 0], ["--sx", 15 + r(2) * 70 + "%"], ["--sy", 15 + r(3) * 70 + "%"], ["--rot", (r(4) - .5) * 4 + "deg"], ["--st", .1 + r(7) * .25]].forEach(([k, v]) => b.style.setProperty(k, v));
+    b.innerHTML = `<em>${heads[hue % heads.length]}</em><i>${i + 1}</i><span>${s.name}</span><small>${s.tag}${s.de ? " · deutsch" : ""}</small>`;
     b.title = recTitle(s.tracks[0]); b.onclick = () => goTo(s.pos); s.sleeve = b; st.append(b);
   });
   lastRec = null;
@@ -373,7 +394,7 @@ function update() {
   if (near) near.d = Math.abs(near.pos - tune);
   if (document.activeElement !== $("volSlider")) $("volSlider").value = vol;
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
-  $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? MOMENTS[special].icon + " " + (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
+  $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
   try { DRUM.sync(); } catch {} $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
   if (shownEra === "1900") showRecord(near);
@@ -516,7 +537,7 @@ function buildMenu() {
   const ul = $("momentList"); if (!ul) return; ul.innerHTML = "";
   Object.values(MOMENTS).sort((a, b) => a.from.localeCompare(b.from)).forEach(m => {
     const li = document.createElement("li"), b = document.createElement("button");
-    b.innerHTML = `<span class="mi">${m.icon}</span><span class="mt"><b>${m.title}</b><small>${m.shown}</small></span><span class="mc">${m.tracks ? m.tracks.length : (specials[m.id]?.tracks.length || "")}</span>`;
+    b.innerHTML = `<span class="mi">${String(m.from || "").slice(0, 4)}</span><span class="mt"><b>${m.title}</b><small>${m.shown}</small></span><span class="mc">${m.tracks ? m.tracks.length : (specials[m.id]?.tracks.length || "")}</span>`;
     b.onclick = () => { closeMenu(); setSpecial(m.id); };
     li.append(b); ul.append(li);
   });
