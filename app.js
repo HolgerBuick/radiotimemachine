@@ -72,6 +72,21 @@ function heardTick(t) {   // als gehört zählt eine Aufnahme nach 20 s hörbare
   if (heardCur !== t.id) { heardCur = t.id; heardSince = now; return; }
   if (now - heardSince > 20000) { HEARD.add(t.id); const l = [...HEARD]; try { localStorage.setItem("rtm-heard", JSON.stringify(l.slice(-20000))); } catch {} }
 }
+// ---------- Sendeuhr ----------
+// Jeder Sender ist eine Endlos-Playlist in fester Reihenfolge. Aus der echten Uhrzeit und den Spieldauern (Feld "d") ergibt sich,
+// welche Aufnahme gerade an welcher Stelle läuft – auch wenn die App zwischendurch geschlossen war.
+const dur = t => Math.max(5, t.d || 600), total = s => s.total ||= s.tracks.reduce((k, t) => k + dur(t), 0);
+const clocked = s => !!s && !s.rec && s.tracks.length > 0 && !s.tracks[0].live;   // Platten beginnen immer vorn, Livestreams haben ihre eigene Uhr
+const startOf = (s, i) => s.tracks.slice(0, i).reduce((k, t) => k + dur(t), 0);
+const phase = s => s.phase ??= [...(s.name + "|" + (special || year))].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const clockPos = s => { const T = total(s); return (((Date.now() / 1000 + phase(s) + (s.shift || 0)) % T) + T) % T; };
+function onAir(s) {   // → {i: Nummer der laufenden Aufnahme, off: Sekunden seit ihrem Beginn}
+  let p = clockPos(s), i = 0; while (i < s.tracks.length - 1 && p >= dur(s.tracks[i])) p -= dur(s.tracks[i++]);
+  for (let n = 0; n < s.tracks.length && s.tracks[i].bad; n++) { i = (i + 1) % s.tracks.length; p = 0; }   // nicht abrufbare Aufnahmen überspringen
+  return {i, off: p};
+}
+function airNow(s, i) { s.shift = (s.shift || 0) + startOf(s, i) - clockPos(s); }   // Uhr dieses Senders so stellen, dass Aufnahme i jetzt beginnt
+const seededShuffle = (l, seed) => { const r = seeded(seed), a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL", it: "IT", pl: "PL", el: "EL", fr: "FR", ru: "RU", ja: "JA", zh: "ZH"};
 function buildSpecialStations() {
   const by = {}; ((specials[special]?.tracks || []).concat(special === "live" ? liveExtra : [])).forEach(t => (by[t.station || "Sender"] ||= []).push(t));
@@ -79,7 +94,7 @@ function buildSpecialStations() {
   for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
   T.sort((a, b) => pref(b[1][0]) - pref(a[1][0]));   // deutsche und arabische Sender zuerst (am linken Rand der Skala)
   const n = T.length;
-  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]),  tag: (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : "") + (tr[0].live ? " · LIVE" : ""), tracks: rotate(tr), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]),  tag: (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : "") + (tr[0].live ? " · LIVE" : ""), tracks: seededShuffle(tr, 77 + i), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
@@ -140,7 +155,7 @@ function buildStations() {
     const extra = groups.splice(cap);
     extra.forEach((g, i) => { const same = groups.filter(x => x.k === g.k), pool = same.length ? same : groups; pool[i % pool.length].tracks.push(...g.tracks); });
   }
-  groups.forEach(g => { g.tracks = rotate(g.tracks); });   // jedes Mal andere Reihenfolge – Ungehörtes zuerst
+  groups.forEach((g, i) => { g.tracks = seededShuffle(g.tracks, year * 31 + i); });   // feste Reihenfolge – wo das Programm gerade steht, bestimmt die Sendeuhr
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }   // Reihenfolge auf der Skala mischen
   const cities = CITIES.slice(); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
   const n = groups.length;
@@ -149,8 +164,14 @@ function buildStations() {
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
 const killEl = el => { try { el.pause(); el.removeAttribute("src"); el.load(); } catch {} };   // Verbindung wirklich schließen (pause() lässt den Download weiterlaufen)
+let cacheAbort = null;
+function release(s) {   // Sender loslassen: Verbindung schließen, damit die Leitung für den nächsten frei ist
+  s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; }
+  s.started = s.parked = s.loading = s.caching = s.done = false; s.parkedAt = 0; s.waitSince = 0; s.from = 0;
+  if (s.gain) { s.gain.disconnect(); s.gain = null; }
+}
 function stopAll() {
-  STATIONS.forEach(s => { s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; } s.started = false; s.parked = false; s.parkedAt = 0; s.waitSince = 0; s.hot = false; s.loading = false; s.caching = false; if (s.gain) { s.gain.disconnect(); s.gain = null; } });
+  if (cacheAbort) { cacheAbort.abort(); cacheAbort = null; } STATIONS.forEach(release);
 }
 
 let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
@@ -409,21 +430,29 @@ async function trimCache() {   // Cache klein halten: nur die letzten Aufnahmen,
 }
 async function cacheTrack(url) {   // nur kleine Dateien, nie ganze Sendungen von hunderten MB
   try {
-    const r = await fetch(url), n = +r.headers.get("content-length") || 0;
+    cacheAbort = new AbortController(); const r = await fetch(url, {signal: cacheAbort.signal}), n = +r.headers.get("content-length") || 0;
     if (!r.ok || !n || n > CACHE_MAX_MB * 1e6) { try { r.body && r.body.cancel(); } catch {} return false; }
     await (await caches.open("rtm-audio")).put(url, r); cachedSet.add(url); trimCache(); return true;
   } catch { return false; }
 }
 setTimeout(trimCache, 3000);
-async function loadStation(s, preload = false) {
-  if (!ctx) return;
-  s.loading = true; s.live = true; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.status = "lädt …";
+async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von vorn; sonst dort einsteigen, wo die Sendeuhr steht
+  if (!ctx) return; let seek = 0;
+  if (!cont && clocked(s)) { const a = onAir(s); s.idx = a.i; seek = a.off < 4 ? 0 : a.off; }
+  s.loading = true; s.live = true; s.from = seek; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length], t0 = performance.now(); s.track = t; s.status = "lädt …";
   let url = t.u2 || t.url, cached = false, viaDirect = !!t.u2;   // u2 = direkte Server-Adresse (spart die langsame archive.org-Weiterleitung)
   try {   // schon lokal gespeichert?
     if (window.caches && cachedSet.has(t.url)) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
   } catch {}
   if (tok !== s.tok) return;
-  const next = reason => { if (s.el) { killEl(s.el); } s.el = null; s.loading = false; s.idx++; if (reason) { s.status = reason; if (++s.fail > 3) { s.fail = 0; s.cool = performance.now() + 20000; s.status = "Sender gestört – neuer Versuch gleich"; update(); return; } } loadStation(s); };
+  const next = reason => {
+    if (s.el) { killEl(s.el); } s.el = null; s.loading = false; s.idx = (s.idx + 1) % s.tracks.length;
+    if (reason) {
+      t.bad = true; s.status = reason;
+      if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + 20000; s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); return; }
+    }
+    loadStation(s, true); if (clocked(s)) airNow(s, s.idx);
+  };
   const host = (() => { try { return new URL(t.url, location.href).host; } catch { return ""; } })();
   const start = viaGraph => {
     let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = "auto"; el.src = url;
@@ -432,12 +461,17 @@ async function loadStation(s, preload = false) {
       ctx.createMediaElementSource(el).connect(s.gain);
     }
     s.el = el; s.direct = !viaGraph; s.loading = false;
-    el.addEventListener("loadedmetadata", () => { if (preload && s.d > .05 && isFinite(el.duration) && el.duration > 240 && !s.started) el.currentTime = Math.random() * el.duration * .6; });
-    el.addEventListener("canplay", () => { if (s.hot) s.status = "⏩ vorgeladen"; preloadNearest(); });   // nächsten in die Reihe holen
+    if (seek) {   // gleich an der Sendestelle einsteigen; die Datei muss dafür nicht von vorn geladen werden
+      const at = () => isFinite(el.duration) && el.duration > 0 ? Math.max(0, Math.min(seek, el.duration - 5)) : seek;
+      try { el.currentTime = seek; } catch {}
+      el.addEventListener("loadedmetadata", () => { if (s.from && Math.abs(el.currentTime - at()) > 3) try { el.currentTime = at(); } catch {} });
+    }
+    let ready = 0; el.addEventListener("canplay", () => { ready ||= performance.now(); });   // Platten: Wartezeit auf die Nadel zählt nicht als Ladezeit
     el.addEventListener("playing", () => {
-      s.started = true; s.hot = false; s.fail = 0; s.waitSince = 0; s.status = cached ? "💾 lokal gespeichert" : viaGraph ? "📡 gestreamt" : "📡 gestreamt (ohne Klangfilter)"; update();
+      if (!s.started) { const sec = (((s.rec && ready || performance.now()) - t0) / 1000).toFixed(1).replace(".", ","); s.status = cached ? "💾 lokal" : `📡 ${sec} s`; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
+      s.started = true; s.fail = 0; s.waitSince = 0; update();
       if (!cached && !s.caching && window.caches && !t.live) {   // im Hintergrund lokal ablegen, aber erst wenn der Stream läuft
-        s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok) { s.status = "📡 gestreamt, lokal gespeichert"; update(); } }); }, 60000);
+        s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok && s.el === el) { s.status = "💾 lokal"; update(); } }); }, 60000);
       }
     });
     el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false; s.caching = false;
@@ -449,7 +483,7 @@ async function loadStation(s, preload = false) {
       if (viaGraph && !cached && !s.started) { const n = noCors(); n.add(host); try { localStorage.setItem("rtm-nocors", JSON.stringify([...n])); } catch {} start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
       s.started = false; s.caching = false; next("Datei nicht abrufbar – nächste Aufnahme");
     });
-    if (preload) { s.hot = true; s.status = "⏩ vorgeladen"; } else el.play().catch(() => {});
+    if (!s.rec || ARM.isDown()) el.play().catch(() => {});   // Platten startet erst die aufgesetzte Nadel
     update();
   };
   start(!noCors().has(host));
@@ -460,6 +494,7 @@ function update() {
   const E = ERAS.find(e => e.key === shownEra);
   const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
   if (near) near.d = Math.abs(near.pos - tune);
+  if (clocked(near) && !near.el && !near.loading) near.idx = onAir(near).i;
   if (document.activeElement !== $("volSlider")) $("volSlider").value = vol;
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
   $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE") : MOMENTS[special] ? (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
@@ -480,8 +515,8 @@ function update() {
   $("eye").style.setProperty("--w", (1 - lvl) * 95 + "deg"); $("eye").style.setProperty("--lvl", lvl);
   $("smeter").style.setProperty("--s", (-48 + lvl * 96) + "deg");
   document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", on && bq * a.length > a.length - 1 - k));
-  $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? "● EMPFANG" : bq > .05 ? "~ schwach" : "Rauschen";
-  preloadNearest();
+  tuneIn(best, bq); const wait = !!best && bq > .5 && !best.started && !best.done;   // Sender eingestellt, aber der Ton ist noch unterwegs
+  $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? (wait ? (best.cool > performance.now() ? "– gestört" : "… lädt") : "● EMPFANG") : bq > .05 ? "~ schwach" : "Rauschen";
   if (ctx && on) {
     const t = ctx.currentTime;
     nodes.master.gain.setTargetAtTime(vol * vol * 1.3, t, .05);
@@ -502,29 +537,27 @@ function update() {
     if (best && bq > .5 && on) {   // Wächter: kommt der eingestellte Sender nach 9 s nicht, nächste Aufnahme versuchen
       if (best.started || !best.tracks.length) best.waitSince = 0;
       else if (!best.waitSince) best.waitSince = performance.now();
-      else if (performance.now() - best.waitSince > 9000 && best.tracks.length > 1) { best.waitSince = 0; best.tok++; if (best.el) killEl(best.el); best.el = null; best.loading = false; best.hot = false; best.idx++; loadStation(best); best.status = "Server zu langsam – nächste Aufnahme"; }
+      else if (performance.now() - best.waitSince > 9000) {
+        if (best.from) { const i = best.idx; release(best); best.idx = i; airNow(best, i); loadStation(best, true); best.status = "Einstieg dauert zu lange – von vorn"; }   // Sprung in die Mitte klappt nicht: Anfang spielen
+        else if (best.tracks.length > 1) { const i = (best.idx + 1) % best.tracks.length; release(best); best.idx = i; if (clocked(best)) airNow(best, i); loadStation(best, true); best.status = "Server zu langsam – nächste Aufnahme"; }
+      }
     }
     const boost = nodes.boost && performance.now() < nodes.boost ? 2.5 : 1;
     const gram = shownEra === "1900";   // Grammophon: kein Senderrauschen
-    nodes.noise.gain.setTargetAtTime(gram ? 0 : E.noise * (1 - .92 * bq * bq) * boost + .002, t, .05);
+    nodes.noise.gain.setTargetAtTime(gram ? 0 : E.noise * (wait ? .6 : 1 - .92 * bq * bq) * boost + .002, t, .05);
     const w = bq > .02 && bq < .55 ? Math.sin(Math.PI * bq / .55) * .02 : 0; // Pfeifen beim Abstimmen
     nodes.whistle.gain.setTargetAtTime(gram ? 0 : w, t, .03); nodes.osc.frequency.setTargetAtTime(300 + (1 - bq) * 2800, t, .03);
   }
   info(best, bq);
 }
-// Die nächstgelegenen Sender werden schon angestreamt (pausiert), damit sie beim Abstimmen sofort spielen.
-// Die Nadel-Nähe entscheidet: der nächste Sender startet ohne Wartezeit, weitere höchstens 3 gleichzeitig im Puffer.
-const MAXHOT = 6, MAXBUF = 2; let settling = false;
-function preloadNearest() {
-  if (!ctx || settling) return;
-  const cand = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.d - b.d).slice(0, special === "live" ? 3 : MAXHOT);
-  STATIONS.forEach(s => { if (s.el && !cand.includes(s) && s.sig <= .03) { s.tok++; killEl(s.el); s.el = null; s.hot = false; s.loading = false; s.started = false; s.parked = false; s.parkedAt = 0; s.caching = false; } });   // Weitentfernte freigeben
-  let buffering = cand.filter(s => s.loading || (s.el && s.el.readyState < 3)).length;
-  cand.forEach((s, i) => {
-    if (s.el || s.loading || (s.cool && performance.now() < s.cool)) return;
-    if (!(i === 0 && s.d < .05) && buffering >= MAXBUF) return;
-    buffering++; loadStation(s, true);
-  });
+// Kein Vorladen: Es lädt immer nur der eine Sender, auf dem die Nadel steht – und erst, wenn sie kurz stehen bleibt.
+// So konkurrieren keine Downloads um die Leitung. Alles, was nicht mehr hörbar ist, wird sofort geschlossen.
+const DWELL = 250; let settling = false, want = null, wantAt = 0;
+function tuneIn(best, bq) {
+  if (!ctx) return; const b = on && !settling && bq > .5 ? best : null;
+  STATIONS.forEach(s => { if ((s.el || s.loading) && s !== b && (s.sig <= .03 || !s.started || !on && !s.rec)) release(s); });   // ausgeschaltet: das Programm läuft auf der Uhr weiter
+  if (b !== want) { if (cacheAbort) { cacheAbort.abort(); cacheAbort = null; } want = b; wantAt = performance.now(); if (b) setTimeout(update, DWELL + 10); }
+  if (b && !b.el && !b.loading && performance.now() - wantAt >= DWELL && !(b.cool && performance.now() < b.cool)) loadStation(b);
 }
 function licenseBadge(l = "") {
   l = l.toLowerCase(); if (l.includes("live")) return "Live-Stream";
@@ -538,10 +571,10 @@ function info(best, bq) {
   $("tuner").classList.toggle("rx", !!(on && best && bq > .5));   // eine gemeinsame Anzeige: Sender, Aufnahme, Quelle
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
-    const t = best.track; if (best.started) heardTick(t); T.textContent = t.title; T.title = t.title;
+    const t = best.track; if (best.started && best.rec) heardTick(t); T.textContent = t.title; T.title = t.title;
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
     M.innerHTML = isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "";
-    M.insertAdjacentHTML("beforeend", `<span class="lic">${licenseBadge(t.license)}</span> `); M.append(a, " · " + (best.status || ""));
+    M.insertAdjacentHTML("beforeend", `<span class="lic">${licenseBadge(t.license)}</span> `); M.append(a); if (best.status) M.prepend(best.status + " · ");
     if (!t.live) { const r = document.createElement("a"); r.href = "hinweise.html#rechte"; r.textContent = "Rechte / melden"; r.className = "report"; M.append(" · ", r); }
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
   else if (special) { T.textContent = modeTxt(special).info + " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."; M.textContent = special === "911" ? "Arabisch: Irak- und Palästina-Fernsehen sowie Al Jazeera (nur Ton). Archivmaterial, Lizenz unklar." : special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
@@ -734,10 +767,13 @@ $("infoBtn").onclick = () => { const s = $("infoSheet"); s.hidden = !s.hidden; $
 $("infoClose").onclick = () => { $("infoSheet").hidden = true; $("infoBtn").setAttribute("aria-expanded", "false"); };
 
 // ---------- Senderliste: alle Sender bzw. alle Beiträge lesbar, Antippen stellt ein ----------
-function playTrack(s, i) {
-  s.tok++; clearTimeout(s.timer); if (s.el) killEl(s.el); s.el = null; s.loading = false; s.started = false; s.hot = false; s.done = false; s.parked = false; s.parkedAt = 0; s.idx = i;
-  if (s.gain) { s.gain.disconnect(); s.gain = null; }
-  goTo(s.pos); if (on) loadStation(s);
+function playTrack(s, i) {   // Aufnahme von vorn; die Sendeuhr dieses Senders wird darauf gestellt und läuft dann weiter
+  release(s); s.idx = i; if (clocked(s)) airNow(s, i); want = null; goTo(s.pos);
+}
+const hhmm = ms => { const d = new Date(ms), days = Math.round((new Date(ms).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5); return (days === 0 ? "" : days === 1 ? "morgen " : `in ${days} Tagen, `) + d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}); };
+function airInfo(s, ti) {   // „läuft gerade“ bzw. nächste Sendezeit
+  const p = clockPos(s), a = startOf(s, ti), T = total(s), d = dur(s.tracks[ti]);
+  return p >= a && p < a + d ? `● läuft gerade, noch ${Math.max(1, Math.round((a + d - p) / 60))} min` : `${hhmm(Date.now() + ((a - p + T) % T) * 1000)} Uhr · ${Math.max(1, Math.round(d / 60))} min`;
 }
 function openProg() {
   const ul = $("progList"), esc = x => String(x || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); ul.innerHTML = "";
@@ -756,12 +792,12 @@ function openProg() {
   } else {
     const n = L.reduce((k, s) => k + s.tracks.length, 0), single = L.every(s => s.tracks.length === 1), what = special ? modeTxt(special).dock : year;
     $("progHead").textContent = shownEra === "1900" ? `Plattenstapel ${what}` : `Programm ${what}`;
-    $("progInfo").textContent = single ? `${n} Aufnahmen. Antippen spielt sie ab.` : `${n} Aufnahmen auf ${L.length} Sendern. Jeder Sender spielt seine Beiträge nacheinander ab – hier kannst du jeden direkt wählen.`;
+    $("progInfo").textContent = single ? `${n} Aufnahmen. Antippen spielt sie ab.` : `${n} Aufnahmen auf ${L.length} Sendern. Jeder Sender spielt seine Beiträge nacheinander ab – auch wenn die App zu ist. Antippen spielt eine Aufnahme sofort von vorn.`;
     L.forEach((s, si) => {
       if (!single) li(`<b>${esc(s.name)}</b> · ${esc(s.tag)} <small>${s.tracks.length} Beiträge</small>`, "pg" + (s === cur ? " on" : ""));
       s.tracks.forEach((t, ti) => {
         const playing = s === cur && s.track === t;
-        const e = li(`<span class="pn">${single ? `<i>${si + 1}</i> ` : ""}${esc(single ? recTitle(t) : t.title)}</span>${t.lang && t.lang !== "de" ? `<small>${esc(LANGS[t.lang] || t.lang)}</small>` : ""}`, playing ? "on" : "", () => playTrack(s, ti));
+        const e = li(`<span class="pn">${single ? `<i>${si + 1}</i> ` : ""}${esc(single ? recTitle(t) : t.title)}</span><small>${[clocked(s) ? airInfo(s, ti) : "", t.lang && t.lang !== "de" ? esc(LANGS[t.lang] || t.lang) : ""].filter(Boolean).join(" · ")}</small>`, playing ? "on" : "", () => playTrack(s, ti));
         if (playing) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
       });
     });
@@ -772,7 +808,9 @@ const closeProg = () => { $("progSheet").hidden = true; };
 $("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet").hidden ? openProg() : closeProg(); };
 $("tunerInfo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProg(); } };
 $("progClose").onclick = closeProg;
-setInterval(() => {   // alle 5 s: läuft hörbar eine Aufnahme? → für die Rotation merken
-  if (!on) return; let b = null; STATIONS.forEach(s => { if (s.sig > .5 && s.started && (!b || s.sig > b.sig)) b = s; });
-  if (b && !(b.rec && !ARM.isDown())) heardTick(b.track);
-}, 5000);
+$("restartBtn").onclick = () => { const s = STATIONS.filter(clocked).sort((x, y) => Math.abs(x.pos - tune) - Math.abs(y.pos - tune))[0]; if (s && Math.abs(s.pos - tune) < .03) playTrack(s, s.idx % s.tracks.length); };
+setInterval(() => {   // Sekundentakt: hängende Sender anstoßen (Wächter) und gehörte Platten merken
+  if (!on) return; let b = null; STATIONS.forEach(s => { if (s.sig > .5 && (!b || s.sig > b.sig)) b = s; });
+  if (b && !b.started && !b.done) update();
+  if (b && b.rec && b.started && ARM.isDown()) heardTick(b.track);
+}, 1000);

@@ -713,3 +713,9 @@ body.off[data-era="1900"] .crank{animation-play-state:paused}
 .progsheet li button:hover{border-color:#c9a24a}.progsheet li small{opacity:.6;font-size:.68rem}.progsheet .pn i{font-style:normal;opacity:.5}
 .progsheet li.on button{border-color:#ffb347;background:#3a2a14;box-shadow:0 0 8px #ffb34755}
 .progsheet li.pg{margin-top:8px;padding:2px 2px;color:#f0d78a;font-size:.8rem}.progsheet li.pg.on{color:#ffb347}
+
+/* Aufnahme von vorn (nur Radios mit Sendeuhr) */
+.restartbtn{flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid #c9a24a88;background:#111a;color:#e0bb6a;font:.8rem/1 system-ui,sans-serif;cursor:pointer;padding:0}
+body.globe .restartbtn,[data-era="1900"] .restartbtn{display:none}
+.tunerinfo small{white-space:nowrap;align-items:center;letter-spacing:.12em;gap:6px}.tunerinfo small b{letter-spacing:.04em}
+@media(max-width:720px){.tuner{gap:6px}.restartbtn{width:28px;height:28px;font-size:.7rem}body:not(.globe):not([data-era="1900"]) #stnWord{display:none}}

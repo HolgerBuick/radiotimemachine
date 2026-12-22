@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio-Zeitmaschine</title>
-<link rel="stylesheet" href="style.css?v=54"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=55"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg"><meta name="theme-color" content="#14110d"></head>
 <body data-era="1949" class="off">
 <div class="room">
@@ -43,14 +43,14 @@
  </div>
  <div class="tuner" id="tuner" aria-label="Senderwahl">
   <button class="seek" id="prevStn" aria-label="Voriger Sender"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M21 10 9 20l12 10zM33 10 21 20l12 10z"/></svg></button>
-  <button id="favBtn" class="favbtn" aria-label="Favorit">★</button><div class="tunerinfo" id="tunerInfo" role="button" tabindex="0" aria-label="Senderliste öffnen"><small><span class="listchip">☰ Liste</span><span id="stnWord">Sender</span> <b id="stnIdx"></b></small><span class="stnname" id="stnName">–</span><span class="nowtitle" id="title"></span><span class="nowmeta" id="meta"></span></div>
+  <button id="favBtn" class="favbtn" aria-label="Favorit">★</button><button id="restartBtn" class="restartbtn" aria-label="Aufnahme von vorn" title="Aufnahme von vorn">⏮</button><div class="tunerinfo" id="tunerInfo" role="button" tabindex="0" aria-label="Senderliste öffnen"><small><span class="listchip">☰ Liste</span><span id="stnWord">Sender</span> <b id="stnIdx"></b></small><span class="stnname" id="stnName">–</span><span class="nowtitle" id="title"></span><span class="nowmeta" id="meta"></span></div>
   <button class="seek" id="nextStn" aria-label="Nächster Sender"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M19 10l12 10-12 10zM7 10l12 10L7 30z"/></svg></button>
  </div>
 </div>
 <button class="infobtn" id="infoBtn" aria-label="Info, Teilen, Impressum" aria-expanded="false">i</button>
 <div class="infosheet" id="infoSheet" hidden role="dialog" aria-label="Info">
  <div class="mmhead"><b>Radio-Zeitmaschine</b><button id="infoClose" aria-label="Schließen">✕</button></div>
- <p id="catinfo"></p>
+ <p id="catinfo"></p><p id="loadinfo"></p>
  <div class="isbtns"><button id="share">🔗 Teilen</button><button id="install" hidden>⬇ App installieren</button></div>
  <a class="legal" href="hinweise.html">Impressum · Datenschutz · Hinweise zu Rechten und historischen Dokumenten</a>
 </div>
@@ -79,4 +79,4 @@
   <div class="tminfo"><span class="dtitle">Zeitwalze</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span><span class="dhint">⇅ wischen</span></div>
  </div>
 </div>
-<script src="lib/d3-geo.min.js?v=54"></script><script src="globe.js?v=54"></script><script src="app.js?v=54"></script></body></html>
+<script src="lib/d3-geo.min.js?v=55"></script><script src="globe.js?v=55"></script><script src="app.js?v=55"></script></body></html>

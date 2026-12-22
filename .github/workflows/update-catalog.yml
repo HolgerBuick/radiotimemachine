@@ -27,6 +27,8 @@ jobs:
         run: python3 tools/update_catalog.py --years 1900-1990 --sources otr,shellac --target 180 --fill-max 15
       - name: Direkte Server-Links auflösen (schnellerer Senderstart)
         run: python3 tools/resolve_direct.py
+      - name: Spieldauer nachtragen (für die Sendeuhr)
+        run: python3 tools/fill_durations.py
       - name: Änderungen committen
         run: |
           git config user.name "katalog-bot"
