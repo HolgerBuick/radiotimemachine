@@ -455,7 +455,6 @@ body.globe .globebox{display:grid;justify-items:center;gap:10px;align-self:cente
  background:radial-gradient(circle at 50% 50%,#0b1626 0 60%,#04070c 71%);box-shadow:0 0 0 7px #1c1c1c,0 0 0 9px #8a8a8a,0 0 0 10px #2a2a2a,0 14px 30px #000d,inset 0 0 26px #000}
 #globe{width:100%;height:100%;display:block;border-radius:50%;cursor:grab;touch-action:none}#globe:active{cursor:grabbing}
 .ginfo{font:600 .72rem system-ui,sans-serif;letter-spacing:.03em;color:#7dff9d;text-shadow:0 0 8px #4dff7a88;text-align:center;max-width:300px}
-.ginfo::after{content:"1 Finger drehen · 2 Finger zoomen · antippen = Sender";display:block;margin-top:3px;font-weight:400;font-size:.6rem;color:#9a9a9a;text-shadow:none}
 /* Stationstasten (Senderspeicher) */
 body.globe #keys.presets{display:grid!important;grid-template-columns:repeat(6,1fr);gap:5px}
 #keys .preset{height:auto;font-size:inherit;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:7px 3px 6px;border-radius:5px 5px 8px 8px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
@@ -483,3 +482,24 @@ body.globe .glass::before{top:0;background:linear-gradient(#000d,#0000)}body.glo
 @media(min-width:721px){.gstage{--gs:290px}}
 @media(max-width:720px){.gstage{--gs:230px}}
 
+/* Favoriten-Stern in der Senderwahl */
+.favbtn{display:none}
+body.globe .favbtn{display:grid;place-items:center;flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid #c9a24a88;background:#111a;color:#c9a24a88;font-size:1.15rem;cursor:pointer;padding:0}
+body.globe .favbtn.on{color:#ffd23a;border-color:#ffd23a;text-shadow:0 0 10px #ffb347;background:#2a2208}
+body.globe .favbtn:disabled{opacity:.3}
+.pagebar i.f{background:#ffd23a33}.pagebar i.f.on{background:#ffd23a;box-shadow:0 0 6px #ffb347}
+.pagebar b{font-size:.6rem;margin:0 0 2px}
+body.globe #keys{display:none!important}
+/* Weltempfänger kompakt: Kugel, Skala und Senderwahl auf einen Bildschirm (ohne Scrollen) */
+body.globe .topline,body.globe .meter,body.globe .smeter,body.globe .eye,body.globe .controls .kw:first-child,body.globe .controls .tonekw{display:none!important}
+body.globe .panel{position:relative}
+body.globe .globebox{padding:2px 0 0;gap:6px}
+body.globe .controls{position:absolute;left:0;right:0;top:calc(var(--gs,230px) - 62px);display:flex;justify-content:space-between;padding:0 2px;pointer-events:none;margin:0}
+body.globe .controls>*{pointer-events:auto}
+body.globe .controls .knob{width:58px;height:58px}
+body.globe .controls label{font-size:.5rem;letter-spacing:.12em}
+body.globe .power{transform:scale(.85)}
+body.globe .readout{margin-top:2px}
+body.globe .panel{--gs:min(230px,calc(100dvh - 520px),calc(100vw - 150px))}
+body.globe .gstage{min-width:170px;min-height:170px}
+@media(min-width:721px){body.globe .panel{--gs:min(280px,calc(100dvh - 520px))}body.globe .controls{left:calc(50% - var(--gs) / 2 - 120px);right:calc(50% - var(--gs) / 2 - 120px)}}

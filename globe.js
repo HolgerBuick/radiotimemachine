@@ -1,18 +1,18 @@
 // ---------- Weltempfänger: Erdkugel mit dem Daumen drehen, Sender rund um das Fadenkreuz kommen auf die Skala ----------
 // Datenquelle: radio-browser.info (freies Verzeichnis mit Geo-Suche). Karte: Natural Earth 1:110m (world.json), gezeichnet mit d3-geo.
 // Bedienung: ein Finger dreht, zwei Finger (oder Mausrad) zoomen, Antippen stellt den Sender an der Stelle ein.
-// Senderspeicher: sechs Stationstasten wie am alten Radio – halten = speichern, tippen = Kugel dreht sich dorthin.
+// Skalenwalze: vorne die 40 nächsten Sender am Fadenkreuz, dahinter (umklappen) die Favoriten, je 40 pro Seite.
 const GLOBE = (() => {
   const $g = id => document.getElementById(id);
   const cv = $g("globe"), g = cv.getContext("2d"), info = $g("gInfo");
   const D = Math.PI / 180, PAGE = 40, SLOTS = 6, SERVERS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
   let lon0 = 10, lat0 = 50, zoom = 1, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0, sound = null;
-  let pool = [], poolAt = null, poolR = 350, page = [], offset = 0, sorted = [], seen = [], pick = null, wantPick = null, presets = [];
+  let pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
   const ptr = new Map(); let gest = null;
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } }, SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   { const p = LS("rtm-globe", null); if (p) { lon0 = p[0]; lat0 = p[1]; } }
   seen = LS("rtm-globe-dots", []).slice(-2000);
-  presets = LS("rtm-presets", null) || LS("rtm-favs", []).slice(0, SLOTS); while (presets.length < SLOTS) presets.push(null); presets.length = SLOTS;
+  favs = LS("rtm-favs", []); for (const p of LS("rtm-presets", []) || []) if (p && !favs.some(f => f.uuid === p.uuid)) favs.push(p);
   const km = (a, b) => 6371 * d3.geoDistance([a.lon, a.lat], [b.lon, b.lat]);
   const proj = d3.geoOrthographic().clipAngle(90).precision(.25), path = d3.geoPath(proj, g), grat = d3.geoGraticule10(), sphere = {type: "Sphere"};
   // Sonnenstand jetzt: Tag- und Nachtseite der Erde
@@ -42,8 +42,8 @@ const GLOBE = (() => {
     // Lichter: gesehene Sender
     const dp = S / 260, ctr = [lon0, lat0];
     g.fillStyle = "#ffd27a55"; for (const [la, lo] of seen) { if (d3.geoDistance([lo, la], ctr) > 1.5) continue; const p = proj([lo, la]); g.fillRect(p[0] - dp * .5, p[1] - dp * .5, dp, dp); }
-    const inPage = new Set(page.map(s => s.uuid)), fav = new Set(presets.filter(Boolean).map(s => s.uuid)); let labels = 0;
-    for (const s of pool) {
+    const inPage = new Set(page.map(s => s.uuid)), fav = new Set(favs.map(s => s.uuid)); let labels = 0;
+    for (const s of fpage ? pool.concat(favs.filter(f => !pool.some(p => p.uuid === f.uuid))) : pool) {
       if (d3.geoDistance([s.lon, s.lat], ctr) > 1.54) continue; const [x, y] = proj([s.lon, s.lat]); if (x < -9 || y < -9 || x > S + 9 || y > S + 9) continue;
       const on = hot === s.uuid, pg = inPage.has(s.uuid), r = (on ? 4.5 : pg ? 2.4 : 1.4) * dp * Math.min(1.7, Math.sqrt(zoom));
       g.fillStyle = on ? "#ff5a3a" : fav.has(s.uuid) ? "#fff" : pg ? "#ffcf5a" : "#ffcf5a77"; g.shadowColor = on ? "#ff5a3a" : "#ffb347"; g.shadowBlur = on ? 14 : pg ? 6 : 0;
@@ -81,7 +81,7 @@ const GLOBE = (() => {
     if (gest.kind === "pinch" && ptr.size >= 2) { zoom = Math.max(1, Math.min(10, gest.z * dist2() / gest.d)); kick(); return; }
     if (gest.kind !== "spin") return;
     gest.moved += Math.abs(dx) + Math.abs(dy); const k = degPerPx(), now = performance.now(), dt = Math.max(8, now - gest.t); gest.t = now;
-    lon0 -= dx * k; lat0 = Math.max(-85, Math.min(85, lat0 + dy * k)); vx = dx * k * 16 / dt; vy = dy * k * 16 / dt; schedule(); kick();
+    if (fpage && gest.moved > 6) { fpage = 0; publish(); } lon0 -= dx * k; lat0 = Math.max(-85, Math.min(85, lat0 + dy * k)); vx = dx * k * 16 / dt; vy = dy * k * 16 / dt; schedule(); kick();
   });
   const up = e => {
     if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
@@ -99,7 +99,7 @@ const GLOBE = (() => {
     const r = cv.getBoundingClientRect(), S = cv.width, ll = proj.invert([(x - r.left) / r.width * S, (y - r.top) / r.height * S]); if (!ll || !pool.length) return;
     const p = {lon: ll[0], lat: ll[1]}; if (d3.geoDistance(ll, [lon0, lat0]) > 1.57) return;
     const best = pool.reduce((b, s) => { const d = km(s, p); return d < b[0] ? [d, s] : b; }, [1e9, null]);
-    if (best[1] && best[0] < 2500 / zoom) { pick = best[1].uuid; publish(); }
+    if (best[1] && best[0] < 2500 / zoom) go(best[1]);
   }
   // sanft zu einem Ort drehen
   function flyTo(lon, lat, z, then) {
@@ -136,40 +136,23 @@ const GLOBE = (() => {
     pool.forEach(s => s.dist = km(s, here));
     // nach Nähe zum Fadenkreuz – das Fadenkreuz ein Stück verschieben bringt andere Sender auf die Skala, ohne neu zu laden
     sorted = pool.slice().sort((a, b) => Math.round(a.dist / 10) - Math.round(b.dist / 10) || b.clicks - a.clicks);
-    offset = 0; publish();
+    fpage = 0; publish();
   }
   function publish() {
-    if (pick && !sorted.slice(offset, offset + PAGE).some(s => s.uuid === pick)) { const i = sorted.findIndex(s => s.uuid === pick); if (i >= 0) offset = Math.floor(i / PAGE) * PAGE; }
-    page = sorted.slice(offset, offset + PAGE);
-    const nr = sorted[0], far = page.length ? Math.round(Math.max(...page.map(s => s.dist))) : 0;
-    info.textContent = !sorted.length ? "Hier sendet niemand – weiterdrehen" : `📍 ${[nr.state, nr.country].filter(Boolean).join(", ")} · ${page.length} Sender bis ${far < 10 ? "<10" : far} km`;
-    onList(page, pick, {page: Math.floor(offset / PAGE), pages: Math.max(1, Math.ceil(sorted.length / PAGE))}); pick = null; kick();
+    const pages = 1 + Math.ceil(favs.length / PAGE); if (fpage >= pages) fpage = 0;
+    if (fpage) { page = favs.slice((fpage - 1) * PAGE, fpage * PAGE); info.textContent = `★ Favoriten${pages > 2 ? ` · Seite ${fpage}` : ""} · ${favs.length} Sender`; }
+    else {
+      page = sorted.slice(0, PAGE); const nr = sorted[0], far = page.length ? Math.round(Math.max(...page.map(s => s.dist))) : 0;
+      info.textContent = !sorted.length ? "Hier sendet niemand – weiterdrehen" : `📍 ${[nr.state, nr.country].filter(Boolean).join(", ")} · bis ${far < 10 ? "<10" : far} km`;
+    }
+    onList(page, pick, {page: fpage, pages}); pick = null; kick();
   }
-  // Stationstasten
-  let keysEl = null;
-  function renderKeys(el) {
-    keysEl = el || keysEl; if (!keysEl) return; keysEl.innerHTML = ""; keysEl.classList.add("presets");
-    presets.forEach((s, i) => {
-      const b = document.createElement("button"); b.className = "preset" + (s ? "" : " empty") + (s && s.uuid === hot ? " on" : "");
-      b.innerHTML = `<i>${i + 1}</i><span>${s ? s.name : "– frei –"}</span>`; b.title = s ? `${s.name} – antippen: hinspringen, lange halten: aktuellen Sender hier speichern` : "Lange halten: den eingestellten Sender hier speichern";
-      let tm = 0, long = false;
-      b.onpointerdown = () => { long = false; b.classList.add("hold"); tm = setTimeout(() => { long = true; b.classList.remove("hold"); store(i); }, 650); };
-      const cancel = () => { clearTimeout(tm); b.classList.remove("hold"); }; b.onpointerleave = cancel; b.onpointercancel = cancel;
-      b.onpointerup = () => { cancel(); if (!long && presets[i]) go(presets[i]); };
-      b.oncontextmenu = e => e.preventDefault();
-      keysEl.append(b);
-    });
-  }
-  function store(i) {
-    const s = pool.find(x => x.uuid === hot); if (!s) { info.textContent = "Erst einen Sender einstellen, dann Taste halten"; return; }
-    presets[i] = {...s, dist: 0}; SS("rtm-presets", presets); try { navigator.vibrate && navigator.vibrate([20, 40, 20]); } catch {} sound && sound("flip");
-    info.textContent = `Taste ${i + 1}: ${s.name} gespeichert`; renderKeys(); kick();
-  }
+  // Sender wählen: liegt er nicht unter den 40 nächsten, dreht sich die Kugel zu ihm hin
   function go(s) {
-    sound && sound("flip");
     if (page.some(x => x.uuid === s.uuid)) { pick = s.uuid; publish(); return; }
     wantPick = s; flyTo(s.lon, s.lat, zoom, () => { clearTimeout(settleT); query(); });
   }
+  const favState = () => { const b = $g("favBtn"); if (b) { b.classList.toggle("on", !!hot && favs.some(f => f.uuid === hot)); b.disabled = !hot; } };
   return {
     start(cb, intro) {
       onList = cb; active = true;
@@ -182,9 +165,13 @@ const GLOBE = (() => {
       kick();
     },
     stop() { active = false; clearTimeout(settleT); },
-    mark(uuid) { if (hot !== uuid) { hot = uuid; kick(); if (keysEl) keysEl.querySelectorAll(".preset").forEach((b, i) => b.classList.toggle("on", !!presets[i] && presets[i].uuid === uuid)); } },
-    keys: renderKeys,
-    flip(dir) { const n = Math.ceil(sorted.length / PAGE); if (n < 2) return false; offset = ((Math.floor(offset / PAGE) + dir + n) % n) * PAGE; publish(); return true; },
+    mark(uuid) { if (hot !== uuid) { hot = uuid; kick(); } favState(); },
+    toggleFav() {
+      if (!hot) return; const i = favs.findIndex(f => f.uuid === hot);
+      if (i >= 0) favs.splice(i, 1); else { const s = pool.find(x => x.uuid === hot) || page.find(x => x.uuid === hot); if (!s) return; favs.push({...s, dist: 0}); try { navigator.vibrate && navigator.vibrate(15); } catch {} }
+      SS("rtm-favs", favs); favState(); if (fpage) publish(); else { const pages = 1 + Math.ceil(favs.length / PAGE); onList(page, null, {page: 0, pages}); }
+    },
+    flip(dir) { const n = 1 + Math.ceil(favs.length / PAGE); if (n < 2) { info.textContent = "★ Noch keine Favoriten – beim Sender ☆ antippen"; return false; } fpage = (fpage + dir + n) % n; publish(); return true; },
     setSound(fn) { sound = fn; },
   };
 })();

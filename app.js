@@ -88,7 +88,7 @@ function buildGlobeStations() {   // Weltempfänger: Sender rund um den Mittelpu
 function pagebar(pg) {   // Achteck-Walze: welche Seite oben liegt
   const b = $("pagebar"); if (!pg || pg.pages < 2) { b.innerHTML = ""; b.hidden = true; return; }
   b.hidden = false; const n = Math.min(pg.pages, 12), cur = Math.round(pg.page * (n - 1) / Math.max(1, pg.pages - 1));
-  b.innerHTML = Array.from({length: n}, (_, i) => `<i class="${i === cur ? "on" : ""}"></i>`).join("") + `<b>${pg.page + 1}/${pg.pages}</b>`;
+  b.innerHTML = `<b>${pg.page ? "★" : "🌍"}</b>` + Array.from({length: n}, (_, i) => `<i class="${i === cur ? "on" : ""}${i ? " f" : ""}"></i>`).join("");
 }
 function globeArrived(list, pick, pg) {   // neue Senderliste nach dem Drehen der Kugel (oder Favoriten bei geschlossener Klappe)
   const first = !globeList.length; if (special !== "live") return; pagebar(pg);
@@ -220,7 +220,7 @@ function buildScale() {
   });
   lastRec = null;
   const keys = $("keys"); keys.innerHTML = ""; keys.classList.remove("presets");
-  if (special === "live") { GLOBE.keys(keys); return; }   // Weltempfänger: Stationstasten zum Speichern
+  if (special === "live") return;   // Weltempfänger: keine Tasten, Favoriten liegen auf der Skalenwalze
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
   picks.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.onclick = () => goTo(s.pos); keys.append(b); });
 }
@@ -404,6 +404,7 @@ function jump(dir) {
   const e = .004, next = dir > 0 ? list.find(s => s.pos > tune + e) : [...list].reverse().find(s => s.pos < tune - e);
   goTo((next || (dir > 0 ? list[0] : list[list.length - 1])).pos);   // am Ende springt es auf der anderen Seite weiter
 }
+$("favBtn").onclick = () => GLOBE.toggleFav();
 $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
