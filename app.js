@@ -218,7 +218,8 @@ const ARM = (() => {
     const solve = t => { let lo = 0, hi = Math.PI * .7; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; e(ac - m) < t ? lo = m : hi = m; } return ac - lo; };
     const aOut = solve(.96), aIn = Math.min(ac, solve(.44));
     arm.style.left = px + "px"; arm.style.top = py + "px"; rod.style.width = L + 24 + "px"; rod.innerHTML = armSvg(L);
-    return G = {aOut, aIn, aRest: aOut - .38, cx, cy, rx, ry};
+    $("horn").innerHTML = hornSvg(gr.width, gr.height, px, py, cx, rx);
+    return G = {aOut, aIn, aRest: aOut - .38, cx, cy, rx, ry, px, py, L};
   }
   // Tonarm im Stil alter Grammophone: vernickeltes, sich verjüngendes Rohr mit Schwanenhals und runder Schalldose
   function armSvg(L) {
@@ -234,8 +235,27 @@ const ARM = (() => {
       <circle cx="${L - 4}" cy="-2" r="15" fill="url(#sb)" stroke="#2a2a2a" stroke-width="1"/>
       <circle cx="${L - 4}" cy="-2" r="11.5" fill="#1a1a1a"/><circle cx="${L - 4}" cy="-2" r="10" fill="url(#mica)"/>
       <circle cx="${L - 4}" cy="-2" r="6" fill="none" stroke="#5a4214" stroke-width=".7"/><circle cx="${L - 4}" cy="-2" r="2.2" fill="url(#sb)" stroke="#222" stroke-width=".5"/>
-      <path d="M${L + 1},10 L${L},16" stroke="#ddd" stroke-width="1.6" stroke-linecap="round"/><rect x="${L - 2}" y="9" width="5" height="4" fill="url(#nk)"/>
       </g></svg>`;
+  }
+  // Trichter (Blütenhorn) aus Messing: wächst aus dem Tonarmfuß nach oben und öffnet sich zum Zuhörer
+  function hornSvg(W, H, px, py, cx, rx) {
+    const R = Math.min(W * .24, 92), M = [Math.max(R + 8, cx - rx * .55), Math.max(R * .58 + 6, py - 70)], N = [Math.min(W - 14, px + 4), Math.max(14, py - 52)];
+    let d = [M[0] - N[0], M[1] - N[1]]; const len = Math.hypot(...d); d = [d[0] / len, d[1] / len]; const p = [-d[1], d[0]], rot = Math.atan2(p[1], p[0]) * 180 / Math.PI, ry = R * .62;
+    const P = (o, k, s = 0) => [o[0] + p[0] * k + d[0] * s, o[1] + p[1] * k + d[1] * s].map(v => v.toFixed(1)).join(",");
+    const E = t => [M[0] + p[0] * R * Math.cos(t) + d[0] * ry * Math.sin(t), M[1] + p[1] * R * Math.cos(t) + d[1] * ry * Math.sin(t)];
+    const seams = [1.2, 1.45, 1.7, 1.95].map(f => { const e = E(Math.PI * f); return `<path d="M${P(N, 0)} Q${P(N, 0, len * .7)} ${e[0].toFixed(1)},${e[1].toFixed(1)}" stroke="#5a3a08" stroke-opacity=".45" stroke-width="1.2" fill="none"/>`; }).join("");
+    return `<defs><linearGradient id="br" gradientUnits="userSpaceOnUse" x1="${P(M, -R).split(",")[0]}" y1="${P(M, -R).split(",")[1]}" x2="${P(M, R).split(",")[0]}" y2="${P(M, R).split(",")[1]}">
+        <stop offset="0" stop-color="#6a4410"/><stop offset=".3" stop-color="#e8c060"/><stop offset=".45" stop-color="#fff1c0"/><stop offset=".6" stop-color="#d4a640"/><stop offset="1" stop-color="#5a3a08"/></linearGradient>
+        <radialGradient id="th" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#050302"/><stop offset=".55" stop-color="#2a1a06"/><stop offset=".9" stop-color="#8a6420"/><stop offset="1" stop-color="#d8b050"/></radialGradient></defs>
+      <g filter="drop-shadow(0 10px 8px rgba(0,0,0,.6))">
+      <path d="M${px},${py} C${px + 18},${py - 18} ${N[0] + 10},${N[1] + 22} ${N[0]},${N[1]}" stroke="#4a2e06" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M${px},${py} C${px + 18},${py - 18} ${N[0] + 10},${N[1] + 22} ${N[0]},${N[1]}" stroke="#d8b050" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M${px - 1},${py - 2} C${px + 15},${py - 19} ${N[0] + 7},${N[1] + 20} ${N[0] - 1},${N[1] - 1}" stroke="#fff3c8" stroke-opacity=".7" stroke-width="2" fill="none"/>
+      <path d="M${P(N, 5)} Q${P(N, 7, len * .8)} ${P(M, R)} A${R},${ry} ${rot} 0 1 ${P(M, -R)} Q${P(N, -7, len * .8)} ${P(N, -5)} Z" fill="url(#br)" stroke="#4a2e06" stroke-width="1"/>
+      ${seams}
+      <ellipse cx="${M[0]}" cy="${M[1]}" rx="${R}" ry="${ry}" transform="rotate(${rot} ${M[0]} ${M[1]})" fill="url(#th)" stroke="#f4d98a" stroke-width="3"/>
+      <ellipse cx="${M[0]}" cy="${M[1]}" rx="${R - 2.5}" ry="${ry - 2}" transform="rotate(${rot} ${M[0]} ${M[1]})" fill="none" stroke="#5a3a08" stroke-width="1"/>
+      </g>`;
   }
   const rec = () => lastRec && lastRec.el && lastRec.sig > .3 ? lastRec : null;
   function setA(a, smooth) { if (ang === null || !smooth) ang = a; else ang += (a - ang) * .18; rod.style.transform = `rotate(${ang}rad)`; }
@@ -254,10 +274,20 @@ const ARM = (() => {
   const pAt = e => { const r = $("glass").getBoundingClientRect(), q = Math.hypot((e.clientX - r.left - G.cx) / G.rx, (e.clientY - r.top - G.cy) / G.ry); return Math.max(0, Math.min(1, (.96 - q) / (.96 - .44))); };
   // Daumen irgendwo auf Platte oder Arm: der Arm folgt dem Daumen (kein Plattenwechsel durch Antippen)
   const gl = $("glass");
-  gl.addEventListener("pointerdown", e => { if (shownEra !== "1900" || !G || !rec()) return; e.stopImmediatePropagation(); e.preventDefault(); gl.setPointerCapture(e.pointerId); drag = true; arm.classList.add("lift"); setA(G.aOut + (G.aIn - G.aOut) * pAt(e), false); }, true);
-  gl.addEventListener("pointermove", e => { if (!drag) return; setA(G.aOut + (G.aIn - G.aOut) * pAt(e), false); });
+  // Am Arm angefasst: der Arm dreht sich um seinen Fuß und bleibt dort unter dem Daumen, wo man ihn gegriffen hat.
+  // Auf die Platte getippt: die Nadel springt an diese Stelle.
+  let grip = null;
+  const fAng = e => { const r = gl.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - G.py, e.clientX - r.left - G.px); };
+  const onArm = e => { const r = gl.getBoundingClientRect(), x = e.clientX - r.left - G.px, y = e.clientY - r.top - G.py, a = ang ?? G.aRest, along = x * Math.cos(a) + y * Math.sin(a), across = -x * Math.sin(a) + y * Math.cos(a); return along > -20 && along < G.L + 22 && Math.abs(across) < 26; };
+  const clampA = a => { const lo = Math.min(G.aOut, G.aIn) - .02, hi = Math.max(G.aOut, G.aIn) + .02; return Math.max(lo, Math.min(hi, a)); };
+  const moveTo = e => setA(grip !== null ? clampA(fAng(e) - grip) : G.aOut + (G.aIn - G.aOut) * pAt(e), false);
+  gl.addEventListener("pointerdown", e => {
+    if (shownEra !== "1900" || !G || !rec()) return; e.stopImmediatePropagation(); e.preventDefault(); gl.setPointerCapture(e.pointerId);
+    grip = onArm(e) ? fAng(e) - (ang ?? G.aRest) : null; drag = true; arm.classList.add("lift"); moveTo(e);
+  }, true);
+  gl.addEventListener("pointermove", e => { if (drag) moveTo(e); });
   const up = e => {
-    if (!drag) return; drag = false; arm.classList.remove("lift"); const s = rec(), p = pAt(e);
+    if (!drag) return; drag = false; arm.classList.remove("lift"); const s = rec(), p = Math.max(0, Math.min(1, (ang - G.aOut) / (G.aIn - G.aOut)));
     // Arm ans Ende (aufs Etikett) gesetzt = Platte ist zu Ende: kurz vor Schluss anspielen, dann wechselt der Plattenwechsler wie sonst auch
     if (s) { const go = () => { const d = s.el.duration; if (!(isFinite(d) && d > 0)) return; s.el.currentTime = p > .96 ? Math.max(0, d - .4) : p * d; if (s.el.paused && on) s.el.play().catch(() => {}); }; s.el.readyState ? go() : s.el.addEventListener("loadedmetadata", go, {once: true}); sfx("flip"); }
   };

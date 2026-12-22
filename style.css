@@ -617,3 +617,28 @@ body.globe .glass.favface ~ .wpeek,body.globe .glass.favface + .wpeek{color:#ffd
 /* Skalenwalze: beim Öffnen des Weltempfängers einmal anwippen */
 body.globe .glass.nudge .scale{animation:nudge2 1.4s cubic-bezier(.4,0,.3,1)}
 @keyframes nudge2{0%{transform:rotateX(0)}22%{transform:rotateX(55deg);opacity:.45}45%{transform:rotateX(-6deg);opacity:1}62%{transform:rotateX(-40deg);opacity:.5}85%{transform:rotateX(4deg);opacity:1}100%{transform:rotateX(0)}}
+/* ===== Grammophon: Holzkasten in 3D, Messing-Trichter, Kurbel ===== */
+.horn,.gbox{display:none}
+[data-era="1900"] .glass{height:300px;border-radius:10px;
+ background:radial-gradient(ellipse at 30% 20%,#5a3a22,#2a160a 55%,#140a04),repeating-linear-gradient(90deg,#0000 0 22px,#ffffff06 22px 23px);
+ box-shadow:inset 0 0 0 3px #1a0c04,inset 0 0 0 5px #b8893c,inset 0 0 0 7px #2a1206,inset 0 0 40px #000a,0 3px 6px #000a}
+[data-era="1900"] .turntable{perspective:620px;perspective-origin:50% 10%}
+[data-era="1900"] .horn{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+[data-era="1900"] .gbox{display:block;position:absolute;left:50%;top:128px;width:270px;height:250px;margin-left:-135px;transform:rotateX(55deg);transform-origin:50% 0;transform-style:preserve-3d}
+[data-era="1900"] .gtop{position:absolute;inset:0;border-radius:6px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .12' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .05 0 0 0 0 .01 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23w)'/%3E%3C/svg%3E"),linear-gradient(160deg,#8a4a22,#5a2a10 60%,#3a1a08);
+ box-shadow:inset 0 0 0 4px #2a1206,inset 0 0 0 6px #c9a24a,inset 0 0 0 9px #3a1a08,inset 0 0 26px #0008}
+[data-era="1900"] .gfront{position:absolute;left:0;right:0;bottom:0;height:62px;transform-origin:50% 100%;transform:rotateX(-90deg);border-radius:0 0 6px 6px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='80'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .2' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .04 0 0 0 0 .01 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='300' height='80' filter='url(%23w)'/%3E%3C/svg%3E"),linear-gradient(#6a3418,#3a1a08);
+ box-shadow:inset 0 3px 0 #c9a24a,inset 0 6px 0 #2a1206,inset 0 -6px 10px #0009,inset 12px 0 14px -8px #0008,inset -12px 0 14px -8px #0008;display:flex;align-items:center;justify-content:center}
+[data-era="1900"] .plaque{font:700 .62rem Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#3a2206;padding:3px 10px;border-radius:3px;background:linear-gradient(#f6e2a6,#b8893c 60%,#8a6420);box-shadow:0 1px 2px #000a,inset 0 1px 0 #fff8}
+[data-era="1900"] .crank{position:absolute;right:-20px;top:22px;width:26px;height:8px;border-radius:4px;background:linear-gradient(#f6e2a6,#8a6420);box-shadow:0 2px 3px #000a;transform-origin:4px 50%;animation:crank 2.4s linear infinite}
+[data-era="1900"] .crank::after{content:"";position:absolute;right:-6px;top:-7px;width:9px;height:22px;border-radius:5px;background:linear-gradient(90deg,#3a1a08,#7a3a18,#2a1206)}
+body.off[data-era="1900"] .crank{animation-play-state:paused}
+@keyframes crank{to{transform:rotate(360deg)}}
+[data-era="1900"] .gbox .platter{left:50%;top:50%;width:200px;height:200px;margin:-108px 0 0 -100px;transform:translateZ(3px)}
+@media(max-width:720px){[data-era="1900"] .glass{height:280px}[data-era="1900"] .gbox{top:120px;width:250px;height:232px;margin-left:-125px}[data-era="1900"] .gbox .platter{width:186px;height:186px;margin:-100px 0 0 -93px}}
+[data-era="1900"] .turntable::before,[data-era="1900"] .turntable::after{content:none}
+[data-era="1900"] .gbox{top:112px;width:262px;height:196px;margin-left:-131px}
+[data-era="1900"] .gbox .platter{width:176px;height:176px;margin:-90px 0 0 -88px}
+@media(max-width:720px){[data-era="1900"] .gbox{top:104px;width:244px;height:186px;margin-left:-122px}[data-era="1900"] .gbox .platter{width:166px;height:166px;margin:-86px 0 0 -83px}}
