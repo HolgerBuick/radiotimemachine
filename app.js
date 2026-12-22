@@ -58,6 +58,20 @@ async function fetchLive() {   // aktuelle Nachrichten-/Talk-Sender (arabisch, d
   }));
   return out;
 }
+// Rotation wie im echten Radio: was du schon gehört hast, kommt erst wieder, wenn der Rest dran war
+const HEARD = (() => { try { return new Set(JSON.parse(localStorage.getItem("rtm-heard") || "[]")); } catch { return new Set(); } })();
+function shuffle(l) { for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; }
+function rotate(tracks) {   // ungehörte zuerst (gemischt), gehörte danach (gemischt); ist alles gehört, beginnt die Runde von vorn
+  const fresh = shuffle(tracks.filter(t => !HEARD.has(t.id))), old = shuffle(tracks.filter(t => HEARD.has(t.id)));
+  if (!fresh.length && old.length > 1) old.forEach(t => HEARD.delete(t.id));
+  return fresh.concat(old);
+}
+let heardCur = null, heardSince = 0;
+function heardTick(t) {   // als gehört zählt eine Aufnahme nach 20 s hörbarer Wiedergabe
+  if (!t || t.live || HEARD.has(t.id)) return; const now = performance.now();
+  if (heardCur !== t.id) { heardCur = t.id; heardSince = now; return; }
+  if (now - heardSince > 20000) { HEARD.add(t.id); const l = [...HEARD]; try { localStorage.setItem("rtm-heard", JSON.stringify(l.slice(-20000))); } catch {} }
+}
 const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL", it: "IT", pl: "PL", el: "EL", fr: "FR", ru: "RU", ja: "JA", zh: "ZH"};
 function buildSpecialStations() {
   const by = {}; ((specials[special]?.tracks || []).concat(special === "live" ? liveExtra : [])).forEach(t => (by[t.station || "Sender"] ||= []).push(t));
@@ -65,14 +79,14 @@ function buildSpecialStations() {
   for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
   T.sort((a, b) => pref(b[1][0]) - pref(a[1][0]));   // deutsche und arabische Sender zuerst (am linken Rand der Skala)
   const n = T.length;
-  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]),  tag: (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : "") + (tr[0].live ? " · LIVE" : ""), tracks: tr.slice().sort(() => Math.random() - .5), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]),  tag: (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : "") + (tr[0].live ? " · LIVE" : ""), tracks: rotate(tr), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
 const recTitle = t => String(t.title || "").replace(/\s*\(Schellack \d{4}\)\s*$/, "").replace(/\s+/g, " ").trim();
 function buildRecords() {   // Grammophon: jede Aufnahme ist eine eigene Platte im Stapel – alle Aufnahmen des Jahres
   const all = []; Object.keys(CATS).forEach(k => (catalog[year]?.[k] || []).forEach(t => all.push({k, t})));
-  for (let i = all.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [all[i], all[j]] = [all[j], all[i]]; }
+  const order = rotate(all.map(x => x.t)), at = new Map(order.map((t, i) => [t, i])); all.sort((x, y) => at.get(x.t) - at.get(y.t));   // Plattenstapel: ungehörte Platten oben
   const n = all.length;
   STATIONS = all.map(({k, t}, i) => ({k, de: t.lang === "de", tag: CATS[k], tracks: [t], name: recTitle(t).slice(0, 40), rec: true, pos: n > 1 ? .04 + .92 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.004, Math.min(.045, .45 * .92 / (n - 1))) : .045;
@@ -126,7 +140,7 @@ function buildStations() {
     const extra = groups.splice(cap);
     extra.forEach((g, i) => { const same = groups.filter(x => x.k === g.k), pool = same.length ? same : groups; pool[i % pool.length].tracks.push(...g.tracks); });
   }
-  groups.forEach(g => { for (let i = g.tracks.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [g.tracks[i], g.tracks[j]] = [g.tracks[j], g.tracks[i]]; } });   // jedes Mal andere Reihenfolge
+  groups.forEach(g => { g.tracks = rotate(g.tracks); });   // jedes Mal andere Reihenfolge – Ungehörtes zuerst
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }   // Reihenfolge auf der Skala mischen
   const cities = CITIES.slice(); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
   const n = groups.length;
@@ -524,7 +538,7 @@ function info(best, bq) {
   $("tuner").classList.toggle("rx", !!(on && best && bq > .5));   // eine gemeinsame Anzeige: Sender, Aufnahme, Quelle
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
-    const t = best.track; T.textContent = t.title; T.title = t.title;
+    const t = best.track; if (best.started) heardTick(t); T.textContent = t.title; T.title = t.title;
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
     M.innerHTML = isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "";
     M.insertAdjacentHTML("beforeend", `<span class="lic">${licenseBadge(t.license)}</span> `); M.append(a, " · " + (best.status || ""));
@@ -758,3 +772,7 @@ const closeProg = () => { $("progSheet").hidden = true; };
 $("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet").hidden ? openProg() : closeProg(); };
 $("tunerInfo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProg(); } };
 $("progClose").onclick = closeProg;
+setInterval(() => {   // alle 5 s: läuft hörbar eine Aufnahme? → für die Rotation merken
+  if (!on) return; let b = null; STATIONS.forEach(s => { if (s.sig > .5 && s.started && (!b || s.sig > b.sig)) b = s; });
+  if (b && !(b.rec && !ARM.isDown())) heardTick(b.track);
+}, 5000);
