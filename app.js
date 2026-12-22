@@ -521,14 +521,14 @@ const NS_RE = /hitler|goebbels|himmler|g[öo]e?ring|\bhe(ß|ss)\b|nsdap|reichspa
 function isNsDoc(t) { const y = special && MOMENTS[special] ? +String(MOMENTS[special].from).slice(0, 4) : year; return NS_RE.test(t.title || "") || (!special || MOMENTS[special]) && y >= 1933 && y <= 1945 && t.lang === "de"; }
 function info(best, bq) {
   const T = $("title"), M = $("meta");
-  $("info").hidden = !(on && ((best && bq > .5) || STATIONS.length === 0));   // Karte nur beim Empfang (oder wenn ein Jahr leer ist)
+  $("tuner").classList.toggle("rx", !!(on && best && bq > .5));   // eine gemeinsame Anzeige: Sender, Aufnahme, Quelle
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
-    const t = best.track; T.textContent = `${best.name} · ${best.tag}${best.de ? " · deutsch" : ""} – ${t.title}`;
+    const t = best.track; T.textContent = t.title; T.title = t.title;
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
-    M.innerHTML = `<span class="lic">${licenseBadge(t.license)}</span>`; M.append(a, " · " + (best.status || ""));
+    M.innerHTML = isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "";
+    M.insertAdjacentHTML("beforeend", `<span class="lic">${licenseBadge(t.license)}</span> `); M.append(a, " · " + (best.status || ""));
     if (!t.live) { const r = document.createElement("a"); r.href = "hinweise.html#rechte"; r.textContent = "Rechte / melden"; r.className = "report"; M.append(" · ", r); }
-    if (isNsDoc(t)) { const n = document.createElement("div"); n.className = "nsnote"; n.innerHTML = `⚠ Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder. <a href="hinweise.html#geschichte">Mehr</a>`; M.append(n); }
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
   else if (special) { T.textContent = modeTxt(special).info + " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."; M.textContent = special === "911" ? "Arabisch: Irak- und Palästina-Fernsehen sowie Al Jazeera (nur Ton). Archivmaterial, Lizenz unklar." : special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
   else if (STATIONS.length === 0) { T.textContent = `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
@@ -703,7 +703,7 @@ async function loadCatalog() {
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").then(r => setInterval(() => r.update(), 36e5));
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) $("updated").hidden = false; });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { $("updated").hidden = false; setTimeout(() => $("updated").hidden = true, 12000); } });
 }
 let deferred;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("install").hidden = false; });
@@ -714,3 +714,7 @@ $("share").onclick = async () => {
 };
 
 readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadCatalog().then(() => { placeRadio(false); if (startSpecial) { const t = tune, intro = introNext; setSpecial(startSpecial).then(() => { if (!intro) { tune = t; update(); } if (intro) setTimeout(() => powerOn(true), 2400); }); } });
+
+// Info-Fenster (Teilen, Katalog, Impressum) hinter dem kleinen i-Knopf
+$("infoBtn").onclick = () => { const s = $("infoSheet"); s.hidden = !s.hidden; $("infoBtn").setAttribute("aria-expanded", String(!s.hidden)); };
+$("infoClose").onclick = () => { $("infoSheet").hidden = true; $("infoBtn").setAttribute("aria-expanded", "false"); };
