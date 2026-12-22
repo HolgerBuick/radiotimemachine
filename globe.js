@@ -12,7 +12,9 @@ const GLOBE = (() => {
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } }, SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   { const p = LS("rtm-globe", null); if (p) { lon0 = p[0]; lat0 = p[1]; } }
   seen = LS("rtm-globe-dots", []).slice(-2000);
-  favs = LS("rtm-favs", []); for (const p of LS("rtm-presets", []) || []) if (p && !favs.some(f => f.uuid === p.uuid)) favs.push(p);
+  favs = LS("rtm-favs", null);
+  if (!favs) { favs = []; for (const p of LS("rtm-presets", []) || []) if (p && !favs.some(f => f.uuid === p.uuid)) favs.push(p); SS("rtm-favs", favs); }   // alte Stationstasten nur einmal übernehmen,
+  try { localStorage.removeItem("rtm-presets"); } catch {}   // sonst kämen gelöschte Favoriten bei jedem Start zurück
   const km = (a, b) => 6371 * d3.geoDistance([a.lon, a.lat], [b.lon, b.lat]);
   const proj = d3.geoOrthographic().clipAngle(90).precision(.25), path = d3.geoPath(proj, g), grat = d3.geoGraticule10(), sphere = {type: "Sphere"};
   // Sonnenstand jetzt: Tag- und Nachtseite der Erde
