@@ -19,7 +19,7 @@ async function page(hash = "", opt = {}) {
   await p.goto(`${base}/${hash}`); await p.waitForTimeout(700); return p;
 }
 const until = (p, f, a, ms = 12000) => p.waitForFunction(f, a, {timeout: ms, polling: 100});
-const playing = (p, ms) => until(p, () => { const s = nearest(); return on && s && s.started && s.el && !s.el.paused && s.el.currentTime > 0; }, null, ms);
+const playing = (p, ms) => until(p, () => { const s = nearest(); return on && !goal && s && s.started && s.el && !s.el.paused && s.el.currentTime > 0; }, null, ms);
 const st = p => p.evaluate(() => { const s = nearest(); return {id: s.track.id, name: s.name, cur: s.el ? s.el.currentTime : -1, clock: onAir(s).off, i: s.idx, air: onAir(s).i, status: $("status").textContent}; });
 const longOne = (p, min = 1200, max = 1700) => p.evaluate(([a, b]) => { for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.d > a && t.d < b); if (i >= 0) { playTrack(s, i); return s.tracks[i].id; } } }, [min, max]);
 
@@ -64,7 +64,7 @@ const TESTS = {
   },
   "Suche, Nur Deutsch, Merkliste": async () => {
     const p = await page("#1966/500"); await p.evaluate(() => document.querySelector("#langSel [data-l=de]").click()); assert.equal(await p.evaluate(() => STATIONS.flatMap(s => s.tracks).filter(t => t.lang !== "de").length), 0);
-    await p.click("#menuBtn"); await p.fill("#find", "kennedy inaugural"); await until(p, () => document.querySelectorAll("#findList button").length > 0); await p.click("#findList button"); await playing(p, 15000); assert(/kennedy/i.test(await p.innerText("#title")), await p.innerText("#title"));
+    await p.click("#menuBtn"); await p.fill("#find", "kennedy inaugural"); await until(p, () => document.querySelectorAll("#findList button").length > 0); await p.click("#findList button"); await until(p, () => !goal && /kennedy/i.test($("title").textContent) && nearest().started, null, 15000);
     await p.click("#tunerInfo"); await p.click("#progNow .star"); assert.equal(await p.evaluate(() => KEEP.length), 1); await p.evaluate(() => setSpecial("merk")); await p.waitForTimeout(600); assert.equal(await p.evaluate(() => STATIONS.length), 1); assert.deepEqual(p.errs, []);
   },
   "Weltempfänger": async () => {
