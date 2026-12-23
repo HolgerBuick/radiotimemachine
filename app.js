@@ -17,6 +17,7 @@ const ERAS = [
   {key: "2100", from: 9999, name: "Holo-Resonator", brand: "AETHER-9", max: 20, unit: v => (2100 + v * 900).toFixed(2) + " THz", range: [2100, 3000], hp: 40, lp: 18000, noise: .004},
   {key: "1980", from: 1980, name: "Digital-Tuner", brand: "T U N E R", max: 36, unit: MHZ2, range: [88, 108], hp: 30, lp: 17000, noise: .01}];
 const eraOf = y => ERAS.filter(e => y >= e.from).pop();
+const PROG = {h: "Hörspiel", p: "Schallplatten", r: "Radioshow", m: "Musik"};
 const CATS = {politik: "Politik", nachrichten: "Nachrichten", geschichte: "Zeitgeschichte", kultur: "Kultur"};
 const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum", "London", "Paris", "Luxemburg", "Beromünster", "Prag", "Warschau", "Rom",
   "Stockholm", "Kopenhagen", "Brüssel", "Straßburg", "Sottens", "Budapest", "Königsberg", "Köln", "Stuttgart", "Frankfurt", "Breslau", "Monte Ceneri", "Oslo",
@@ -107,6 +108,9 @@ const esc = x => String(x ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&
 function recTitle(t) {
   if (t.nice) return t.nice;
   const raw = String(t.title || ""); let s = raw.replace(/\s*\(Schellack \d{4}\)\s*$/, "").replace(/\.(mp3|m4a|ogg|flac|wav)$/i, "").replace(/_+/g, " ").replace(/\s*[|(\[]\s*(FLAC|MP3|Audio|\d+m ?\d+s)\s*[)\]]?\s*$/i, "").replace(/\s+/g, " ").trim(), d = "";
+  s = s.replace(/^R?adio 100: Festival 2017: (Hörstation: )?/, "Radio 100: ").replace(/^Radio 100: (?=Radio 100|Radio Glasnost)/, "").replace(/(Glasnost) (19\d\d)(\d\d)(\d\d)?\b/, (_, g, y, m, d) => `${g} · ${d ? d + "." : ""}${m}.${y}`);
+  s = s.replace(/^(.+?) - (.+) - (19\d\d) (\p{Lu}[\p{L} .-]+)$/u, "$1: $2 ($3, mit $4)").replace(/(\d\d)-(\d\d)-(19\d\d)/, (x, d, m, y) => +m <= 12 ? `${d}.${m}.${y}` : x).replace(/\s+-\s+\((DE|AT|CH), ?([^)]*)\)?$/, " ($2)");   // Theater-Mitschnitte und Sportreportagen
+  if (/^(to be deleted|test upload!*|untitled)$/i.test(s)) s = "Aufnahme ohne Titel";
   const m = s.match(/^(.*?)[\s(\[,-]*\b(1[89]\d\d|20\d\d)[-. ](0[1-9]|1[0-2])[-. ](0[1-9]|[12]\d|3[01])\b[\s)\],:-]*(.*)$/);
   if (m) {
     d = `${m[4]}.${m[3]}.${m[2]}`; const show = m[1].replace(new RegExp("^" + m[2] + "\\s+"), "").replace(/[\s:–-]+$/, ""), rest = m[5].replace(/^\d{4}Z?\s+/, "");
@@ -115,8 +119,12 @@ function recTitle(t) {
   if (s.length > 8 && s === s.toUpperCase() && /[A-ZÄÖÜ]{4}/.test(s)) s = s.toLowerCase().replace(/(^|[\s("'.-])(\p{L})/gu, (_, p, c) => p + c.toUpperCase());
   s = s.trim(); return t.nice = (s || raw) + (d && s ? ` · ${d}` : "");
 }
+// Einstellung „nur Deutsch“: gilt, sobald ein Jahr deutsche Aufnahmen hat; ein Suchtreffer in anderer Sprache hebt sie für sein Jahr auf
+let onlyDe = false, langPass = 0; try { onlyDe = localStorage.getItem("rtm-lang") === "de"; } catch {}
+const deYear = () => onlyDe && langPass !== year && Object.values(catalog[year] || {}).some(l => l.some(t => t.lang === "de"));
+const yearList = k => { const l = catalog[year]?.[k] || []; return deYear() ? l.filter(t => t.lang === "de") : l; };
 function buildRecords() {   // Grammophon: jede Aufnahme ist eine eigene Platte im Stapel – alle Aufnahmen des Jahres
-  const all = []; Object.keys(CATS).forEach(k => (catalog[year]?.[k] || []).forEach(t => all.push({k, t})));
+  const all = []; Object.keys(CATS).forEach(k => yearList(k).forEach(t => all.push({k, t})));
   const order = rotate(all.map(x => x.t)), at = new Map(order.map((t, i) => [t, i])); all.sort((x, y) => at.get(x.t) - at.get(y.t));   // Plattenstapel: ungehörte Platten oben
   const n = all.length;
   STATIONS = all.map(({k, t}, i) => ({k, de: t.lang === "de", tag: CATS[k], tracks: [t], name: recTitle(t).slice(0, 40), rec: true, pos: n > 1 ? .04 + .92 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
@@ -160,9 +168,11 @@ function buildStations() {
   const cap = Math.max(4, Math.round(E.max * (innerWidth < 720 ? .55 : 1)));   // auf dem Handy passen weniger Namen auf die Skala
   // Jeder Sender hat ein Thema und eine Sprachgruppe (deutsch/andere). Wie viele Sender eine Gruppe bekommt, richtet sich nach ihrer
   // Spieldauer (deutsche zählen doppelt); kein Sender soll unter 15 Minuten Programm haben, solange sich das vermeiden lässt.
-  const G = []; Object.keys(CATS).forEach(k => { const l = catalog[year]?.[k] || []; [true, false].forEach(de => { const tr = l.filter(x => (x.lang === "de") === de); if (tr.length) G.push({k, de, tr, n: 1, D: tr.reduce((h, t) => h + dur(t), 0)}); }); });
+  // „Kultur“ ist nach Hörspiel, Radioshow, Musik und Schallplatten getrennt, damit jeder Sender ein erkennbares Profil hat.
+  const G = []; Object.keys(CATS).forEach(k => { const l = yearList(k); [true, false].forEach(de => new Set(l.map(x => x.p || "")).forEach(p => { const tr = l.filter(x => (x.lang === "de") === de && (x.p || "") === p); if (tr.length) G.push({k, p, de, tr, n: 1, D: tr.reduce((h, t) => h + dur(t), 0)}); })); });
   for (;;) {   // Kleinstgruppen (unter 15 min) in eine verwandte legen: gleiche Sprachgruppe, sonst gleiches Thema
-    const s = G.filter(g => g.D < 900).sort((x, y) => x.D - y.D)[0]; if (!s) break;
+    const s = G.filter(g => g.D < 900 || G.length > cap * .75).sort((x, y) => x.D - y.D)[0]; if (!s) break;
+    const kin = G.filter(g => g !== s && g.de === s.de && g.k === s.k).sort((x, y) => x.D - y.D)[0]; if (kin) { G.splice(G.indexOf(s), 1); kin.p = kin.D > 4 * s.D ? kin.p : ""; kin.tr = kin.tr.concat(s.tr); kin.D += s.D; continue; }
     const o = G.filter(g => g !== s && g.de === s.de).sort((x, y) => x.D - y.D)[0] || (!s.de && G.find(g => g !== s && g.k === s.k)); if (!o) break;
     G.splice(G.indexOf(s), 1); if (o.k !== s.k) { o.mix = o.D < 5400 || o.mix; } o.tr = o.tr.concat(s.tr); o.D += s.D;
   }
@@ -172,15 +182,17 @@ function buildStations() {
   }
   const groups = [];
   G.forEach(g => {   // längste Aufnahme zuerst, immer auf den Sender mit dem kürzesten Programm
-    const bins = Array.from({length: g.n}, () => ({k: g.k, de: g.de, mix: g.mix, tracks: [], D: 0}));
+    const bins = Array.from({length: g.n}, () => ({k: g.k, p: g.p, de: g.de, mix: g.mix, tracks: [], D: 0}));
     g.tr.slice().sort((x, y) => dur(y) - dur(x)).forEach(t => { const b = bins.reduce((m, x) => x.D < m.D ? x : m); b.tracks.push(t); b.D += dur(t); });
     groups.push(...bins);
   });
   groups.forEach((g, i) => { g.tracks = seededShuffle(g.tracks, year * 31 + i); });   // feste Reihenfolge – wo das Programm gerade steht, bestimmt die Sendeuhr
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }   // Reihenfolge auf der Skala mischen
-  const cities = CITIES.slice(); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
+  const cities = CITIES.filter(c => year <= 1945 || !/^(Königsberg|Breslau|Danzig)$/.test(c)); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
+  const DEC = /^(Berlin|Hamburg|M[üu]nchen|K[öo]ln|Frankfurt|Leipzig|Dresden|Stuttgart|Breslau|K[öo]nigsberg|Bremen|Hannover|N[üu]rnberg|Saarbr[üu]cken|Danzig|Wien|Graz|Innsbruck|Linz|Salzburg|Z[üu]rich|Basel|Bern|Berom[üu]nster)/, home = cities.filter(c => DEC.test(c)), away = cities.filter(c => !DEC.test(c));   // deutsche Programme kommen aus deutschsprachigen Städten
+  const city = g => (g.de ? home.shift() || away.shift() : away.shift() || home.shift()) || cities[0];
   const n = groups.length;
-  STATIONS = groups.map((g, i) => ({k: g.k, de: g.de, tag: g.mix ? "Gemischt" : CATS[g.k], tracks: g.tracks, name: cities[i % cities.length], pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = groups.map((g, i) => ({k: g.k, de: g.de, tag: g.mix ? "Gemischt" : PROG[g.p] || CATS[g.k], tracks: g.tracks, name: city(g), pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
@@ -634,7 +646,7 @@ function info(best, bq) {
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
   else if (special) { T.textContent = modeTxt(special).info + (specials[special]?.chrono ? "" : " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."); M.textContent = special === "911" ? "Arabisch: Irak- und Palästina-Fernsehen sowie Al Jazeera (nur Ton). Archivmaterial, Lizenz unklar." : special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
   else if (STATIONS.length === 0) { T.textContent = !catalog[year] ? (failed.has(year) ? "Das Archiv ist gerade nicht erreichbar. Sobald wieder Internet da ist, geht es weiter." : "") : `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
-  else { T.textContent = shownEra === "1900" ? `${year}: ${STATIONS.length} Schallplatten im Stapel – such dir eine aus.` : `${year}: ${STATIONS.length} Sender empfangbar – drehe an der Sendersuche.`; M.textContent = ""; }
+  else { T.textContent = shownEra === "1900" ? `${year}: ${STATIONS.length} Schallplatten im Stapel – such dir eine aus.` : `${year}: ${STATIONS.length} Sender empfangbar${onlyDe && !deYear() ? ", alle Sprachen" : ""} – drehe an der Sendersuche.`; M.textContent = ""; }
 }
 
 // ---------- Sender springen (Tasten in der unteren Leiste) ----------
@@ -684,7 +696,7 @@ function enter(fn) {
 }
 function setYear(y) {
   y = clamp(Math.round(y), 1900, 1990); if (y === year && !special) return;
-  enter(() => { special = null; year = y; }); needYear();
+  if (langPass !== y) langPass = 0; enter(() => { special = null; year = y; }); needYear();
 }
 let momentsLoaded = null;
 function loadMoments() {   // specials.json (9/11, Antike, Zukunft) + moments.json (historische Momente) einmal laden
@@ -726,23 +738,24 @@ const openMenu = () => { closeSheets("momentMenu"); loadMoments().then(() => { $
 const fold = s => String(s || "").toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const ALSO = Object.fromEntries("mauer:berlin wall|mauerfall:berlin wall|mond:moon|mondlandung:apollo 11|krieg:war|weltkrieg:world war|frieden:peace|weihnacht:christmas|weihnachten:christmas|weihnachtslied:christmas|rede:speech,address|ansprache:address,speech|nachrichten:news|hoerspiel:radio play,theater,theatre|praesident:president|koenig:king|koenigin:queen|fruehling:spring|sommer:summer|herbst:autumn|winter:winter|liebe:love|walzer:waltz,valse|marsch:march|lied:song|maerchen:fairy tale|boxen:boxing,fight|fussball:football,soccer|olympia:olympic|wahl:election|frauen:women|frauenrechte:suffrage|kirche:church|papst:pope|juden:jewish,jews|atombombe:atomic bomb,hiroshima|raumfahrt:space,apollo|russland:russia|sowjetunion:soviet|amerika:america|wetter:weather|werbung:commercial,advertis|geschichte:history|musik:music|orchester:orchestra|angriff:attack|invasion:d-day,invasion|flugzeug:airplane,aviation|zeppelin:hindenburg|kurzwelle:shortwave|gedicht:poem,poetry|interview:interview".split("|").map(x => { const [k, v] = x.split(":"); return [k, v.split(",")]; }));   // deutsche Suchwörter finden auch englische Titel
 let findJob = null, findT;
-const loadFind = () => findJob ||= fetch("data/search.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => Object.entries(j).flatMap(([y, l]) => l.map(([title, c, lang]) => ({y: +y, title, c, lang, f: fold(`${title} ${c || ""} ${y}`)})))).catch(() => { findJob = null; return null; });
+const loadFind = () => findJob ||= fetch("data/search.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => Object.entries(j).flatMap(([y, l]) => l.map(([title, c, lang]) => ({y: +y, title, c, lang, ft: fold(`${title} ${y}`), f: fold(`${title} ${c || ""} ${y}`)})))).catch(() => { findJob = null; return null; });
 async function find() {
   const q = fold($("find").value).split(/\s+/).filter(Boolean), has = q.join("").length > 1, ul = $("findList");
   $("findBox").hidden = !has; $("momentBox").hidden = has; if (!has) return;
   if (!findJob) $("findInfo").textContent = "Suche …"; const L = await loadFind(); if (!L) { $("findInfo").textContent = "Die Suche braucht gerade Internet."; ul.innerHTML = ""; return; }
   if (fold($("find").value).split(/\s+/).filter(Boolean).join() !== q.join()) return;   // inzwischen weitergetippt
-  const hit = L.filter(x => q.every(w => x.f.includes(w) || ALSO[w]?.some(v => x.f.includes(v)))).sort((a, b) => (b.lang === "de") - (a.lang === "de") || a.y - b.y);
+  const hit = L.filter(x => q.every(w => x.f.includes(w) || ALSO[w]?.some(v => x.f.includes(v)))).map(x => (x.r = (x.lang === "de" ? 2 : 0) + (q.every(w => x.ft.includes(w) || ALSO[w]?.some(v => x.ft.includes(v))) ? 1 : 0), x)).sort((a, b) => b.r - a.r || a.y - b.y);   // deutsch zuerst, dann Treffer im Titel vor Treffern beim Namen
   $("findInfo").textContent = hit.length ? `${hit.length} Aufnahme${hit.length > 1 ? "n" : ""}${hit.length > 100 ? ", die ersten 100" : ""}` : "Nichts gefunden. Viele Titel sind englisch – probier das englische Wort oder nur einen Namen."; ul.innerHTML = "";
   hit.slice(0, 100).forEach(x => {
     const li = document.createElement("li"), b = document.createElement("button"), t = recTitle(x);
     b.innerHTML = `<span class="mi">${x.y}</span><span class="mt"><b>${esc(t)}</b><small>${[x.c && !t.includes(x.c) && esc(x.c), x.lang && esc(langName(x.lang))].filter(Boolean).join(" · ")}</small></span>`;
-    b.onclick = () => { $("find").blur(); closeMenu(); playFrom(x.y, x.title); }; li.append(b); ul.append(li);
+    b.onclick = () => { $("find").blur(); closeMenu(); playFrom(x.y, x.title, x.lang); }; li.append(b); ul.append(li);
   });
   $("momentMenu").scrollTop = 0;
 }
 $("find").oninput = () => { clearTimeout(findT); findT = setTimeout(find, 180); }; $("find").onfocus = () => { loadFind(); $("momentMenu").classList.add("searching"); };
-async function playFrom(y, title) {   // Radio auf Jahr und Sender stellen und genau diese Aufnahme von vorn spielen
+async function playFrom(y, title, lang) {   // Radio auf Jahr und Sender stellen und genau diese Aufnahme von vorn spielen
+  if (onlyDe && lang !== "de") { langPass = y; if (year === y && !special) rebuild(); }
   setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 450)); if (year !== y || special) return;
   for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.title === title); if (i >= 0) { playTrack(s, i); break; } }
   if (!on) powerOn();
@@ -841,6 +854,7 @@ function readHash() {
 }
 
 // ---------- Katalog, PWA, Teilen ----------
+const rebuild = () => { stopAll(); buildStations(); buildScale(); fitRadio(); update(); land(); };
 const yearJobs = {};
 function loadYear(y) {   // Aufnahmen eines Jahres holen; danach still die Nachbarjahre
   if (catalog[y]) return Promise.resolve(); if (y < 1900 || y > 1990) return Promise.resolve();
@@ -848,7 +862,7 @@ function loadYear(y) {   // Aufnahmen eines Jahres holen; danach still die Nachb
     try {
       const r = await fetch(`data/years/${y}.json`); if (!r.ok) throw 0; catalog[y] = await r.json(); failed.delete(y);
     } catch { failed.add(y); }
-    delete yearJobs[y]; if (!special && year === y) { stopAll(); buildStations(); buildScale(); fitRadio(); update(); land(); }
+    delete yearJobs[y]; if (!special && year === y) { rebuild(); }
   })();
 }
 const failed = new Set(); let nearT;
@@ -969,6 +983,11 @@ function mediaInfo(s) {
     artwork: [t.img ? {src: `https://archive.org/services/img/${t.id.slice(3)}`, sizes: "180x180"} : {src: "icon-512.png", sizes: "512x512", type: "image/png"}]});
 }
 if (navigator.mediaSession) for (const [k, f] of [["play", () => on || $("power").onclick()], ["pause", () => on && $("power").onclick()], ["stop", () => on && $("power").onclick()], ["nexttrack", () => jump(1)], ["previoustrack", () => jump(-1)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
+
+// ---------- Sprache ----------
+const langSync = () => document.querySelectorAll("#langSel button").forEach(b => b.classList.toggle("on", (b.dataset.l === "de") === onlyDe));
+document.querySelectorAll("#langSel button").forEach(b => b.onclick = () => { onlyDe = b.dataset.l === "de"; langPass = 0; try { localStorage.setItem("rtm-lang", onlyDe ? "de" : "all"); } catch {} langSync(); if (!special) rebuild(); });
+langSync();
 
 // ---------- Einschlaftimer ----------
 document.querySelectorAll("#sleep button").forEach(b => b.onclick = () => { const m = +b.dataset.m; sleepAt = m ? Date.now() + m * 6e4 : 0; sleepInfo(); if (m && !on) powerOn(); update(); });

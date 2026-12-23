@@ -15,11 +15,14 @@ OUT = os.path.join(ROOT, "data")
 ISO = re.compile(r"(?<!\d)(19\d\d)[-_. ]?(0[1-9]|1[0-2])[-_. ]?(0[1-9]|[12]\d|3[01])(?!\d)")
 US = re.compile(r"(?<!\d)(0?[1-9]|1[0-2])[-/.](0?[1-9]|[12]\d|3[01])[-/.](?:19)?(\d\d)(?!\d)")
 
-def day_of(title, y):
+DMY = re.compile(r"(?<!\d)(0?[1-9]|[12]\d|3[01])[-.] ?(0?[1-9]|1[0-2])[-.] ?(19\d\d)(?!\d)")
+def day_of(title, y, de=False):
     """Datum im Titel – nur wenn das Jahr zum Katalogjahr passt."""
     m = ISO.search(title); p = (int(m[1]), int(m[2]), int(m[3])) if m else None
     if not p:
-        m = US.search(title); p = (1900 + int(m[3]), int(m[1]), int(m[2])) if m else None
+        m = None if de else US.search(title); p = (1900 + int(m[3]), int(m[1]), int(m[2])) if m else None
+    if not p or p[0] != y:   # 30.07.1966 / 30-07-1966
+        m = DMY.search(title); p = (int(m[3]), int(m[2]), int(m[1])) if m else p
     try: return date(*p) if p and p[0] == y else None
     except ValueError: return None
 
@@ -35,9 +38,18 @@ def true_lang(t, y):
     if not L and de > en + 5 and re.search(r"\b(der|die|das|und|nicht|ich|rede)\b", s, re.I): return "de"
     return L
 
-def tidy(t, y):
+MUS = re.compile(r"\b(orchestra|orchester|band|blues|jazz|songs?|sings?|album|single|live at|concert|konzert|symphon\w*|sinfonie|sonata|opera|aria|walzer|waltz|marsch|remaster\w*|soundtrack|flac|vinyl|lp|remix|guitar|piano|quartet\w*|trio|choir|chor|hymns?|lied|lieder|rock|disco|soul|punk|funk|reggae|bonus tracks?|music)\b", re.I)
+HSP = re.compile(r"h(ö|oe)rspiel|\((SDR|SWF|NDR|WDR|BR|HR|SFB|RIAS|DRS|ORF|NWDR|SR|RB|Rundfunk der DDR)\b", re.I)
+SHOW = re.compile(r"19\d\d-\d\d-\d\d|radio play|audio drama|radio drama|\b(show|theat(er|re)|mystery|adventures?|comedy|episodes?|ep\.?)\b", re.I)
+def programme(t):
+    """Unterteilung von „kultur“: h Hörspiel, p Schallplatte, r Radioshow, m Musik, "" übrige Kultur"""
+    s = t["title"]; a = s + " " + t.get("x", "")
+    return "p" if "(Schellack" in s else "h" if t.get("g") or HSP.search(a) and t.get("lang") == "de" else "r" if SHOW.search(s) else "m" if MUS.search(a) else ""
+
+def tidy(t, y, k):
     """Urheber und Beschreibung für die Anzeige glätten (catalog.json behält das Original)."""
-    t = dict(t); t["lang"] = "de" if t.pop("g", 0) else true_lang(t, y);   # g = aus gesicherter deutscher Quelle
+    t = dict(t); prog = programme(t); t["lang"] = "de" if t.pop("g", 0) else true_lang(t, y);   # g = aus gesicherter deutscher Quelle
+    if k == "kultur" and prog: t["p"] = prog
     c = t.pop("c", ""); x = re.split(r"\s*(?:ABOUT )?Sound recording digitized by the Library", t.pop("x", ""))[0].strip()
     if c and c == c.lower():   # „kellogg, charles ; band“ → „Charles Kellogg, Band“
         c = ", ".join(" ".join(reversed([q.strip() for q in n.split(",", 1)])).title() for n in c.replace(" …", "").split(";") if n.strip(" ,"))
@@ -59,7 +71,7 @@ def main():
             out[k] = []
             for t in l:
                 if t["id"] in seen: continue   # dieselbe Datei nicht zweimal im selben Jahr
-                seen.add(t["id"]); t = tidy(t, y); n += 1; out[k].append(t); d = day_of(t["title"], int(y))
+                seen.add(t["id"]); t = tidy(t, y, k); n += 1; out[k].append(t); d = day_of(t["title"], int(y), t.get("lang") == "de")
                 if d: days.setdefault(d.strftime("%m-%d"), {})[t["id"]] = {**t, "station": y, "date": d.isoformat()}
         dump(os.path.join(OUT, "years", y + ".json"), out)
         find[y] = [[t["title"], t.get("c", ""), t.get("lang", "")] for l in out.values() for t in l]
