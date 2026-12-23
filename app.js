@@ -94,13 +94,14 @@ function buildSpecialStations() {
   const by = {}; ((specials[special]?.tracks || []).concat(special === "live" ? liveExtra : [])).forEach(t => (by[t.station || "Sender"] ||= []).push(t));
   const T = Object.entries(by), r = seeded(911);   // gleicher Sendername = ein Sender mit Playlist
   for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
-  const chrono = specials[special]?.chrono; if (chrono) T.sort((a, b) => a[0] - b[0]);   // „Heute vor … Jahren“: die Skala ist ein Zeitstrahl
+  const chrono = specials[special]?.chrono; if (chrono) T.sort((a, b) => (+a[0] || 9999) - (+b[0] || 9999));   // „Heute vor … Jahren“: die Skala ist ein Zeitstrahl
   else T.sort((a, b) => pref(b[1][0]) - pref(a[1][0]));   // deutsche und arabische Sender zuerst (am linken Rand der Skala)
   const n = T.length;
-  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]), tag: chrono ? `vor ${new Date().getFullYear() - name} Jahren` : (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : "") + (tr[0].live ? " · LIVE" : ""), tracks: seededShuffle(tr, 77 + i), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]), tag: chrono && +name ? `vor ${new Date().getFullYear() - name} Jahren` : (LANGS[tr[0].lang] || "") + (tr[0].tv ? " · TV" : "") + (tr[0].live ? " · LIVE" : ""), tracks: seededShuffle(tr, 77 + i), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
+const langName = l => { try { return new Intl.DisplayNames("de", {type: "language"}).of(l); } catch { return LANGS[l] || l; } };
 const esc = x => String(x ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));   // Titel und Sendernamen kommen aus fremden Archiven
 // Archivtitel lesbar machen: „Jack Benny Program 1942-10-11 Two Cadets“ → „Jack Benny Program: Two Cadets · 11.10.1942“
 function recTitle(t) {
@@ -523,7 +524,7 @@ function update() {
   if (clocked(near) && !near.el && !near.loading) near.idx = onAir(near).i;
   if (document.activeElement !== $("volSlider")) $("volSlider").value = vol;
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
-  $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE", {day: "2-digit", month: "2-digit", year: "2-digit"}) : MOMENTS[special] ? (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
+  $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE", {day: "2-digit", month: "2-digit", year: "2-digit"}) : MOMENTS[special] ? (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).nodate ? near.name : (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
   $("year").classList.toggle("long", $("year").textContent.length > 7);
   try { DRUM.sync(); } catch {} $("dockEra").textContent = special ? modeTxt(special).dock : E.name;
     document.querySelector(".dock").classList.toggle("special", !!special);
@@ -615,7 +616,7 @@ function info(best, bq) {
   $("tuner").classList.toggle("rx", !!(on && best && bq > .5));   // eine gemeinsame Anzeige: Sender, Aufnahme, Quelle
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
-    const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); T.textContent = best.rec && nt === best.name ? `Schallplatte von ${year}` : nt; T.title = t.title;
+    const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); T.textContent = best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt; T.title = t.title;
     const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
     M.innerHTML = isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "";
     M.insertAdjacentHTML("beforeend", `<span class="lic">${licenseBadge(t.license)}</span> `); M.append(a); if (best.status) M.prepend(best.status + " · ");
@@ -702,15 +703,41 @@ async function setSpecial(key) {
 const goSeq = i => { const v = SEQ[clamp(i, 0, SEQ.length - 1)]; typeof v === "number" ? setYear(v) : setSpecial(v); };
 function buildMenu() {
   const ul = $("momentList"); if (!ul) return; ul.innerHTML = "";
-  Object.values(MOMENTS).sort((a, b) => (b.id === "heute") - (a.id === "heute") || a.from.localeCompare(b.from)).forEach(m => {
+  Object.values(MOMENTS).sort((a, b) => (b.id === "heute") - (a.id === "heute") || (b.id === "merk") - (a.id === "merk") || a.from.localeCompare(b.from)).forEach(m => {
+    if (m.id === "merk" && !KEEP.length) return;
     const li = document.createElement("li"), b = document.createElement("button");
-    b.innerHTML = `<span class="mi">${m.id === "heute" ? "Heute" : String(m.from || "").slice(0, 4)}</span><span class="mt"><b>${m.title}</b><small>${m.shown}</small></span><span class="mc">${m.tracks ? m.tracks.length : (specials[m.id]?.tracks.length || "")}</span>`;
+    b.innerHTML = `<span class="mi">${m.id === "merk" ? "★" : m.id === "heute" ? "Heute" : String(m.from || "").slice(0, 4)}</span><span class="mt"><b>${m.title}</b><small>${m.shown}</small></span><span class="mc">${m.tracks ? m.tracks.length : (specials[m.id]?.tracks.length || "")}</span>`;
     b.onclick = () => { closeMenu(); setSpecial(m.id); };
     li.append(b); ul.append(li);
   });
 }
 const openMenu = () => { closeSheets("momentMenu"); loadMoments().then(() => { $("momentMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); }); };
-const closeMenu = () => { $("momentMenu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); };
+// ---------- Suche im ganzen Katalog ----------
+const fold = s => String(s || "").toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const ALSO = Object.fromEntries("mauer:berlin wall|mauerfall:berlin wall|mond:moon|mondlandung:apollo 11|krieg:war|weltkrieg:world war|frieden:peace|weihnacht:christmas|weihnachten:christmas|weihnachtslied:christmas|rede:speech,address|ansprache:address,speech|nachrichten:news|hoerspiel:radio play,theater,theatre|praesident:president|koenig:king|koenigin:queen|fruehling:spring|sommer:summer|herbst:autumn|winter:winter|liebe:love|walzer:waltz,valse|marsch:march|lied:song|maerchen:fairy tale|boxen:boxing,fight|fussball:football,soccer|olympia:olympic|wahl:election|frauen:women|frauenrechte:suffrage|kirche:church|papst:pope|juden:jewish,jews|atombombe:atomic bomb,hiroshima|raumfahrt:space,apollo|russland:russia|sowjetunion:soviet|amerika:america|wetter:weather|werbung:commercial,advertis|geschichte:history|musik:music|orchester:orchestra|angriff:attack|invasion:d-day,invasion|flugzeug:airplane,aviation|zeppelin:hindenburg|kurzwelle:shortwave|gedicht:poem,poetry|interview:interview".split("|").map(x => { const [k, v] = x.split(":"); return [k, v.split(",")]; }));   // deutsche Suchwörter finden auch englische Titel
+let findJob = null, findT;
+const loadFind = () => findJob ||= fetch("data/search.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => Object.entries(j).flatMap(([y, l]) => l.map(([title, c, lang]) => ({y: +y, title, c, lang, f: fold(`${title} ${c || ""} ${y}`)})))).catch(() => { findJob = null; return null; });
+async function find() {
+  const q = fold($("find").value).split(/\s+/).filter(Boolean), has = q.join("").length > 1, ul = $("findList");
+  $("findBox").hidden = !has; $("momentBox").hidden = has; if (!has) return;
+  if (!findJob) $("findInfo").textContent = "Suche …"; const L = await loadFind(); if (!L) { $("findInfo").textContent = "Die Suche braucht gerade Internet."; ul.innerHTML = ""; return; }
+  if (fold($("find").value).split(/\s+/).filter(Boolean).join() !== q.join()) return;   // inzwischen weitergetippt
+  const hit = L.filter(x => q.every(w => x.f.includes(w) || ALSO[w]?.some(v => x.f.includes(v)))).sort((a, b) => (b.lang === "de") - (a.lang === "de") || a.y - b.y);
+  $("findInfo").textContent = hit.length ? `${hit.length} Aufnahme${hit.length > 1 ? "n" : ""}${hit.length > 100 ? ", die ersten 100" : ""}` : "Nichts gefunden. Viele Titel sind englisch – probier das englische Wort oder nur einen Namen."; ul.innerHTML = "";
+  hit.slice(0, 100).forEach(x => {
+    const li = document.createElement("li"), b = document.createElement("button"), t = recTitle(x);
+    b.innerHTML = `<span class="mi">${x.y}</span><span class="mt"><b>${esc(t)}</b><small>${[x.c && !t.includes(x.c) && esc(x.c), x.lang && esc(langName(x.lang))].filter(Boolean).join(" · ")}</small></span>`;
+    b.onclick = () => { $("find").blur(); closeMenu(); playFrom(x.y, x.title); }; li.append(b); ul.append(li);
+  });
+  $("momentMenu").scrollTop = 0;
+}
+$("find").oninput = () => { clearTimeout(findT); findT = setTimeout(find, 180); }; $("find").onfocus = () => { loadFind(); $("momentMenu").classList.add("searching"); };
+async function playFrom(y, title) {   // Radio auf Jahr und Sender stellen und genau diese Aufnahme von vorn spielen
+  setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 450)); if (year !== y || special) return;
+  for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.title === title); if (i >= 0) { playTrack(s, i); break; } }
+  if (!on) powerOn();
+}
+const closeMenu = () => { $("momentMenu").classList.remove("searching"); $("momentMenu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); };
 $("menuBtn").onclick = () => $("momentMenu").hidden ? openMenu() : closeMenu();
 $("menuClose").onclick = closeMenu;
 addEventListener("keydown", e => {   // Computer: Pfeile = Sender und Jahr, Leertaste = Ein/Aus, Esc schließt Fenster
@@ -851,11 +878,28 @@ function airInfo(s, ti) {   // „läuft gerade“ bzw. nächste Sendezeit
   const p = clockPos(s), a = startOf(s, ti), T = total(s), d = dur(s.tracks[ti]);
   return p >= a && p < a + d ? `● läuft gerade, noch ${Math.max(1, Math.round((a + d - p) / 60))} min` : `${hhmm(Date.now() + ((a - p + T) % T) * 1000)} Uhr · ${Math.max(1, Math.round(d / 60))} min`;
 }
+// ---------- Merkliste: Aufnahmen mit Stern, gespeichert auf dem Gerät ----------
+let KEEP = []; try { KEEP = JSON.parse(localStorage.getItem("rtm-merk") || "[]"); } catch {}
+const kept = t => KEEP.some(x => x.id === t.id);
+function keep(t) {
+  if (kept(t)) KEEP = KEEP.filter(x => x.id !== t.id);
+  else { const {nice, bad, ...c} = t, y = t.date ? t.date.slice(0, 4) : /^\d{4}$/.test(t.station || "") ? t.station : MOMENTS[special] ? String(MOMENTS[special].from).slice(0, 4) : special ? "" : String(year); KEEP.push({...c, station: y || modeTxt(special).year || "Sonstige", date: t.date || (y ? y + "-01-01" : undefined), nodate: !t.date}); }
+  try { localStorage.setItem("rtm-merk", JSON.stringify(KEEP)); } catch {} keepSync();
+}
+function keepSync() { MOMENTS.merk = {id: "merk", title: "Meine Aufnahmen", shown: "Mit ★ gemerkt", from: "1949-01-01", tracks: KEEP}; specials.merk = {tracks: KEEP, chrono: true}; if (momentsLoaded) buildMenu(); }
+function starBtn(t, text) {
+  const b = document.createElement("button"), draw = () => { const k = kept(t); b.textContent = (k ? "★" : "☆") + (text ? k ? " gemerkt" : " merken" : ""); b.classList.toggle("on", k); b.setAttribute("aria-label", k ? "Aus der Merkliste nehmen" : "Aufnahme merken"); b.setAttribute("aria-pressed", k); };
+  b.className = "star"; b.onclick = e => { e.stopPropagation(); keep(t); document.querySelectorAll(".star").forEach(x => x.draw()); }; b.draw = draw; draw(); return b;
+}
+function nowCard(s) {   // was man gerade hört: Urheber, Sprache und Beschreibung aus dem Archiv
+  const c = $("progNow"), t = s && (s.track || s.tracks[onAir(s).i]); c.hidden = !t; c.innerHTML = ""; if (!t) return;
+  c.innerHTML = `<b>${esc(recTitle(t))}</b><small>${[t.c && !recTitle(t).includes(t.c) && esc(t.c), t.lang && esc(langName(t.lang)), `${Math.max(1, Math.round(dur(t) / 60))} min`].filter(Boolean).join(" · ")}</small>${t.x ? `<p>${esc(t.x)}</p>` : ""}`; c.append(starBtn(t, true));
+}
 function openProg(overview = false) {   // Programm des eingestellten Senders; overview: alle Sender mit dem, was dort gerade läuft
   const ul = $("progList"); closeSheets("progSheet"); ul.innerHTML = "";
   const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), cur = nearest();
   const li = (html, cls, fn) => { const e = document.createElement("li"); if (fn) { const b = document.createElement("button"); b.innerHTML = html; b.onclick = () => { fn(); closeProg(); }; e.append(b); } else e.innerHTML = html; if (cls) e.className = cls; ul.append(e); return e; };
-  const tab = $("progTab"); tab.hidden = true; ul.scrollTop = 0;
+  const tab = $("progTab"); tab.hidden = true; ul.scrollTop = 0; nowCard(special === "live" || overview ? null : cur);
   if (special === "live") {
     const {all, page, fav} = GLOBE.list(), onScale = new Set(page.map(x => x.uuid));
     $("progHead").textContent = fav ? "★ Favoriten" : "Sender in Reichweite";
@@ -869,7 +913,7 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
   } else if (shownEra === "1900") {   // Grammophon: der ganze Plattenstapel
     $("progHead").textContent = `Plattenstapel ${year}`; $("progInfo").textContent = `${L.length} Platten. Antippen legt sie auf.`;
     L.forEach((s, si) => {
-      const t = s.tracks[0], e = li(`<span class="pn"><i>${si + 1}</i> ${esc(recTitle(t))}</span>${t.lang && t.lang !== "de" ? `<small>${esc(LANGS[t.lang] || t.lang)}</small>` : ""}`, s === cur ? "on" : "", () => playTrack(s, 0));
+      const t = s.tracks[0], e = li(`<span class="pn"><i>${si + 1}</i> ${esc(recTitle(t))}</span>${t.c ? `<small>${esc(t.c)}</small>` : ""}`, s === cur ? "on" : "", () => playTrack(s, 0)); e.append(starBtn(t));
       if (s === cur) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
     });
   } else {
@@ -885,12 +929,12 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
     } else {
       const n = cur.tracks.length, now = onAir(cur).i, h = total(cur) / 3600;
       $("progHead").textContent = `${cur.name} · ${cur.tag}`;
-      $("progInfo").textContent = n === 1 ? "Dieser Sender hat eine Aufnahme und wiederholt sie. Antippen spielt sie von vorn." : `${n} Beiträge, zusammen ${h < 1 ? Math.round(h * 60) + " Minuten" : h.toFixed(1).replace(".", ",") + " Stunden"}, dann beginnt das Programm neu. Antippen spielt einen Beitrag sofort von vorn.`;
+      $("progInfo").textContent = n === 1 ? "Dieser Sender hat eine Aufnahme und wiederholt sie. Antippen spielt sie von vorn." : `${n} Beiträge · ${h < 1 ? Math.round(h * 60) + " Minuten" : h.toFixed(1).replace(".", ",") + " Stunden"} · Antippen spielt von vorn`;
       for (let k = 0; k < n; k++) {   // ab jetzt in Sendereihenfolge
         const i = (now + k) % n, t = cur.tracks[i];
-        li(`<span class="pn">${esc(recTitle(t))}</span><small>${airInfo(cur, i)}${t.lang && t.lang !== "de" ? " · " + esc(LANGS[t.lang] || t.lang) : ""}</small>`, k ? "" : "on", () => playTrack(cur, i));
+        li(`<span class="pn">${esc(recTitle(t))}</span><small>${airInfo(cur, i)}${t.lang && t.lang !== "de" ? " · " + esc(langName(t.lang)) : ""}</small>`, k ? "" : "on", () => playTrack(cur, i)).append(starBtn(t));
       }
-      if (n <= 5) { tab.hidden = true; li(`Das läuft auf allen ${L.length} Sendern`, "pg"); all(false); }   // kurzes Programm: die anderen Sender gleich darunter
+      if (n <= 5 && L.length > 1) { tab.hidden = true; li(`Das läuft auf allen ${L.length} Sendern`, "pg"); all(false); }   // kurzes Programm: die anderen Sender gleich darunter
     }
   }
   $("progSheet").hidden = false;
@@ -911,7 +955,7 @@ let msKey = "";
 function mediaInfo(s) {
   const ms = navigator.mediaSession; if (!ms || typeof MediaMetadata === "undefined") return; ms.playbackState = on ? "playing" : "paused";
   const t = s && s.track, key = t ? t.id + s.name : ""; if (!t || key === msKey) return; msKey = key;
-  ms.metadata = new MediaMetadata({title: recTitle(t), artist: s.rec ? `Schallplatte · ${year}` : `${s.name} · ${s.tag}`, album: `Radio-Zeitmaschine · ${special ? modeTxt(special).year || "Live" : year}`,
+  ms.metadata = new MediaMetadata({title: recTitle(t), artist: s.rec ? `${t.c || "Schallplatte"} · ${year}` : `${s.name} · ${s.tag}`, album: `Radio-Zeitmaschine · ${special ? modeTxt(special).year || "Live" : year}`,
     artwork: [t.img ? {src: `https://archive.org/services/img/${t.id.slice(3)}`, sizes: "180x180"} : {src: "icon-512.png", sizes: "512x512", type: "image/png"}]});
 }
 if (navigator.mediaSession) for (const [k, f] of [["play", () => on || $("power").onclick()], ["pause", () => on && $("power").onclick()], ["stop", () => on && $("power").onclick()], ["nexttrack", () => jump(1)], ["previoustrack", () => jump(-1)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
@@ -923,3 +967,4 @@ function sleepInfo() {
   document.querySelectorAll("#sleep button").forEach(b => b.classList.toggle("on", !sleepAt ? b.dataset.m === "0" : false));
 }
 setInterval(() => { if (!sleepAt) return; if (Date.now() >= sleepAt) { sleepAt = 0; if (on) $("power").onclick(); } else if (sleepAt - Date.now() < 31000) update(); sleepInfo(); }, 1000);
+keepSync();

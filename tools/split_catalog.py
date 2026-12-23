@@ -3,6 +3,7 @@
 
   data/years/1962.json   alle Aufnahmen eines Jahres (Kategorie → Liste)
   data/days/12-23.json   Aufnahmen, die an diesem Kalendertag entstanden („Heute vor … Jahren“)
+  data/search.json       Titel, Urheber, Sprache je Jahr (für die Suche)
   data/index.json        Anzahl und Stand
 
 catalog.json bleibt die Quelle; nach jeder Änderung daran dieses Skript ausführen.
@@ -22,6 +23,27 @@ def day_of(title, y):
     try: return date(*p) if p and p[0] == y else None
     except ValueError: return None
 
+DE = re.compile(r"\b(der|die|das|und|von|vom|zum|zur|mit|ein|eine|einen|einer|im|am|des|dem|den|nicht|ich|du|wir|sie|aus|für|auf|ist|sind|war|wurde|nach|bei|über|rede|reden|\w*lied\w*|marsch|walzer|hörspiel|rundfunk|sendung|nachrichten|reichs\w*|bundes\w*|deutsche\w*|kanzler|liebe\w*|mädel|nacht|stille?|mir|welt|herz\w*|orchester|gesang|folge|teil|jahre|zeit)\b|\w[äöüß]\w|(?<!yo)(?<=\w)(ung|keit|heit|schaft|lein|chen)\b", re.I)
+EN = re.compile(r"\b(the|of|and|with|for|to|from|you|your|my|me|we|this|that|it|on|by|at|out|off|feature|lights?|caravan|club|dance|unscoped|upload|mix|dvd|cd|fm|live|news|show|speech|address|radio city|love|christmas|remaster\w*|edition|bonus|tracks?|single|reissue|soundtrack|session|sessions|lost|time|world|blues|soul|night|day|recorded|recordings?)\b", re.I)
+ABOUT_DE = re.compile(r"\bgerman\b|hitler|goebbels|göring|goering|himmler|hindenburg|adenauer|brandt|ulbricht|honecker|vienna|berlin|wien|schiller|goethe|brecht|suffix|wochenschau", re.I)
+def true_lang(t, y):
+    """Viele Uploader geben die Sprache falsch an (englische Popmusik als „German“). Titel und Beschreibung entscheiden mit."""
+    L, s = t.get("lang", ""), t["title"]; x = t.get("x", "")
+    de, en = 3 * len(DE.findall(s)) + len(DE.findall(x)), 3 * len(EN.findall(s)) + len(EN.findall(x))
+    if L == "de" and (re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", s) or not de and len(x) > 60 and int(y) > 1945 and not ABOUT_DE.search(s + x)): return ""
+    if L == "de" and en > de + 2 and not ABOUT_DE.search(s) and (EN.search(s) or not DE.search(s)) and (EN.search(s) or int(y) > 1945) and not re.search(r"lied\b", s) and not ("(Schellack" in s and DE.search(s)): return ""
+    if not L and de > en + 5 and re.search(r"\b(der|die|das|und|nicht|ich|rede)\b", s, re.I): return "de"
+    return L
+
+def tidy(t, y):
+    """Urheber und Beschreibung für die Anzeige glätten (catalog.json behält das Original)."""
+    t = dict(t); t["lang"] = true_lang(t, y); c = t.pop("c", ""); x = re.split(r"\s*(?:ABOUT )?Sound recording digitized by the Library", t.pop("x", ""))[0].strip()
+    if c and c == c.lower():   # „kellogg, charles ; band“ → „Charles Kellogg, Band“
+        c = ", ".join(" ".join(reversed([q.strip() for q in n.split(",", 1)])).title() for n in c.replace(" …", "").split(";") if n.strip(" ,"))
+    if c.strip().lower() not in ("", "unknown", "various", "various artists", "n/a", "none", "anonymous"): t["c"] = c.strip(" ,;")
+    if len(x) > 24 and not re.search(r"sound recording, 1\d{3}[-\d]*\.?$", x): t["x"] = x
+    return t
+
 def dump(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f: json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
@@ -29,16 +51,18 @@ def dump(path, obj):
 def main():
     cat = json.load(open(os.path.join(ROOT, "catalog.json"), encoding="utf-8"))
     for d in ("years", "days"): shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
-    n, days = 0, {}
+    n, days, find = 0, {}, {}
     for y in sorted(k for k in cat if k.isdigit()):
         seen, out = set(), {}
         for k, l in cat[y].items():
             out[k] = []
             for t in l:
                 if t["id"] in seen: continue   # dieselbe Datei nicht zweimal im selben Jahr
-                seen.add(t["id"]); n += 1; out[k].append(t); d = day_of(t["title"], int(y))
+                seen.add(t["id"]); t = tidy(t, y); n += 1; out[k].append(t); d = day_of(t["title"], int(y))
                 if d: days.setdefault(d.strftime("%m-%d"), {})[t["id"]] = {**t, "station": y, "date": d.isoformat()}
         dump(os.path.join(OUT, "years", y + ".json"), out)
+        find[y] = [[t["title"], t.get("c", ""), t.get("lang", "")] for l in out.values() for t in l]
+    dump(os.path.join(OUT, "search.json"), find)
     d0 = date(2024, 1, 1)
     for i in range(366):
         d = d0 + timedelta(i); got = dict(days.get(d.strftime("%m-%d"), {}))
