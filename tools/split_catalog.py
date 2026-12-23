@@ -37,7 +37,8 @@ def true_lang(t, y):
 
 def tidy(t, y):
     """Urheber und Beschreibung für die Anzeige glätten (catalog.json behält das Original)."""
-    t = dict(t); t["lang"] = true_lang(t, y); c = t.pop("c", ""); x = re.split(r"\s*(?:ABOUT )?Sound recording digitized by the Library", t.pop("x", ""))[0].strip()
+    t = dict(t); t["lang"] = "de" if t.pop("g", 0) else true_lang(t, y);   # g = aus gesicherter deutscher Quelle
+    c = t.pop("c", ""); x = re.split(r"\s*(?:ABOUT )?Sound recording digitized by the Library", t.pop("x", ""))[0].strip()
     if c and c == c.lower():   # „kellogg, charles ; band“ → „Charles Kellogg, Band“
         c = ", ".join(" ".join(reversed([q.strip() for q in n.split(",", 1)])).title() for n in c.replace(" …", "").split(";") if n.strip(" ,"))
     if c.strip().lower() not in ("", "unknown", "various", "various artists", "n/a", "none", "anonymous"): t["c"] = c.strip(" ,;")
