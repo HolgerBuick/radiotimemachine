@@ -2,7 +2,7 @@
 """Prüft und repariert: Sind die archive.org-Aufnahmen noch abrufbar (gelöscht, gesperrt, Tondatei privat)?
 „access-restricted“ allein heißt meist nur „nicht herunterladbar“ (stream_only) – das spielt die App ganz normal.
 
-Ist nur die Tondatei gesperrt oder umbenannt, wird eine freie Fassung gleicher Länge aus demselben Eintrag genommen (auch MP4).
+Ist nur die Tondatei gesperrt oder umbenannt, wird eine freie Fassung gleicher Länge aus demselben Eintrag genommen (nur Tondateien, nie Videos).
 Nicht abrufbare Aufnahmen bleiben in catalog.json, bekommen aber "gone": 1 und werden beim Aufteilen übersprungen. Kommt eine
 Aufnahme zurück, verschwindet die Markierung beim nächsten Lauf. Bei Netzfehlern wird nichts geändert.
 
@@ -35,7 +35,7 @@ def state(i, name, d=0):   # Einzelprüfung → ("", None) abrufbar, sonst (Grun
     if m.get("is_dark"): return "gesperrt", None
     F = m.get("files", []); f = next((f for f in F if f["name"] == name), None); private = lambda f: str(f.get("private", "")).lower() == "true"
     if f and not private(f): return "", None
-    want = (f and secs(f)) or d; ORDER = ("mp3", "m4a", "ogg", "mp4")
+    want = (f and secs(f)) or d; ORDER = ("mp3", "m4a", "ogg")   # nur Ton: Videos verbrauchen zu viel Datenvolumen
     alt = [g for g in F if g["name"].lower().endswith(ORDER) and not private(g) and want and abs(secs(g) - want) < max(5, want * .02)]
     alt.sort(key=lambda g: (ORDER.index(g["name"].lower().rsplit(".", 1)[1]), int(g.get("size") or 0)))
     return "Datei privat" if f else "Datei fehlt", {"name": alt[0]["name"], "size": int(alt[0].get("size") or 0), "base": f"https://{m['server']}{m['dir']}/"} if alt and m.get("server") else None

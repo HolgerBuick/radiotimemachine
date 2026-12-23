@@ -20,6 +20,7 @@ CATS = ["politik", "nachrichten", "geschichte", "kultur"]
 CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalog.json")
 
 # Rechtsrock u. Ä. wird nie aufgenommen (auch nicht beim wöchentlichen Update)
+VIDEO = re.compile(r"\.(mp4|m4v|ogv|webm|mpe?g|avi|mov|mkv|wmv|flv|3gp)(\?|#|$)", re.I)   # nie Videos: zu viel Datenvolumen
 BLOCK = re.compile(r"rechtsrock|s[ck]?re[wd]+river|onkelz|st[öo]rkraft|kraftschlag|noie werte|stahlgewitter|sturmwehr|zillertaler t[üu]rkenj", re.I)
 GERMAN_W = re.compile(r"\b(der|die|das|und|rede|ansprache|hörspiel|hoerspiel|nachrichten|aus|von|des|dem|den|im|zum|zur|über|für|mit|bundestag|reichstag|kanzler|führer|krieg|wochenschau|sendung|funk|rundfunk|deutsch\w*|bundes\w*|volk|vortrag|gespräch|stimme|aufruf|erklärung|regierung|frieden|republik)\b", re.I)
 GERMAN_STRONG = re.compile(r"\b(hörspiel|hoerspiel|rundfunk|wochenschau|nachrichten|zeitzeug\w*|deutschsprach\w*|reichstagsrede|sportpalast)\b", re.I)
@@ -389,7 +390,7 @@ def main():
         nonlocal added
         lst = cat.setdefault(str(y), {}).setdefault(c, [])
         for i in items:
-            if BLOCK.search(i["title"] + " " + i["id"]): continue
+            if BLOCK.search(i["title"] + " " + i["id"]) or VIDEO.search(i["url"]): continue
             if i["id"] not in {x["id"] for x in lst}: lst.append(i); added += 1
     jobs = [(f, y, c) for y in years for c in cats for f in (src_archive, src_loc, src_curated) if f.__name__[4:] in srcs]
     with ThreadPoolExecutor(a.workers) as ex:
