@@ -35,7 +35,7 @@ def year_of(d):
     """Sendejahr: letzte Jahreszahl im Titel; sonst das Datumsfeld."""
     t = [int(y) for y in re.findall(r"(?<!\d)(19\d\d|20\d\d)(?!\d)", txt(d.get("title"))) if y != "1984"]
     m = re.match(r"(\d{4})", txt(d.get("date"))); f = int(m[1]) if m else 0
-    if f and f in t: return f
+    if f and (f in t or t and f <= 1990 < t[-1]): return f   # „Festival 2017: Radio Glasnost“ von 1988
     return t[-1] if t else f
 
 def rate(d):
@@ -75,7 +75,7 @@ def item(y, d, r):
     return y, k, e
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--per-year", type=int, default=60); a.add_argument("--years", default="1945-1990"); a.add_argument("--dry", action="store_true"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--per-year", type=int, default=60); a.add_argument("--years", default="1945-1990"); a.add_argument("--min", type=int, default=1, help="3 = nur Zeitdokumente"); a.add_argument("--dry", action="store_true"); a = a.parse_args()
     y0, y1 = map(int, a.years.split("-")); path = os.path.join(ROOT, "catalog.json"); cat = json.load(open(path, encoding="utf-8"))
     L = [t for y in cat if y.isdigit() for l in cat[y].values() for t in l]; have = {t["id"].split("/")[0] for t in L}; names = {(y, re.sub(r"\W+", "", t["title"].lower())) for y in cat if y.isdigit() for l in cat[y].values() for t in l}
     J = []
@@ -91,7 +91,7 @@ def main():
     by = collections.defaultdict(list)
     for d in D.values():
         y, r = year_of(d), rate(d); n = (str(y), re.sub(r"\W+", "", re.sub(r"^\*", "", txt(d.get("title"))).lower()))
-        if r and y0 <= y <= y1 and "ia:" + d["identifier"] not in have and n not in names: names.add(n); by[y].append((r, d))
+        if r >= a.min and y0 <= y <= y1 and "ia:" + d["identifier"] not in have and n not in names: names.add(n); by[y].append((r, d))
     jobs = [(y, d, r) for y, l in sorted(by.items()) for r, d in sorted(l, key=lambda x: -x[0])[:a.per_year]]
     print(len(D), "gefunden,", sum(map(len, by.values())), "passend,", len(jobs), "ausgewählt", flush=True)
     if a.dry:
