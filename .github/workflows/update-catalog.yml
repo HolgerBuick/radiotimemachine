@@ -27,6 +27,8 @@ jobs:
         run: python3 tools/update_catalog.py --years 1900-1990 --sources otr,shellac --target 180 --fill-max 15
       - name: Deutsche Reden, Nachrichten, Features und Hörspiele
         run: python3 tools/add_german.py --per-year 3
+      - name: Gesperrte oder gelöschte Aufnahmen finden und ersetzen
+        run: python3 tools/check_alive.py
       - name: Direkte Server-Links auflösen (schnellerer Senderstart)
         run: python3 tools/resolve_direct.py
       - name: Spieldauer nachtragen (für die Sendeuhr)

@@ -39,3 +39,5 @@ Vor 1920 gibt es noch kein Radio: dort ist die Oberfläche ein Grammophon, und s
 
 `node tests/smoke.js` startet die App in Chromium (Playwright) mit künstlichem Ton und prüft Epochen, Sendeuhr, Spulen, Abrisse, Links,
 Suche, Weltempfänger und Offline-Betrieb; läuft auch bei jedem Push (`.github/workflows/test.yml`). `python3 tools/check_data.py` prüft die Daten.
+
+`python3 tools/check_alive.py` findet gesperrte oder gelöschte Archiv-Aufnahmen, setzt wenn möglich eine freie Fassung aus demselben Eintrag ein und markiert den Rest mit `gone` (wird nicht angezeigt, bleibt aber in `catalog.json`).

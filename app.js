@@ -701,9 +701,9 @@ function setYear(y) {
 let momentsLoaded = null;
 function loadMoments() {   // specials.json (9/11, Antike, Zukunft) + moments.json (historische Momente) einmal laden
   return momentsLoaded ||= (async () => {
-    try { const j = await (await fetch("specials.json", {cache: "no-cache"})).json(); Object.assign(specials, j); } catch {}
+    try { const j = await (await fetch("specials.json", {cache: "no-cache"})).json(); Object.values(j).forEach(s => s.tracks = s.tracks.filter(t => !t.gone)); Object.assign(specials, j); } catch {}
     if (specials["911"]) MOMENTS["911"] = {id: "911", icon: "✈", title: "11. September 2001", shown: "11.–20.09.2001", from: "2001-09-11"};
-    try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => m.tracks.length >= 2).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch {}
+    try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => (m.tracks = m.tracks.filter(t => !t.gone)).length >= 2).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch {}
     try {
       const n = new Date(), k = String(n.getMonth() + 1).padStart(2, 0) + "-" + String(n.getDate()).padStart(2, 0), tracks = await (await fetch(`data/days/${k}.json`)).json();
       MOMENTS.heute = {id: "heute", title: "Heute vor … Jahren", shown: `Aufnahmen rund um den ${n.toLocaleDateString("de-DE", {day: "numeric", month: "long"})}`, from: "1949-01-01", tracks}; specials.heute = {tracks, chrono: true};
@@ -1061,6 +1061,28 @@ if (navigator.mediaSession) for (const [k, f] of [["seekbackward", d => seekBy(-
 const langSync = () => document.querySelectorAll("#langSel button").forEach(b => b.classList.toggle("on", (b.dataset.l === "de") === onlyDe));
 document.querySelectorAll("#langSel button").forEach(b => b.onclick = () => { onlyDe = b.dataset.l === "de"; langPass = 0; try { localStorage.setItem("rtm-lang", onlyDe ? "de" : "all"); } catch {} langSync(); if (!special) rebuild(); });
 langSync();
+
+// ---------- Fahrt durch die Zeit: das Radio dreht von selbst Jahr für Jahr weiter ----------
+// Jeder Halt spielt eine Aufnahme des Jahres (deutsche bevorzugt) an und fährt nach der gewählten Zeit weiter. Andere Sender im selben Jahr darf man dabei einstellen; wer selbst ein Jahr wählt oder ausschaltet, beendet sie.
+const TOUR = (() => {
+  const START = 1900, END = 1990; let every = 0, waited = 0, at = 0, y = 0, busy = false, run = 0;
+  const show = () => { const b = $("tourBar"); b.hidden = !every; if (every) $("tourTxt").textContent = busy || !at ? `Zeitfahrt · ${y}` : `${y} · weiter in ${mmss((at - Date.now()) / 1000)}`; };
+  async function halt(to) {
+    const r = ++run; busy = true; at = waited = 0; y = to; show(); setYear(y); await loadYear(y); while (settling) await new Promise(f => setTimeout(f, 60));
+    if (r !== run || !every) return; if (year !== y || special) return stop();
+    const L = STATIONS.filter(s => s.tracks.length), de = L.filter(s => s.de), P = de.length && Math.random() < .7 ? de : L, s = P[Math.random() * P.length | 0];
+    if (s) goTo(s.pos); if (!on) powerOn(); busy = false; at = Date.now() + every * 1000; show();
+  }
+  function stop() { run++; every = 0; at = 0; busy = false; show(); }
+  function tick() {
+    if (!every || busy) return; if (!on || special || year !== y) return stop();
+    const s = nearest(); if (s && !s.started && !s.done && ++waited < 40) at += 1000;   // Ladezeit zählt nicht mit, aber ein totes Jahr hält nicht auf
+    if (Date.now() >= at) return y >= END ? stop() : void halt(y + 1); show();
+  }
+  setInterval(tick, 1000); $("tourStop").onclick = stop; $("tourNext").onclick = () => y >= END ? stop() : halt(y + 1);
+  document.querySelectorAll("#tour button").forEach(b => b.onclick = () => { closeMenu(); every = +b.dataset.s; halt(special || year >= END ? START : year); });
+  return {stop, get on() { return !!every; }};
+})();
 
 // ---------- Einschlaftimer ----------
 document.querySelectorAll("#sleep button").forEach(b => b.onclick = () => { const m = +b.dataset.m; sleepAt = m ? Date.now() + m * 6e4 : 0; sleepInfo(); if (m && !on) powerOn(); update(); });

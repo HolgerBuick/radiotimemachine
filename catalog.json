@@ -24714,6 +24714,7 @@
 {
 "c": "Harry C. Browne",
 "d": 197,
+"gone": 1,
 "id": "ia:78_nigger-love-a-watermellon-ha-ha-ha_harry-c.-browne_gbia0013226a",
 "img": "https://archive.org/download/78_nigger-love-a-watermellon-ha-ha-ha_harry-c.-browne_gbia0013226a/78_nigger-love-a-watermellon-ha-ha-ha_harry-c.-browne_gbia0013226a_itemimage.jpg",
 "lang": "en",
@@ -52595,6 +52596,7 @@
 {
 "c": "",
 "d": 1743,
+"gone": 1,
 "id": "ia:OttoWelsUndAdolfHitlerErmaechtigungsgesetz",
 "lang": "",
 "license": "unklar",
@@ -53665,6 +53667,7 @@
 {
 "c": "",
 "d": 1743,
+"gone": 1,
 "id": "ia:OttoWelsUndAdolfHitlerErmaechtigungsgesetz",
 "lang": "",
 "license": "unklar",
@@ -53724,6 +53727,19 @@
 ],
 "politik": [
 {
+"c": "Adolf Hitler, Otto Wels",
+"d": 1744,
+"g": 1,
+"id": "ia:19330323AdolfHitlerVs.OttoWelsReichstagsredeDebatteUeberDasErmaechtigungsgesetz29m03s",
+"lang": "de",
+"license": "unklar",
+"source": "https://archive.org/details/19330323AdolfHitlerVs.OttoWelsReichstagsredeDebatteUeberDasErmaechtigungsgesetz29m03s",
+"title": "1933-03-23 - Adolf Hitler vs. Otto Wels - Reichstagsrede - Debatte über das Ermächtigungsgesetz",
+"u2": "https://dn711302.ca.archive.org/0/items/19330323AdolfHitlerVs.OttoWelsReichstagsredeDebatteUeberDasErmaechtigungsgesetz29m03s/1933-03-23%20-%20Adolf%20Hitler%20vs.%20Otto%20Wels%20-%20Reichstagsrede%20-%20Debatte%20ueber%20das%20Ermaechtigungsgesetz%20%2829m%2003s%29.mp3",
+"url": "https://archive.org/download/19330323AdolfHitlerVs.OttoWelsReichstagsredeDebatteUeberDasErmaechtigungsgesetz29m03s/1933-03-23%20-%20Adolf%20Hitler%20vs.%20Otto%20Wels%20-%20Reichstagsrede%20-%20Debatte%20ueber%20das%20Ermaechtigungsgesetz%20%2829m%2003s%29.mp3",
+"x": "Reichstagsdebatte über das Ermächtigungsgesetz am 23. März 1933. Otto Wels (SPD) spricht als Einziger dagegen: „Freiheit und Leben kann man uns nehmen, die Ehre nicht.“"
+},
+{
 "c": "Joseph Goebbels",
 "d": 1126,
 "id": "ia:19330528JosephGoebbelsAufDerKundgebung2527WiderDenUndeutschenGeist",
@@ -53774,6 +53790,7 @@
 {
 "c": "",
 "d": 1743,
+"gone": 1,
 "id": "ia:OttoWelsUndAdolfHitlerErmaechtigungsgesetz",
 "lang": "",
 "license": "unklar",
@@ -62895,6 +62912,7 @@
 {
 "c": "Adolf Hitler",
 "d": 2107,
+"gone": 1,
 "id": "ia:AdolfHitlerReichstagsredeMitKriegserklrungAnPolenVom01.09.1939",
 "lang": "de",
 "license": "unklar",
@@ -70104,6 +70122,7 @@
 {
 "c": "Adolf Hitler",
 "d": 1768,
+"gone": 1,
 "id": "ia:speech-by-german-chancellor-to-reichstag-berlin-germany-26-4",
 "lang": "de",
 "license": "unklar",
@@ -84250,6 +84269,7 @@
 {
 "c": "Bing Crosby and Carol Richards",
 "d": 184,
+"gone": 1,
 "id": "ia:DECCA_Records_That_Merry_Christmas_Feeling_Silver_Bells_27229_",
 "lang": "en",
 "license": "http://creativecommons.org/publicdomain/zero/1.0/",
@@ -86116,6 +86136,7 @@
 {
 "c": "The Reith Lectures: Archive 1948-1975",
 "d": 1754,
+"gone": 1,
 "id": "ia:i9n4hmxynkechxdvgp2n3nrx18myrfeudu0uyhos",
 "lang": "",
 "license": "unklar",
@@ -90057,6 +90078,7 @@
 {
 "c": "Francis Parker Yockey",
 "d": 447,
+"gone": 1,
 "id": "ia:TheEnemyOfEuropeAudiobook",
 "lang": "en",
 "license": "unklar",
@@ -92325,6 +92347,7 @@
 {
 "c": "The Reith Lectures: Archive 1948-1975",
 "d": 1834,
+"gone": 1,
 "id": "ia:nofcwy6iaqr3h6p6mhjsiqbyzmushu8pjuqfu0nz",
 "lang": "",
 "license": "unklar",
@@ -98594,6 +98617,7 @@
 {
 "c": "The Reith Lectures: Archive 1948-1975",
 "d": 926,
+"gone": 1,
 "id": "ia:ik6lsnri09ig1czj3lgsiflfmgylrauw5x9pd5vt",
 "lang": "",
 "license": "unklar",
@@ -98606,6 +98630,7 @@
 {
 "c": "The Reith Lectures: Archive 1948-1975",
 "d": 1726,
+"gone": 1,
 "id": "ia:i3xhhttxfqp09uwkktrcbz4sku1ixc4usghx2ecb",
 "lang": "",
 "license": "unklar",
@@ -101096,6 +101121,7 @@
 {
 "c": "The Reith Lectures: Archive 1948-1975",
 "d": 1766,
+"gone": 1,
 "id": "ia:gz97hugchkwqpzl14y616uulr9kpyknriua3v286",
 "lang": "",
 "license": "unklar",
@@ -101119,6 +101145,7 @@
 {
 "c": "The Reith Lectures: Archive 1948-1975",
 "d": 1936,
+"gone": 1,
 "id": "ia:wblxwjuevocvkktk8x3kvcaaqdqmg1yl3dcb7lv4",
 "lang": "",
 "license": "unklar",
@@ -176109,6 +176136,7 @@
 {
 "c": "John Burns, UMOJA Research USA",
 "d": 2664,
+"gone": 1,
 "id": "ia:zearsmileswakeup111990",
 "lang": "",
 "license": "unklar",
@@ -178541,6 +178569,7 @@
 {
 "c": "John Burns, UMOJA Research USA",
 "d": 2664,
+"gone": 1,
 "id": "ia:zearsmileswakeup111990",
 "lang": "",
 "license": "unklar",

@@ -78,6 +78,12 @@ const TESTS = {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);
   },
+  "Fahrt durch die Zeit": async () => {
+    const p = await page("#1919/500"); await p.click("#menuBtn"); await p.waitForTimeout(400); await p.evaluate(() => { document.querySelector("#tour button").dataset.s = 3; }); await p.click("#tour button");
+    await until(p, () => year === 1919 && nearest()?.started, null, 15000); await until(p, () => year === 1920 && nearest()?.started, null, 15000); await until(p, () => year === 1921 && TOUR.on, null, 15000);
+    if (process.env.SHOT) await p.screenshot({path: process.env.SHOT}); await p.evaluate(() => setYear(1950)); await until(p, () => !TOUR.on && $("tourBar").hidden, null, 4000); await p.waitForTimeout(3500); assert.equal(await p.evaluate(() => year), 1950, "Fahrt läuft trotz eigener Wahl weiter");
+    await p.evaluate(() => { document.querySelector("#tour button").click(); }); await p.waitForTimeout(900); await p.click("#power"); await until(p, () => !TOUR.on, null, 4000); assert.deepEqual(p.errs, []);
+  },
   "Offline und lahmes Netz": async () => {
     const p = await page("#1962/500", {sw: true}); await until(p, () => navigator.serviceWorker.controller); await p.reload(); await until(p, () => catalog[1962]); await p.waitForTimeout(1500);
     await p.context().setOffline(true); await p.reload(); await until(p, () => STATIONS.length > 3, null, 8000); assert.deepEqual(p.errs, []);

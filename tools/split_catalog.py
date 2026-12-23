@@ -46,9 +46,33 @@ def programme(t):
     s = t["title"]; a = s + " " + t.get("x", "")
     return "p" if "(Schellack" in s else "h" if t.get("g") or HSP.search(a) and t.get("lang") == "de" else "r" if SHOW.search(s) else "m" if MUS.search(a) else ""
 
+def unmoji(s):
+    """„PrÃ¤sident“ → „Präsident“: UTF-8, das im Archiv einmal falsch gelesen wurde"""
+    def fix(m):
+        try: return b"".join(ch.encode("latin-1") if ord(ch) < 256 else ch.encode("cp1252") for ch in m[0]).decode("utf-8")
+        except UnicodeError: return m[0]
+    return re.sub("[\u00c2-\u00f4][\u0080-\u00bf€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]{1,3}", fix, s)
+
+def twins(l):
+    """Kennungen, die nur eine zweite Kopie derselben Aufnahme sind (gleiche Library-of-Congress-Nummer oder gleicher Titel und auf 1 s gleiche Länge)"""
+    G, out = {}, set(); rich = lambda t: (bool(t.get("img")), bool(t.get("g")), bool(t.get("c")), len(t.get("x", "")), "u2" in t)
+    def meet(key, t):
+        o = G.get(key)
+        if o is None or o["id"] in out: G[key] = t; return
+        if o["id"] == t["id"]: return
+        a, b = (o, t) if rich(o) >= rich(t) else (t, o); out.add(b["id"]); G[key] = a
+    for t in l:
+        m = re.search(r"jukebox[-/](\d{2,})", t["id"])
+        if m: meet("loc" + m[1], t)
+    for t in l:
+        w = re.sub(r"\W+", "", re.sub(r"\(Schellack \d+\)", "", t["title"])).lower(); d = round(t.get("d") or 0)
+        if t["id"] in out or len(w) < 6 or not d or d % 60 == 0: continue   # glatte Minuten sind oft nur Sendeplätze
+        k = next((q for q in (d, d - 1, d + 1) if (w, q) in G), d); meet((w, k), t)
+    return out
+
 def tidy(t, y, k):
     """Urheber und Beschreibung für die Anzeige glätten (catalog.json behält das Original)."""
-    t = dict(t); prog = programme(t); t["lang"] = "de" if t.pop("g", 0) else true_lang(t, y);   # g = aus gesicherter deutscher Quelle
+    t = {a: unmoji(b) if a in ("title", "c", "x") else b for a, b in t.items()}; prog = programme(t); t["lang"] = "de" if t.pop("g", 0) else true_lang(t, y);   # g = aus gesicherter deutscher Quelle
     if k == "kultur" and prog: t["p"] = prog
     c = t.pop("c", ""); x = re.split(r"\s*(?:ABOUT )?Sound recording digitized by the Library", t.pop("x", ""))[0].strip()
     if c and c == c.lower():   # „kellogg, charles ; band“ → „Charles Kellogg, Band“
@@ -64,13 +88,13 @@ def dump(path, obj):
 def main():
     cat = json.load(open(os.path.join(ROOT, "catalog.json"), encoding="utf-8"))
     for d in ("years", "days"): shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
-    n, days, find = 0, {}, {}
+    n, double, days, find = 0, 0, {}, {}
     for y in sorted(k for k in cat if k.isdigit()):
-        seen, out = set(), {}
+        seen, out = twins([t for l in cat[y].values() for t in l if not t.get("gone")]), {}; double += len(seen)
         for k, l in cat[y].items():
             out[k] = []
             for t in l:
-                if t["id"] in seen: continue   # dieselbe Datei nicht zweimal im selben Jahr
+                if t.get("gone") or t["id"] in seen: continue   # nicht abrufbar bzw. dieselbe Aufnahme nicht zweimal im selben Jahr
                 seen.add(t["id"]); t = tidy(t, y, k); n += 1; out[k].append(t); d = day_of(t["title"], int(y), t.get("lang") == "de")
                 if d: days.setdefault(d.strftime("%m-%d"), {})[t["id"]] = {**t, "station": y, "date": d.isoformat()}
         dump(os.path.join(OUT, "years", y + ".json"), out)
@@ -84,6 +108,6 @@ def main():
             for s in (-w, w): got.update(days.get((d + timedelta(s)).strftime("%m-%d"), {}))
         dump(os.path.join(OUT, "days", d.strftime("%m-%d") + ".json"), sorted(got.values(), key=lambda t: t["date"]))
     dump(os.path.join(OUT, "index.json"), {"n": n, "updated": (cat.get("_meta") or {}).get("updated")})
-    print(n, "Aufnahmen,", sum(map(len, days.values())), "mit Tagesdatum")
+    print(n, "Aufnahmen,", sum(map(len, days.values())), "mit Tagesdatum,", double, "Zweitkopien übersprungen")
 
 if __name__ == "__main__": main()

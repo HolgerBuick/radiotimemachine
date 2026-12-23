@@ -564,7 +564,8 @@
      "station": "Adolf Hitler",
      "date": "1939-09-01",
      "u2": "https://dn710704.ca.archive.org/0/items/AdolfHitlerReichstagsredeMitKriegserklrungAnPolenVom01.09.1939/1939-09-01_-_Adolf_Hitler_-_Reichstagsrede_-_Kriegserklaerung_an_Polen_35m_03s.mp3",
-     "d": 2107
+     "d": 2107,
+     "gone": 1
     },
     {
      "id": "ia:1.-september-1939-fuhrer-und-reichskanzler-adolf-hitler-in-seiner-ansprache-vor-",
@@ -2284,7 +2285,8 @@
      "station": "Various",
      "date": "1965-01-01",
      "u2": "https://dn721603.ca.archive.org/0/items/lp_the-stars-salute-dr-martin-luther-king_various-brook-benton-count-basie-della/disc1/02.03.%20His%20Eye%20Is%20On%20The%20Sparrow.mp3",
-     "d": 301
+     "d": 301,
+     "gone": 1
     },
     {
      "id": "ia:martin-luther-king-berlin-1964",
@@ -2688,7 +2690,8 @@
      "station": "Nixon's resignation, 1974",
      "date": "1974-08-09",
      "u2": "https://dn601705.us.archive.org/0/items/dwij3g1i22puzzzdzdnyinzxqjfd9unqeohucdpk/tkiyvq3sjxst98s-p02qhdps.mp3",
-     "d": 817
+     "d": 817,
+     "gone": 1
     },
     {
      "id": "ia:4c6a5688-e385-44b7-b86b-3dfe4cf86952",
@@ -2782,7 +2785,8 @@
      "station": "Christa McAuliffe and the ",
      "date": "1986-01-31",
      "u2": "https://dn601709.us.archive.org/0/items/jikhjlqknpemn3ian5thxsjbktenl8xzzujaj41i/hdqlaqlh10zyquz-p02qhyb3.mp3",
-     "d": 845
+     "d": 845,
+     "gone": 1
     },
     {
      "id": "ia:space-shuttle-crash",
@@ -2852,7 +2856,8 @@
      "station": "Tiananmen Square protests,",
      "date": "1989-06-09",
      "u2": "https://dn720308.ca.archive.org/0/items/3efly3th7innxjhbihtwaddutc9qzuajfudpgky7/3czzxitcrmzg0df-p02q9m54.mp3",
-     "d": 844
+     "d": 844,
+     "gone": 1
     },
     {
      "id": "ia:world-in-action-the-terror-after-tiananmen-1989",
