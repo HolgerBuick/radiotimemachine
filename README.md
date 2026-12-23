@@ -34,3 +34,8 @@ Settings → Pages → *Deploy from a branch* → `main`, `/ (root)`. Teilen-Lin
 Das ☰-Menü unten links in der Leiste springt direkt zu einem historischen Moment (z. B. Mondlandung 1969, D-Day 1944, 11. September 2001).
 Die Tondokumente stehen in `moments.json` (erzeugt mit `python3 tools/build_moments.py`, 9/11 aus `specials.json` / `tools/build_specials.py`).
 Vor 1920 gibt es noch kein Radio: dort ist die Oberfläche ein Grammophon, und statt eines Senders wählt man eine Platte.
+
+## Tests
+
+`node tests/smoke.js` startet die App in Chromium (Playwright) mit künstlichem Ton und prüft Epochen, Sendeuhr, Spulen, Abrisse, Links,
+Suche, Weltempfänger und Offline-Betrieb; läuft auch bei jedem Push (`.github/workflows/test.yml`). `python3 tools/check_data.py` prüft die Daten.

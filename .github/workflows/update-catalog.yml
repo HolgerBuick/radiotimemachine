@@ -35,6 +35,8 @@ jobs:
         run: python3 tools/fill_info.py
       - name: In Jahres- und Tagesdateien aufteilen
         run: python3 tools/split_catalog.py
+      - name: Daten prüfen (bei Fehlern wird nichts veröffentlicht)
+        run: python3 tools/check_data.py 14000
       - name: Änderungen committen
         run: |
           git config user.name "katalog-bot"

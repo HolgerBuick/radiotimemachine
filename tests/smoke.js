@@ -1,0 +1,91 @@
+// Durchlauf der wichtigsten Funktionen im echten Browser, mit künstlichem Ton und künstlichem Senderverzeichnis (braucht kein Internet).
+// Start: node tests/smoke.js [Teil des Testnamens]   – benötigt Playwright mit Chromium
+const {chromium} = require("playwright"), http = require("http"), fs = require("fs"), path = require("path"), assert = require("assert");
+const ROOT = path.join(__dirname, ".."), TYPES = {html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", png: "image/png", webmanifest: "application/manifest+json"};
+const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/, "/index.html")); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, {"content-type": TYPES[f.split(".").pop()] || "application/octet-stream"}); r.end(e ? "" : b); }); });
+function wav(sec, rate = 8000) { const n = sec * rate, b = Buffer.alloc(44 + n, 128); b.write("RIFF", 0); b.writeUInt32LE(36 + n, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write("data", 36); b.writeUInt32LE(n, 40); for (let i = 0; i < n; i++) b[44 + i] = 128 + 40 * Math.sin(i / 6); return b; }
+const TONE = wav(1800), BERLIN = Array.from({length: 90}, (_, i) => ({stationuuid: "u" + i, name: "Sender " + i, url_resolved: `https://radio.test/${i}`, homepage: i === 3 ? "javascript:alert(1)" : "https://radio.test/", geo_lat: 52.5, geo_long: 13.4, countrycode: "DE", country: "Germany", state: "Berlin", language: "german", tags: "", clickcount: 1000 - i}));
+let browser, base;
+async function page(hash = "", opt = {}) {
+  const c = await browser.newContext({viewport: opt.size || {width: 390, height: 780}, serviceWorkers: opt.sw ? "allow" : "block"}), p = await c.newPage(); p.errs = []; p.dead = () => false; p.reqs = 0; p.on("pageerror", e => p.errs.push(e.message));
+  if (opt.init) await p.addInitScript(opt.init);
+  await c.route(u => u.hostname !== "localhost", async r => {
+    const u = r.request().url(), cors = {"access-control-allow-origin": "*"};
+    if (/radio-browser/.test(u)) return r.fulfill({json: BERLIN, headers: cors});
+    if (/services\/img|\.jpe?g/.test(u) || p.dead(u)) return r.abort();
+    p.reqs++; const m = /bytes=(\d+)-(\d*)/.exec(r.request().headers().range || ""), a = m ? +m[1] : 0, e = Math.min(TONE.length - 1, m && m[2] ? +m[2] : a + 4e5);
+    r.fulfill({status: 206, body: TONE.subarray(a, e + 1), headers: {...cors, "content-type": "audio/wav", "accept-ranges": "bytes", "content-range": `bytes ${a}-${e}/${TONE.length}`}}).catch(() => {});
+  });
+  await p.goto(`${base}/${hash}`); await p.waitForTimeout(700); return p;
+}
+const until = (p, f, a, ms = 12000) => p.waitForFunction(f, a, {timeout: ms, polling: 100});
+const playing = (p, ms) => until(p, () => { const s = nearest(); return on && s && s.started && s.el && !s.el.paused && s.el.currentTime > 0; }, null, ms);
+const st = p => p.evaluate(() => { const s = nearest(); return {id: s.track.id, name: s.name, cur: s.el ? s.el.currentTime : -1, clock: onAir(s).off, i: s.idx, air: onAir(s).i, status: $("status").textContent}; });
+const longOne = (p, min = 1200, max = 1700) => p.evaluate(([a, b]) => { for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.d > a && t.d < b); if (i >= 0) { playTrack(s, i); return s.tracks[i].id; } } }, [min, max]);
+
+const TESTS = {
+  "Alle Epochen und Größen": async () => {
+    for (const size of [{width: 390, height: 664}, {width: 1366, height: 768}]) {
+      const p = await page("#1905/500", {size});
+      for (const y of [1905, 1925, 1935, 1945, 1955, 1965, 1975, 1985]) {
+        const r = await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1100)); const all = Object.values(catalog[y]).flat().length; return {all, n: STATIONS.reduce((k, s) => k + s.tracks.length, 0), order: STATIONS.every((s, i, a) => !i || a[i - 1].pos <= s.pos), over: document.querySelector(".tuner").getBoundingClientRect().bottom + scrollY - (innerHeight - $("dock").offsetHeight)}; }, y);
+        assert.equal(r.n, r.all, `${y}: Aufnahmen fehlen`); assert(r.order, `${y}: Sender nicht geordnet`); assert(r.over < 6, `${y}: Radio verdeckt (${r.over})`);
+      }
+      assert.deepEqual(p.errs, []);
+    }
+  },
+  "Sendeuhr, Spulen, Zeitleiste": async () => {
+    const p = await page("#1962/500"); await p.click("#power"); await playing(p); let s = await st(p); assert.equal(s.i, s.air); 
+    const id = await longOne(p); await p.waitForTimeout(700); await playing(p); s = await st(p); assert.equal(s.id, id); assert(s.cur < 5, "nicht von vorn");
+    await p.click("#tunerInfo"); await p.click("#seekRow [data-s='30']"); await p.waitForTimeout(600); s = await st(p); assert(s.cur > 28 && s.cur < 40, "+30 s: " + s.cur); assert(Math.abs(s.cur - s.clock) < 3, "Sendeuhr folgt nicht");
+    await p.evaluate(() => { const b = $("seekBar"); b.value = 900; b.oninput(); b.onchange(); }); await p.waitForTimeout(1500); s = await st(p); assert(Math.abs(s.cur - 901) < 4, "Regler: " + s.cur); assert(/^15:0\d von/.test(await p.innerText("#seekTxt")), await p.innerText("#seekTxt"));
+    await p.evaluate(() => { closeProg(); jump(1); }); await p.waitForTimeout(1500); await p.evaluate(() => jump(-1)); await p.waitForTimeout(1200); await playing(p); s = await st(p); assert.equal(s.id, id); assert(s.cur > 898 && s.cur < 912, "nach Rückkehr: " + s.cur); assert.deepEqual(p.errs, []);
+  },
+  "Abgerissene Verbindung": async () => {
+    const p = await page("#1962/500"); await p.click("#power"); const id = await longOne(p); await p.waitForTimeout(700); await playing(p); await p.evaluate(() => seekTo(nearest(), 600)); await p.waitForTimeout(500);
+    await p.evaluate(() => { const el = nearest().el; el.old = true; Object.defineProperty(el, "currentTime", {get: () => 605, set() {}}); });   // bleibt still stehen
+    await until(p, () => $("status").textContent.includes("lädt"), null, 6000); await until(p, () => nearest().el && !nearest().el.old && nearest().started, null, 15000);
+    const s = await st(p); assert.equal(s.id, id); assert(s.cur >= 603 && s.cur < 615, "Stelle verloren: " + s.cur);
+    await p.context().setOffline(true); p.dead = () => true; await p.evaluate(() => { const x = nearest(); x.againAt = undefined; x.el.dispatchEvent(new Event("error")); }); await p.waitForTimeout(1500);
+    assert(/Keine Internetverbindung/.test(await p.innerText("#meta") + await p.evaluate(() => nearest().status)));
+    p.dead = () => false; await p.context().setOffline(false); await playing(p, 15000); const e = await st(p); assert.equal(e.id, id, "andere Aufnahme"); assert(e.cur >= 603 && e.cur < 640, "Stelle verloren: " + e.cur); assert.deepEqual(p.errs, []);
+  },
+  "Fehlerhafte Datei behält den Klangfilter": async () => {
+    const p = await page("#1962/500"); let bad = 0; await p.evaluate(() => localStorage.setItem("x", 1)); p.dead = () => bad++ < 3; await p.click("#power"); await playing(p, 20000);
+    assert.equal(await p.evaluate(() => localStorage.getItem("rtm-nocors2")), null); await p.evaluate(() => jump(1)); await p.waitForTimeout(900); await playing(p); assert.equal(await p.evaluate(() => nearest().direct), false, "ohne Filter");
+  },
+  "Teilen und Weiterhören": async () => {
+    const p = await page("#1962/500"); await p.click("#power"); const id = await longOne(p); await p.waitForTimeout(700); await playing(p); const url = (await p.evaluate(() => shareData())).url;
+    await p.evaluate(() => { seekTo(nearest(), 700); histId = nearest().track.id; histSec = 119; }); await until(p, () => HIST.length === 1, null, 8000);
+    const q = await page(url.slice(url.indexOf("#")), {size: {width: 1366, height: 768}}); await playing(q, 15000); assert.equal((await st(q)).id, id, "Link führt zu anderer Aufnahme"); assert((await st(q)).cur < 20);
+    await q.evaluate(() => { location.hash = "#1975/500"; }); await until(q, () => year === 1975 && !special && catalog[1975]); await q.evaluate(u => { location.hash = u; }, url.slice(url.indexOf("#") + 1)); await until(q, id => nearest() && nearest().track && nearest().track.id === id && nearest().started, id);
+    await p.reload(); await p.waitForTimeout(900); await p.click("#menuBtn"); await p.click("#histList button"); await playing(p, 15000); const s = await st(p); assert.equal(s.id, id); assert(s.cur > 690 && s.cur < 730, "Weiterhören bei " + s.cur); assert.deepEqual(p.errs.concat(q.errs), []);
+    const g = await page("#1908/500"), gu = (await g.evaluate(() => shareData())).url, gid = await g.evaluate(() => nearest().tracks[0].id), h = await page(gu.slice(gu.indexOf("#"))); await h.waitForTimeout(1200); assert.equal(await h.evaluate(() => nearest().tracks[0].id), gid, "Schallplatte");
+  },
+  "Suche, Nur Deutsch, Merkliste": async () => {
+    const p = await page("#1966/500"); await p.evaluate(() => document.querySelector("#langSel [data-l=de]").click()); assert.equal(await p.evaluate(() => STATIONS.flatMap(s => s.tracks).filter(t => t.lang !== "de").length), 0);
+    await p.click("#menuBtn"); await p.fill("#find", "kennedy inaugural"); await until(p, () => document.querySelectorAll("#findList button").length > 0); await p.click("#findList button"); await playing(p, 15000); assert(/kennedy/i.test(await p.innerText("#title")), await p.innerText("#title"));
+    await p.click("#tunerInfo"); await p.click("#progNow .star"); assert.equal(await p.evaluate(() => KEEP.length), 1); await p.evaluate(() => setSpecial("merk")); await p.waitForTimeout(600); assert.equal(await p.evaluate(() => STATIONS.length), 1); assert.deepEqual(p.errs, []);
+  },
+  "Weltempfänger": async () => {
+    const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000); assert.equal(await p.evaluate(() => nearest().uuid), "u77", "geteilter Live-Sender");
+    await p.evaluate(() => GLOBE.go(GLOBE.list().all.find(x => x.uuid === "u85"))); await until(p, () => nearest() && nearest().uuid === "u85" && nearest().started);
+    assert.equal(await p.evaluate(() => STATIONS.length), 40); await p.evaluate(() => GLOBE.go(GLOBE.list().all.find(x => x.uuid === "u3"))); await until(p, () => nearest().uuid === "u3" && nearest().started); assert(!/javascript:/.test(await p.innerHTML("#meta")), "gefährlicher Link");
+    await p.evaluate(() => GLOBE.toggleFav()); await p.evaluate(() => flipScale(1)); await until(p, () => STATIONS.length === 1); await p.evaluate(() => { flipping = false; flipScale(-1); }); await until(p, () => STATIONS.length === 40);
+    await p.evaluate(() => setYear(1950)); await p.waitForTimeout(1500); assert.equal(await p.evaluate(() => special), null); assert.deepEqual(p.errs, []);
+  },
+  "Start mit Vorführung, Sonderprogramme": async () => {
+    const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
+    for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);
+  },
+  "Offline und lahmes Netz": async () => {
+    const p = await page("#1962/500", {sw: true}); await until(p, () => navigator.serviceWorker.controller); await p.reload(); await until(p, () => catalog[1962]); await p.waitForTimeout(1500);
+    await p.context().setOffline(true); await p.reload(); await until(p, () => STATIONS.length > 3, null, 8000); assert.deepEqual(p.errs, []);
+  },
+};
+(async () => {
+  await new Promise(r => server.listen(0, r)); base = `http://localhost:${server.address().port}`; browser = await chromium.launch({args: ["--autoplay-policy=no-user-gesture-required"]});
+  const list = Object.entries(TESTS).filter(([n]) => !process.argv[2] || n.includes(process.argv[2])); let bad = 0;
+  const run = async () => { for (let x; x = list.shift();) { const t = Date.now(); try { await x[1](); console.log(`ok      ${x[0]} (${((Date.now() - t) / 1000).toFixed(1)} s)`); } catch (e) { bad++; console.log(`FEHLER  ${x[0]}: ${String(e.message).slice(0, 400)}\n${(e.stack || "").split("\n").filter(l => l.includes("smoke.js")).slice(0, 2).join("\n")}`); } } };
+  await Promise.all([run(), run(), run(), run()]); await browser.close(); server.close(); process.exit(bad ? 1 : 0);
+})();

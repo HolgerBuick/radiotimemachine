@@ -6,14 +6,14 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const KHZ = v => Math.round(520 + v * 1090) + " kHz", MTR = v => Math.round(600 - v * 400) + " m";
 const MHZ = v => (87.5 + v * 20.5).toFixed(1) + " MHz", MHZ2 = v => (87.5 + v * 20.5).toFixed(2) + " MHz";
 const ERAS = [
-  {key: "1900", from: 1900, name: "Grammophon – Platten wechseln", brand: "Phonograph", max: 9, unit: v => { const l = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = l.findIndex(s => Math.abs(s.pos - v) < .002); return i < 0 ? "–" : `Platte ${i + 1}/${l.length}`; }, range: [0, 1], hp: 520, lp: 2400, noise: .17},
+  {key: "1900", from: 1900, name: "Grammophon – Platten wechseln", brand: "Phonograph", max: 9, unit: v => { const l = STATIONS.filter(s => s.tracks.length), i = l.findIndex(s => Math.abs(s.pos - v) < .002); return i < 0 ? "–" : `Platte ${i + 1}/${l.length}`; }, range: [0, 1], hp: 520, lp: 2400, noise: .17},
   {key: "1920", from: 1920, name: "Batterie-Empfänger im Holzkasten", brand: "Æther", max: 10, unit: MTR, range: [600, 200], hp: 420, lp: 2200, noise: .12},
   {key: "1931", from: 1931, name: "Kathedral-Radio", brand: "Nordlicht", max: 14, unit: MTR, range: [600, 200], hp: 300, lp: 2800, noise: .10},
   {key: "1939", from: 1939, name: "Bakelit-Kleinsuper", brand: "Weltklang", max: 20, unit: KHZ, range: [520, 1610], hp: 220, lp: 3600, noise: .08},
   {key: "1949", from: 1949, name: "Superhet mit magischem Auge", brand: "Orion", max: 28, unit: KHZ, range: [520, 1610], hp: 150, lp: 5500, noise: .055},
   {key: "1960", from: 1960, name: "Transistor-Koffergerät", brand: "Sonett", max: 18, unit: MHZ, range: [88, 108], hp: 200, lp: 5000, noise: .05},
   {key: "1970", from: 1970, name: "Stereo-Receiver, Teakgehäuse", brand: "Tonmeister", max: 32, unit: MHZ, range: [88, 108], hp: 60, lp: 13000, noise: .022},
-  {key: "antike", from: 9999, name: "Orakel – Schriftrollen", brand: "ΔΕΛΦΟΙ", max: 8, unit: v => { const l = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = l.findIndex(s => Math.abs(s.pos - v) < .002); return i < 0 ? "–" : `Rolle ${i + 1}/${l.length}`; }, range: [0, 1], hp: 200, lp: 3200, noise: .08},
+  {key: "antike", from: 9999, name: "Orakel – Schriftrollen", brand: "ΔΕΛΦΟΙ", max: 8, unit: v => { const l = STATIONS.filter(s => s.tracks.length), i = l.findIndex(s => Math.abs(s.pos - v) < .002); return i < 0 ? "–" : `Rolle ${i + 1}/${l.length}`; }, range: [0, 1], hp: 200, lp: 3200, noise: .08},
   {key: "2100", from: 9999, name: "Holo-Resonator", brand: "AETHER-9", max: 20, unit: v => (2100 + v * 900).toFixed(2) + " THz", range: [2100, 3000], hp: 40, lp: 18000, noise: .004},
   {key: "1980", from: 1980, name: "Digital-Tuner", brand: "T U N E R", max: 36, unit: MHZ2, range: [88, 108], hp: 30, lp: 17000, noise: .01}];
 const eraOf = y => ERAS.filter(e => y >= e.from).pop();
@@ -29,8 +29,6 @@ let special = null, specials = {}, catalog = {}, on = false, year = 1949, tune =
 
 const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 const pref = t => t.lang === "de" || t.lang === "ar" ? 1 : 0;
-const MODES = {antike: 1890, live: 1998, zukunft: 2013};   // Mitte der Zonen auf dem Zeitregler (1880–2020)
-const modeAt = v => v < 1900 ? "antike" : v <= 1990 ? null : v <= 2005 ? "live" : "zukunft";
 const SEQ = ["antike", ...Array.from({length: 91}, (_, i) => 1900 + i), "live", "zukunft"];
 const MODE_TXT = {
   antike: {brand: "Chronos", era: "Ferne Vergangenheit – Hörspiele", dock: "Ferne Vergangenheit · Radio-Hörspiele", year: "🏛 Antike", era_key: "1920",
@@ -39,26 +37,11 @@ const MODE_TXT = {
   zukunft: {brand: "Futura", era: "Zukunft – Science-Fiction-Hörspiele", dock: "Zukunft · Science-Fiction-Hörspiele", year: "🚀 Zukunft",
     info: "Zukunft – Science-Fiction-Hörspiele aus dem Radio."}
 };
-let liveExtra = [], liveTried = false, MOMENTS = {};
+let MOMENTS = {};
 function modeTxt(k) {
   if (MODE_TXT[k]) return MODE_TXT[k];
   const m = MOMENTS[k]; if (!m) return {};
   return {brand: undefined, era: m.title, dock: "Historischer Moment · " + m.title, year: m.shown, info: `${m.title} (${m.shown}) – dreh an der Sendersuche.`};
-}
-async function fetchLive() {   // aktuelle Nachrichten-/Talk-Sender (arabisch, deutsch, englisch) aus dem Radio-Browser-Verzeichnis
-  const out = [], seen = new Set(), servers = ["https://de1.api.radio-browser.info", "https://nl1.api.radio-browser.info", "https://at1.api.radio-browser.info"];
-  const jobs = []; for (const [lang, code] of [["german", "de"], ["arabic", "ar"], ["english", "en"]]) for (const tag of ["news", "talk", "culture", "history", "politics"]) jobs.push([lang, code, tag]);
-  await Promise.all(jobs.map(async ([lang, code, tag]) => {
-    for (const base of servers) {
-      try {
-        const c = new AbortController(); setTimeout(() => c.abort(), 4000);
-        const r = await fetch(`${base}/json/stations/search?language=${lang}&tag=${tag}&order=clickcount&reverse=true&limit=15&hidebroken=true&is_https=true`, {signal: c.signal});
-        (await r.json()).forEach(x => { const u = x.url_resolved || x.url; if (u && u.startsWith("https://") && !seen.has(u)) { seen.add(u); out.push({id: "rb:" + x.stationuuid, title: x.name + " – Live", station: x.name.slice(0, 24), url: u, source: x.homepage || "https://www.radio-browser.info/", license: "Live-Stream", lang: code, live: true}); } });
-        break;
-      } catch {}
-    }
-  }));
-  return out;
 }
 // Rotation wie im echten Radio: was du schon gehört hast, kommt erst wieder, wenn der Rest dran war
 const HEARD = (() => { try { return new Set(JSON.parse(localStorage.getItem("rtm-heard") || "[]")); } catch { return new Set(); } })();
@@ -87,12 +70,13 @@ function onAir(s) {   // → {i: Nummer der laufenden Aufnahme, off: Sekunden se
   for (let n = 0; n < s.tracks.length && s.tracks[i].bad; n++) { i = (i + 1) % s.tracks.length; p = 0; }   // nicht abrufbare Aufnahmen überspringen
   return {i, off: p};
 }
-const nearest = () => STATIONS.filter(s => s.tracks.length && Math.abs(s.pos - tune) < .03).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];   // eingestellter Sender
-function airNow(s, i) { s.shift = (s.shift || 0) + startOf(s, i) - clockPos(s); }   // Uhr dieses Senders so stellen, dass Aufnahme i jetzt beginnt
+function closest(p = tune) { let b, d = 9; for (const s of STATIONS) if (s.tracks.length && Math.abs(s.pos - p) < d) { b = s; d = Math.abs(s.pos - p); } return b; }
+const nearest = () => { const s = closest(); return s && Math.abs(s.pos - tune) < .03 ? s : undefined; };   // eingestellter Sender
+function airNow(s, i, at = 0) { s.shift = (s.shift || 0) + startOf(s, i) + Math.min(at, dur(s.tracks[i]) - 1) - clockPos(s); }   // Uhr dieses Senders so stellen, dass Aufnahme i jetzt beginnt (bzw. bei Sekunde „at“ steht)
 const seededShuffle = (l, seed) => { const r = seeded(seed), a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL", it: "IT", pl: "PL", el: "EL", fr: "FR", ru: "RU", ja: "JA", zh: "ZH"};
 function buildSpecialStations() {
-  const by = {}; ((specials[special]?.tracks || []).concat(special === "live" ? liveExtra : [])).forEach(t => (by[t.station || "Sender"] ||= []).push(t));
+  const by = {}; (specials[special]?.tracks || []).forEach(t => (by[t.station || "Sender"] ||= []).push(t));
   const T = Object.entries(by), r = seeded(911);   // gleicher Sendername = ein Sender mit Playlist
   for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
   const chrono = specials[special]?.chrono; if (chrono) T.sort((a, b) => (+a[0] || 9999) - (+b[0] || 9999));   // „Heute vor … Jahren“: die Skala ist ein Zeitstrahl
@@ -196,11 +180,11 @@ function buildStations() {
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
-const killEl = el => { try { el.pause(); el.removeAttribute("src"); el.load(); } catch {} };   // Verbindung wirklich schließen (pause() lässt den Download weiterlaufen)
+const killEl = el => { try { if (el.src.startsWith("blob:")) URL.revokeObjectURL(el.src); el.pause(); el.removeAttribute("src"); el.load(); } catch {} };   // Verbindung wirklich schließen (pause() lässt den Download weiterlaufen)
 let cacheAbort = null;
 function release(s) {   // Sender loslassen: Verbindung schließen, damit die Leitung für den nächsten frei ist
   s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; }
-  s.started = s.loading = s.caching = s.done = s.warm = false; s.heard = false; s.waitSince = 0; s.from = 0;
+  s.started = s.loading = s.caching = s.done = s.warm = false; s.heard = s.resumed = false; s.waitSince = s.stuck = 0; s.from = 0; s.resumeAt = null;
   if (s.gain) { s.gain.disconnect(); s.gain = null; }
 }
 function stopAll() {
@@ -209,7 +193,7 @@ function stopAll() {
 
 let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
 const snapOn = () => (shownEra === "1900" || shownEra === "antike") && STATIONS.some(s => s.tracks.length);
-const setTune = v => { goal = null; goalRun++; if (Math.abs(v - raw) > .001) dir = v > raw ? 1 : -1; raw = clamp(v); tune = snapOn() ? STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - raw) - Math.abs(b.pos - raw))[0].pos : raw; update(); };
+const setTune = v => { goal = null; goalRun++; if (Math.abs(v - raw) > .001) dir = v > raw ? 1 : -1; raw = clamp(v); tune = snapOn() ? closest(raw).pos : raw; update(); };
 
 // ---------- Knöpfe (Drehen im Kreis) ----------
 function knob(el, get, set, {step = .01, spin = 270}) {
@@ -259,7 +243,7 @@ function flipScale(dir) {   // Skalenwalze (Achteck) eine Seite weiter klappen �
     setTimeout(() => { s2.className = s2.className.replace(/ ?flip\S*/g, ""); flipping = false; }, 190);
   }, 170);
 }
-function sfx(kind) {   // kleine mechanische Geräusche: Walze klappt, Jalousie rattert, Rändelring tickt
+function sfx(kind) {   // mechanisches Geräusch: Walze klappt, Nadel setzt auf
   try {
     if (!ctx) return; if (ctx.state === "suspended") ctx.resume(); const t = ctx.currentTime, sr = ctx.sampleRate;
     const burst = (at, dur, freq, q, gain) => {
@@ -269,8 +253,6 @@ function sfx(kind) {   // kleine mechanische Geräusche: Walze klappt, Jalousie 
       s.connect(f).connect(g).connect(ctx.destination); s.start(t + at);
     };
     if (kind === "flip") { burst(0, .04, 900, 1.5, .5); burst(.12, .05, 500, 1.2, .6); }
-    else if (kind === "flap") { for (let i = 0; i < 9; i++) burst(i * .07, .03, 1400 + Math.random() * 600, 2, .22); }
-    else if (kind === "tick") burst(0, .012, 3200, 3, .18);
   } catch {}
 }
 // ---------- Skala ----------
@@ -278,7 +260,7 @@ let lastRec = null;
 function showLabel(t) {   // Etikettenfoto groß ansehen; Antippen schließt
   if (!t || !t.img) return; const id = t.id.slice(3), box = $("labelBox");
   $("lbImg").style.backgroundImage = `url("${t.img}"), url("https://archive.org/services/img/${id}")`;
-  $("lbTitle").textContent = recTitle(t); $("lbSrc").href = t.source || "#"; box.hidden = false; requestAnimationFrame(() => box.classList.add("open"));
+  $("lbTitle").textContent = recTitle(t); $("lbSrc").href = webUrl(t.source); box.hidden = false; requestAnimationFrame(() => box.classList.add("open"));
 }
 $("labelBox").onclick = e => { if (e.target.id === "lbSrc") return; const box = $("labelBox"); box.classList.remove("open"); setTimeout(() => box.hidden = true, 250); };
 const labelIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const b = e.target; b.style.setProperty("--lab", `url("${b.dataset.lab}")`); b.classList.add("photo"); labelIO.unobserve(b); } }), {rootMargin: "200px"});
@@ -400,7 +382,7 @@ function buildScale() {
   STATIONS.forEach((s, i) => h += `<span class="stn${s.de || s.pri ? " de" : ""}${STATIONS.length > 30 && i % 2 && !s.pri ? " lo" : ""} row${STATIONS.length > 12 ? i % 3 : STATIONS.length > 6 ? i % 2 : 0}" style="left:${s.pos * 100}%" title="${esc(s.name)} · ${esc(s.tag)}"><span class="sn" style="max-width:${mw}px">${esc(s.name)}</span><small style="max-width:${mw}px">${esc(s.tag)}${s.de ? " · DE" : ""}</small></span>`);
   $("scale").classList.toggle("dense", STATIONS.length > 12); $("scale").classList.toggle("huge", STATIONS.length > 30); $("scale").innerHTML = h;
   const st = $("stack"); st.innerHTML = "";
-  if (shownEra === "1900") STATIONS.slice().sort((a, b) => a.pos - b.pos).forEach((s, i) => {
+  if (shownEra === "1900") STATIONS.forEach((s, i) => {
     const b = document.createElement("button"), hue = [...s.tracks[0].id].reduce((h, c) => h * 31 + c.charCodeAt(0) >>> 0, 7) % 360;
     // alte Papierhülle vom Flohmarkt: vergilbt, Ringabdruck der Platte, Flecken, eingerissene Ecke – jede etwas anders
     const r = k => ((hue * 9301 + k * 49297) % 233280) / 233280, heads = ["Schallplatte", "Sprechplatte", "Neueste Aufnahmen", "Disque", "Record", "Sprechmaschinen-Platte", "Phono-Haus"];
@@ -424,18 +406,17 @@ function buildScale() {
 let goal = null, goalRun = 0, dir = 1;
 function goTo(pos) {   // der Zielsender lädt schon, während die Nadel noch wandert
   const from = tune, t0 = performance.now(), run = ++goalRun; if (pos !== from) dir = pos > from ? 1 : -1;
-  goal = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - pos) - Math.abs(b.pos - pos))[0] || null;
+  goal = closest(pos) || null;
   (function step(t) { if (run !== goalRun) return; const p = clamp((t - t0) / 450); if (p >= 1) goal = null; tune = from + (pos - from) * (1 - Math.pow(1 - p, 3)); raw = tune; update(); if (p < 1) requestAnimationFrame(step); })(t0);
 }
 
-function closest() { return STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0]; }
 function land() {   // nach dem Einschalten oder einem Jahreswechsel nicht im Rauschen stehen bleiben: die Nadel gleitet zum nächsten Sender
   const s = on && !settling && !goal && special !== "live" && closest(); if (s && s.q < .5) goTo(s.pos);
 }
 
 // ---------- Audio ----------
 function initAudio() {
-  ctx = new AudioContext(); const n = nodes;
+  ctx = new AudioContext(); const n = nodes; ctx.onstatechange = () => ctx.state === "interrupted" || setTimeout(wake, 300);
   n.hp = ctx.createBiquadFilter(); n.hp.type = "highpass"; n.lp = ctx.createBiquadFilter(); n.lp.type = "lowpass";
   n.master = ctx.createGain(); n.hp.connect(n.lp).connect(n.master).connect(ctx.destination);
   const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), d = buf.getChannelData(0);
@@ -455,7 +436,10 @@ function whoosh() {
   nodes.lp.frequency.cancelScheduledValues(t); nodes.lp.frequency.setValueAtTime(250, t);
   nodes.lp.frequency.exponentialRampToValueAtTime(Math.min(20000, E.lp * toneMul()), t + 1); nodes.boost = performance.now() + 900;
 }
-const noCors = () => { try { return new Set(JSON.parse(localStorage.getItem("rtm-nocors") || "[]")); } catch { return new Set(); } };
+// Server, die nur ohne Klangfilter abspielbar sind. Gemerkt wird ein Server erst, wenn es ohne Filter nachweislich klappt;
+// ein einzelner Ladefehler darf den Filter nicht dauerhaft abschalten. Das Internet Archive erlaubt den Filter immer.
+const NOCORS = (() => { try { localStorage.removeItem("rtm-nocors"); return new Set(JSON.parse(localStorage.getItem("rtm-nocors2") || "[]")); } catch { return new Set(); } })();
+function noCors(host) { if (!host || /(^|\.)archive\.org$/.test(host) || NOCORS.has(host)) return; NOCORS.add(host); try { localStorage.setItem("rtm-nocors2", JSON.stringify([...NOCORS].slice(-300))); } catch {} }
 // Streaming: Die Aufnahme beginnt sofort zu spielen. Gespeichert (Cache) wird nur der Sender, den du gerade hörst.
 const cachedSet = new Set(), CACHE_MAX_MB = 12, CACHE_MAX_N = 30;
 async function trimCache() {   // Cache klein halten: nur die letzten Aufnahmen, keine großen Dateien (sonst wird das Handy langsam)
@@ -484,7 +468,9 @@ function warmUp(s, el) {
 function coolDown(s, keep) { s.warm = false; if (!s.el) return; if (!keep) s.el.pause(); s.el.muted = false; }
 async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von vorn; sonst dort einsteigen, wo die Sendeuhr steht
   if (!ctx) return; let seek = 0;
-  if (!cont && clocked(s)) { const a = onAir(s); s.idx = a.i; seek = a.off < 4 ? 0 : a.off; }
+  s.resumed = s.resumeAt != null;
+  if (s.resumed) { seek = s.resumeAt; s.resumeAt = null; if (clocked(s)) airNow(s, s.idx %= s.tracks.length, seek); }   // genau dort weiter, wo es unterbrochen wurde
+  else if (!cont && clocked(s)) { const a = onAir(s); s.idx = a.i; seek = a.off < 4 ? 0 : a.off; }
   s.loading = true; s.live = true; s.from = seek; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.t0 = performance.now(); s.status = "lädt …";
   let url = t.u2 || t.url, cached = false, viaDirect = !!t.u2;   // u2 = direkte Server-Adresse (spart die langsame archive.org-Weiterleitung)
   try {   // schon lokal gespeichert?
@@ -492,7 +478,9 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
   } catch {}
   if (tok !== s.tok) return;
   const next = reason => {
-    if (s.el) { killEl(s.el); } s.el = null; s.loading = false; s.idx = (s.idx + 1) % s.tracks.length;
+    if (s.el) killEl(s.el); s.el = null; s.loading = false;
+    if (reason && navigator.onLine === false) { s.resumeAt = seek; s.cool = performance.now() + 4000; s.status = "Keine Internetverbindung"; update(); return; }   // kein Netz: Stelle merken statt Aufnahmen zu überspringen
+    s.idx = (s.idx + 1) % s.tracks.length;
     if (reason) {
       t.bad = true; s.status = reason;
       if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + 20000; s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); return; }
@@ -516,7 +504,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
     el.addEventListener("playing", () => {
       if (s.el !== el) return; if (s.warm) { coolDown(s); update(); return; }   // nur vorgeladen: bereit, aber still
       if (!s.started) { const w = Math.max(0, (s.rec && ready || performance.now()) - (cont ? s.t0 : wantAt)) / 1000, sec = w.toFixed(1).replace(".", ","); s.status = cached ? "💾 lokal" : w < .3 ? "⚡ sofort" : `📡 ${sec} s`; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
-      s.started = true; s.fail = 0; s.waitSince = 0; update();
+      s.started = true; s.fail = 0; s.waitSince = 0; if (!viaGraph) noCors(host); update();
       if (!cached && !s.caching && window.caches && !t.live && !navigator.connection?.saveData) {   // im Hintergrund lokal ablegen, aber erst wenn der Stream läuft
         s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok && s.el === el) { s.status = "💾 lokal"; update(); } }); }, 60000);
       }
@@ -525,24 +513,26 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       if (s.rec) { if (s.sig > .5) setTimeout(() => { if (s.sig > .5) jump(1); }, 1500); s.done = true; return; }   // Plattenwechsler: nächste Platte auflegen
       next(); });   // Programm läuft live weiter
     el.addEventListener("error", () => {
-      if (tok !== s.tok || dead) return; dead = true; el.pause(); el.removeAttribute("src");
+      if (tok !== s.tok || dead) return; dead = true;
+      if (s.started && !cached && performance.now() - (s.againAt || -1e6) > 30000) { again(s, el.currentTime); return; }   // Verbindung mitten im Spielen abgerissen
+      el.pause(); el.removeAttribute("src");
       if (viaDirect && !cached && !s.started) { viaDirect = false; url = t.url; start(viaGraph); return; }   // direkter Link veraltet: normalen Link nehmen
-      if (viaGraph && !cached && !s.started) { const n = noCors(); n.add(host); try { localStorage.setItem("rtm-nocors", JSON.stringify([...n])); } catch {} start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
+      if (viaGraph && !cached && !s.started) { start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
       s.started = false; s.caching = false; next("Datei nicht abrufbar – nächste Aufnahme");
     });
     if (on && s === want && s.sig > .03 && (!s.rec || ARM.isDown())) { s.heard = true; el.play().catch(() => {}); }   // sonst startet ihn update(), sobald er hörbar wird
     else if (s !== want || !on || s.rec) warmUp(s, el);
     update();
   };
-  start(!noCors().has(host));
+  start(!NOCORS.has(host));
 }
 
 // ---------- Aktualisierung ----------
 function update() {
   const E = ERAS.find(e => e.key === shownEra);
-  const near = STATIONS.filter(s => s.tracks.length).sort((a, b) => Math.abs(a.pos - tune) - Math.abs(b.pos - tune))[0];
+  const near = closest();
   if (near) near.d = Math.abs(near.pos - tune);
-  if (clocked(near) && !near.el && !near.loading) near.idx = onAir(near).i;
+  if (clocked(near) && !near.el && !near.loading && near.resumeAt == null) near.idx = onAir(near).i;
   if (document.activeElement !== $("volSlider")) $("volSlider").value = vol;
   $("needle").style.left = tune * 100 + "%"; drawTune(); drawTone(); drawVol();
   $("freq").textContent = E.unit(tune); $("year").textContent = !special ? "Jahr" : special === "live" ? "● " + new Date().toLocaleDateString("de-DE", {day: "2-digit", month: "2-digit", year: "2-digit"}) : MOMENTS[special] ? (near && near.d < .03 && (near.track || near.tracks[0]).date && /^\d{4}-\d\d-\d\d/.test((near.track || near.tracks[0]).date) ? (near.track || near.tracks[0]).nodate ? near.name : (near.track || near.tracks[0]).date.slice(0, 10).split("-").reverse().join(".") : MOMENTS[special].shown) : MODE_TXT[special].year;
@@ -552,8 +542,8 @@ function update() {
   if (shownEra === "1900") showRecord(near);
   if (special === "live") GLOBE.mark(near && Math.abs(near.pos - tune) < .03 ? near.uuid : null);
   $("stnWord").textContent = shownEra === "1900" ? "Platte" : shownEra === "antike" ? "Rolle" : "Sender";
-  { const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = (i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : "") + (i >= 0 && near.tracks.length > 1 ? ` · Beitrag ${near.idx % near.tracks.length + 1}/${near.tracks.length}` : ""); }
-  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : special === "live" ? (document.querySelector(".gwin.closed") ? "noch keine Favoriten – ☆ antippen" : "hier keine Sender – Kugel weiterdrehen") : special || catalog[year] ? "keine Sender in diesem Jahr" : failed.has(year) ? "keine Verbindung" : `${year} wird geladen …`;
+  { const L = STATIONS.filter(s => s.tracks.length), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = (i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : "") + (i >= 0 && near.tracks.length > 1 ? ` · Beitrag ${near.idx % near.tracks.length + 1}/${near.tracks.length}` : ""); }
+  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : special === "live" ? "hier keine Sender – Kugel weiterdrehen" : special || catalog[year] ? "keine Sender in diesem Jahr" : failed.has(year) ? "keine Verbindung" : `${year} wird geladen …`;
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
     s.d = Math.abs(tune - s.pos); s.q = s.d >= W ? 0 : Math.pow(1 - s.d / W, 1.6); s.sig = s.tracks.length ? s.q : 0;
@@ -564,7 +554,7 @@ function update() {
   $("eye").style.setProperty("--w", (1 - lvl) * 95 + "deg"); $("eye").style.setProperty("--lvl", lvl);
   $("smeter").style.setProperty("--s", (-48 + lvl * 96) + "deg");
   document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", on && bq * a.length > a.length - 1 - k));
-  tuneIn(best, bq); const wait = !!best && bq > .5 && !best.started && !best.done;   // Sender eingestellt, aber der Ton ist noch unterwegs
+  tuneIn(best, bq); const wait = !!best && bq > .5 && (!best.started || best.stuck > 2) && !best.done;   // Sender eingestellt, aber der Ton ist noch unterwegs
   $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? (wait ? (best.cool > performance.now() ? "– gestört" : "… lädt") : "● EMPFANG") : bq > .05 ? "~ schwach" : "Rauschen";
   if (ctx && on) {
     const t = ctx.currentTime;
@@ -582,9 +572,9 @@ function update() {
       else if (g > 0 && s.el.paused && !s.done) { if (clocked(s) && s.el.readyState) catchUp(s); s.heard = true; if (s.el) s.el.play().catch(() => {}); }
     });
     if (best && bq > .5 && on) {   // Wächter: kommt der eingestellte Sender nach 9 s nicht, nächste Aufnahme versuchen
-      if (best.started || !best.tracks.length) best.waitSince = 0;
+      if (best.started || !best.tracks.length || best.cool > performance.now()) best.waitSince = 0;
       else if (!best.waitSince) best.waitSince = performance.now();
-      else if (performance.now() - best.waitSince > 9000) {
+      else if (performance.now() - best.waitSince > (best.resumed ? 25000 : 9000)) {
         if (best.from) { const i = best.idx; release(best); best.idx = i; airNow(best, i); loadStation(best, true); best.status = "Einstieg dauert zu lange – von vorn"; }   // Sprung in die Mitte klappt nicht: Anfang spielen
         else if (best.tracks.length > 1) { const i = (best.idx + 1) % best.tracks.length; release(best); best.idx = i; if (clocked(best)) airNow(best, i); loadStation(best, true); best.status = "Server zu langsam – nächste Aufnahme"; }
       }
@@ -599,6 +589,16 @@ function update() {
 }
 // Zurück auf einem schon geladenen Sender: nach kurzer Pause (oder frisch vorgeladen) geht es sofort weiter und die Sendeuhr richtet
 // sich danach; nach längerer Pause springt er dorthin, wo das Programm inzwischen steht.
+function again(s, pos) {   // denselben Beitrag an derselben Stelle neu laden
+  const i = s.idx; release(s); s.idx = i; s.againAt = wantAt = performance.now(); s.resumeAt = s.tracks[i % s.tracks.length].live ? null : Math.max(0, pos - 1); loadStation(s); s.status = "Verbindung wird erneuert …"; update();
+}
+function watch(s) {   // läuft der Ton wirklich weiter? Nach einem Netzwechsel bleibt ein Stream sonst stumm stehen
+  const el = s.el; if (!s.started || s.done || !el || el.paused || ctx.state !== "running") { s.stuck = 0; return; }
+  if (el.currentTime !== s.lastT) { s.lastT = el.currentTime; if (s.stuck > 2) { s.stuck = 0; update(); } s.stuck = 0; return; }
+  s.stuck = (s.stuck || 0) + 1; if (s.stuck === 3) update(); if (s.stuck >= 10) again(s, el.currentTime);
+}
+const wake = () => { if (on && ctx && ctx.state !== "running" && !document.hidden) ctx.resume().then(update, () => {}); };   // nach Anruf oder Sperrbildschirm halten Handys den Ton an
+document.addEventListener("visibilitychange", wake);
 function catchUp(s) {
   const pos = startOf(s, s.idx) + s.el.currentTime, T = total(s), late = ((clockPos(s) - pos) % T + T) % T, a = onAir(s);
   if (!s.heard || late < 90 || late > T - 30) { s.shift = (s.shift || 0) + pos - clockPos(s); return; }
@@ -609,7 +609,7 @@ function catchUp(s) {
 // Sendestelle geladen – zuerst in der Richtung, in die zuletzt geschaltet wurde. Alles andere wird geschlossen.
 const DWELL = 120; let settling = false, want = null, wantAt = 0, everOn = false;
 function neighbours(b) {
-  const L = STATIONS.filter(s => s.tracks.length).sort((x, y) => x.pos - y.pos), i = L.indexOf(b), n = L.length;
+  const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(b), n = L.length;
   const steps = navigator.connection?.saveData ? [dir] : special === "live" ? [dir, -dir] : [dir, -dir, 2 * dir, -2 * dir];
   return [...new Set(steps.map(k => L[((i + k) % n + n) % n]))].filter(s => s !== b);
 }
@@ -626,6 +626,7 @@ function tuneIn(best, bq) {
   if (!ok || near.filter(s => busy(s) && performance.now() - s.t0 < 6000).length > 1) return;   // höchstens zwei zugleich; ein hängender Nachbar hält die anderen nicht auf
   const nx = near.find(s => !s.el && !s.loading && !cooling(s)); if (nx) { loadStation(nx); setTimeout(update, 0); }
 }
+const webUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";   // Adressen aus fremden Verzeichnissen: nur echte Webseiten verlinken
 function licenseBadge(l = "") {
   l = l.toLowerCase(); if (l.includes("live")) return "Live-Stream";
   return /publicdomain|public domain|gemeinfrei|^pd/.test(l) ? "gemeinfrei" : /creativecommons|^cc[ -]/.test(l) ? "Creative Commons" : "Lizenz unklar";
@@ -639,10 +640,9 @@ function info(best, bq) {
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
     const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); T.textContent = best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt; T.title = t.title;
-    const a = document.createElement("a"); a.href = t.source; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quelle";
-    M.innerHTML = isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "";
-    M.insertAdjacentHTML("beforeend", `<span class="lic">${licenseBadge(t.license)}</span> `); M.append(a); if (best.status) M.prepend(best.status + " · ");
-    if (!t.live) { const r = document.createElement("a"); r.href = "hinweise.html#rechte"; r.textContent = "Rechte / melden"; r.className = "report"; M.append(" · ", r); }
+    const h = (best.status ? esc(best.status) + " · " : "") + (isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "")
+      + `<span class="lic">${licenseBadge(t.license)}</span> <a href="${esc(webUrl(t.source))}" target="_blank" rel="noopener">Quelle</a>${t.live ? "" : ` · <a href="hinweise.html#rechte" class="report">Rechte / melden</a>`}`;
+    if (M.html !== h || !M.firstElementChild) { M.html = h; M.innerHTML = h; }
   } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
   else if (special) { T.textContent = modeTxt(special).info + (specials[special]?.chrono ? "" : " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."); M.textContent = special === "911" ? "Arabisch: Irak- und Palästina-Fernsehen sowie Al Jazeera (nur Ton). Archivmaterial, Lizenz unklar." : special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
   else if (STATIONS.length === 0) { T.textContent = !catalog[year] ? (failed.has(year) ? "Das Archiv ist gerade nicht erreichbar. Sobald wieder Internet da ist, geht es weiter." : "") : `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
@@ -651,7 +651,7 @@ function info(best, bq) {
 
 // ---------- Sender springen (Tasten in der unteren Leiste) ----------
 function jump(dir) {
-  const list = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos); if (!list.length) return;
+  const list = STATIONS.filter(s => s.tracks.length); if (!list.length) return;
   const e = .004, next = dir > 0 ? list.find(s => s.pos > tune + e) : [...list].reverse().find(s => s.pos < tune - e);
   goTo((next || (dir > 0 ? list[0] : list[list.length - 1])).pos);   // am Ende springt es auf der anderen Seite weiter
 }
@@ -733,7 +733,7 @@ function buildMenu() {
     li.append(b); ul.append(li);
   });
 }
-const openMenu = () => { closeSheets("momentMenu"); loadMoments().then(() => { $("momentMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); }); };
+const openMenu = () => { closeSheets("momentMenu"); loadMoments().then(() => { histDraw(); $("momentMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); }); };
 // ---------- Suche im ganzen Katalog ----------
 const fold = s => String(s || "").toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const ALSO = Object.fromEntries("mauer:berlin wall|mauerfall:berlin wall|mond:moon|mondlandung:apollo 11|krieg:war|weltkrieg:world war|frieden:peace|weihnacht:christmas|weihnachten:christmas|weihnachtslied:christmas|rede:speech,address|ansprache:address,speech|nachrichten:news|hoerspiel:radio play,theater,theatre|praesident:president|koenig:king|koenigin:queen|fruehling:spring|sommer:summer|herbst:autumn|winter:winter|liebe:love|walzer:waltz,valse|marsch:march|lied:song|maerchen:fairy tale|boxen:boxing,fight|fussball:football,soccer|olympia:olympic|wahl:election|frauen:women|frauenrechte:suffrage|kirche:church|papst:pope|juden:jewish,jews|atombombe:atomic bomb,hiroshima|raumfahrt:space,apollo|russland:russia|sowjetunion:soviet|amerika:america|wetter:weather|werbung:commercial,advertis|geschichte:history|musik:music|orchester:orchestra|angriff:attack|invasion:d-day,invasion|flugzeug:airplane,aviation|zeppelin:hindenburg|kurzwelle:shortwave|gedicht:poem,poetry|interview:interview".split("|").map(x => { const [k, v] = x.split(":"); return [k, v.split(",")]; }));   // deutsche Suchwörter finden auch englische Titel
@@ -749,16 +749,18 @@ async function find() {
   hit.slice(0, 100).forEach(x => {
     const li = document.createElement("li"), b = document.createElement("button"), t = recTitle(x);
     b.innerHTML = `<span class="mi">${x.y}</span><span class="mt"><b>${esc(t)}</b><small>${[x.c && !t.includes(x.c) && esc(x.c), x.lang && esc(langName(x.lang))].filter(Boolean).join(" · ")}</small></span>`;
-    b.onclick = () => { $("find").blur(); closeMenu(); playFrom(x.y, x.title, x.lang); }; li.append(b); ul.append(li);
+    b.onclick = () => { $("find").blur(); closeMenu(); playFrom(x); }; li.append(b); ul.append(li);
   });
   $("momentMenu").scrollTop = 0;
 }
 $("find").oninput = () => { clearTimeout(findT); findT = setTimeout(find, 180); }; $("find").onfocus = () => { loadFind(); $("momentMenu").classList.add("searching"); };
-async function playFrom(y, title, lang) {   // Radio auf Jahr und Sender stellen und genau diese Aufnahme von vorn spielen
-  if (onlyDe && lang !== "de") { langPass = y; if (year === y && !special) rebuild(); }
-  setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 450)); if (year !== y || special) return;
-  for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.title === title); if (i >= 0) { playTrack(s, i); break; } }
-  if (!on) powerOn();
+async function playFrom({y, sp, id, title, pos = 0}) {   // Jahr (oder Sonderprogramm) und Sender einstellen und genau diese Aufnahme spielen
+  const hit = t => id ? t.id === id : t.title === title, find = () => { for (const s of STATIONS) { const i = s.tracks.findIndex(hit); if (i >= 0) return [s, i]; } };
+  if (sp) await setSpecial(sp); else { setYear(y); await loadYear(y); }
+  while (settling) await new Promise(r => setTimeout(r, 60));
+  if (sp ? special !== sp : special || year !== y) return false;   // inzwischen woanders hingedreht
+  if (!find() && !sp && onlyDe) { langPass = y; rebuild(); }   // fremdsprachige Aufnahme trotz „Nur Deutsch“
+  const f = find(); if (f) playTrack(f[0], f[1], pos); if (!on) powerOn(); return !!f;
 }
 const closeMenu = () => { $("momentMenu").classList.remove("searching"); $("momentMenu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); };
 $("menuBtn").onclick = () => $("momentMenu").hidden ? openMenu() : closeMenu();
@@ -847,10 +849,26 @@ function powerOn(quiet) {   // Radio einschalten; Browser erlauben Ton erst nach
   if (ctx && ctx.state !== "running") { const go = () => { ctx.resume(); update(); removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true); }; addEventListener("pointerdown", go, true); addEventListener("keydown", go, true); }
 }
 function saveHash() { history.replaceState(null, "", `#${special || year}/${Math.round(tune * 1000)}`); }
+let deep = null;   // Link auf eine bestimmte Aufnahme (#1963/~id) oder einen Live-Sender (#live/~uuid@Breite,Länge)
 function readHash() {
-  const m = location.hash.match(/^#(\d{3,4}|[a-z][a-z0-9-]*)(?:\/(\d{1,4}))?/); if (!m) { startSpecial = "live"; introNext = true; return; }   // ohne Link: Start im Weltempfänger mit kleiner Vorführung
-  if (m[1] === "911" || /^[a-z]/.test(m[1])) { startSpecial = m[1]; if (m[2]) tune = clamp(+m[2] / 1000); return; }
-  year = clamp(+m[1], 1900, 1990); if (m[2]) tune = clamp(+m[2] / 1000);
+  deep = null; startSpecial = false; const m = location.hash.match(/^#(\d{4}|[a-z0-9][a-z0-9-]*)(?:\/(?:~(.+)|(\d{1,4})))?$/);
+  if (!m) { startSpecial = "live"; introNext = true; return; }   // ohne Link: Start im Weltempfänger mit kleiner Vorführung
+  const y = /^\d{4}$/.test(m[1]) ? clamp(+m[1], 1900, 1990) : 0; if (y) year = y; else startSpecial = m[1];
+  if (m[3]) tune = clamp(+m[3] / 1000); if (!m[2]) return;
+  let id = m[2]; try { id = decodeURIComponent(id); } catch {}
+  if (startSpecial === "live") { const l = id.match(/^([\w-]+)@(-?[\d.]+),(-?[\d.]+)$/); if (l) { deep = {live: true}; GLOBE.aim(l[1], +l[2], +l[3]); } }
+  else deep = {y, sp: startSpecial || undefined, id};
+}
+const homeOf = t => MOMENTS[special] && specials[special]?.chrono && /^\d{4}$/.test(t.station || "") ? {y: +t.station} : special ? {sp: special} : {y: year};   // wo man eine Aufnahme wiederfindet („Heute“ und Merkliste wechseln ihren Inhalt)
+function shareData() {
+  const s = nearest(), base = location.href.split("#")[0], data = {title: "Radio-Zeitmaschine", text: "Dreh das Radio in ein anderes Jahr.", url: `${base}#${special || year}`};
+  if (s && special === "live") { const g = globeList.find(x => x.uuid === s.uuid); if (g) { data.url = `${base}#live/~${g.uuid}@${g.lat.toFixed(3)},${g.lon.toFixed(3)}`; data.text = `${g.name} live in der Radio-Zeitmaschine`; } }
+  else if (s) { const t = s.track || s.tracks[clocked(s) ? onAir(s).i : 0], h = homeOf(t); data.url = `${base}#${h.sp || h.y}/~${encodeURIComponent(t.id)}`; data.text = `„${recTitle(t)}“${h.y ? ` (${h.y})` : ""} in der Radio-Zeitmaschine`; }
+  return data;
+}
+async function shareNow(btn) {
+  const d = shareData(), was = btn.textContent; if (navigator.share) return navigator.share(d).catch(() => {});
+  try { await navigator.clipboard.writeText(d.url); btn.textContent = "✔ Link kopiert"; } catch { prompt("Link zum Kopieren:", d.url); } setTimeout(() => btn.textContent = was, 2500);
 }
 
 // ---------- Katalog, PWA, Teilen ----------
@@ -873,7 +891,7 @@ async function loadIndex() {
     $("catinfo").textContent = `Katalog: ${c.n.toLocaleString("de-DE")} Aufnahmen${c.updated ? " · Stand " + new Date(c.updated).toLocaleDateString("de-DE") : ""}`;
   } catch { $("catinfo").textContent = "Katalog nicht erreichbar"; }
 }
-addEventListener("online", () => { failed.clear(); needYear(); });
+addEventListener("online", () => { failed.clear(); STATIONS.forEach(s => s.cool = 0); needYear(); update(); });
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").then(r => setInterval(() => r.update(), 36e5));
@@ -882,20 +900,29 @@ if ("serviceWorker" in navigator) {
 let deferred;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("install").hidden = false; });
 $("install").onclick = async () => { deferred.prompt(); await deferred.userChoice; $("install").hidden = true; };
-$("share").onclick = async () => {
-  saveHash(); const d = {title: "Radio-Zeitmaschine", text: "Dreh das Radio in ein anderes Jahr.", url: location.href};
-  if (navigator.share) navigator.share(d).catch(() => {}); else { await navigator.clipboard.writeText(d.url); $("share").textContent = "✔ Link kopiert"; }
-};
+$("share").onclick = e => shareNow(e.currentTarget);
 
-readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadIndex(); (startSpecial ? Promise.resolve() : loadYear(year)).then(() => { needYear(); placeRadio(false); if (startSpecial) { const t = tune, intro = introNext; setSpecial(startSpecial).then(() => { if (!intro) { tune = t; update(); } if (intro) setTimeout(() => powerOn(true), 2400); }); } });
+async function boot() {
+  readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadIndex();
+  if (!startSpecial) await loadYear(year); needYear(); placeRadio(false);
+  if (deep && !deep.live) return playFrom(deep);
+  if (!startSpecial) return;
+  const t = tune, intro = introNext; await setSpecial(startSpecial);
+  if (intro) setTimeout(() => powerOn(true), 2400); else { tune = t; update(); if (deep) powerOn(); }
+}
+addEventListener("hashchange", async () => {   // Link geöffnet, während die App schon läuft
+  const was = year; readHash(); const y = year; year = was; introNext = false; if (deep && !deep.live) return playFrom(deep);
+  if (startSpecial) { if (special === "live" && startSpecial === "live") GLOBE.start(globeArrived, false); await setSpecial(startSpecial); } else setYear(y);
+  if (deep) powerOn();
+});
 
 // Info-Fenster (Teilen, Katalog, Impressum) hinter dem kleinen i-Knopf
 $("infoBtn").onclick = () => { const s = $("infoSheet"); closeSheets("infoSheet"); s.hidden = !s.hidden; $("infoBtn").setAttribute("aria-expanded", String(!s.hidden)); };
 $("infoClose").onclick = () => { $("infoSheet").hidden = true; $("infoBtn").setAttribute("aria-expanded", "false"); };
 
 // ---------- Senderliste: alle Sender bzw. alle Beiträge lesbar, Antippen stellt ein ----------
-function playTrack(s, i) {   // Aufnahme von vorn; die Sendeuhr dieses Senders wird darauf gestellt und läuft dann weiter
-  release(s); s.idx = i; if (clocked(s)) airNow(s, i); want = null; goTo(s.pos);
+function playTrack(s, i, at = 0) {   // Aufnahme von vorn (oder ab Sekunde „at“); die Sendeuhr dieses Senders wird darauf gestellt und läuft dann weiter
+  release(s); s.idx = i; if (clocked(s)) airNow(s, i, at); if (at) s.resumeAt = at; want = null; goTo(s.pos);
 }
 const hhmm = ms => { const d = new Date(ms), days = Math.round((new Date(ms).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5); return (days === 0 ? "" : days === 1 ? "morgen " : `in ${days} Tagen, `) + d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}); };
 function airInfo(s, ti) {   // „läuft gerade“ bzw. nächste Sendezeit
@@ -917,11 +944,54 @@ function starBtn(t, text) {
 }
 function nowCard(s) {   // was man gerade hört: Urheber, Sprache und Beschreibung aus dem Archiv
   const c = $("progNow"), t = s && (s.track || s.tracks[onAir(s).i]); c.hidden = !t; c.innerHTML = ""; if (!t) return;
-  c.innerHTML = `<b>${esc(recTitle(t))}</b><small>${[t.c && !recTitle(t).includes(t.c) && esc(t.c), t.lang && esc(langName(t.lang)), `${Math.max(1, Math.round(dur(t) / 60))} min`].filter(Boolean).join(" · ")}</small>${t.x ? `<p>${esc(t.x)}</p>` : ""}`; c.append(starBtn(t, true));
+  c.innerHTML = `<b>${esc(recTitle(t))}</b><small>${[t.c && !recTitle(t).includes(t.c) && esc(t.c), t.lang && esc(langName(t.lang)), `${Math.max(1, Math.round(dur(t) / 60))} min`].filter(Boolean).join(" · ")}</small>${t.x ? `<p>${esc(t.x)}</p>` : ""}`; c.dataset.id = t.id;
+  if (!t.live) {
+    const row = document.createElement("div"); row.className = "seekrow"; row.id = "seekRow"; row.hidden = true;
+    row.innerHTML = `<button data-s="-30" aria-label="30 Sekunden zurück">−30 s</button><input type="range" id="seekBar" min="0" step="1" aria-label="Stelle in der Aufnahme"><button data-s="30" aria-label="30 Sekunden vor">+30 s</button><small id="seekTxt"></small>`;
+    row.querySelectorAll("button").forEach(b => b.onclick = () => { const s = nearest(); if (s && s.el) seekTo(s, s.el.currentTime + +b.dataset.s); });
+    const bar = row.querySelector("input"); bar.oninput = () => { seeking = true; $("seekTxt").textContent = `${mmss(+bar.value)} von ${mmss(+bar.max)}`; }; bar.onchange = () => { seeking = false; const s = nearest(); if (s) seekTo(s, +bar.value); };
+    c.append(row);
+  }
+  const sh = document.createElement("button"); sh.className = "star"; sh.textContent = "Teilen"; sh.draw = () => {}; sh.onclick = () => shareNow(sh); c.append(starBtn(t, true), sh); progTick();
+}
+// ---------- Stelle in der Aufnahme: anzeigen, verschieben, merken ----------
+let seeking = false;
+const mmss = x => { x = Math.max(0, Math.round(x)); const h = x / 3600 | 0, m = (x % 3600) / 60 | 0, s = String(x % 60).padStart(2, 0); return h ? `${h}:${String(m).padStart(2, 0)}:${s}` : `${m}:${s}`; };
+const recLen = s => s.el && isFinite(s.el.duration) && s.el.duration > 0 ? s.el.duration : dur(s.track);
+function seekTo(s, sec) {
+  if (!s.started || !s.el || !s.track || s.track.live) return; sec = clamp(sec, 0, Math.max(0, recLen(s) - 2));
+  s.from = 0; try { s.el.currentTime = sec; } catch {} if (clocked(s)) airNow(s, s.idx % s.tracks.length, sec); progTick();
+}
+function progTick() {   // feine Linie unter dem Titel und Zeitleiste im Programmfenster
+  const s = nearest(), ok = !!(on && s && s.started && s.el && s.track && !s.track.live), p = ok ? s.el.currentTime : 0, d = ok ? recLen(s) : 1;
+  $("tunerInfo").style.setProperty("--p", ok ? clamp(p / d).toFixed(4) : 0);
+  const c = $("progNow"); if ($("progSheet").hidden || c.hidden) return; if (ok && c.dataset.id !== s.track.id && !seeking) return nowCard(s);
+  const row = $("seekRow"); if (!row) return; row.hidden = !ok; if (!ok || seeking) return;
+  $("seekBar").max = Math.round(d); $("seekBar").value = p; $("seekTxt").textContent = `${mmss(p)} von ${mmss(d)}`;
+}
+// Weiterhören: lange Aufnahmen, die man mindestens zwei Minuten gehört und nicht beendet hat (nur auf dem Gerät gespeichert)
+let HIST = [], histId = "", histSec = 0; try { HIST = JSON.parse(localStorage.getItem("rtm-hist") || "[]"); } catch {}
+const histSave = () => { try { localStorage.setItem("rtm-hist", JSON.stringify(HIST)); } catch {} };
+function histTick(s) {
+  const t = s.track; if (!clocked(s) || !s.started || !s.el || s.el.paused || recLen(s) < 600) return;
+  if (histId !== t.id) { histId = t.id; histSec = 0; } histSec++;
+  const p = s.el.currentTime, d = recLen(s), old = HIST.find(x => x.id === t.id); if (p > d - 60) { if (old) { HIST = HIST.filter(x => x !== old); histSave(); } return; }
+  if (histSec % 5 || histSec < (old ? 10 : 120)) return;
+  HIST = [{id: t.id, title: t.title, c: t.c, ...homeOf(t), pos: Math.round(p), d: Math.round(d)}, ...HIST.filter(x => x.id !== t.id)].slice(0, 12); histSave();
+}
+function histDraw() {
+  const ul = $("histList"); ul.innerHTML = ""; $("histBox").hidden = !HIST.length;
+  HIST.slice(0, 3).forEach(x => {
+    const li = document.createElement("li"), b = document.createElement("button"), del = document.createElement("button");
+    b.innerHTML = `<span class="mi">${esc(x.y || String(MOMENTS[x.sp]?.from || "").slice(0, 4) || "▶")}</span><span class="mt"><b>${esc(recTitle({title: x.title}))}</b><small>noch ${Math.max(1, Math.round((x.d - x.pos) / 60))} von ${Math.round(x.d / 60)} min</small><i class="hp" style="--p:${clamp(x.pos / x.d).toFixed(3)}"></i></span>`;
+    b.onclick = () => { closeMenu(); playFrom({...x, pos: Math.max(0, x.pos - 5)}); };
+    del.className = "hdel"; del.textContent = "✕"; del.setAttribute("aria-label", "Aus der Liste nehmen"); del.onclick = () => { HIST = HIST.filter(h => h !== x); histSave(); histDraw(); };
+    li.append(b, del); ul.append(li);
+  });
 }
 function openProg(overview = false) {   // Programm des eingestellten Senders; overview: alle Sender mit dem, was dort gerade läuft
   const ul = $("progList"); closeSheets("progSheet"); ul.innerHTML = "";
-  const L = STATIONS.filter(s => s.tracks.length).sort((a, b) => a.pos - b.pos), cur = nearest();
+  const L = STATIONS.filter(s => s.tracks.length), cur = nearest();
   const li = (html, cls, fn) => { const e = document.createElement("li"); if (fn) { const b = document.createElement("button"); b.innerHTML = html; b.onclick = () => { fn(); closeProg(); }; e.append(b); } else e.innerHTML = html; if (cls) e.className = cls; ul.append(e); return e; };
   const tab = $("progTab"); tab.hidden = true; ul.scrollTop = 0; nowCard(special === "live" || overview ? null : cur);
   if (special === "live") {
@@ -969,7 +1039,8 @@ $("tunerInfo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.pr
 $("progClose").onclick = closeProg;
 $("restartBtn").onclick = () => { const s = nearest(); if (clocked(s)) playTrack(s, s.idx % s.tracks.length); };
 setInterval(() => {   // Sekundentakt: hängende Sender anstoßen (Wächter) und gehörte Platten merken
-  if (!on) return; let b = null; STATIONS.forEach(s => { if (s.sig > .5 && (!b || s.sig > b.sig)) b = s; });
+  progTick(); if (!on) return; let b = null; STATIONS.forEach(s => { if (s.sig > .5 && (!b || s.sig > b.sig)) b = s; });
+  if (b) { watch(b); mediaPos(b); histTick(b); }
   if (b && !b.started && !b.done) update();
   if (b && b.rec && b.started && ARM.isDown()) heardTick(b.track);
 }, 1000);
@@ -982,7 +1053,9 @@ function mediaInfo(s) {
   ms.metadata = new MediaMetadata({title: recTitle(t), artist: s.rec ? `${t.c || "Schallplatte"} · ${year}` : `${s.name} · ${s.tag}`, album: `Radio-Zeitmaschine · ${special ? modeTxt(special).year || "Live" : year}`,
     artwork: [t.img ? {src: `https://archive.org/services/img/${t.id.slice(3)}`, sizes: "180x180"} : {src: "icon-512.png", sizes: "512x512", type: "image/png"}]});
 }
-if (navigator.mediaSession) for (const [k, f] of [["play", () => on || $("power").onclick()], ["pause", () => on && $("power").onclick()], ["stop", () => on && $("power").onclick()], ["nexttrack", () => jump(1)], ["previoustrack", () => jump(-1)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
+function mediaPos(s) { const ms = navigator.mediaSession; if (!ms || !ms.setPositionState || !s.started || !s.el || !s.track || s.track.live) return; try { const d = recLen(s); ms.setPositionState({duration: d, position: Math.min(d, s.el.currentTime), playbackRate: 1}); } catch {} }
+const seekBy = n => { const s = nearest(); if (s && s.el) seekTo(s, s.el.currentTime + n); };
+if (navigator.mediaSession) for (const [k, f] of [["seekbackward", d => seekBy(-(d.seekOffset || 30))], ["seekforward", d => seekBy(d.seekOffset || 30)], ["seekto", d => { const s = nearest(); if (s) seekTo(s, d.seekTime); }], ["play", () => on || $("power").onclick()], ["pause", () => on && $("power").onclick()], ["stop", () => on && $("power").onclick()], ["nexttrack", () => jump(1)], ["previoustrack", () => jump(-1)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
 
 // ---------- Sprache ----------
 const langSync = () => document.querySelectorAll("#langSel button").forEach(b => b.classList.toggle("on", (b.dataset.l === "de") === onlyDe));
@@ -997,3 +1070,6 @@ function sleepInfo() {
 }
 setInterval(() => { if (!sleepAt) return; if (Date.now() >= sleepAt) { sleepAt = 0; if (on) $("power").onclick(); } else if (sleepAt - Date.now() < 31000) update(); sleepInfo(); }, 1000);
 keepSync();
+
+// ---------- Start (ganz am Ende: alles oben ist dann definiert) ----------
+boot();

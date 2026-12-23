@@ -7,7 +7,7 @@ const GLOBE = (() => {
   const cv = $g("globe"), g = cv.getContext("2d"), info = $g("gInfo");
   const D = Math.PI / 180, PAGE = 40, SLOTS = 6, SERVERS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
   let lon0 = 10, lat0 = 50, zoom = 1, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0, sound = null;
-  let home = null, flyT = 0, pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
+  let home = null, flyT = 0, fly = 0, flying = false, aimId = null, pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
   const ptr = new Map(); let gest = null;
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } }, SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   { const p = LS("rtm-globe", null); if (p) { lon0 = p[0]; lat0 = p[1]; } }
@@ -72,7 +72,8 @@ const GLOBE = (() => {
   // Gesten: ein Finger dreht, zwei Finger zoomen
   const degPerPx = () => 180 / Math.PI / (cv.clientWidth * .46 * zoom) * .9;
   cv.addEventListener("pointerdown", e => {
-    cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, {x: e.clientX, y: e.clientY}); vx = vy = 0;
+    cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, {x: e.clientX, y: e.clientY}); vx = vy = 0; clearTimeout(flyT);
+    if (flying) { fly++; flying = false; wantPick = null; schedule(); }   // der Finger hat Vorrang vor der laufenden Drehung
     gest = ptr.size === 1 ? {kind: "spin", t: performance.now(), moved: 0} : {kind: "pinch", d: dist2(), z: zoom, moved: 99};
     e.preventDefault();
   });
@@ -105,23 +106,24 @@ const GLOBE = (() => {
   }
   // sanft zu einem Ort drehen
   function flyTo(lon, lat, z, then) {
-    const ip = d3.geoInterpolate([lon0, lat0], [lon, lat]), z0 = zoom, t0 = performance.now(), dur = Math.min(1600, 500 + d3.geoDistance([lon0, lat0], [lon, lat]) * 400);
-    const f = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; [lon0, lat0] = ip(e); zoom = z0 + (z - z0) * e; draw(); if (k < 1) requestAnimationFrame(f); else then && then(); };
+    const ip = d3.geoInterpolate([lon0, lat0], [lon, lat]), z0 = zoom, t0 = performance.now(), run = ++fly, dur = Math.min(1600, 500 + d3.geoDistance([lon0, lat0], [lon, lat]) * 400);
+    flying = true;
+    const f = now => { if (run !== fly) return; const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; [lon0, lat0] = ip(e); zoom = z0 + (z - z0) * e; draw(); if (k < 1) requestAnimationFrame(f); else { flying = false; then && then(); } };
     vx = vy = 0; requestAnimationFrame(f);
   }
   async function api(path) {
     for (const s of SERVERS) { try { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); const r = await fetch(s + path, {signal: c.signal}); clearTimeout(t); if (r.ok) return await r.json(); } catch {} }
     return null;
   }
-  const norm = x => ({uuid: x.stationuuid, name: String(x.name || "").replace(/\s+/g, " ").trim(), url: x.url_resolved || x.url, home: x.homepage || "https://www.radio-browser.info/",
+  const norm = x => ({uuid: x.stationuuid, name: String(x.name || "").replace(/\s+/g, " ").trim(), url: x.url_resolved || x.url, home: /^https?:\/\//i.test(x.homepage || "") ? x.homepage : "https://www.radio-browser.info/",
     lat: +x.geo_lat, lon: +x.geo_long, cc: x.countrycode || "", country: x.country || "", state: x.state || "", lang: String(x.language || "").split(",")[0].trim(), tags: x.tags || "", clicks: +x.clickcount || 0});
   async function query() {
-    const here = {lat: lat0, lon: lon0}; SS("rtm-globe", [lon0, lat0]);
+    if (!active) return; const here = {lat: lat0, lon: lon0}; SS("rtm-globe", [lon0, lat0]);
     if (!(poolAt && km(poolAt, here) < poolR * .4)) {   // nur neu laden, wenn wir weit genug gedreht haben
       info.textContent = "… Sender werden gesucht";
       let got = null, ok = false, used = 350;
       const get = r => api(`/json/stations/search?geo_lat=${lat0.toFixed(3)}&geo_long=${lon0.toFixed(3)}&geo_distance=${r * 1000}&has_geo_info=true&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=1200`);
-      const moved = () => Math.abs(here.lat - lat0) > .01 || Math.abs(here.lon - lon0) > .01;
+      const moved = () => !active || Math.abs(here.lat - lat0) > .01 || Math.abs(here.lon - lon0) > .01;
       for (const r of [350, 120, 40]) {   // dichte Gegend: enger suchen, damit ALLE Sender im Gebiet dabei sind (nicht nur die beliebten)
         const j = await get(r); if (moved()) return; if (!j) break; got = j; ok = true; used = r; if (j.length < 1200) break;
       }
@@ -134,17 +136,19 @@ const GLOBE = (() => {
       pool.forEach(s => seen.push([+s.lat.toFixed(2), +s.lon.toFixed(2)])); seen = seen.slice(-2000); SS("rtm-globe-dots", seen);
     }
     if (wantPick && !pool.some(s => s.uuid === wantPick.uuid)) pool.push({...wantPick});
-    if (wantPick) { pick = wantPick.uuid; wantPick = null; }
+    if (aimId) { pick = aimId; aimId = null; fpage = 0; }
+    if (wantPick) { pick = wantPick.uuid; wantPick = null; fpage = 0; }
     pool.forEach(s => s.dist = km(s, here));
     // nach Nähe zum Fadenkreuz – das Fadenkreuz ein Stück verschieben bringt andere Sender auf die Skala, ohne neu zu laden
     sorted = pool.slice().sort((a, b) => Math.round(a.dist / 10) - Math.round(b.dist / 10) || b.clicks - a.clicks);
-    fpage = 0; publish();
+    publish();   // wer inzwischen zu den Favoriten umgeklappt hat, bleibt dort
   }
   function publish() {
     const pages = 1 + Math.ceil(favs.length / PAGE); if (fpage >= pages) fpage = 0;
     if (fpage) { const a0 = (fpage - 1) * PAGE; page = favs.slice(a0, a0 + PAGE); info.textContent = `★ Favoriten · ${favs.length > PAGE ? `${a0 + 1}–${a0 + page.length} von ${favs.length}` : `${favs.length} Sender`}`; }
     else {
-      page = sorted.slice(0, PAGE); const nr = sorted[0], far = page.length ? Math.round(Math.max(...page.map(s => s.dist))) : 0;
+      page = sorted.slice(0, PAGE); const w = pick && !page.some(s => s.uuid === pick) && pool.find(s => s.uuid === pick); if (w) page[page.length - 1] = w;   // Großstadt mit über 40 Sendern: der gewählte kommt immer auf die Skala
+      const nr = sorted[0], far = page.length ? Math.round(Math.max(...page.map(s => s.dist))) : 0;
       info.textContent = !sorted.length ? "Hier sendet niemand – weiterdrehen" : `📍 ${[nr.state, nr.country].filter(Boolean).join(", ")} · bis ${far < 10 ? "<10" : far} km`;
     }
     onList(page, pick, {page: fpage, pages}); pick = null; kick();
@@ -161,12 +165,13 @@ const GLOBE = (() => {
       if (!world) fetch("world.json").then(r => r.json()).then(d => { world = d; kick(); }).catch(() => {});
       if (intro) {   // Vorführung: die Kugel dreht sich aus der Ferne heran und leuchtet kurz auf
         const tl = lon0, ta = lat0; lon0 = tl - 140; lat0 = 15; zoom = 1; glow = 0;
-        setTimeout(() => flyTo(tl, ta, 1, () => { const t0 = performance.now(), f = now => { const k = (now - t0) / 900; glow = k < .3 ? k / .3 : Math.max(0, 1 - (k - .3) / .7); draw(); if (k < 1) requestAnimationFrame(f); else { glow = 0; draw(); } }; requestAnimationFrame(f); }), 250);
+        setTimeout(() => active && flyTo(tl, ta, 1, () => { const t0 = performance.now(), f = now => { const k = (now - t0) / 900; glow = k < .3 ? k / .3 : Math.max(0, 1 - (k - .3) / .7); draw(); if (k < 1) requestAnimationFrame(f); else { glow = 0; draw(); } }; requestAnimationFrame(f); }), 250);
         setTimeout(() => { poolAt = null; query(); }, 1900);
       } else { poolAt = null; query(); }
       kick();
     },
-    stop() { active = false; clearTimeout(settleT); },
+    stop() { active = false; fly++; flying = false; clearTimeout(settleT); clearTimeout(flyT); },
+    aim(uuid, lat, lon) { aimId = uuid; lat0 = Math.max(-85, Math.min(85, lat || 0)); lon0 = lon || 0; },   // Link auf einen bestimmten Sender
     mark(uuid) {
       if (hot !== uuid) {
         hot = uuid; kick();
