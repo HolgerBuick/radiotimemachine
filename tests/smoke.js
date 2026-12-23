@@ -3,8 +3,8 @@
 const {chromium} = require("playwright"), http = require("http"), fs = require("fs"), path = require("path"), assert = require("assert");
 const ROOT = path.join(__dirname, ".."), TYPES = {html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", png: "image/png", webmanifest: "application/manifest+json"};
 const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/, "/index.html")); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, {"content-type": TYPES[f.split(".").pop()] || "application/octet-stream"}); r.end(e ? "" : b); }); });
-function wav(sec, rate = 8000) { const n = sec * rate, b = Buffer.alloc(44 + n, 128); b.write("RIFF", 0); b.writeUInt32LE(36 + n, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write("data", 36); b.writeUInt32LE(n, 40); for (let i = 0; i < n; i++) b[44 + i] = 128 + 40 * Math.sin(i / 6); return b; }
-const TONE = wav(1800), BERLIN = Array.from({length: 90}, (_, i) => ({stationuuid: "u" + i, name: "Sender " + i, url_resolved: `https://radio.test/${i}`, homepage: i === 3 ? "javascript:alert(1)" : "https://radio.test/", geo_lat: 52.5, geo_long: 13.4, countrycode: "DE", country: "Germany", state: "Berlin", language: "german", tags: "", clickcount: 1000 - i}));
+function wav(sec, amp = 40, rate = 8000) { const n = sec * rate, b = Buffer.alloc(44 + n, 128); b.write("RIFF", 0); b.writeUInt32LE(36 + n, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write("data", 36); b.writeUInt32LE(n, 40); for (let i = 0; i < n; i++) b[44 + i] = 128 + amp * Math.sin(i / 6); return b; }
+const TONE = wav(1800), QUIET = wav(1800, 8), BERLIN = Array.from({length: 90}, (_, i) => ({stationuuid: "u" + i, name: "Sender " + i, url_resolved: `https://radio.test/${i}`, homepage: i === 3 ? "javascript:alert(1)" : "https://radio.test/", geo_lat: 52.5, geo_long: 13.4, countrycode: "DE", country: "Germany", state: "Berlin", language: "german", tags: "", clickcount: 1000 - i}));
 let browser, base;
 async function page(hash = "", opt = {}) {
   const c = await browser.newContext({viewport: opt.size || {width: 390, height: 780}, serviceWorkers: opt.sw ? "allow" : "block"}), p = await c.newPage(); p.errs = []; p.dead = () => false; p.reqs = 0; p.on("pageerror", e => p.errs.push(e.message));
@@ -14,7 +14,7 @@ async function page(hash = "", opt = {}) {
     if (/radio-browser/.test(u)) return r.fulfill({json: BERLIN, headers: cors});
     if (/services\/img|\.jpe?g/.test(u) || p.dead(u)) return r.abort();
     p.reqs++; const m = /bytes=(\d+)-(\d*)/.exec(r.request().headers().range || ""), a = m ? +m[1] : 0, e = Math.min(TONE.length - 1, m && m[2] ? +m[2] : a + 4e5);
-    r.fulfill({status: 206, body: TONE.subarray(a, e + 1), headers: {...cors, "content-type": "audio/wav", "accept-ranges": "bytes", "content-range": `bytes ${a}-${e}/${TONE.length}`}}).catch(() => {});
+    r.fulfill({status: 206, body: (p.quiet && p.quiet(u) ? QUIET : TONE).subarray(a, e + 1), headers: {...cors, "content-type": "audio/wav", "accept-ranges": "bytes", "content-range": `bytes ${a}-${e}/${TONE.length}`}}).catch(() => {});
   });
   await p.goto(`${base}/${hash}`); await p.waitForTimeout(700); return p;
 }
@@ -77,6 +77,17 @@ const TESTS = {
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);
+  },
+  "Gleiche Lautstärke, Pausenzeichen": async () => {
+    const p = await page("#1962/500"), lev = () => p.evaluate(() => { const L = nearest().lev; return {ein: Math.sqrt(L.avg), aus: Math.sqrt(L.avg) * L.g.gain.value}; });
+    const next = () => p.evaluate(() => { const s = nearest(); playTrack(s, (s.idx + 1) % s.tracks.length); });
+    await p.click("#power"); await playing(p); p.quiet = () => true; await next(); await p.waitForTimeout(1200); await playing(p); await p.waitForTimeout(6000); const a = await lev(); p.quiet = () => false; await next(); await p.waitForTimeout(1200); await playing(p); await p.waitForTimeout(6000); const b = await lev();
+    assert(b.ein / a.ein > 4, `Testtöne: ${a.ein} ${b.ein}`); assert(b.aus / a.aus < 1.3 && a.aus / b.aus < 1.3, `ungleich laut: ${a.aus} ${b.aus}`);
+    const i = await p.evaluate(() => { const s = nearest(); s.el.dispatchEvent(new Event("ended")); return s.idx; }); assert(/Pausenzeichen/.test(await p.innerText("#title"))); await playing(p); const s = await st(p); assert.equal(s.i, i); assert(s.cur < 3 && Math.abs(s.cur - s.clock) < 2, `nach dem Pausenzeichen: ${s.cur} ${s.clock}`); assert.deepEqual(p.errs, []);
+  },
+  "Das Jahr": async () => {
+    const p = await page("#1963/500"); await p.click("#tunerInfo"); if (await p.isVisible("#progTab")) await p.click("#progTab"); await p.waitForSelector("#progYear li"); assert(/Élysée/.test(await p.innerText("#progYear"))); if (process.env.SHOT3) await p.screenshot({path: process.env.SHOT3});
+    const j = require("../jahre.json"); for (let y = 1900; y <= 1990; y++) assert.equal(j[y].length, 3, String(y)); await p.evaluate(() => { closeProg(); setYear(1912); }); await p.waitForTimeout(1200); await p.click("#tunerInfo"); await until(p, () => /Titanic/.test($("progYear").textContent) && !$("progYear").hidden); assert.deepEqual(p.errs, []);
   },
   "Offline speichern": async () => {
     const p = await page("#1962/500"); await p.click("#power"); const id = await longOne(p); await p.waitForTimeout(700); await playing(p); await p.click("#tunerInfo"); assert(/ca\. \d+ MB/.test(await p.innerText(".save")));

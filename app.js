@@ -184,7 +184,7 @@ const killEl = el => { try { if (el.src.startsWith("blob:")) URL.revokeObjectURL
 function release(s) {   // Sender loslassen: Verbindung schließen, damit die Leitung für den nächsten frei ist
   s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; }
   s.started = s.loading = s.done = s.warm = false; s.heard = s.resumed = false; s.waitSince = s.stuck = 0; s.from = 0; s.resumeAt = null;
-  if (s.gain) { s.gain.disconnect(); s.gain = null; }
+  if (s.gain) { s.gain.disconnect(); s.gain = null; } s.lev = null; s.chime = false;
 }
 function stopAll() {
   STATIONS.forEach(release); goal = null; want = null;
@@ -417,12 +417,38 @@ function land() {   // nach dem Einschalten oder einem Jahreswechsel nicht im Ra
 function initAudio() {
   ctx = new AudioContext(); const n = nodes; ctx.onstatechange = () => ctx.state === "interrupted" || setTimeout(wake, 300);
   n.hp = ctx.createBiquadFilter(); n.hp.type = "highpass"; n.lp = ctx.createBiquadFilter(); n.lp.type = "lowpass";
-  n.master = ctx.createGain(); n.hp.connect(n.lp).connect(n.master).connect(ctx.destination);
+  n.master = ctx.createGain(); n.limit = ctx.createDynamicsCompressor(); Object.entries({threshold: -8, knee: 6, ratio: 12, attack: .004, release: .2}).forEach(([k, v]) => n.limit[k].value = v);
+  n.hp.connect(n.lp).connect(n.limit).connect(n.master).connect(ctx.destination);   // der Begrenzer fängt Spitzen ab, wenn leise Aufnahmen angehoben werden
   const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < .0008 ? 4 : 1); // Rauschen + Knistern
   n.noise = ctx.createGain(); n.noise.gain.value = 0;
   const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(n.noise).connect(n.hp); src.start();
   n.whistle = ctx.createGain(); n.whistle.gain.value = 0; n.osc = ctx.createOscillator(); n.osc.connect(n.whistle).connect(n.hp); n.osc.start();
+}
+// ---------- Gleiche Lautstärke: misst laufend, wie laut eine Aufnahme ist, und regelt sie langsam auf ein gemeinsames Maß ----------
+const LEVEL = new Map(), LOUD = .11, levBuf = new Float32Array(2048);
+function leveler(s, src, t) {
+  const g = ctx.createGain(), a = ctx.createAnalyser(); a.fftSize = 2048; src.connect(g); src.connect(a); g.connect(s.gain);
+  g.gain.value = LEVEL.get(t.id) || 1; s.lev = {g, a, id: t.id, avg: 0, n: 0, el: s.el};
+}
+setInterval(() => {
+  if (!on || !ctx || ctx.state !== "running") return;
+  STATIONS.forEach(s => {
+    const L = s.lev; if (!L || !s.el || s.el.paused || s.sig < .03) return;
+    L.a.getFloatTimeDomainData(levBuf); let p = 0; for (const v of levBuf) p += v * v; p /= levBuf.length;
+    if (p < 1e-5) return;   // Stille und reines Grundrauschen nicht hochziehen
+    L.n++; L.avg += (p - L.avg) / Math.min(L.n, 40);   // gleitender Mittelwert über rund 8 Sekunden
+    if (L.n < 3) return; const k = clamp(LOUD / Math.sqrt(L.avg), .35, 4); L.g.gain.setTargetAtTime(k, ctx.currentTime, L.n < 15 ? .25 : 1.5); LEVEL.set(L.id, k);
+  });
+}, 200);
+// ---------- Pausenzeichen: jeder Sender hat ein eigenes kleines Klangmotiv zwischen zwei Aufnahmen (frei erfunden, nicht historisch) ----------
+function chime(s) {
+  const r = seeded(phase(s)), root = 392 * Math.pow(2, (r() * 5 | 0) / 12), steps = [0, 4, 7, 12, 9], t0 = ctx.currentTime + .15, n = 4 + (r() * 2 | 0); let last = -1;
+  for (let i = 0; i < n; i++) {
+    let k = r() * steps.length | 0; if (k === last) k = (k + 1) % steps.length; last = i === n - 1 ? 0 : k; const f = root * Math.pow(2, steps[last] / 12), at = t0 + i * .42;
+    [[1, .16], [2.76, .035], [5.4, .012]].forEach(([m, v]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + .008); g.gain.exponentialRampToValueAtTime(.0004, at + 1.5 / Math.sqrt(m)); o.connect(g).connect(nodes.hp); o.start(at); o.stop(at + 1.6); });
+  }
+  return n * 420 + 500;
 }
 const toneMul = () => Math.pow(2, (tone - .5) * 2);
 function applyEra() {
@@ -499,6 +525,9 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       t.bad = true; s.status = reason;
       if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + 20000; s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); return; }
     }
+    if (!reason && on && !special && s.sig > .5 && !document.hidden && clocked(s) && year >= 1923) {   // Pausenzeichen, dann die nächste Aufnahme (im Hintergrund ohne Pause, sonst hält das Handy die App an)
+      s.loading = true; s.started = false; s.track = null; s.status = ""; s.chime = true; airNow(s, s.idx); const k = ++s.tok; setTimeout(() => { if (k !== s.tok) return; s.chime = false; wantAt = performance.now(); loadStation(s, true); airNow(s, s.idx); }, chime(s)); update(); return;
+    }
     loadStation(s, true); if (clocked(s)) airNow(s, s.idx);
   };
   const host = (() => { try { return new URL(t.url, location.href).host; } catch { return ""; } })();
@@ -506,7 +535,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
     let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = on && s === want ? "auto" : "metadata"; el.src = url;
     if (viaGraph) {
       s.gain = s.gain || (() => { const g = ctx.createGain(); g.gain.value = 0; g.connect(nodes.hp); return g; })();
-      ctx.createMediaElementSource(el).connect(s.gain);
+      leveler(s, ctx.createMediaElementSource(el), t);
     }
     s.el = el; s.direct = !viaGraph; s.loading = false;
     if (seek) {   // gleich an der Sendestelle einsteigen; die Datei muss dafür nicht von vorn geladen werden
@@ -565,7 +594,7 @@ function update() {
   $("eye").style.setProperty("--w", (1 - lvl) * 95 + "deg"); $("eye").style.setProperty("--lvl", lvl);
   $("smeter").style.setProperty("--s", (-48 + lvl * 96) + "deg");
   document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", on && bq * a.length > a.length - 1 - k));
-  tuneIn(best, bq); const wait = !!best && bq > .5 && (!best.started || best.stuck > 2) && !best.done;   // Sender eingestellt, aber der Ton ist noch unterwegs
+  tuneIn(best, bq); const wait = !!best && bq > .5 && (!best.started || best.stuck > 2) && !best.done && !best.chime;   // Sender eingestellt, aber der Ton ist noch unterwegs
   $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? (wait ? (best.cool > performance.now() ? "– gestört" : "… lädt") : "● EMPFANG") : bq > .05 ? "~ schwach" : "Rauschen";
   if (ctx && on) {
     const t = ctx.currentTime;
@@ -583,7 +612,7 @@ function update() {
       else if (g > 0 && s.el.paused && !s.done) { if (clocked(s) && s.el.readyState) catchUp(s); s.heard = true; if (s.el) s.el.play().catch(() => {}); }
     });
     if (best && bq > .5 && on) {   // Wächter: kommt der eingestellte Sender nach 9 s nicht, nächste Aufnahme versuchen
-      if (best.started || !best.tracks.length || best.cool > performance.now()) best.waitSince = 0;
+      if (best.started || !best.tracks.length || best.cool > performance.now() || best.chime) best.waitSince = 0;
       else if (!best.waitSince) best.waitSince = performance.now();
       else if (performance.now() - best.waitSince > (best.resumed ? 25000 : 9000)) {
         if (best.from) { const i = best.idx; release(best); best.idx = i; airNow(best, i); loadStation(best, true); best.status = "Einstieg dauert zu lange – von vorn"; }   // Sprung in die Mitte klappt nicht: Anfang spielen
@@ -654,7 +683,7 @@ function info(best, bq) {
     const h = (best.status ? esc(best.status) + " · " : "") + (isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "")
       + `<span class="lic">${licenseBadge(t.license)}</span> <a href="${esc(webUrl(t.source))}" target="_blank" rel="noopener">Quelle</a>${t.live ? "" : ` · <a href="hinweise.html#rechte" class="report">Rechte / melden</a>`}`;
     if (M.html !== h || !M.firstElementChild) { M.html = h; M.innerHTML = h; }
-  } else if (best && bq > .5) { T.textContent = `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
+  } else if (best && bq > .5) { T.textContent = best.chime ? `♪ Pausenzeichen von ${best.name}` : `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
   else if (special) { T.textContent = modeTxt(special).info + (specials[special]?.chrono ? "" : " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."); M.textContent = special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
   else if (STATIONS.length === 0) { T.textContent = !catalog[year] ? (failed.has(year) ? "Das Archiv ist gerade nicht erreichbar. Sobald wieder Internet da ist, geht es weiter." : "") : `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
   else { T.textContent = shownEra === "1900" ? `${year}: ${STATIONS.length} Schallplatten im Stapel – such dir eine aus.` : `${year}: ${STATIONS.length} Sender empfangbar${onlyDe && !deYear() ? ", alle Sprachen" : ""} – drehe an der Sendersuche.`; M.textContent = ""; }
@@ -1024,7 +1053,7 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
     });
   } else {
     const what = special ? modeTxt(special).dock : year; overview = overview || !cur;
-    tab.hidden = !cur || L.length < 2; tab.textContent = overview ? `‹ Programm von ${cur ? cur.name : ""}` : `☰ Alle ${L.length} Sender`; tab.onclick = () => openProg(!overview);
+    tab.hidden = !cur || L.length < 2; tab.textContent = overview ? `‹ Programm von ${cur ? cur.name : ""}` : `☰ Alle ${L.length} Sender${special ? "" : ` · Das Jahr ${year}`}`; tab.onclick = () => openProg(!overview);
     const all = scroll => L.forEach(s => {
       const i = onAir(s).i, e = li(`<span class="pn"><b>${esc(s.name)}</b> · ${esc(s.tag)}</span><span>${esc(recTitle(s.tracks[i]))}</span><small>${airInfo(s, i)} · ${s.tracks.length === 1 ? "1 Beitrag" : s.tracks.length + " Beiträge"}</small>`, s === cur ? "on" : "", () => goTo(s.pos));
       if (scroll && s === cur) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
@@ -1043,7 +1072,15 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
       if (n <= 5 && L.length > 1) { tab.hidden = true; li(`Das läuft auf allen ${L.length} Sendern`, "pg"); all(false); }   // kurzes Programm: die anderen Sender gleich darunter
     }
   }
-  $("progSheet").hidden = false; progTick();
+  $("progSheet").hidden = false; progTick(); const whole = overview || shownEra === "1900"; $("progSheet").dataset.view = whole ? "all" : ""; yearCard(whole && special !== "live");
+}
+let YEARS = null;
+async function yearCard(show) {   // was in diesem Jahr geschah, dazu passende historische Momente
+  const c = $("progYear"), y = year; c.hidden = true; if (!show || special) return;
+  try { YEARS ||= await (await fetch("jahre.json")).json(); } catch { return; } await loadMoments(); if (y !== year || special || $("progSheet").dataset.view !== "all") return;
+  c.innerHTML = `<b>Das Jahr ${y}</b><ul>${(YEARS[y] || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  Object.values(MOMENTS).filter(m => m.id !== "heute" && m.id !== "merk" && String(m.from).startsWith(y)).forEach(m => { const b = document.createElement("button"); b.className = "progtab"; b.textContent = `Anhören: ${m.title}`; b.onclick = () => { closeProg(); setSpecial(m.id); }; c.append(b); });
+  c.hidden = false;
 }
 const closeProg = () => { $("progSheet").hidden = true; };
 $("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet").hidden ? openProg() : closeProg(); };
