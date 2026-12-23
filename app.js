@@ -181,14 +181,13 @@ function buildStations() {
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
 const killEl = el => { try { if (el.src.startsWith("blob:")) URL.revokeObjectURL(el.src); el.pause(); el.removeAttribute("src"); el.load(); } catch {} };   // Verbindung wirklich schließen (pause() lässt den Download weiterlaufen)
-let cacheAbort = null;
 function release(s) {   // Sender loslassen: Verbindung schließen, damit die Leitung für den nächsten frei ist
   s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; }
-  s.started = s.loading = s.caching = s.done = s.warm = false; s.heard = s.resumed = false; s.waitSince = s.stuck = 0; s.from = 0; s.resumeAt = null;
+  s.started = s.loading = s.done = s.warm = false; s.heard = s.resumed = false; s.waitSince = s.stuck = 0; s.from = 0; s.resumeAt = null;
   if (s.gain) { s.gain.disconnect(); s.gain = null; }
 }
 function stopAll() {
-  if (cacheAbort) { cacheAbort.abort(); cacheAbort = null; } STATIONS.forEach(release); goal = null; want = null;
+  STATIONS.forEach(release); goal = null; want = null;
 }
 
 let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
@@ -440,27 +439,40 @@ function whoosh() {
 // ein einzelner Ladefehler darf den Filter nicht dauerhaft abschalten. Das Internet Archive erlaubt den Filter immer.
 const NOCORS = (() => { try { localStorage.removeItem("rtm-nocors"); return new Set(JSON.parse(localStorage.getItem("rtm-nocors2") || "[]")); } catch { return new Set(); } })();
 function noCors(host) { if (!host || /(^|\.)archive\.org$/.test(host) || NOCORS.has(host)) return; NOCORS.add(host); try { localStorage.setItem("rtm-nocors2", JSON.stringify([...NOCORS].slice(-300))); } catch {} }
-// Streaming: Die Aufnahme beginnt sofort zu spielen. Gespeichert (Cache) wird nur der Sender, den du gerade hörst.
-const cachedSet = new Set(), CACHE_MAX_MB = 12, CACHE_MAX_N = 30;
-async function trimCache() {   // Cache klein halten: nur die letzten Aufnahmen, keine großen Dateien (sonst wird das Handy langsam)
-  if (!window.caches) return;
+// ---------- Offline gespeicherte Aufnahmen: nur auf ausdrücklichen Wunsch, nichts wird heimlich ein zweites Mal geladen ----------
+const SAVED = new Set(), SAVING = new Map(), SAVE_MAX = 200e6;
+(async () => { try { await caches.delete("rtm-audio"); (await (await caches.open("rtm-saved")).keys()).forEach(k => SAVED.add(k.url)); redrawSaves(); } catch {} })();
+const redrawSaves = () => document.querySelectorAll(".save").forEach(b => b.draw());
+const roughMB = t => Math.max(1, Math.round(dur(t) * 16000 / 1e6));   // Schätzung: die meisten Aufnahmen haben rund 128 kbit/s
+async function saveTrack(t) {
+  const c = new AbortController(), job = {c, p: 0}; SAVING.set(t.url, job); redrawSaves();
   try {
-    const c = await caches.open("rtm-audio"); let ks = await c.keys();
-    for (const k of ks.slice()) { const r = await c.match(k), n = +(r && r.headers.get("content-length") || 0); if (n > CACHE_MAX_MB * 1e6) { await c.delete(k); ks = ks.filter(x => x !== k); } }
-    for (const k of ks.slice(0, Math.max(0, ks.length - CACHE_MAX_N))) { await c.delete(k); ks = ks.filter(x => x !== k); }
-    ks.forEach(k => cachedSet.add(k.url));
-  } catch {}
+    const r = await fetch(t.url, {signal: c.signal}), n = +r.headers.get("content-length") || 0; if (!r.ok || n > SAVE_MAX) throw 0;
+    const rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; if (got > SAVE_MAX) throw 0; const p = n ? got / n : 0; if (p - job.p >= .01) { job.p = p; redrawSaves(); } }
+    if (!got || n && got < n) throw 0;
+    const type = r.headers.get("content-type") || "audio/mpeg"; await (await caches.open("rtm-saved")).put(t.url, new Response(new Blob(parts, {type}), {headers: {"content-type": type, "content-length": got}}));
+    SAVED.add(new URL(t.url, location.href).href); if (!kept(t)) keep(t); try { navigator.storage.persist(); } catch {}
+  } catch { if (!c.signal.aborted) job.err = true; c.abort(); }
+  SAVING.delete(t.url); if (job.err) { SAVING.set(t.url, job); setTimeout(() => { if (SAVING.get(t.url) === job) SAVING.delete(t.url); redrawSaves(); }, 4000); }
+  document.querySelectorAll(".star").forEach(b => b.draw()); keepSync(); redrawSaves();
 }
-async function cacheTrack(url) {   // nur kleine Dateien, nie ganze Sendungen von hunderten MB
-  try {
-    cacheAbort = new AbortController(); const r = await fetch(url, {signal: cacheAbort.signal}), n = +r.headers.get("content-length") || 0;
-    if (!r.ok || !n || n > CACHE_MAX_MB * 1e6) { try { r.body && r.body.cancel(); } catch {} return false; }
-    await (await caches.open("rtm-audio")).put(url, r); cachedSet.add(url); trimCache(); return true;
-  } catch { return false; }
+const isSaved = t => SAVED.has(new URL(t.url, location.href).href);
+async function dropSaved(t) { SAVED.delete(new URL(t.url, location.href).href); try { await (await caches.open("rtm-saved")).delete(t.url); } catch {} keepSync(); redrawSaves(); }
+function saveBtn(t) {
+  const b = document.createElement("button"); b.className = "star save";
+  b.draw = () => { const j = SAVING.get(t.url), k = isSaved(t); b.textContent = j ? j.err ? "Speichern nicht möglich" : `lädt ${Math.round(j.p * 100)} % – abbrechen` : k ? "✓ offline – löschen" : `Offline speichern (ca. ${roughMB(t)} MB)`; b.classList.toggle("on", k); };
+  b.onclick = () => { const j = SAVING.get(t.url); if (j) j.c.abort(); else if (isSaved(t)) dropSaved(t); else saveTrack(t); }; b.draw(); return b;
 }
-setTimeout(trimCache, 3000);
-// Handy-Browser laden trotz preload="auto" oft nichts, solange nicht abgespielt wird. Deshalb spielen Nachbarsender kurz stumm an
-// (das füllt den Puffer an der Sendestelle) und halten sofort wieder an, sobald Ton da ist.
+// Vorladen mit wenig Datenvolumen: Nachbarsender holen mit preload="metadata" nur Kopfdaten und den ersten Ton an der Sendestelle
+// (rund 0,15 MB statt mehrerer MB). Nur wenn der Browser das Vorladen ganz verweigert (manche Handys), spielt der Sender kurz stumm an.
+function standBy(s, el) {
+  const look = n => setTimeout(() => {
+    if (s.el !== el || s.started || !el.paused || el.readyState > 1) return;
+    if (el.networkState === 2 && n < 8) return look(n + 1);   // lädt noch
+    if (!s.warm) warmUp(s, el);
+  }, 700); look(0);
+}
 function warmUp(s, el) {
   s.warm = true; el.muted = true;
   Promise.resolve(el.play()).catch(() => { if (s.el === el && s.warm) coolDown(s); });
@@ -474,12 +486,14 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
   s.loading = true; s.live = true; s.from = seek; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.t0 = performance.now(); s.status = "lädt …";
   let url = t.u2 || t.url, cached = false, viaDirect = !!t.u2;   // u2 = direkte Server-Adresse (spart die langsame archive.org-Weiterleitung)
   try {   // schon lokal gespeichert?
-    if (window.caches && cachedSet.has(t.url)) { const r = await (await caches.open("rtm-audio")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
+    if (window.caches && isSaved(t)) { const r = await (await caches.open("rtm-saved")).match(t.url); if (r) { url = URL.createObjectURL(await r.blob()); cached = true; } }
   } catch {}
   if (tok !== s.tok) return;
   const next = reason => {
     if (s.el) killEl(s.el); s.el = null; s.loading = false;
-    if (reason && navigator.onLine === false) { s.resumeAt = seek; s.cool = performance.now() + 4000; s.status = "Keine Internetverbindung"; update(); return; }   // kein Netz: Stelle merken statt Aufnahmen zu überspringen
+    if (reason && navigator.onLine === false && !cached) {
+      const j = s.tracks.findIndex(isSaved); if (j >= 0) { s.idx = j; loadStation(s, true); if (clocked(s)) airNow(s, j); return; }   // ohne Netz: gespeicherte Aufnahme dieses Senders spielen
+      s.resumeAt = seek; s.cool = performance.now() + 4000; s.status = "Keine Internetverbindung"; update(); return; }   // kein Netz: Stelle merken statt Aufnahmen zu überspringen
     s.idx = (s.idx + 1) % s.tracks.length;
     if (reason) {
       t.bad = true; s.status = reason;
@@ -489,7 +503,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
   };
   const host = (() => { try { return new URL(t.url, location.href).host; } catch { return ""; } })();
   const start = viaGraph => {
-    let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = "auto"; el.src = url;
+    let dead = false; const el = new Audio(); if (viaGraph && !cached) el.crossOrigin = "anonymous"; el.preload = on && s === want ? "auto" : "metadata"; el.src = url;
     if (viaGraph) {
       s.gain = s.gain || (() => { const g = ctx.createGain(); g.gain.value = 0; g.connect(nodes.hp); return g; })();
       ctx.createMediaElementSource(el).connect(s.gain);
@@ -505,11 +519,8 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       if (s.el !== el) return; if (s.warm) { coolDown(s); update(); return; }   // nur vorgeladen: bereit, aber still
       if (!s.started) { const w = Math.max(0, (s.rec && ready || performance.now()) - (cont ? s.t0 : wantAt)) / 1000, sec = w.toFixed(1).replace(".", ","); s.status = cached ? "💾 lokal" : w < .3 ? "⚡ sofort" : `📡 ${sec} s`; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
       s.started = true; s.fail = 0; s.waitSince = 0; if (!viaGraph) noCors(host); update();
-      if (!cached && !s.caching && window.caches && !t.live && !navigator.connection?.saveData) {   // im Hintergrund lokal ablegen, aber erst wenn der Stream läuft
-        s.caching = true; setTimeout(() => { if (s.el !== el) { s.caching = false; return; } cacheTrack(t.url).then(ok => { if (ok && s.el === el) { s.status = "💾 lokal"; update(); } }); }, 60000);
-      }
     });
-    el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false; s.caching = false;
+    el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false;
       if (s.rec) { if (s.sig > .5) setTimeout(() => { if (s.sig > .5) jump(1); }, 1500); s.done = true; return; }   // Plattenwechsler: nächste Platte auflegen
       next(); });   // Programm läuft live weiter
     el.addEventListener("error", () => {
@@ -518,10 +529,10 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       el.pause(); el.removeAttribute("src");
       if (viaDirect && !cached && !s.started) { viaDirect = false; url = t.url; start(viaGraph); return; }   // direkter Link veraltet: normalen Link nehmen
       if (viaGraph && !cached && !s.started) { start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
-      s.started = false; s.caching = false; next("Datei nicht abrufbar – nächste Aufnahme");
+      s.started = false; next("Datei nicht abrufbar – nächste Aufnahme");
     });
     if (on && s === want && s.sig > .03 && (!s.rec || ARM.isDown())) { s.heard = true; el.play().catch(() => {}); }   // sonst startet ihn update(), sobald er hörbar wird
-    else if (s !== want || !on || s.rec) warmUp(s, el);
+    else if (s !== want || !on || s.rec) standBy(s, el);
     update();
   };
   start(!NOCORS.has(host));
@@ -618,8 +629,8 @@ function tuneIn(best, bq) {
   const idle = settling || (!on && everOn), b = idle ? null : goal || (bq > .5 ? best : null);
   const near = b ? neighbours(b) : idle ? [] : STATIONS.filter(s => s.tracks.length).sort((x, y) => x.d - y.d).slice(0, 2),   // zwischen zwei Sendern: beide bereithalten
     cooling = s => s.cool && performance.now() < s.cool;
-  if (b !== want) { if (cacheAbort) { cacheAbort.abort(); cacheAbort = null; } want = b; wantAt = performance.now(); setTimeout(update, DWELL + 10); }
-  const busy = s => s.loading || (s.el && (s.warm || s.el.readyState < 3)), ok = !b ? !idle : (b.started || b.done || (!on && b.el && !busy(b)));
+  if (b !== want) { want = b; wantAt = performance.now(); setTimeout(update, DWELL + 10); }
+  const busy = s => s.loading || (s.el && (s.warm || s.el.readyState < 2)), ok = !b ? !idle : (b.started || b.done || (!on && b.el && !busy(b)));
   STATIONS.forEach(s => { if ((s.el || s.loading) && s !== b && !(s.sig > .03 && s.started && on) && !(near.includes(s) && (ok || !busy(s)))) release(s); });
   if (idle || (!b && performance.now() - wantAt < DWELL)) return;
   if (b && !b.el && !b.loading) { if (!cooling(b) && (goal || performance.now() - wantAt >= DWELL)) loadStation(b); return; }
@@ -934,11 +945,11 @@ function airInfo(s, ti) {   // „läuft gerade“ bzw. nächste Sendezeit
 let KEEP = []; try { KEEP = JSON.parse(localStorage.getItem("rtm-merk") || "[]"); } catch {}
 const kept = t => KEEP.some(x => x.id === t.id);
 function keep(t) {
-  if (kept(t)) KEEP = KEEP.filter(x => x.id !== t.id);
+  if (kept(t)) { KEEP = KEEP.filter(x => x.id !== t.id); if (isSaved(t)) dropSaved(t); }
   else { const {nice, bad, ...c} = t, y = t.date ? t.date.slice(0, 4) : /^\d{4}$/.test(t.station || "") ? t.station : MOMENTS[special] ? String(MOMENTS[special].from).slice(0, 4) : special ? "" : String(year); KEEP.push({...c, station: y || modeTxt(special).year || "Sonstige", date: t.date || (y ? y + "-01-01" : undefined), nodate: !t.date}); }
   try { localStorage.setItem("rtm-merk", JSON.stringify(KEEP)); } catch {} keepSync();
 }
-function keepSync() { MOMENTS.merk = {id: "merk", title: "Meine Aufnahmen", shown: "Mit ★ gemerkt", from: "1949-01-01", tracks: KEEP}; specials.merk = {tracks: KEEP, chrono: true}; if (momentsLoaded) buildMenu(); }
+function keepSync() { MOMENTS.merk = {id: "merk", title: "Meine Aufnahmen", shown: "Mit ★ gemerkt" + (KEEP.some(isSaved) ? ` · ${KEEP.filter(isSaved).length} offline` : ""), from: "1949-01-01", tracks: KEEP}; specials.merk = {tracks: KEEP, chrono: true}; if (momentsLoaded) buildMenu(); }
 function starBtn(t, text) {
   const b = document.createElement("button"), draw = () => { const k = kept(t); b.textContent = (k ? "★" : "☆") + (text ? k ? " gemerkt" : " merken" : ""); b.classList.toggle("on", k); b.setAttribute("aria-label", k ? "Aus der Merkliste nehmen" : "Aufnahme merken"); b.setAttribute("aria-pressed", k); };
   b.className = "star"; b.onclick = e => { e.stopPropagation(); keep(t); document.querySelectorAll(".star").forEach(x => x.draw()); }; b.draw = draw; draw(); return b;
@@ -953,7 +964,7 @@ function nowCard(s) {   // was man gerade hört: Urheber, Sprache und Beschreibu
     const bar = row.querySelector("input"); bar.oninput = () => { seeking = true; $("seekTxt").textContent = `${mmss(+bar.value)} von ${mmss(+bar.max)}`; }; bar.onchange = () => { seeking = false; const s = nearest(); if (s) seekTo(s, +bar.value); };
     c.append(row);
   }
-  const sh = document.createElement("button"); sh.className = "star"; sh.textContent = "Teilen"; sh.draw = () => {}; sh.onclick = () => shareNow(sh); c.append(starBtn(t, true), sh); progTick();
+  const sh = document.createElement("button"); sh.className = "star"; sh.textContent = "Teilen"; sh.draw = () => {}; sh.onclick = () => shareNow(sh); c.append(starBtn(t, true), sh); if (!t.live && window.caches) c.append(saveBtn(t)); progTick();
 }
 // ---------- Stelle in der Aufnahme: anzeigen, verschieben, merken ----------
 let seeking = false;
@@ -1013,7 +1024,7 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
     });
   } else {
     const what = special ? modeTxt(special).dock : year; overview = overview || !cur;
-    tab.hidden = !cur; tab.textContent = overview ? `‹ Programm von ${cur ? cur.name : ""}` : `☰ Alle ${L.length} Sender`; tab.onclick = () => openProg(!overview);
+    tab.hidden = !cur || L.length < 2; tab.textContent = overview ? `‹ Programm von ${cur ? cur.name : ""}` : `☰ Alle ${L.length} Sender`; tab.onclick = () => openProg(!overview);
     const all = scroll => L.forEach(s => {
       const i = onAir(s).i, e = li(`<span class="pn"><b>${esc(s.name)}</b> · ${esc(s.tag)}</span><span>${esc(recTitle(s.tracks[i]))}</span><small>${airInfo(s, i)} · ${s.tracks.length === 1 ? "1 Beitrag" : s.tracks.length + " Beiträge"}</small>`, s === cur ? "on" : "", () => goTo(s.pos));
       if (scroll && s === cur) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
@@ -1032,7 +1043,7 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
       if (n <= 5 && L.length > 1) { tab.hidden = true; li(`Das läuft auf allen ${L.length} Sendern`, "pg"); all(false); }   // kurzes Programm: die anderen Sender gleich darunter
     }
   }
-  $("progSheet").hidden = false;
+  $("progSheet").hidden = false; progTick();
 }
 const closeProg = () => { $("progSheet").hidden = true; };
 $("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet").hidden ? openProg() : closeProg(); };

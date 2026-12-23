@@ -78,6 +78,18 @@ const TESTS = {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);
   },
+  "Offline speichern": async () => {
+    const p = await page("#1962/500"); await p.click("#power"); const id = await longOne(p); await p.waitForTimeout(700); await playing(p); await p.click("#tunerInfo"); assert(/ca\. \d+ MB/.test(await p.innerText(".save")));
+    await p.context().route(u => u.hostname !== "localhost", r => p.cut ? r.abort() : r.fulfill({body: TONE, headers: {"content-type": "audio/wav", "access-control-allow-origin": "*"}}));
+    await p.click(".save"); await until(p, () => /offline/.test(document.querySelector(".save").textContent), null, 8000); assert.equal(await p.evaluate(() => KEEP.length), 1);
+    await p.reload(); await until(p, () => SAVED.size === 1); await p.evaluate(() => loadMoments()); p.cut = true; await p.context().setOffline(true); await p.click("#power"); await p.evaluate(() => setSpecial("merk")); await playing(p, 9000); assert.equal((await st(p)).id, id);
+    await p.click("#tunerInfo"); assert(await p.isVisible("#seekBar"), "Zeitleiste fehlt"); if (process.env.SHOT2) await p.screenshot({path: process.env.SHOT2}); await p.click(".save"); await until(p, () => SAVED.size === 0); assert.deepEqual(p.errs, []);
+  },
+  "Sparsames Vorladen": async () => {
+    const p = await page("#1962/500"); await p.click("#power"); await playing(p); await p.waitForTimeout(2500);
+    const r = await p.evaluate(() => { const b = nearest(), n = neighbours(b); return {ready: n.filter(s => s.el && s.el.readyState > 1 && s.el.paused).length, all: n.length, played: n.filter(s => s.el && s.el.played.length).length}; }); assert.equal(r.ready, r.all, "Nachbarn nicht bereit"); assert.equal(r.played, 0, "Nachbar unnötig angespielt");
+    const t = Date.now(); await p.evaluate(() => jump(1)); await playing(p); assert(Date.now() - t < 1200, "Wechsel zu langsam: " + (Date.now() - t)); assert.deepEqual(p.errs, []);
+  },
   "Fahrt durch die Zeit": async () => {
     const p = await page("#1919/500"); await p.click("#menuBtn"); await p.waitForTimeout(400); await p.evaluate(() => { document.querySelector("#tour button").dataset.s = 3; }); await p.click("#tour button");
     await until(p, () => year === 1919 && nearest()?.started, null, 15000); await until(p, () => year === 1920 && nearest()?.started, null, 15000); await until(p, () => year === 1921 && TOUR.on, null, 15000);
