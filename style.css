@@ -720,3 +720,28 @@ body.globe .restartbtn,[data-era="1900"] .restartbtn{display:none}
 .tunerinfo small{white-space:nowrap;align-items:center;letter-spacing:.12em;gap:6px}.tunerinfo small b{letter-spacing:.04em}
 @media(max-width:720px){.tuner{gap:6px}.restartbtn{width:28px;height:28px;font-size:.7rem}body:not(.globe):not([data-era="1900"]) #stnWord{display:none}}
 .progtab{align-self:flex-start;margin:0 0 8px;padding:6px 12px;border-radius:14px;border:1px solid #c9a24a88;background:#241c12;color:#f0d78a;font:.76rem system-ui,sans-serif;cursor:pointer}.progtab[hidden]{display:none}
+
+/* ---- v58: alles auf einen Blick ---- */
+.room{padding-top:8px}.stage{min-height:0;padding-top:2px}
+.dyear{white-space:nowrap}.dhint{white-space:nowrap}
+body.globe .volslider{min-width:0}body.globe .statusled{white-space:nowrap;font-size:.62rem}
+.dyear.long{font-size:.82rem;letter-spacing:0}
+.randombtn{width:100%;margin:8px 0 10px;padding:10px;border-radius:8px;border:1px solid #c9a24a;background:linear-gradient(#3a2a14,#241a0c);color:#ffd58a;font:600 .85rem system-ui,sans-serif;cursor:pointer}
+.sleep span{opacity:.85}.sleep i{font-style:normal;color:#ffb347}.sleep .isbtns{margin:6px 0 14px;gap:6px}.sleep .isbtns button{flex:1;padding:8px 4px;white-space:nowrap}.sleep .isbtns button.on{border-color:#ffb347;color:#ffb347}
+@media(max-width:720px){
+ .controls{flex-wrap:nowrap;gap:4px}.knob{width:64px;height:64px}.knob.small{width:46px;height:46px}.kw label,.power label{font-size:.54rem;letter-spacing:.1em}.power span{width:44px;height:44px}.power span::after{inset:13px}
+ .front{gap:12px}.panel{gap:12px}
+ [data-era="1949"] .dialrow{position:relative}
+ [data-era="1949"] .eye{position:absolute;left:50%;bottom:-20px;width:42px;height:42px;margin-left:-21px}
+ [data-era="1960"] .dialrow{position:relative}[data-era="1960"] .smeter{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%) scale(.68);transform-origin:50% 100%}
+ [data-era="1949"] .controls,[data-era="1960"] .controls{margin-top:12px}
+ [data-era="1970"] .dialrow{grid-template-columns:auto 1fr;align-items:center}[data-era="1970"] .dial{grid-column:1/-1}[data-era="1970"] .meter{justify-self:center}
+ [data-era="1900"] .topline{display:none}
+ [data-era="1900"] .controls .kw{display:none}[data-era="1900"] .controls{position:absolute;right:4px;top:4px;z-index:4;margin:0}[data-era="1900"] .power label{display:none}[data-era="1900"] .power span{width:38px;height:38px}[data-era="1900"] .power span::after{inset:11px}
+ [data-era="1900"] .readout{display:flex;align-items:center;gap:8px}[data-era="1900"] .volslider{display:flex;align-items:center;gap:6px;flex:1;min-width:0;font-size:.8rem}[data-era="1900"] .volslider input{flex:1;min-width:0;accent-color:#c9a24a}
+}
+@media(max-width:720px){.eraname{display:none}.topline{padding-right:34px}.panel{grid-template-columns:minmax(0,1fr)}.controls,.kw{min-width:0}.controls>*{flex:0 1 auto}.power label{white-space:nowrap}
+ [data-era="1920"] .topline,[data-era="1939"] .topline{padding-right:0}[data-era="1920"] .knob{width:56px;height:56px}[data-era="1920"] .knob.small{width:42px;height:42px}}
+.room{min-height:0}body{padding-bottom:0!important}
+.tminfo .dyear.long{font-size:.76rem!important;letter-spacing:-.02em}
+.drumin{left:0;right:0}.di{left:11%;right:11%}
