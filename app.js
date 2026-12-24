@@ -524,22 +524,43 @@ function saveBtn(t) {
 // Eine Fehlerseite ist sofort zu Ende geladen, ein echter Stream hört nicht auf.
 const ALIVE = new Set();
 const probe = url => ALIVE.has(url) ? Promise.resolve(true) : new Promise(res => {
-  const c = new AbortController(), name = new URL(url, location.href).href; let po = null, over = false;
+  const c = new AbortController(), name = new URL(url, location.href).href; let po = null, over = false; const t0 = performance.now() - 1;   // Meldungen früherer Versuche mit derselben Adresse zählen nicht
+ 
   const done = v => { if (over) return; over = true; clearTimeout(t); po && po.disconnect(); c.abort(); if (v) ALIVE.add(url); res(v); }, t = setTimeout(done, 7000, false);
-  try { po = new PerformanceObserver(l => l.getEntries().some(e => e.name === name) && done(false)); po.observe({type: "resource"}); } catch {}
+  try { po = new PerformanceObserver(l => l.getEntries().some(e => e.name === name && e.initiatorType === "fetch" && e.startTime >= t0) && done(false)); po.observe({type: "resource"}); } catch {}
   fetch(url, {mode: "no-cors", credentials: "omit", cache: "no-store", signal: c.signal}).then(() => setTimeout(done, 600, true), () => done(false));
 });
 // Livesender, die nicht senden, verschwinden für sechs Stunden von der Skala; in der Liste kann man sie trotzdem antippen.
 const DEAD = (() => { try { return new Map(JSON.parse(localStorage.getItem("rtm-dead") || "[]")); } catch { return new Map(); } })();
 const isDead = id => Date.now() - (DEAD.get(id) || 0) < 216e5;
 const keepDead = () => { try { localStorage.setItem("rtm-dead", JSON.stringify([...DEAD].filter(([k]) => isDead(k)).slice(-800))); } catch {} };
-async function dropStation(s) {
-  if (special !== "live" || !s.tracks.length || navigator.onLine === false || !await GLOBE.online()) return;   // eigenes Netz weg: der Sender kann nichts dafür
+let chosen = null, skips = 0, netOk = -1e6;   // chosen: in der Liste angetippter Sender, der bekommt mehr Geduld; skips: Zeitüberschreitungen in Folge
+async function dropStation(s, brief) {   // brief: nur für 20 Minuten, z. B. wenn er bloß zu langsam war
+  if (special !== "live" || !s.tracks.length || navigator.onLine === false) return;
+  if (performance.now() - netOk > 15000) { if (!await GLOBE.online()) return; netOk = performance.now(); }   // eigenes Netz weg: der Sender kann nichts dafür
   if (special !== "live" || !STATIONS.includes(s) || s.started || !s.tracks.length) return;
-  const here = s === want, to = dir; release(s); s.off = s.tracks; s.tracks = []; s.cool = 0; DEAD.set(s.uuid, Date.now()); keepDead(); buildScale();
+  const here = s === want, to = dir; release(s); s.off = s.tracks; s.tracks = []; s.cool = 0; DEAD.set(s.uuid, Date.now() - (brief ? 204e5 : 0)); keepDead(); if (s.uuid === chosen) chosen = null; buildScale();
   if (here && on) jump(to); update();
 }
-function revive(x) { DEAD.delete(x.uuid); keepDead(); const s = STATIONS.find(t => t.uuid === x.uuid); if (s && s.off) { s.tracks = s.off; s.off = null; s.bgFail = s.fail = 0; buildScale(); } }
+// Kundschafter: während ein Sender spielt, wird bei den nächsten auf der Skala kurz angeklopft (einmal je Sender). Tote sind so schon weg,
+// bevor man dort ankommt; um die direkten Nachbarn kümmert sich das Vorladen.
+function scout() {
+  if (special !== "live" || !on || !want || document.hidden || navigator.connection?.saveData || !(want.started || performance.now() - wantAt > 1500)) return;
+  const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(want), n = L.length; if (n < 4) return;
+  let free = 2 - L.filter(s => s.asking).length;
+  for (const k of [2, 3, -2, 4, 5, -3]) {
+    const s = L[((i + k * dir) % n + n) % n]; if (free < 1) return;
+    if (s === want || s.okAt || s.asking || s.el || s.loading || s.askAt > performance.now()) continue;
+    free--; s.asking = performance.now();
+    probe(s.tracks[0].url).then(ok => {
+      s.asking = 0; if (!STATIONS.includes(s) || s.started) return;
+      if (ok) { s.okAt = performance.now(); s.doubt = 0; } else { s.doubt = (s.doubt || 0) + 1; s.askAt = performance.now() + 2500; if (s.doubt > 1 && s !== want) dropStation(s); }
+      scout();
+    });
+  }
+}
+const shaky = s => { const t = performance.now(); return special === "live" && !(s.el && s.el.readyState > 1) && !!(s.bgFail || s.doubt || (s.asking && t - s.asking > 2500) || (!s.okAt && (s.el || s.loading) && t - s.t0 > 2500)); };   // meldet sich nicht oder nur zäh
+function revive(x) { chosen = x.uuid; DEAD.delete(x.uuid); keepDead(); const s = STATIONS.find(t => t.uuid === x.uuid); if (s && s.off) { s.tracks = s.off; s.off = null; s.bgFail = s.doubt = s.fail = 0; buildScale(); } }
 // Live-Sender mancher Dienste beginnen jede Verbindung mit Werbung (passend zum Land des Hörers). Als Nachbarn laufen sie deshalb stumm
 // so lange vor, bis die Werbung vorbei sein dürfte, und warten dann angehalten hinter ihr. Kostet rund 0,1 MB je Sender.
 const ADS = {sec: 6, re: /(^|\.)(zeno\.fm|zenolive\.com|streamtheworld\.com|amperwave\.net|live365\.com|ihrhls\.com|revma\.com)$/};
@@ -577,11 +598,11 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       const j = s.tracks.findIndex(isSaved); if (j >= 0) { s.idx = j; loadStation(s, true); if (clocked(s)) airNow(s, j); return; }   // ohne Netz: gespeicherte Aufnahme dieses Senders spielen
       s.resumeAt = seek; s.cool = performance.now() + 4000; s.status = "Keine Internetverbindung"; update(); return; }   // kein Netz: Stelle merken statt Aufnahmen zu überspringen
     if (t.live && s !== want) { release(s); s.quiet = true; s.bgFail = (s.bgFail || 0) + 1; s.cool = performance.now() + (s.bgFail < 2 ? 4000 : 60000); if (s.bgFail > 1) dropStation(s); else setTimeout(update, 4050); return; }   // Fehler beim Vorladen: kein Urteil über den Sender, beim Einstellen wird frisch verbunden
-    if (t.live && reason && ++s.fail < 2) { s.cool = performance.now() + 1000; s.status = "neuer Versuch …"; setTimeout(update, 1030); update(); return; }   // Livesender: erst nach zwei Fehlschlägen „gestört“
+    if (t.live && reason && (s.okAt || s.uuid === chosen) && ++s.fail < 2) { s.cool = performance.now() + 1000; s.status = "neuer Versuch …"; setTimeout(update, 1030); update(); return; }   // ein Livesender, der schon einmal ging, bekommt einen zweiten Versuch; unbekannte nicht
     s.idx = (s.idx + 1) % s.tracks.length;
     if (reason) {
       t.bad = true; s.status = reason;
-      if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + (t.live ? 10000 : 20000); s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); if (t.live) dropStation(s); return; }
+      if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + (t.live ? 10000 : 20000); s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); if (t.live) dropStation(s, true); return; }
     }
     if (!reason && on && !special && s.sig > .5 && !document.hidden && clocked(s) && year >= 1923 && !(t.p === "c" && s.tracks[s.idx].p === "c") && !(t.ser && t.ser === s.tracks[s.idx].ser)) {   // Pausenzeichen, dann die nächste Aufnahme (im Hintergrund ohne Pause, sonst hält das Handy die App an)
       s.loading = true; s.started = false; s.track = null; s.status = ""; s.chime = true; airNow(s, s.idx); const k = ++s.tok; setTimeout(() => { if (k !== s.tok) return; s.chime = false; wantAt = performance.now(); loadStation(s, true); airNow(s, s.idx); }, chime(s)); update(); return;
@@ -605,11 +626,11 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       try { el.currentTime = seek; } catch {}
       el.addEventListener("loadedmetadata", () => { if (s.from && Math.abs(el.currentTime - at()) > 3) try { el.currentTime = at(); } catch {} });
     }
-    let ready = 0; el.addEventListener("canplay", () => { if (!ready) { s.bgFail = 0; ready = performance.now(); setTimeout(update, 0); } });   // Platten: Wartezeit auf die Nadel zählt nicht als Ladezeit
+    let ready = 0; el.addEventListener("canplay", () => { if (!ready) { s.bgFail = s.doubt = 0; s.okAt = performance.now(); ready = performance.now(); setTimeout(update, 0); } });   // Platten: Wartezeit auf die Nadel zählt nicht als Ladezeit
     el.addEventListener("playing", () => {
       if (s.el !== el) return; if (s.warm && s.adRun) { if (!viaGraph) noCors(host); return; } if (s.warm) { coolDown(s); update(); return; }   // nur vorgeladen: bereit, aber still
       if (!s.started) { const w = Math.max(0, (s.rec && ready || performance.now()) - (cont ? s.t0 : wantAt)) / 1000, sec = w.toFixed(1).replace(".", ","); s.status = cached ? "💾 lokal" : w < .3 ? "⚡ sofort" : `📡 ${sec} s`; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
-      s.started = true; s.fail = 0; s.waitSince = 0; if (!viaGraph) noCors(host); update();
+      s.started = true; s.fail = 0; s.waitSince = 0; skips = 0; if (!viaGraph) noCors(host); update();
     });
     el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false;
       if (s.rec) { if (s.sig > .5) setTimeout(() => { if (s.sig > .5) jump(1); }, 1500); s.done = true; return; }   // Plattenwechsler: nächste Platte auflegen
@@ -676,8 +697,8 @@ function update() {
     if (best && bq > .5 && on) {   // Wächter: kommt der eingestellte Sender nach 9 s nicht, nächste Aufnahme versuchen
       if (best.started || !best.tracks.length || best.cool > performance.now() || best.chime) best.waitSince = 0;
       else if (!best.waitSince) best.waitSince = performance.now();
-      else if (performance.now() - best.waitSince > (best.resumed ? 25000 : 9000)) {
-        if (best.tracks[0].live) { release(best); best.cool = performance.now() + 10000; best.status = "Sender antwortet nicht"; dropStation(best); }
+      else if (performance.now() - best.waitSince > (special === "live" ? best.uuid === chosen ? 10000 : Math.min(12000, 5000 + 2500 * skips) : best.resumed ? 25000 : 9000)) {
+        if (best.tracks[0].live) { release(best); best.cool = performance.now() + 10000; best.status = "Sender antwortet nicht"; skips++; dropStation(best, true); }
         else if (best.from) { const i = best.idx; release(best); best.idx = i; airNow(best, i); loadStation(best, true); best.status = "Einstieg dauert zu lange – von vorn"; }   // Sprung in die Mitte klappt nicht: Anfang spielen
         else if (best.tracks.length > 1) { const i = (best.idx + 1) % best.tracks.length; release(best); best.idx = i; if (clocked(best)) airNow(best, i); loadStation(best, true); best.status = "Server zu langsam – nächste Aufnahme"; }
       }
@@ -759,8 +780,8 @@ function info(best, bq) {
 // ---------- Sender springen (Tasten in der unteren Leiste) ----------
 function jump(step) {
   const list = STATIONS.filter(s => s.tracks.length); if (!list.length) return;
-  const e = .004, next = step > 0 ? list.find(s => s.pos > tune + e) : [...list].reverse().find(s => s.pos < tune - e);
-  goTo((next || (step > 0 ? list[0] : list[list.length - 1])).pos); dir = step;   // am Ende springt es auf der anderen Seite weiter
+  const e = .004, row = step > 0 ? list : [...list].reverse(), i = row.findIndex(s => step > 0 ? s.pos > tune + e : s.pos < tune - e), k = i < 0 ? 0 : i;
+  const way = row.slice(k).concat(row.slice(0, k)); goTo((way.slice(0, 8).find(s => !shaky(s)) || way[0]).pos); dir = step;   // am Ende springt es auf der anderen Seite weiter
 }
 $("favBtn").onclick = () => GLOBE.toggleFav();
 
@@ -1162,6 +1183,7 @@ $("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet"
 $("tunerInfo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProg(); } };
 $("progClose").onclick = closeProg;
 $("restartBtn").onclick = () => { const s = nearest(); if (clocked(s)) playTrack(s, s.idx % s.tracks.length); };
+setInterval(() => scout(), 1000);
 setInterval(() => {   // Sekundentakt: hängende Sender anstoßen (Wächter) und gehörte Platten merken
   progTick(); if (!on) return; let b = null; STATIONS.forEach(s => { if (s.sig > .5 && (!b || s.sig > b.sig)) b = s; });
   if (b) { watch(b); mediaPos(b); histTick(b); }

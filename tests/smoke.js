@@ -16,6 +16,7 @@ async function page(hash = "", opt = {}) {
     p.reqs++; const m = /bytes=(\d+)-(\d*)/.exec(r.request().headers().range || ""), a = m ? +m[1] : 0, e = Math.min(TONE.length - 1, m && m[2] ? +m[2] : a + 4e5);
     r.fulfill({status: 206, body: (p.quiet && p.quiet(u) ? QUIET : TONE).subarray(a, e + 1), headers: {...cors, "content-type": "audio/wav", "accept-ranges": "bytes", "content-range": `bytes ${a}-${e}/${TONE.length}`}}).catch(() => {});
   });
+  await p.addInitScript(() => { const f = window.fetch; window.fetch = (u, o) => f(o && o.mode === "no-cors" && !/localhost/.test(u) ? u + "?probe" : u, o); });   // künstliche Sender sind endlich: Anklopfen soll sie trotzdem für echte Streams halten
   await p.goto(`${base}/${hash}`); await p.waitForTimeout(700); return p;
 }
 const until = (p, f, a, ms = 12000) => p.waitForFunction(f, a, {timeout: ms, polling: 100});
@@ -109,7 +110,7 @@ const TESTS = {
     p.dead = () => false; await p.evaluate(() => jump(neighbours(nearest())[0].quiet ? dir : -dir)); await playing(p, 4000);   // beim Einstellen sofort da, nicht „gestört“
     let n = 0; p.dead = u => /radio\.test/.test(u) && ++n < 3; await p.evaluate(() => { STATIONS.forEach(s => release(s)); jump(1); }); await playing(p, 9000);   // kurzer Aussetzer: neuer Versuch gelingt
     const [x, y, z] = await p.evaluate(() => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()); return [1, 2, 3].map(k => L[(i + k) % L.length].uuid); }), num = u => u.slice(1);
-    p.dead = u => [x, y].some(k => u.endsWith("test/" + num(k))); await p.evaluate(() => { STATIONS.forEach(s => s !== nearest() && release(s)); update(); });
+    p.dead = u => [x, y].some(k => u.replace("?probe", "").endsWith("test/" + num(k))); await p.evaluate(() => { STATIONS.forEach(s => s !== nearest() && release(s)); update(); });
     await until(p, ([x, y]) => isDead(x) && isDead(y), [x, y], 20000); assert.equal(await p.evaluate(() => nearest().started), true);   // tote Nachbarn werden im Hintergrund erkannt …
     await p.evaluate(() => jump(1)); await playing(p, 5000); assert.equal(await p.evaluate(() => nearest().uuid), z, "tote Sender nicht übersprungen");
     p.dead = () => false; await p.evaluate(x => { const g = GLOBE.list().all.find(t => t.uuid === x); revive(g); goTo(STATIONS.find(t => t.uuid === x).pos); }, x); await playing(p, 6000); assert.equal(await p.evaluate(() => nearest().uuid), x);   // aus der Liste trotzdem wählbar
@@ -126,6 +127,15 @@ const TESTS = {
       const [a, b] = await p.evaluate(u => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()), a = L[(i + 1) % L.length], b = L[(i + 2) % L.length]; a.tracks[0].url = u + "/zu"; b.tracks[0].url = u + "/auf"; release(a); release(b); jump(1); return [a.uuid, b.uuid]; }, u);
       await until(p, b => nearest() && nearest().uuid === b && nearest().started, b, 15000); assert(await p.evaluate(a => isDead(a), a)); assert.deepEqual([...new Set(bad)], ["/auf"]); assert.deepEqual(p.errs, []);
     } finally { srv.closeAllConnections(); srv.close(); }
+  },
+  "Tote Sender schon vorher erkannt": async () => {
+    const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000);
+    const ids = await p.evaluate(() => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()); return [1, 2, 3, 4, 5].map(k => L[(i + k) % L.length].uuid); }), off = [1, 2, 4].map(k => ids[k].slice(1));
+    await until(p, () => STATIONS.filter(s => s.okAt).length >= 8 && !STATIONS.some(s => s.asking || s.loading));   // laufendes Anklopfen erst ausklingen lassen
+    p.dead = u => off.some(k => u.replace("?probe", "").endsWith("test/" + k)); await p.evaluate(() => { dir = 1; STATIONS.forEach(s => { if (s !== nearest()) { release(s); s.okAt = s.doubt = s.bgFail = 0; } }); ALIVE.clear(); update(); });
+    await until(p, l => l.every(isDead), [1, 2, 4].map(k => ids[k]), 15000); assert.equal(await p.evaluate(() => nearest().uuid), "u77");   // drei tote Sender erkannt, ohne dass man dort war
+    await p.evaluate(() => jump(1)); await playing(p, 3000); await p.evaluate(() => jump(1)); await playing(p, 3000); assert.equal(await p.evaluate(() => nearest().uuid), ids[3]);
+    await p.evaluate(() => { const s = STATIONS.filter(s => s.tracks.length), i = s.indexOf(nearest()); window.X = s[(i + 1) % s.length]; X.doubt = 1; release(X); jump(1); }); await playing(p, 3000); assert(await p.evaluate(() => nearest() !== X), "zweifelhafter Sender angefahren"); assert.deepEqual(p.errs, []);
   },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
