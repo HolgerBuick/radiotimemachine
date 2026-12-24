@@ -107,8 +107,25 @@ const TESTS = {
     p.dead = u => /radio\.test/.test(u); await p.evaluate(() => { STATIONS.forEach(s => s !== nearest() && release(s)); update(); });
     await until(p, () => neighbours(nearest()).some(s => s.quiet)); assert.equal(await p.evaluate(() => nearest().started), true);   // Vorladen scheitert unbemerkt
     p.dead = () => false; await p.evaluate(() => jump(neighbours(nearest())[0].quiet ? dir : -dir)); await playing(p, 4000);   // beim Einstellen sofort da, nicht „gestört“
-    let n = 0; p.dead = u => /radio\.test/.test(u) && ++n < 4; await p.evaluate(() => { STATIONS.forEach(s => release(s)); jump(3); }); await playing(p, 9000);   // kurzer Aussetzer: neuer Versuch gelingt
-    p.dead = u => /radio\.test/.test(u); await p.evaluate(() => { STATIONS.forEach(s => release(s)); jump(4); }); await until(p, () => /gestört/.test($("status").textContent)); assert.deepEqual(p.errs, []);
+    let n = 0; p.dead = u => /radio\.test/.test(u) && ++n < 3; await p.evaluate(() => { STATIONS.forEach(s => release(s)); jump(1); }); await playing(p, 9000);   // kurzer Aussetzer: neuer Versuch gelingt
+    const [x, y, z] = await p.evaluate(() => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()); return [1, 2, 3].map(k => L[(i + k) % L.length].uuid); }), num = u => u.slice(1);
+    p.dead = u => [x, y].some(k => u.endsWith("test/" + num(k))); await p.evaluate(() => { STATIONS.forEach(s => s !== nearest() && release(s)); update(); });
+    await until(p, ([x, y]) => isDead(x) && isDead(y), [x, y], 20000); assert.equal(await p.evaluate(() => nearest().started), true);   // tote Nachbarn werden im Hintergrund erkannt …
+    await p.evaluate(() => jump(1)); await playing(p, 5000); assert.equal(await p.evaluate(() => nearest().uuid), z, "tote Sender nicht übersprungen");
+    p.dead = () => false; await p.evaluate(x => { const g = GLOBE.list().all.find(t => t.uuid === x); revive(g); goTo(STATIONS.find(t => t.uuid === x).pos); }, x); await playing(p, 6000); assert.equal(await p.evaluate(() => nearest().uuid), x);   // aus der Liste trotzdem wählbar
+    assert.deepEqual(p.errs, []);
+  },
+  "Gesperrte Sender fragen nicht nach Passwort": async () => {
+    const bad = [], srv = http.createServer((q, r) => {   // ohne CORS: /zu verlangt ein Passwort, /auf sendet endlos
+      if (q.headers["sec-fetch-dest"] === "audio" && q.headers["sec-fetch-mode"] === "no-cors") bad.push(q.url);
+      if (q.url === "/zu") { r.writeHead(401, {"www-authenticate": 'Basic realm="x"'}); return r.end("nein"); }
+      r.writeHead(200, {"content-type": "audio/wav"}); r.write(TONE.subarray(0, 2e5)); const iv = setInterval(() => r.write(TONE.subarray(1e5, 1.1e5)), 200); r.on("close", () => clearInterval(iv));
+    }); await new Promise(k => srv.listen(0, k)); const u = `http://localhost:${srv.address().port}`;
+    try {
+      const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000);
+      const [a, b] = await p.evaluate(u => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()), a = L[(i + 1) % L.length], b = L[(i + 2) % L.length]; a.tracks[0].url = u + "/zu"; b.tracks[0].url = u + "/auf"; release(a); release(b); jump(1); return [a.uuid, b.uuid]; }, u);
+      await until(p, b => nearest() && nearest().uuid === b && nearest().started, b, 15000); assert(await p.evaluate(a => isDead(a), a)); assert.deepEqual([...new Set(bad)], ["/auf"]); assert.deepEqual(p.errs, []);
+    } finally { srv.closeAllConnections(); srv.close(); }
   },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);

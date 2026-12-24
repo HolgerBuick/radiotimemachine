@@ -145,9 +145,9 @@ const GLOBE = (() => {
   }
   function publish() {
     const pages = 1 + Math.ceil(favs.length / PAGE); if (fpage >= pages) fpage = 0;
-    if (fpage) { const a0 = (fpage - 1) * PAGE; page = favs.slice(a0, a0 + PAGE); info.textContent = `★ Favoriten · ${favs.length > PAGE ? `${a0 + 1}–${a0 + page.length} von ${favs.length}` : `${favs.length} Sender`}`; }
+    if (fpage) { const a0 = (fpage - 1) * PAGE; page = favs.slice(a0, a0 + PAGE).filter(s => s.uuid === pick || !isDead(s.uuid)); info.textContent = `★ Favoriten · ${favs.length > PAGE ? `${a0 + 1}–${a0 + page.length} von ${favs.length}` : `${favs.length} Sender`}`; }
     else {
-      page = sorted.slice(0, PAGE); const w = pick && !page.some(s => s.uuid === pick) && pool.find(s => s.uuid === pick); if (w) page[page.length - 1] = w;   // Großstadt mit über 40 Sendern: der gewählte kommt immer auf die Skala
+      page = sorted.filter(s => s.uuid === pick || !isDead(s.uuid)).slice(0, PAGE); const w = pick && !page.some(s => s.uuid === pick) && pool.find(s => s.uuid === pick); if (w) page[page.length - 1] = w;   // Großstadt mit über 40 Sendern: der gewählte kommt immer auf die Skala
       const nr = sorted[0], far = page.length ? Math.round(Math.max(...page.map(s => s.dist))) : 0;
       info.textContent = !sorted.length ? "Hier sendet niemand – weiterdrehen" : `📍 ${[nr.state, nr.country].filter(Boolean).join(", ")} · bis ${far < 10 ? "<10" : far} km`;
     }
@@ -192,6 +192,7 @@ const GLOBE = (() => {
       if (was && !fpage && home) { clearTimeout(flyT); flyTo(home.lon, home.lat, home.zoom); }   // … und beim Zurückklappen wieder dorthin drehen
       publish(); return true;
     },
+    online: async () => !!await api("/json/stats"),
     setSound(fn) { sound = fn; },
     list() { return {all: fpage ? favs : sorted, page, fav: !!fpage}; },   // für die lesbare Senderliste
     go,
