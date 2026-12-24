@@ -108,6 +108,13 @@ const TESTS = {
     const p = await page("#1963/500"); await p.click("#tunerInfo"); if (await p.isVisible("#progTab")) await p.click("#progTab"); await p.waitForSelector("#progYear li"); assert(/Élysée/.test(await p.innerText("#progYear"))); if (process.env.SHOT3) await p.screenshot({path: process.env.SHOT3});
     const j = require("../jahre.json"); for (let y = 1900; y <= 1990; y++) assert.equal(j[y].length, 3, String(y)); await p.evaluate(() => { closeProg(); setYear(1912); }); await p.waitForTimeout(1200); await p.click("#tunerInfo"); await until(p, () => /Titanic/.test($("progYear").textContent) && !$("progYear").hidden); assert.deepEqual(p.errs, []);
   },
+  "Trichter und Membran bewegen sich": async () => {
+    const p = await page("#1955/500"), look = () => p.evaluate(async () => { const e = shownEra === "1900" ? $("horn") : document.querySelector(".speaker.l i"), S = new Set(); for (let i = 0; i < 20; i++) { S.add(e.style.transform); await new Promise(r => setTimeout(r, 40)); } return {n: S.size, v: PULSE.v, live: PULSE.live}; });
+    assert.equal((await look()).n, 1, "bewegt sich ohne Ton"); await p.click("#power"); await playing(p); await p.waitForTimeout(2500); const a = await look(); assert(a.v > .1, JSON.stringify(a)); await p.evaluate(() => { window.S1 = new Set(); window.obs = new MutationObserver(() => S1.add(document.querySelector(".speaker.l i").style.transform)); obs.observe(document.querySelector(".speaker.l i"), {attributes: true}); }); await until(p, () => S1.size > 5);
+    await p.evaluate(() => { vol = .05; update(); }); await p.waitForTimeout(500); const b = await look(); assert(b.v < a.v * .5, `leise: ${a.v} ${b.v}`);
+    await p.click("#power"); await until(p, () => !PULSE.live, null, 3000); assert.equal((await look()).n, 1, "steht nicht still"); assert.equal(await p.evaluate(() => document.querySelector(".speaker.l i").style.transform), "");
+    const g = await page("#1905/500"); await g.click("#power"); await until(g, () => PULSE.v > .1, null, 25000); assert(await g.evaluate(() => /rotate/.test($("horn").style.transform))); assert.deepEqual([...p.errs, ...g.errs], []);
+  },
   "Heute wechselt um Mitternacht": async () => {
     const p = await page("#1962/500", {init: () => { const D = Date; window.shiftDay = 0; window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + window.shiftDay * 864e5); } }; }}); await p.evaluate(() => loadMoments());
     const get = () => p.evaluate(() => [MOMENTS.heute.shown, specials.heute.tracks.map(t => t.id).join()]), a = await get(); await p.click("#menuBtn"); await p.waitForTimeout(400); assert.deepEqual(await get(), a, "ohne Tageswechsel neu geladen");

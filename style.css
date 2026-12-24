@@ -2,7 +2,7 @@
 body{margin:0;min-height:100vh;padding-bottom:205px;font-family:Georgia,'Times New Roman',serif;transition:background .8s;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .room{max-width:1000px;margin:0 auto;padding:18px 10px 20px}
 .stage{display:grid;place-items:center;min-height:300px;padding-top:6px}
-.radio{width:100%;margin:0 auto;filter:drop-shadow(0 26px 28px #000b)}
+.radio{width:100%;margin:0 auto;position:relative;isolation:isolate}
 .cabinet{position:relative;transition:all .5s}
 .topline{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-variant:small-caps;letter-spacing:.25em}
 .eraname{font-size:.68rem;opacity:.7;letter-spacing:.08em}
@@ -239,7 +239,7 @@ body.off[data-era="1900"] .glass::before,[data-era="1900"].off .glass::before{an
 /* ===== Zukunft: Holo-Resonator ===== */
 [data-era="2100"]{--ink:#8ff3ff;--needle:#ff3df2;--mark:#0ff;--glow:#0ff;--lamp:linear-gradient(#00f0ff1a,#00f0ff00);--knobbg:radial-gradient(circle,#0b2b3a,#02070d);--key:linear-gradient(#0d2a3c,#04101a);--keyink:#8ff3ff;
  background:radial-gradient(1px 1px at 20% 30%,#fff9,#0000),radial-gradient(1px 1px at 70% 60%,#fff8,#0000),radial-gradient(2px 2px at 85% 15%,#8ff9,#0000),radial-gradient(1px 1px at 40% 80%,#fff7,#0000),radial-gradient(ellipse at 50% 120%,#3a0a6a 0,#05071a 55%,#01020a);color:#8ff3ff;font-family:'Orbitron','Eurostile','Segoe UI',Arial,sans-serif}
-[data-era="2100"] .radio{max-width:960px;filter:drop-shadow(0 0 30px #00e5ff55)}
+[data-era="2100"] .radio{max-width:960px}
 [data-era="2100"] .cabinet{padding:24px 26px 26px;border-radius:38px 38px 80px 80px/38px 38px 40px 40px;border:1px solid #0ff8;background:linear-gradient(160deg,#0a2a4488,#06081a99 60%,#2a0a4a77);backdrop-filter:blur(6px);box-shadow:inset 0 0 40px #00e5ff33,inset 0 1px 0 #fff6,0 0 0 1px #ff3df255}
 [data-era="2100"] .topline{letter-spacing:.7em;font-variant:normal;text-transform:uppercase;font-size:.85rem;color:#0ff;text-shadow:0 0 10px #0ff}
 [data-era="2100"] .front{grid-template-columns:34px 1fr 34px}
@@ -273,7 +273,7 @@ body.off[data-era="1900"] .glass::before,[data-era="1900"].off .glass::before{an
  [data-era="1931"] .cabinet{border-radius:150px 150px 12px 12px/130px 130px 12px 12px;padding:40px 18px 34px}[data-era="1931"] .topline{top:78px}[data-era="1931"] .speaker.l{min-height:130px}
  [data-era="1949"] .front,[data-era="1960"] .front{grid-template-columns:1fr}[data-era="1949"] .speaker.l{min-height:80px}[data-era="1960"] .speaker.l{aspect-ratio:auto;height:90px;border-radius:50px}
  [data-era="1970"] .front{grid-template-columns:1fr}[data-era="1970"] .speaker{display:none}[data-era="1970"] .dialrow,[data-era="1980"] .dialrow,[data-era="1949"] .dialrow,[data-era="1960"] .dialrow{grid-template-columns:1fr}
- .eye{width:64px;height:64px}.eye b,.eye i{inset:8px}[data-era="1949"] .eye{justify-self:center}.meter{flex-direction:row}.meter i{width:12px;height:18px}
+ .eye{width:64px;height:64px}.eye b,.eye i{inset:8px}[data-era="1949"] .eye{justify-self:center}.meter{flex-direction:row-reverse}.meter i{width:12px;height:18px}
  .step.wide{padding:9px 8px;font-size:.68rem}.stnname{font-size:.72rem}.keys button{font-size:.56rem}.dtitle{display:none}.dera{font-size:.6rem}.step{min-width:38px;padding:9px 6px}
  [data-era="1960"] .stage{padding-top:90px}
 }
@@ -769,3 +769,20 @@ body.globe .volslider{min-width:0}body.globe .statusled{white-space:nowrap;font-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .nowcard .star.save{display:block;margin:8px 0 0}
 .yearcard ul{margin:4px 0 2px;padding:0 0 0 1.1em;max-height:none;overflow:visible;list-style:disc}.yearcard li{display:list-item!important;margin:2px 0!important;padding:0;border:0;background:none}.yearcard .progtab{margin:6px 6px 0 0}
+
+/* ===== Lautsprecher: hinter dem festen Gitter sitzt eine Membran, die sich mit dem Ton bewegt (app.js: PULSE) ===== */
+.speaker{position:relative;overflow:hidden}.speaker i{position:absolute;inset:0;pointer-events:none;will-change:transform}.horn{will-change:transform}
+[data-era="1931"] .speaker i{background:inherit;border-radius:inherit}   /* Stoffbespannung: der Stoff selbst wölbt sich */
+[data-era="1939"] .speaker i,[data-era="1949"] .speaker i,[data-era="1960"] .speaker i,[data-era="1970"] .speaker i{inset:auto;left:50%;top:50%;height:112%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(circle,#6b5a44 0 13%,#1c140d 15% 17%,#4a3c2c 19%,#33291e 40%,#1d1610 60%,#5a4a37 63% 65%,#17110c 68%,#0000 71%)}
+[data-era="1949"] .speaker i{height:auto;width:min(94%,240px)}[data-era="1939"] .speaker i{top:62%;height:130%}[data-era="1970"] .speaker i{height:auto;width:150%}
+[data-era="1939"] .speaker::after,[data-era="1949"] .speaker::after,[data-era="1960"] .speaker::after,[data-era="1970"] .speaker::after{content:"";position:absolute;inset:0;border-radius:inherit}
+[data-era="1939"] .speaker::after{background:repeating-conic-gradient(from 270deg at 50% 100%,#0000 0 4deg,#c9a45a 4deg 6deg);box-shadow:inset 0 0 30px #000}
+[data-era="1949"] .speaker::after{background:repeating-linear-gradient(90deg,#e9dcb2 0 10px,#0000 10px 13px);box-shadow:inset 0 0 26px #000a}
+[data-era="1960"] .speaker::after{background:radial-gradient(#e4e4e4 1.6px,#0000 2.2px) 0 0/8px 8px;box-shadow:inset 0 0 22px #000}
+[data-era="1970"] .speaker::after{background:radial-gradient(#000 1.8px,#0000 2.2px) 0 0/7px 7px;box-shadow:inset 0 0 20px #000}
+[data-era="1949"] .speaker i,[data-era="1960"] .speaker i{opacity:.45;background:radial-gradient(circle,#d8b37a 0 14%,#3a2a18 16% 18%,#a98452 20%,#7a5c36 42%,#4a3620 60%,#c09a62 63% 66%,#2a1d10 69%,#0000 71%)}
+[data-era="1939"] .speaker i,[data-era="1970"] .speaker i{opacity:.45;background:radial-gradient(circle,#a5835a 0 13%,#2a1d12 15% 17%,#7d6142 19%,#584330 40%,#35271a 60%,#94744c 63% 65%,#20160e 68%,#0000 71%)}
+@media(max-width:720px){[data-era="1960"] .speaker i{height:190%}}
+/* Schlagschatten des Geräts als box-shadow: ein drop-shadow-Filter würde bei jeder Bewegung (Platte, Membran) das ganze Radio neu berechnen */
+.bevel::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 26px 56px #000b}[data-era="2100"] .bevel::before{box-shadow:0 0 60px #00e5ff55}
