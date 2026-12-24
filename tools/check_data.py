@@ -11,7 +11,8 @@ for y in range(1900, 1991):
     for k, l in json.loads(f.read_text()).items():
         if k not in ("politik", "nachrichten", "geschichte", "kultur"): err.append(f"{y}: unbekannte Kategorie {k}")
         for t in l:
-            n += 1
+            n += len(t.get("parts", [0]))
+            if "parts" in t and (len(t["parts"]) < 2 or any(VIDEO.search(p[0]) or not p[1] or len(p) != len(t["parts"][0]) for p in t["parts"])): err.append(f"{y}: Folge fehlerhaft {t['id']}")
             if not t.get("id") or not t.get("title") or not str(t.get("url", "")).startswith("https://"): err.append(f"{y}: unvollständig {t.get('id')}")
             if VIDEO.search(t["url"]) or VIDEO.search(t.get("u2", "")): err.append(f"{y}: Video {t['id']}")
             if t.get("id") in seen: err.append(f"{y}: doppelt {t['id']}")

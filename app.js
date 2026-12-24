@@ -82,7 +82,7 @@ function buildSpecialStations() {
   const chrono = specials[special]?.chrono; if (chrono) T.sort((a, b) => (+a[0] || 9999) - (+b[0] || 9999));   // „Heute vor … Jahren“: die Skala ist ein Zeitstrahl
   else T.sort((a, b) => pref(b[1][0]) - pref(a[1][0]));   // deutsche und arabische Sender zuerst (am linken Rand der Skala)
   const n = T.length;
-  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]), tag: chrono && +name ? `vor ${new Date().getFullYear() - name} Jahren` : (LANGS[tr[0].lang] || "") + (tr[0].live ? " · LIVE" : ""), tracks: seededShuffle(tr, 77 + i), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
+  STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]), tag: chrono && +name ? `vor ${new Date().getFullYear() - name} Jahren` : (LANGS[tr[0].lang] || "") + (tr[0].live ? " · LIVE" : ""), tracks: seededShuffle(units(tr), 77 + i).flat(), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.012, Math.min(.045, .45 * .80 / (n - 1))) : .045;
 }
@@ -106,6 +106,12 @@ function recTitle(t) {
 // Einstellung „nur Deutsch“: gilt, sobald ein Jahr deutsche Aufnahmen hat; ein Suchtreffer in anderer Sprache hebt sie für sein Jahr auf
 let onlyDe = false, langPass = 0; try { onlyDe = localStorage.getItem("rtm-lang") === "de"; } catch {}
 const deYear = () => onlyDe && langPass !== year && Object.values(catalog[year] || {}).some(l => l.some(t => t.lang === "de"));
+// Mehrteilige Aufnahmen („parts“: [Datei, Sekunden, eigener Titel?]) werden zu einzelnen Aufnahmen, die auf einem Sender der Reihe nach laufen
+const unroll = l => l.flatMap(({parts, ...t}) => !parts ? [t] : parts.map(([f, d, title], i) => {
+  const item = t.url.split("/download/")[1].split("/")[0], file = f.split("/").map(encodeURIComponent).join("/"), at = t.u2 ? t.u2.indexOf(`/${item}/`) : -1, own = decodeURIComponent(t.url).endsWith(`/${f}`);
+  return {...t, id: own ? t.id : `ia:${item}/${f}`, title: title || `${t.title} (Teil ${i + 1}/${parts.length})`, d, url: `https://archive.org/download/${item}/${file}`, u2: at < 0 ? undefined : t.u2.slice(0, at) + `/${item}/${file}`, ser: t.id, first: i ? undefined : t.title};
+}));
+const units = l => { const U = new Map(); l.forEach((t, i) => { const k = t.ser || i; U.has(k) ? U.get(k).push(t) : U.set(k, [t]); }); return [...U.values()]; };   // Folgen bleiben beim Verteilen und Mischen zusammen
 const yearList = k => { const l = catalog[year]?.[k] || []; return deYear() ? l.filter(t => t.lang === "de") : l; };
 function buildRecords() {   // Grammophon: jede Aufnahme ist eine eigene Platte im Stapel – alle Aufnahmen des Jahres
   const all = []; Object.keys(CATS).forEach(k => yearList(k).forEach(t => all.push({k, t})));
@@ -161,16 +167,16 @@ function buildStations() {
     G.splice(G.indexOf(s), 1); if (o.k !== s.k) { o.mix = o.D < 5400 || o.mix; } o.tr = o.tr.concat(s.tr); o.D += s.D;
   }
   for (let left = cap - G.length; left > 0; left--) {
-    const g = G.filter(g => g.n < g.tr.length && g.D / (g.n + 1) >= 900).sort((x, y) => Math.sqrt(y.D) * (y.de ? 2 : 1) / (y.n + 1) - Math.sqrt(x.D) * (x.de ? 2 : 1) / (x.n + 1))[0];
+    const g = G.filter(g => g.n < (g.u ||= units(g.tr).length) && g.D / (g.n + 1) >= 900).sort((x, y) => Math.sqrt(y.D) * (y.de ? 2 : 1) / (y.n + 1) - Math.sqrt(x.D) * (x.de ? 2 : 1) / (x.n + 1))[0];
     if (!g) break; g.n++;
   }
   const groups = [];
   G.forEach(g => {   // längste Aufnahme zuerst, immer auf den Sender mit dem kürzesten Programm
     const bins = Array.from({length: g.n}, () => ({k: g.k, p: g.p, de: g.de, mix: g.mix, tracks: [], D: 0}));
-    g.tr.slice().sort((x, y) => dur(y) - dur(x)).forEach(t => { const b = bins.reduce((m, x) => x.D < m.D ? x : m); b.tracks.push(t); b.D += dur(t); });
+    units(g.tr).map(u => [u, u.reduce((k, t) => k + dur(t), 0)]).sort((x, y) => y[1] - x[1]).forEach(([u, d]) => { const b = bins.reduce((m, x) => x.D < m.D ? x : m); b.tracks.push(...u); b.D += d; });
     groups.push(...bins);
   });
-  groups.forEach((g, i) => { g.tracks = seededShuffle(g.tracks, year * 31 + i); });   // feste Reihenfolge – wo das Programm gerade steht, bestimmt die Sendeuhr
+  groups.forEach((g, i) => { g.tracks = seededShuffle(units(g.tracks), year * 31 + i).flat(); });   // feste Reihenfolge – wo das Programm gerade steht, bestimmt die Sendeuhr
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }   // Reihenfolge auf der Skala mischen
   const cities = CITIES.filter(c => year <= 1945 || !/^(Königsberg|Breslau|Danzig)$/.test(c)); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
   const DEC = /^(Berlin|Hamburg|M[üu]nchen|K[öo]ln|Frankfurt|Leipzig|Dresden|Stuttgart|Breslau|K[öo]nigsberg|Bremen|Hannover|N[üu]rnberg|Saarbr[üu]cken|Danzig|Wien|Graz|Innsbruck|Linz|Salzburg|Z[üu]rich|Basel|Bern|Berom[üu]nster)/, home = cities.filter(c => DEC.test(c)), away = cities.filter(c => !DEC.test(c));   // deutsche Programme kommen aus deutschsprachigen Städten
@@ -525,7 +531,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       t.bad = true; s.status = reason;
       if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + 20000; s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); return; }
     }
-    if (!reason && on && !special && s.sig > .5 && !document.hidden && clocked(s) && year >= 1923) {   // Pausenzeichen, dann die nächste Aufnahme (im Hintergrund ohne Pause, sonst hält das Handy die App an)
+    if (!reason && on && !special && s.sig > .5 && !document.hidden && clocked(s) && year >= 1923 && !(t.ser && t.ser === s.tracks[s.idx].ser)) {   // Pausenzeichen, dann die nächste Aufnahme (im Hintergrund ohne Pause, sonst hält das Handy die App an)
       s.loading = true; s.started = false; s.track = null; s.status = ""; s.chime = true; airNow(s, s.idx); const k = ++s.tok; setTimeout(() => { if (k !== s.tok) return; s.chime = false; wantAt = performance.now(); loadStation(s, true); airNow(s, s.idx); }, chime(s)); update(); return;
     }
     loadStation(s, true); if (clocked(s)) airNow(s, s.idx);
@@ -677,6 +683,8 @@ function isNsDoc(t) { const y = t.date ? +t.date.slice(0, 4) : special && MOMENT
 function info(best, bq) {
   const T = $("title"), M = $("meta");
   $("tuner").classList.toggle("rx", !!(on && best && bq > .5));   // eine gemeinsame Anzeige: Sender, Aufnahme, Quelle
+  const air = !on && !special && best && bq > .5 && clocked(best) && best.tracks[onAir(best).i];
+  if (air) { T.textContent = recTitle(air); T.title = air.title; M.html = ""; M.textContent = "gerade auf Sendung"; return; }
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
     const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); T.textContent = best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt; T.title = t.title;
@@ -746,7 +754,7 @@ function loadMoments() {   // specials.json (9/11, Antike, Zukunft) + moments.js
     if (specials["911"]) MOMENTS["911"] = {id: "911", icon: "✈", title: "11. September 2001", shown: "11.–20.09.2001", from: "2001-09-11"};
     try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => (m.tracks = m.tracks.filter(t => !t.gone)).length >= 2).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch {}
     try {
-      const n = new Date(), k = String(n.getMonth() + 1).padStart(2, 0) + "-" + String(n.getDate()).padStart(2, 0), tracks = await (await fetch(`data/days/${k}.json`)).json();
+      const n = new Date(), k = String(n.getMonth() + 1).padStart(2, 0) + "-" + String(n.getDate()).padStart(2, 0), tracks = unroll(await (await fetch(`data/days/${k}.json`)).json());
       MOMENTS.heute = {id: "heute", title: "Heute vor … Jahren", shown: `Aufnahmen rund um den ${n.toLocaleDateString("de-DE", {day: "numeric", month: "long"})}`, from: "1949-01-01", tracks}; specials.heute = {tracks, chrono: true};
     } catch {}
     buildMenu();
@@ -796,7 +804,7 @@ async function find() {
 }
 $("find").oninput = () => { clearTimeout(findT); findT = setTimeout(find, 180); }; $("find").onfocus = () => { loadFind(); $("momentMenu").classList.add("searching"); };
 async function playFrom({y, sp, id, title, pos = 0}) {   // Jahr (oder Sonderprogramm) und Sender einstellen und genau diese Aufnahme spielen
-  const hit = t => id ? t.id === id : t.title === title, find = () => { for (const s of STATIONS) { const i = s.tracks.findIndex(hit); if (i >= 0) return [s, i]; } };
+  const hit = t => id ? t.id === id : t.title === title || t.first === title, find = () => { for (const s of STATIONS) { const i = s.tracks.findIndex(hit); if (i >= 0) return [s, i]; } };
   if (sp) await setSpecial(sp); else { setYear(y); await loadYear(y); }
   while (settling) await new Promise(r => setTimeout(r, 60));
   if (sp ? special !== sp : special || year !== y) return false;   // inzwischen woanders hingedreht
@@ -919,7 +927,7 @@ function loadYear(y) {   // Aufnahmen eines Jahres holen; danach still die Nachb
   if (catalog[y]) return Promise.resolve(); if (y < 1900 || y > 1990) return Promise.resolve();
   return yearJobs[y] ||= (async () => {
     try {
-      const r = await fetch(`data/years/${y}.json`); if (!r.ok) throw 0; catalog[y] = await r.json(); failed.delete(y);
+      const r = await fetch(`data/years/${y}.json`); if (!r.ok) throw 0; const j = await r.json(); for (const k in j) j[k] = unroll(j[k]); catalog[y] = j; failed.delete(y);
     } catch { failed.add(y); }
     delete yearJobs[y]; if (!special && year === y) { rebuild(); }
   })();

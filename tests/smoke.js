@@ -24,6 +24,17 @@ const st = p => p.evaluate(() => { const s = nearest(); return {id: s.track.id, 
 const longOne = (p, min = 1200, max = 1700) => p.evaluate(([a, b]) => { for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.d > a && t.d < b); if (i >= 0) { playTrack(s, i); return s.tracks[i].id; } } }, [min, max]);
 
 const TESTS = {
+  "Mehrteilige Sendungen": async () => {
+    const p = await page("#1953/500"); await p.evaluate(async () => { setYear(1953); await loadYear(1953); }); await p.waitForTimeout(700);
+    for (const y of [1953, 1965, 1968, 1977]) assert(await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1000));
+      const all = Object.values(catalog[y]).flat().filter(t => t.ser), S = new Map(); all.forEach(t => S.has(t.ser) ? S.get(t.ser).push(t.id) : S.set(t.ser, [t.id]));
+      return S.size > 0 && new Set(all.map(t => t.id)).size === all.length && all.every(t => t.d > 0 && !t.parts && /^https:/.test(t.u2 || t.url)) && [...S].every(([k, ids]) => { const s = STATIONS.find(s => s.tracks.some(t => t.id === ids[0])); if (!s) return onlyDe; const i = s.tracks.findIndex(t => t.id === ids[0]); return ids.every((id, n) => s.tracks[i + n]?.id === id); }); }, y), `${y}: Folge zerrissen`);
+    await p.evaluate(() => { setYear(1953); return loadYear(1953); }); await p.waitForTimeout(900); await p.click("#power"); await playing(p);
+    assert(await p.evaluate(() => playFrom({y: 1953, title: Object.values(catalog[1953]).flat().find(t => /Potsdamer Platz/.test(t.title) && t.ser).title})), "Teil nicht gefunden"); await playing(p); const a = await p.evaluate(() => { const s = nearest(), t = s.track, n = s.tracks[(s.idx + 1) % s.tracks.length]; seekTo(s, 1e6); return [t.ser, n.ser, n.id]; });
+    if (a[0] === a[1]) { await p.evaluate(() => nearest().el.dispatchEvent(new Event("ended"))); await p.waitForTimeout(150); assert.equal(await p.evaluate(() => !!nearest().chime), false, "Pausenzeichen mitten in der Folge"); await playing(p); assert.equal((await st(p)).id, a[2]); }
+    await p.evaluate(() => setSpecial("juni53")); await p.waitForTimeout(1500); await playing(p, 15000); assert(await p.evaluate(() => STATIONS.length >= 3 && STATIONS.every(s => { const d = s.tracks.map(t => t.date); return d.every((x, i) => !i || x >= d[i - 1]); })), "nicht in zeitlicher Folge");
+    assert.deepEqual(p.errs, []);
+  },
   "Alle Epochen und Größen": async () => {
     for (const size of [{width: 390, height: 664}, {width: 1366, height: 768}]) {
       const p = await page("#1905/500", {size});

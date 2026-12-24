@@ -55,7 +55,7 @@ def unmoji(s):
 
 def twins(l):
     """Kennungen, die nur eine zweite Kopie derselben Aufnahme sind (gleiche Library-of-Congress-Nummer oder gleicher Titel und auf 1 s gleiche Länge)"""
-    G, out = {}, set(); rich = lambda t: (bool(t.get("img")), bool(t.get("g")), bool(t.get("c")), len(t.get("x", "")), "u2" in t)
+    G, out = {}, set(); rich = lambda t: (len(t.get("parts", [])), bool(t.get("img")), bool(t.get("g")), bool(t.get("c")), len(t.get("x", "")), "u2" in t)
     def meet(key, t):
         o = G.get(key)
         if o is None or o["id"] in out: G[key] = t; return
@@ -95,10 +95,10 @@ def main():
             out[k] = []
             for t in l:
                 if t.get("gone") or t["id"] in seen: continue   # nicht abrufbar bzw. dieselbe Aufnahme nicht zweimal im selben Jahr
-                seen.add(t["id"]); t = tidy(t, y, k); n += 1; out[k].append(t); d = day_of(t["title"], int(y), t.get("lang") == "de")
+                seen.add(t["id"]); t = tidy(t, y, k); n += len(t.get("parts", [0])); out[k].append(t); d = day_of(t["title"], int(y), t.get("lang") == "de")
                 if d: days.setdefault(d.strftime("%m-%d"), {})[t["id"]] = {**t, "station": y, "date": d.isoformat()}
         dump(os.path.join(OUT, "years", y + ".json"), out)
-        find[y] = [[t["title"], t.get("c", ""), t.get("lang", "")] for l in out.values() for t in l]
+        find[y] = [[t["title"], t.get("c", ""), t.get("lang", "")] for l in out.values() for u in l for t in ([{**u, "title": p[2]} for p in u["parts"]] if len(u.get("parts", [[0]])[0]) > 2 else [u])]
     dump(os.path.join(OUT, "search.json"), find)
     d0 = date(2024, 1, 1)
     for i in range(366):
