@@ -791,3 +791,8 @@ body.globe .volslider{min-width:0}body.globe .statusled{white-space:nowrap;font-
 body.busy .power span::before{opacity:1;animation:busy 1.8s linear infinite}
 body.busy .needle{animation:glow 1.8s ease-in-out infinite}
 @keyframes busy{to{transform:rotate(1turn)}}@keyframes glow{50%{opacity:.55}}
+/* Keine rechteckige Tipp-Markierung des Browsers; stattdessen gibt das Bedienteil selbst sichtbar nach */
+html{-webkit-tap-highlight-color:transparent}
+button:active,[role="button"]:active{filter:brightness(1.18)}
+.power span{transition:transform .08s}.power:active span{transform:translateY(1px) scale(.94)}
+.power:focus-visible span{outline:2px solid #ffb347;outline-offset:9px}

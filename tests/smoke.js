@@ -144,6 +144,10 @@ const TESTS = {
     assert.deepEqual(await p.evaluate(() => [document.body.classList.contains("busy"), BUSY.tones]), [false, m], "Warteton läuft weiter");
     await p.evaluate(() => { const s = nearest(); s.started = false; s.loading = true; update(); }); await until(p, () => document.body.classList.contains("busy")); await p.click("#power"); await until(p, () => !document.body.classList.contains("busy")); assert.deepEqual(p.errs, []);
   },
+  "Keine eckige Tipp-Markierung": async () => {
+    const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000); await p.click("#tunerInfo");
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll("*")].filter(e => !/, 0\)$/.test(getComputedStyle(e).webkitTapHighlightColor)).map(e => e.id || e.className || e.tagName)), []); assert.deepEqual(p.errs, []);
+  },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);
