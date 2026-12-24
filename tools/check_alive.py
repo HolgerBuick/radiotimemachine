@@ -28,6 +28,14 @@ def secs(f):
     try: return sum(float(x) * 60 ** k for k, x in enumerate(reversed(str(f.get("length") or 0).split(":"))))
     except ValueError: return 0
 
+def lost(i, t):   # fehlende oder gesperrte Teile einer mehrteiligen Aufnahme entfernen
+    m = get("https://archive.org/metadata/" + urllib.parse.quote(i)); ok = {f["name"] for f in (m or {}).get("files", []) if str(f.get("private", "")).lower() != "true"}
+    if not ok: return 0
+    keep = [p for p in t["parts"] if p[0] in ok]; n = len(t["parts"]) - len(keep)
+    if n: t["parts"] = keep
+    if len(keep) < 2: t.pop("parts")
+    return n
+
 def state(i, name, d=0):   # Einzelprüfung → ("", None) abrufbar, sonst (Grund, Ersatzdatei oder None); None bei Netzfehler
     m = get("https://archive.org/metadata/" + urllib.parse.quote(i))
     if m is None: return None
@@ -68,6 +76,7 @@ def main():
                 print(" ", y, s, i, "→", alt["name"][-40:], f"{alt['size'] / 1e6:.0f} MB")
             elif s: new += not t.get("gone"); t["gone"] = 1; print(" ", y, s, i)
             else: t.pop("gone", None)
+        P = [(i, t) for i in by for _, t, _ in by[i] if "parts" in t and not t.get("gone")]; print("fehlende Teile entfernt:", sum(ex.map(lambda x: lost(*x), P)) if not a.dry else "-", "in", len(P), "Folgen")
     print(dict(why), "neu markiert:", new)
     if new > len(by) * .05: sys.exit("Ungewöhnlich viele Ausfälle – wahrscheinlich eine Störung im Archiv, nichts gespeichert")
     if a.dry: return

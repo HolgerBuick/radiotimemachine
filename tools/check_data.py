@@ -18,6 +18,8 @@ for y in range(1900, 1991):
             if t.get("id") in seen: err.append(f"{y}: doppelt {t['id']}")
             seen.add(t.get("id"))
     if not seen: err.append(f"{y}: keine Aufnahmen")
+C = [t for y in range(1900, 1991) for l in json.loads((ROOT / f"data/years/{y}.json").read_text()).values() for t in l if t.get("p") == "c"]
+if len(C) < 400: err.append(f"Chronik: nur {len(C)} Einträge")
 idx = json.loads((ROOT / "data/index.json").read_text())["n"]
 if idx != n: err.append(f"index.json nennt {idx}, gezählt {n}")
 if len(sys.argv) > 1 and n < int(sys.argv[1]): err.append(f"nur {n} Aufnahmen, erwartet mindestens {sys.argv[1]}")

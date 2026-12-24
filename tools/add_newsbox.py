@@ -72,7 +72,7 @@ def main():
     for name, l in sorted(F):
         if not name.lower().endswith(".mp3"): continue
         y, date, t = title(name, D, miss)
-        if not y: y = (re.search(r"19[2-7]\d", name) or ["1946"])[0]; date = ""; t = re.sub(r"^Alltag ", "", t); t = "Alltag nach dem Krieg: " + t[0].upper() + t[1:] if name.startswith("alltag") else t
+        if not y: y = (re.search(r"19[2-7]\d", name) or ["1946" if name.startswith("alltag") else "1944" if "freies deutschland" in name or "sender freies" in name else "1952"])[0]; date = ""; t = re.sub(r"^Alltag ", "", t); t = "Alltag nach dem Krieg: " + t[0].upper() + t[1:] if name.startswith("alltag") else t
         if not 1920 <= int(y) <= 1990: continue
         if twin(y, name, round(secs(l)), t): double += 1; continue
         days.setdefault((y, date or ("alltag" if name.startswith("alltag") else name)), []).append((name, round(secs(l)), t))

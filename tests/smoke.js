@@ -24,6 +24,13 @@ const st = p => p.evaluate(() => { const s = nearest(); return {id: s.track.id, 
 const longOne = (p, min = 1200, max = 1700) => p.evaluate(([a, b]) => { for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.d > a && t.d < b); if (i >= 0) { playTrack(s, i); return s.tracks[i].id; } } }, [min, max]);
 
 const TESTS = {
+  "Chronik und Teil 1": async () => {
+    const p = await page("#1953/500");
+    for (const y of [1936, 1953, 1968]) { const r = await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1000)); const L = STATIONS.filter(s => s.tag === "Chronik"), k = L[0]?.tracks.map(dayKey) || []; return {n: L.length, len: k.length, sorted: k.every((x, i) => !i || x >= k[i - 1]), all: Object.values(catalog[y]).flat().filter(t => t.p === "c").length}; }, y); assert.equal(r.n, 1, `${y}: ${r.n} Chroniken`); assert(r.sorted && r.len >= r.all && r.all > 20, `${y}: ${JSON.stringify(r)}`); }
+    await p.evaluate(async () => { setYear(1965); await loadYear(1965); }); await p.waitForTimeout(1000);
+    await p.evaluate(() => { for (const s of STATIONS) { const i = s.tracks.findIndex(t => /\(Teil 5\/35\)/.test(t.title)); if (i >= 0) return playTrack(s, i); } }); await p.click("#power"); await playing(p); await p.click("#tunerInfo"); await p.click("text=Von Teil 1 an hören"); await p.waitForTimeout(700); await playing(p);
+    assert(/\(Teil 1\/35\)/.test(await p.evaluate(() => nearest().track.title))); assert((await st(p)).cur < 5); assert.deepEqual(p.errs, []);
+  },
   "Mehrteilige Sendungen": async () => {
     const p = await page("#1953/500"); await p.evaluate(async () => { setYear(1953); await loadYear(1953); }); await p.waitForTimeout(700);
     for (const y of [1953, 1965, 1968, 1977]) assert(await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1000));

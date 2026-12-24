@@ -17,7 +17,7 @@ const ERAS = [
   {key: "2100", from: 9999, name: "Holo-Resonator", brand: "AETHER-9", max: 20, unit: v => (2100 + v * 900).toFixed(2) + " THz", range: [2100, 3000], hp: 40, lp: 18000, noise: .004},
   {key: "1980", from: 1980, name: "Digital-Tuner", brand: "T U N E R", max: 36, unit: MHZ2, range: [88, 108], hp: 30, lp: 17000, noise: .01}];
 const eraOf = y => ERAS.filter(e => y >= e.from).pop();
-const PROG = {h: "Hörspiel", p: "Schallplatten", r: "Radioshow", m: "Musik"};
+const PROG = {h: "Hörspiel", p: "Schallplatten", r: "Radioshow", m: "Musik", c: "Chronik"};
 const CATS = {politik: "Politik", nachrichten: "Nachrichten", geschichte: "Zeitgeschichte", kultur: "Kultur"};
 const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum", "London", "Paris", "Luxemburg", "Beromünster", "Prag", "Warschau", "Rom",
   "Stockholm", "Kopenhagen", "Brüssel", "Straßburg", "Sottens", "Budapest", "Königsberg", "Köln", "Stuttgart", "Frankfurt", "Breslau", "Monte Ceneri", "Oslo",
@@ -112,6 +112,7 @@ const unroll = l => l.flatMap(({parts, ...t}) => !parts ? [t] : parts.map(([f, d
   return {...t, id: own ? t.id : `ia:${item}/${f}`, title: title || `${t.title} (Teil ${i + 1}/${parts.length})`, d, url: `https://archive.org/download/${item}/${file}`, u2: at < 0 ? undefined : t.u2.slice(0, at) + `/${item}/${file}`, ser: t.id, first: i ? undefined : t.title};
 }));
 const units = l => { const U = new Map(); l.forEach((t, i) => { const k = t.ser || i; U.has(k) ? U.get(k).push(t) : U.set(k, [t]); }); return [...U.values()]; };   // Folgen bleiben beim Verteilen und Mischen zusammen
+const dayKey = t => { const s = t.title || "", m = /(\d\d)\.(\d\d)\.\d{4}$/.exec(s), i = /\b19\d\d-(\d\d)-(\d\d)\b/.exec(s); return m ? +(m[2] + m[1]) : i ? +(i[1] + i[2]) : 9999; };   // 17.06.1953 → 617
 const yearList = k => { const l = catalog[year]?.[k] || []; return deYear() ? l.filter(t => t.lang === "de") : l; };
 function buildRecords() {   // Grammophon: jede Aufnahme ist eine eigene Platte im Stapel – alle Aufnahmen des Jahres
   const all = []; Object.keys(CATS).forEach(k => yearList(k).forEach(t => all.push({k, t})));
@@ -159,15 +160,18 @@ function buildStations() {
   // Jeder Sender hat ein Thema und eine Sprachgruppe (deutsch/andere). Wie viele Sender eine Gruppe bekommt, richtet sich nach ihrer
   // Spieldauer (deutsche zählen doppelt); kein Sender soll unter 15 Minuten Programm haben, solange sich das vermeiden lässt.
   // „Kultur“ ist nach Hörspiel, Radioshow, Musik und Schallplatten getrennt, damit jeder Sender ein erkennbares Profil hat.
-  const G = []; Object.keys(CATS).forEach(k => { const l = yearList(k); [true, false].forEach(de => new Set(l.map(x => x.p || "")).forEach(p => { const tr = l.filter(x => (x.lang === "de") === de && (x.p || "") === p); if (tr.length) G.push({k, p, de, tr, n: 1, D: tr.reduce((h, t) => h + dur(t), 0)}); })); });
+  const chron = Object.keys(CATS).flatMap(yearList).filter(x => x.p === "c"); if (chron.length < 3) chron.length = 0;
+  const G = []; Object.keys(CATS).forEach(k => { const l = yearList(k); [true, false].forEach(de => new Set(l.map(x => x.p || "")).forEach(p => { const tr = l.filter(x => (x.lang === "de") === de && (x.p || "") === p); if (tr.length && (p !== "c" || !chron.length)) G.push({k, p, de, tr, n: 1, D: tr.reduce((h, t) => h + dur(t), 0)}); })); });
+  if (chron.length) G.push({k: "nachrichten", p: "c", de: true, tr: chron, n: 1, D: chron.reduce((h, t) => h + dur(t), 0)});   // ein Sender spielt die datierten Originalberichte des Jahres in zeitlicher Folge
   for (;;) {   // Kleinstgruppen (unter 15 min) in eine verwandte legen: gleiche Sprachgruppe, sonst gleiches Thema
-    const s = G.filter(g => g.D < 900 || G.length > cap * .75).sort((x, y) => x.D - y.D)[0]; if (!s) break;
-    const kin = G.filter(g => g !== s && g.de === s.de && g.k === s.k).sort((x, y) => x.D - y.D)[0]; if (kin) { G.splice(G.indexOf(s), 1); kin.p = kin.D > 4 * s.D ? kin.p : ""; kin.tr = kin.tr.concat(s.tr); kin.D += s.D; continue; }
-    const o = G.filter(g => g !== s && g.de === s.de).sort((x, y) => x.D - y.D)[0] || (!s.de && G.find(g => g !== s && g.k === s.k)); if (!o) break;
+    const s = G.filter(g => g.p === "c" ? g.D < 300 : g.D < 900 || G.length > cap * .75).sort((x, y) => x.D - y.D)[0]; if (!s) break;
+    const free = G.some(g => g !== s && g.p !== "c" && g.de === s.de) ? g => g.p !== "c" : () => true;   // die Chronik bleibt möglichst unter sich
+    const kin = G.filter(g => g !== s && free(g) && g.de === s.de && g.k === s.k).sort((x, y) => x.D - y.D)[0]; if (kin) { G.splice(G.indexOf(s), 1); kin.p = kin.D > 4 * s.D ? kin.p : ""; kin.tr = kin.tr.concat(s.tr); kin.D += s.D; continue; }
+    const o = G.filter(g => g !== s && free(g) && g.de === s.de).sort((x, y) => x.D - y.D)[0] || (!s.de && G.find(g => g !== s && g.k === s.k)); if (!o) break;
     G.splice(G.indexOf(s), 1); if (o.k !== s.k) { o.mix = o.D < 5400 || o.mix; } o.tr = o.tr.concat(s.tr); o.D += s.D;
   }
   for (let left = cap - G.length; left > 0; left--) {
-    const g = G.filter(g => g.n < (g.u ||= units(g.tr).length) && g.D / (g.n + 1) >= 900).sort((x, y) => Math.sqrt(y.D) * (y.de ? 2 : 1) / (y.n + 1) - Math.sqrt(x.D) * (x.de ? 2 : 1) / (x.n + 1))[0];
+    const g = G.filter(g => g.p !== "c" && g.n < (g.u ||= units(g.tr).length) && g.D / (g.n + 1) >= 900).sort((x, y) => Math.sqrt(y.D) * (y.de ? 2 : 1) / (y.n + 1) - Math.sqrt(x.D) * (x.de ? 2 : 1) / (x.n + 1))[0];
     if (!g) break; g.n++;
   }
   const groups = [];
@@ -176,7 +180,7 @@ function buildStations() {
     units(g.tr).map(u => [u, u.reduce((k, t) => k + dur(t), 0)]).sort((x, y) => y[1] - x[1]).forEach(([u, d]) => { const b = bins.reduce((m, x) => x.D < m.D ? x : m); b.tracks.push(...u); b.D += d; });
     groups.push(...bins);
   });
-  groups.forEach((g, i) => { g.tracks = seededShuffle(units(g.tracks), year * 31 + i).flat(); });   // feste Reihenfolge – wo das Programm gerade steht, bestimmt die Sendeuhr
+  groups.forEach((g, i) => { const U = units(g.tracks); g.tracks = (g.p === "c" ? U.sort((a, b) => dayKey(a[0]) - dayKey(b[0])) : seededShuffle(U, year * 31 + i)).flat(); });   // feste Reihenfolge – wo das Programm gerade steht, bestimmt die Sendeuhr
   for (let i = groups.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [groups[i], groups[j]] = [groups[j], groups[i]]; }   // Reihenfolge auf der Skala mischen
   const cities = CITIES.filter(c => year <= 1945 || !/^(Königsberg|Breslau|Danzig)$/.test(c)); for (let i = cities.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [cities[i], cities[j]] = [cities[j], cities[i]]; }
   const DEC = /^(Berlin|Hamburg|M[üu]nchen|K[öo]ln|Frankfurt|Leipzig|Dresden|Stuttgart|Breslau|K[öo]nigsberg|Bremen|Hannover|N[üu]rnberg|Saarbr[üu]cken|Danzig|Wien|Graz|Innsbruck|Linz|Salzburg|Z[üu]rich|Basel|Bern|Berom[üu]nster)/, home = cities.filter(c => DEC.test(c)), away = cities.filter(c => !DEC.test(c));   // deutsche Programme kommen aus deutschsprachigen Städten
@@ -531,7 +535,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       t.bad = true; s.status = reason;
       if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + 20000; s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); return; }
     }
-    if (!reason && on && !special && s.sig > .5 && !document.hidden && clocked(s) && year >= 1923 && !(t.ser && t.ser === s.tracks[s.idx].ser)) {   // Pausenzeichen, dann die nächste Aufnahme (im Hintergrund ohne Pause, sonst hält das Handy die App an)
+    if (!reason && on && !special && s.sig > .5 && !document.hidden && clocked(s) && year >= 1923 && !(t.p === "c" && s.tracks[s.idx].p === "c") && !(t.ser && t.ser === s.tracks[s.idx].ser)) {   // Pausenzeichen, dann die nächste Aufnahme (im Hintergrund ohne Pause, sonst hält das Handy die App an)
       s.loading = true; s.started = false; s.track = null; s.status = ""; s.chime = true; airNow(s, s.idx); const k = ++s.tok; setTimeout(() => { if (k !== s.tok) return; s.chime = false; wantAt = performance.now(); loadStation(s, true); airNow(s, s.idx); }, chime(s)); update(); return;
     }
     loadStation(s, true); if (clocked(s)) airNow(s, s.idx);
@@ -1001,6 +1005,8 @@ function nowCard(s) {   // was man gerade hört: Urheber, Sprache und Beschreibu
     const bar = row.querySelector("input"); bar.oninput = () => { seeking = true; $("seekTxt").textContent = `${mmss(+bar.value)} von ${mmss(+bar.max)}`; }; bar.onchange = () => { seeking = false; const s = nearest(); if (s) seekTo(s, +bar.value); };
     c.append(row);
   }
+  const start = / \(Teil (?!1\/)\d+\/\d+\)$/.test(t.title || "") ? s.tracks.findIndex(x => x.ser === t.ser) : -1;   // mitten in ein Hörspiel geraten: von vorn beginnen
+  if (start >= 0) { const b = document.createElement("button"); b.className = "star"; b.textContent = "Von Teil 1 an hören"; b.onclick = () => { playTrack(s, start); if (!on) powerOn(); closeProg(); }; c.append(b); }
   const sh = document.createElement("button"); sh.className = "star"; sh.textContent = "Teilen"; sh.draw = () => {}; sh.onclick = () => shareNow(sh); c.append(starBtn(t, true), sh); if (!t.live && window.caches) c.append(saveBtn(t)); progTick();
 }
 // ---------- Stelle in der Aufnahme: anzeigen, verschieben, merken ----------

@@ -74,6 +74,7 @@ def tidy(t, y, k):
     """Urheber und Beschreibung für die Anzeige glätten (catalog.json behält das Original)."""
     t = {a: unmoji(b) if a in ("title", "c", "x") else b for a, b in t.items()}; prog = programme(t); t["lang"] = "de" if t.pop("g", 0) else true_lang(t, y);   # g = aus gesicherter deutscher Quelle
     if k == "kultur" and prog: t["p"] = prog
+    if t.get("c") == "Geschichte im Spiegel der Nachrichten" and DMY.search(t["title"]): t["p"] = "c"   # Chronik: datierte Originalberichte des Jahres
     c = t.pop("c", ""); x = re.split(r"\s*(?:ABOUT )?Sound recording digitized by the Library", t.pop("x", ""))[0].strip()
     if c and c == c.lower():   # „kellogg, charles ; band“ → „Charles Kellogg, Band“
         c = ", ".join(" ".join(reversed([q.strip() for q in n.split(",", 1)])).title() for n in c.replace(" …", "").split(";") if n.strip(" ,"))
