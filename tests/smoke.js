@@ -166,6 +166,14 @@ const TESTS = {
     const h = await p.evaluate(() => location.hash); await p.reload(); await p.waitForTimeout(1500); assert.equal(await p.evaluate(() => location.hash), h, "Neuladen verstellt den Sender"); assert.deepEqual(p.errs, []);
     const q = await page("", {init: () => localStorage.setItem("rtm-last", JSON.stringify({uuid: "u61", name: "Sender 61", url: "https://radio.test/61", home: "", lat: 52.5, lon: 13.4, cc: "DE", country: "Deutschland", state: "Berlin", lang: "german", tags: "", clicks: 1}))}); await until(q, () => nearest() && nearest().uuid === "u61" && nearest().started, null, 15000); assert.deepEqual(q.errs, []);
   },
+  "Schnell weiterschalten": async () => {
+    const p = await page("#1953/500"); await p.click("#power"); await playing(p);
+    const r = await p.evaluate(async () => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()), w = ms => new Promise(r => setTimeout(r, ms)); for (let k = 0; k < 3; k++) { jump(1); await w(90); } await w(700); const a = L.indexOf(nearest()); jump(-1); await w(60); jump(-1); await w(700); return [i, a, L.indexOf(nearest()), L.length]; });
+    assert.equal(r[1], (r[0] + 3) % r[3], "dreimal weiter: " + r); assert.equal(r[2], (r[0] + 1) % r[3], "zweimal zurück: " + r);
+    const q = await page("#live/~u77@52.5,13.4"); await playing(q, 15000);
+    const n = await q.evaluate(async () => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()), a = L[(i + 1) % L.length], b = L[(i + 2) % L.length]; jump(1); await new Promise(r => setTimeout(r, 200)); netOk = performance.now(); a.started = false; await dropStation(a); await new Promise(r => setTimeout(r, 900)); return [nearest().uuid, b.uuid]; });
+    assert.equal(n[0], n[1], "gesunder Sender übersprungen"); assert.deepEqual(p.errs.concat(q.errs), []);
+  },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);

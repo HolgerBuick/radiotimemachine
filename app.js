@@ -565,7 +565,7 @@ async function dropStation(s, brief) {   // brief: nur für 20 Minuten, z. B. we
   if (performance.now() - netOk > 15000) { if (!await GLOBE.online()) return; netOk = performance.now(); }   // eigenes Netz weg: der Sender kann nichts dafür
   if (special !== "live" || !STATIONS.includes(s) || s.started || !s.tracks.length) return;
   const here = s === want, to = dir; release(s); s.off = s.tracks; s.tracks = []; s.cool = 0; DEAD.set(s.uuid, Date.now() - (brief ? 204e5 : 0)); keepDead(); if (s.uuid === chosen) chosen = null; buildScale();
-  if (here && on) jump(to); update();
+  if (here && on) jump(to, s.pos); update();
 }
 // Kundschafter: während ein Sender spielt, wird bei den nächsten auf der Skala kurz angeklopft (einmal je Sender). Tote sind so schon weg,
 // bevor man dort ankommt; um die direkten Nachbarn kümmert sich das Vorladen.
@@ -805,9 +805,9 @@ function info(best, bq) {
 }
 
 // ---------- Sender springen (Tasten in der unteren Leiste) ----------
-function jump(step) {
+function jump(step, from = goal ? goal.pos : tune) {   // vom Ziel aus zählen, auch wenn die Nadel noch unterwegs ist
   const list = STATIONS.filter(s => s.tracks.length); if (!list.length) return;
-  const e = .004, row = step > 0 ? list : [...list].reverse(), i = row.findIndex(s => step > 0 ? s.pos > tune + e : s.pos < tune - e), k = i < 0 ? 0 : i;
+  const e = .004, row = step > 0 ? list : [...list].reverse(), i = row.findIndex(s => step > 0 ? s.pos > from + e : s.pos < from - e), k = i < 0 ? 0 : i;
   const way = row.slice(k).concat(row.slice(0, k)); goTo((way.slice(0, 8).find(s => !shaky(s)) || way[0]).pos); dir = step;   // am Ende springt es auf der anderen Seite weiter
 }
 $("favBtn").onclick = () => GLOBE.toggleFav();
