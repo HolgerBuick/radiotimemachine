@@ -109,9 +109,9 @@ function recTitle(t) {
 let onlyDe = false, langPass = 0; try { onlyDe = localStorage.getItem("rtm-lang") === "de"; } catch {}
 const deYear = () => onlyDe && langPass !== year && Object.values(catalog[year] || {}).some(l => l.some(t => t.lang === "de"));
 // Mehrteilige Aufnahmen („parts“: [Datei, Sekunden, eigener Titel?]) werden zu einzelnen Aufnahmen, die auf einem Sender der Reihe nach laufen
-const unroll = l => l.flatMap(({parts, ...t}) => !parts ? [t] : parts.map(([f, d, title], i) => {
+const unroll = l => l.flatMap(({parts, ...t}) => !parts ? [t] : parts.map(([f, d, title, de = t.de], i) => {
   const item = t.url.split("/download/")[1].split("/")[0], file = f.split("/").map(encodeURIComponent).join("/"), at = t.u2 ? t.u2.indexOf(`/${item}/`) : -1, own = decodeURIComponent(t.url).endsWith(`/${f}`);
-  return {...t, id: own ? t.id : `ia:${item}/${f}`, title: title || `${t.title} (Teil ${i + 1}/${parts.length})`, d, url: `https://archive.org/download/${item}/${file}`, u2: at < 0 ? undefined : t.u2.slice(0, at) + `/${item}/${file}`, ser: t.id, first: i ? undefined : t.title};
+  return {...t, id: own ? t.id : `ia:${item}/${f}`, title: title || `${t.title} (Teil ${i + 1}/${parts.length})`, d, de, url: `https://archive.org/download/${item}/${file}`, u2: at < 0 ? undefined : t.u2.slice(0, at) + `/${item}/${file}`, ser: t.id, first: i ? undefined : t.title};
 }));
 const units = l => { const U = new Map(); l.forEach((t, i) => { const k = t.ser || i; U.has(k) ? U.get(k).push(t) : U.set(k, [t]); }); return [...U.values()]; };   // Folgen bleiben beim Verteilen und Mischen zusammen
 const dayKey = t => { const s = t.title || "", m = /(\d\d)\.(\d\d)\.\d{4}$/.exec(s), i = /\b19\d\d-(\d\d)-(\d\d)\b/.exec(s); return m ? +(m[2] + m[1]) : i ? +(i[1] + i[2]) : 9999; };   // 17.06.1953 → 617
@@ -789,14 +789,14 @@ function licenseBadge(l = "") {
 const NS_RE = /hitler|goebbels|himmler|g[öo]e?ring|\bhe(ß|ss)\b|nsdap|reichsparteitag|sportpalast|f[üu]hrer|reichsminister|reichsrundfunk|reichskanzler|horst.wessel|gro(ß|ss)deutsch|endsieg|wehrmacht|\bss-|volkssturm|nazi|third reich|drittes reich|propaganda/i;
 function isNsDoc(t) { const y = t.date ? +t.date.slice(0, 4) : special && MOMENTS[special] ? +String(MOMENTS[special].from).slice(0, 4) : year; return NS_RE.test(t.title || "") || (!special || MOMENTS[special]) && y >= 1933 && y <= 1945 && t.lang === "de"; }
 function info(best, bq) {
-  const T = $("title"), M = $("meta");
+  const T = $("title"), M = $("meta"), about = (a, b) => { const h = b ? `<span>${esc(a)}</span><span class="kurz">${esc(b)}</span>` : ""; if (!b) { T.textContent = a; T.html = ""; } else if (T.html !== h || !T.firstElementChild) T.innerHTML = T.html = h; };
   $("tuner").classList.toggle("rx", !!(on && best && bq > .5));   // eine gemeinsame Anzeige: Sender, Aufnahme, Quelle
   const air = !on && !special && best && bq > .5 && clocked(best) && best.tracks[onAir(best).i];
   if (air) { T.textContent = recTitle(air); T.title = air.title; M.html = ""; M.textContent = "gerade auf Sendung"; return; }
   if (!on && special === "live") { T.textContent = "Radio einschalten und die Erdkugel drehen."; M.textContent = ""; return; }
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
-    const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); T.textContent = t.live ? t.sub || "Live" : best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt; T.title = t.title;
+    const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); about(t.live ? t.sub || "Live" : best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt, t.de); T.title = t.title;
     const h = (best.status ? esc(best.status) + " · " : "") + (isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "")
       + `<span class="lic">${licenseBadge(t.license)}</span> <a href="${esc(webUrl(t.source))}" target="_blank" rel="noopener">Quelle</a>${t.live ? "" : ` · <a href="hinweise.html#rechte" class="report">Rechte / melden</a>`}`;
     if (M.html !== h || !M.firstElementChild) { M.html = h; M.innerHTML = h; }
@@ -1110,7 +1110,7 @@ function starBtn(t, text) {
 }
 function nowCard(s) {   // was man gerade hört: Urheber, Sprache und Beschreibung aus dem Archiv
   const c = $("progNow"), t = s && (s.track || s.tracks[onAir(s).i]); c.hidden = !t; c.innerHTML = ""; if (!t) return;
-  c.innerHTML = `<b>${esc(recTitle(t))}</b><small>${[t.c && !recTitle(t).includes(t.c) && esc(t.c), t.lang && esc(langName(t.lang)), `${Math.max(1, Math.round(dur(t) / 60))} min`].filter(Boolean).join(" · ")}</small>${t.x ? `<p>${esc(t.x)}</p>` : ""}`; c.dataset.id = t.id;
+  c.innerHTML = `<b>${esc(recTitle(t))}</b><small>${[t.c && !recTitle(t).includes(t.c) && esc(t.c), t.lang && esc(langName(t.lang)), `${Math.max(1, Math.round(dur(t) / 60))} min`].filter(Boolean).join(" · ")}</small>${t.de ? `<p class="kurz">${esc(t.de)}</p>` : ""}${t.x ? `<p>${esc(t.x)}</p>` : ""}`; c.dataset.id = t.id;
   if (!t.live) {
     const row = document.createElement("div"); row.className = "seekrow"; row.id = "seekRow"; row.hidden = true;
     row.innerHTML = `<button data-s="-30" aria-label="30 Sekunden zurück">−30 s</button><input type="range" id="seekBar" min="0" step="1" aria-label="Stelle in der Aufnahme"><button data-s="30" aria-label="30 Sekunden vor">+30 s</button><small id="seekTxt"></small>`;

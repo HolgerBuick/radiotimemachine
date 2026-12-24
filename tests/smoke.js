@@ -176,6 +176,15 @@ const TESTS = {
     const a = await q.evaluate(async () => { const e = nearest().el, t = () => +$("armRod").style.transform.match(/-?[\d.]+/)[0], x = t(); e.currentTime = e.duration * .7; await new Promise(r => setTimeout(r, 1200)); return Math.abs(t() - x); }); assert(a > .05, "Arm folgt der Stelle nicht: " + a);
     assert.deepEqual(p.errs.concat(q.errs), []);
   },
+  "Deutsche Kurztexte": async () => {
+    const p = await page("#1953/500"); await p.click("#power"); await playing(p); const h0 = await p.evaluate(() => $("tunerInfo").offsetHeight);
+    const go = de => p.evaluate(de => { const s = STATIONS.find(s => s.tracks.some(t => !!t.de === de)); playTrack(s, s.tracks.findIndex(t => !!t.de === de)); return s.pos; }, de);
+    await go(true); await until(p, () => nearest() && nearest().track && nearest().track.de && $("title").querySelector(".kurz"));
+    const r = await p.evaluate(() => [$("title").lastElementChild.textContent === nearest().track.de, $("title").firstElementChild.textContent.length > 3, $("tunerInfo").offsetHeight]); assert.deepEqual(r, [true, true, h0], "Anzeige springt oder Text fehlt");
+    await p.click("#title"); await until(p, () => !$("progSheet").hidden); assert.equal(await p.evaluate(() => $("progNow").querySelector("p.kurz").textContent === nearest().track.de), true);
+    await p.click("#progClose"); await go(false); await until(p, () => nearest() && nearest().track && !nearest().track.de && !$("title").querySelector(".kurz") && $("title").textContent.length > 3);
+    assert(await p.evaluate(() => catalog[1953] && Object.values(catalog[1953]).flat().some(t => /17\.06\.1953/.test(t.title) && /Volksaufstand/.test(t.de))), "17. Juni ohne Text"); assert.deepEqual(p.errs, []);
+  },
   "Schnell weiterschalten": async () => {
     const p = await page("#1953/500"); await p.click("#power"); await playing(p);
     const r = await p.evaluate(async () => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()), w = ms => new Promise(r => setTimeout(r, ms)); for (let k = 0; k < 3; k++) { jump(1); await w(90); } await w(700); const a = L.indexOf(nearest()); jump(-1); await w(60); jump(-1); await w(700); return [i, a, L.indexOf(nearest()), L.length]; });

@@ -1,0 +1,430 @@
+# Deutsche Kurztexte zu bekannten Aufnahmen: Datum (JJJJ, JJJJ-MM oder JJJJ-MM-TT) | Suchmuster im Titel (Groß/klein egal) | Text
+# Die erste passende Zeile gilt. Nur gesicherte Tatsachen; bei NS-Aufnahmen gehört die Einordnung dazu.
+1908 | taft.*edison | William Howard Taft im US-Präsidentschaftswahlkampf 1908. Erstmals warben Kandidaten mit Phonographenwalzen um Stimmen.
+1908 | jennings.*edison | William Jennings Bryan, Tafts Gegner im US-Wahlkampf 1908, gesprochen auf eine Edison-Walze.
+1909 | abolishment of war | US-Präsident Taft über die Abschaffung des Krieges, fünf Jahre vor dem Ersten Weltkrieg.
+1912 | wilson | Woodrow Wilson im US-Wahlkampf 1912. Er gewann gegen Amtsinhaber Taft und Ex-Präsident Theodore Roosevelt.
+1912 | taft | US-Präsident Taft wirbt 1912 um seine Wiederwahl. Er wurde nur Dritter hinter Wilson und Roosevelt.
+1912 | theodore roosevelt | Ex-Präsident Theodore Roosevelt im Wahlkampf 1912, in dem er mit einer eigenen, der Progressiven Partei antrat.
+1915 | transcontinental telephone | Grußansprache an den Erfinder Thomas A. Edison aus dem Jahr, in dem die erste Telefonleitung quer durch die USA eröffnet wurde.
+1919 | lenin | Lenin, der Führer der russischen Revolution, auf Schallplatte. Zwischen 1919 und 1921 sprach er mehrere kurze Reden ein.
+1921 | lenin | Lenin auf Schallplatte: kurze Ansprache zur Wirtschaftspolitik des jungen Sowjetstaats.
+1920 | harding | Warren G. Harding über den Völkerbund, den er ablehnte. Im selben Jahr wurde er zum US-Präsidenten gewählt.
+1920 | calvin coolidge | Calvin Coolidge im US-Wahljahr 1920, in dem er zum Vizepräsidenten gewählt wurde. 1923 wurde er Präsident.
+1920-08-09 | roosevelt | Der junge Franklin D. Roosevelt nimmt die Kandidatur als Vizepräsident an. Er verlor, wurde aber zwölf Jahre später Präsident.
+1921 | harding | US-Präsident Harding eröffnet in Washington die Abrüstungskonferenz der großen Seemächte.
+1923-10-29 | rundfunk | „Hier ist Berlin, Vox-Haus“: die Ansage, mit der am 29. Oktober 1923 der regelmäßige Rundfunk in Deutschland begann.
+1926 | funkprolog | Festlicher Prolog zur Einweihung des Berliner Funkturms 1926.
+1928-06-27 | roosevelt | Roosevelt schlägt Al Smith, den „Happy Warrior“, als Präsidentschaftskandidaten der Demokraten vor.
+1928 | th[äa]lmann | Der KPD-Vorsitzende Ernst Thälmann im Reichstagswahlkampf 1928. Er wurde 1944 im KZ Buchenwald ermordet.
+1929-10-06 | stresemann | Berlin nimmt Abschied von Außenminister Gustav Stresemann, dem Friedensnobelpreisträger. Er war am 3. Oktober gestorben.
+1929 | grundsteinlegung.*rundfunk | Grundsteinlegung für das Berliner Haus des Rundfunks an der Masurenallee, Architekt war Hans Poelzig.
+1930 | gandhi.*satyagraha | Gandhi über den gewaltlosen Widerstand. 1930 führte er den Salzmarsch gegen die britische Kolonialmacht an.
+1931 | gandhi.*(geneva|genf) | Gandhi spricht im Dezember 1931 in Genf, auf der Rückreise von der Londoner Indien-Konferenz.
+1931 | gandhi.*(lancashire|darwen) | Gandhi besucht Textilarbeiter in Lancashire, die unter dem indischen Boykott britischer Stoffe litten.
+1931 | gandhi.*spiritual | Gandhi spricht in London über Gott und den Glauben. Eine seiner wenigen Schallplattenaufnahmen in englischer Sprache.
+1931 | gandhi | Mahatma Gandhi 1931, als er zur Konferenz über die Zukunft Indiens nach London reiste.
+1931-10-13 | br[üu]ning | Reichskanzler Heinrich Brüning stellt sein zweites Kabinett vor. Er regierte mit Notverordnungen, ohne feste Mehrheit im Reichstag.
+1931-10-16 | br[üu]ning | Reichskanzler Brüning im Reichstag, am Tag, als er ein Misstrauensvotum knapp überstand.
+1931-05-19 | stapellauf | Stapellauf des Panzerschiffs „Deutschland“ in Kiel, dessen Bau jahrelang politisch umstritten war.
+1931 | hindenburg.*(kandidatur|pr[äa]sidentschaft) | Reichspräsident Paul von Hindenburg begründet, warum er mit 84 Jahren noch einmal antritt. Die Wahl war im Frühjahr 1932.
+1931-12-31 | hindenburg | Neujahrsansprache des Reichspräsidenten Hindenburg mitten in der Weltwirtschaftskrise.
+1932 | hindenburg.*kan[dt]idatur | Reichspräsident Hindenburg begründet seine erneute Kandidatur. Er gewann im April 1932 gegen Adolf Hitler.
+1932-02-23 | ulbricht | Walter Ulbricht als KPD-Abgeordneter im Reichstag. Später bestimmte er als SED-Chef die Politik der DDR.
+1932-02-25 | goebbels | Goebbels zu Hitlers Einbürgerung: Erst jetzt wurde der gebürtige Österreicher Deutscher und durfte für das Amt des Reichspräsidenten antreten.
+1932-02-26 | marx | Der frühere Reichskanzler Wilhelm Marx spricht für die Zentrumspartei im Reichstag.
+1932-03-11 | br[üu]ning | Reichskanzler Brüning wirbt im Berliner Sportpalast für die Wiederwahl Hindenburgs gegen Hitler.
+1932-04-24 | heilmann | Der SPD-Politiker Ernst Heilmann zur preußischen Landtagswahl. Er wurde 1940 im KZ Buchenwald ermordet.
+1932-05-10 | g[öo]e?ring | Göring greift im Reichstag das Verbot von SA und SS an. Wenige Wochen später hob die Regierung Papen es wieder auf.
+1932-07 | hohenfriedberg|appell an die nation|hitler | Hitlers Wahlkampfrede zur Reichstagswahl vom Juli 1932, auch als Schallplatte verbreitet. Die NSDAP wurde stärkste Partei.
+1932 | appell an die nation | Hitlers Wahlkampfrede zur Reichstagswahl vom Juli 1932, auch als Schallplatte verbreitet. Die NSDAP wurde stärkste Partei.
+1932-07-20 | papen | Reichskanzler von Papen rechtfertigt den „Preußenschlag“: Er setzte die preußische Regierung ab und schwächte die Republik schwer.
+1932-08-30 | zetkin | Clara Zetkin (KPD) eröffnet als Alterspräsidentin den Reichstag und ruft zum Kampf gegen den Faschismus auf. Danach wird Göring Reichstagspräsident.
+1932-08-30 | g[öo]e?ring|reichstag | Der neu gewählte Reichstag tritt zusammen und macht Hermann Göring zu seinem Präsidenten.
+1932-11-06 | papen | Reichskanzler von Papen zur Reichstagswahl im November 1932, bei der die NSDAP deutlich Stimmen verlor.
+1932-12-31 | hindenburg | Hindenburgs Neujahrsansprache, vier Wochen bevor er Hitler zum Reichskanzler ernannte.
+1932 | gayl | Ansprache des Reichsinnenministers von Gayl aus dem Kabinett Papen, das ohne Mehrheit im Parlament regierte.
+1932 | zinsknechtschaft | Gottfried Feder, Wirtschaftstheoretiker der frühen NSDAP, mit seinem Schlagwort von der „Zinsknechtschaft“.
+1933-01-01 | hindenburg | Hindenburg beim Neujahrsempfang der Diplomaten, 29 Tage vor der Ernennung Hitlers.
+1933-01-15 | schleicher | Reichskanzler Kurt von Schleicher, zwei Wochen vor seinem Rücktritt. 1934 ließ ihn das NS-Regime ermorden.
+1933-01-30 | . | 30. Januar 1933: Hitler ist Reichskanzler. Am Abend zieht die SA mit Fackeln durchs Brandenburger Tor. Beginn der Diktatur.
+1933-02-0[12] | aufruf | Hitlers erste Rundfunkrede als Reichskanzler. Er fordert „vier Jahre Zeit“. Zugleich wurde der Reichstag aufgelöst.
+1933-02-10 | . | Hitlers Wahlkampfauftakt als Kanzler im Berliner Sportpalast, im Rundfunk übertragen und von Goebbels angesagt.
+1933-02-15 | stuttgart | Hitler im Wahlkampf in Stuttgart. Gegner unterbrachen die Rundfunkübertragung, indem sie ein Kabel durchschlugen.
+1933-03-04 | roosevelt|fireside|inaugural | Antrittsrede in der Weltwirtschaftskrise: „Das Einzige, was wir zu fürchten haben, ist die Furcht selbst.“
+1933-03-21 | . | Der „Tag von Potsdam“: In der Garnisonkirche inszeniert das Regime den Schulterschluss Hitlers mit dem alten Preußen.
+1933-03-23 | . | Ermächtigungsgesetz: Hitler verlangt vom Reichstag alle Macht. Nur die SPD stimmt dagegen, ihr Redner ist Otto Wels.
+1933-04-24 | goebbels | Goebbels erklärt den Rundfunkleuten ihre neue Aufgabe: Das Radio soll Werkzeug der NS-Propaganda sein.
+1933-05-17 | hitler | Hitlers „Friedensrede“ vor dem Reichstag, mit der er das Ausland beruhigen wollte, während er insgeheim aufrüstete.
+1933-05-28 | goebbels | Goebbels „wider den undeutschen Geist“. Unter diesem Motto wurden im Mai 1933 in vielen Städten Bücher verbrannt.
+1933-09-30 | oranienburg | Propagandabericht aus dem KZ Oranienburg bei Berlin. Er sollte Berichte über Misshandlungen widerlegen, die wahr waren.
+1933-09-30 | frank | Hans Frank stimmt Juristen auf den NS-Staat ein. Als Generalgouverneur in Polen war er später für Massenmorde mitverantwortlich, 1946 hingerichtet.
+1933-10-01 | . | Erntedankfest auf dem Bückeberg bei Hameln, eine der größten Masseninszenierungen des NS-Staats.
+1933-10-14 | hitler | Hitler verkündet den Austritt Deutschlands aus dem Völkerbund, ein erster offener Bruch mit der Nachkriegsordnung.
+1933-10-15 | haus der deutschen kunst | Grundsteinlegung zum „Haus der Deutschen Kunst“ in München, dem späteren Haus der Kunst.
+1933-11-27 | ley | Robert Ley zur Gründung der NS-Freizeitorganisation „Kraft durch Freude“. Kurz zuvor waren die Gewerkschaften zerschlagen worden.
+1933-09 | reichsparteitag | Hitler beim Nürnberger Reichsparteitag 1933, dem ersten nach der Machtübernahme.
+1934-07-28 | schuschnigg | Kurt von Schuschnigg zum Mord an Kanzler Dollfuß, den österreichische Nationalsozialisten beim Putschversuch am 25. Juli erschossen.
+1934 | r[öo]e?hm | Die NS-Darstellung zum 30. Juni 1934: Hitler hatte SA-Chef Röhm und viele andere ohne Urteil ermorden lassen.
+1934-08-02 | hindenburg | Reichspräsident Hindenburg ist tot. Noch am selben Tag machte sich Hitler auch zum Staatsoberhaupt.
+1934-08-06 | hindenburg | Hindenburg wird zum Tannenberg-Denkmal in Ostpreußen überführt und dort beigesetzt.
+1934-08-02 | rundfunk | Der Rundfunk am Todestag Hindenburgs. Hitler vereinte nun die Ämter von Kanzler und Präsident.
+1934-08-10 | winifred wagner | Interview mit Winifred Wagner, der Leiterin der Bayreuther Festspiele und langjährigen Vertrauten Hitlers.
+1934-05-27 | avus | Hörbericht vom Rennen auf der Berliner Avus, damals eine der schnellsten Rennstrecken der Welt.
+1934-09-30 | erntedank | Das Erntedankfest auf dem Bückeberg bei Hameln, eine der größten Masseninszenierungen des NS-Staats.
+1934-09 | parteitag|kulturtagung|hitler | Vom Nürnberger Reichsparteitag 1934, den Leni Riefenstahl für den Propagandafilm „Triumph des Willens“ filmte.
+1934 | kulturtagung | Vom Nürnberger Reichsparteitag 1934, den Leni Riefenstahl für den Propagandafilm „Triumph des Willens“ filmte.
+1935-01-13 | saar | Nach der Saarabstimmung: Rund 90 Prozent stimmten für den Anschluss an Deutschland.
+1935-09-1[56] | gesetze | Goebbels zu den „Nürnberger Gesetzen“, die Juden zu Menschen minderen Rechts machten und Ehen mit Nichtjuden verboten.
+1935-09-16 | goebbels | Goebbels unterweist in Nürnberg die Propagandaleiter der Partei, einen Tag nach dem Erlass der „Nürnberger Gesetze“.
+1935-05-13 | weimarer | NS-Kabarett verhöhnt Politiker der Weimarer Republik, von denen viele da schon verfolgt oder im Exil waren.
+1935 | alt.?rhese | Eröffnung der „Führerschule“ in Alt Rehse, wo Ärzte auf die NS-Rassenlehre eingeschworen wurden.
+1936-03-27 | krupp | Hitler spricht in den Essener Krupp-Werken, drei Wochen nach dem Einmarsch ins entmilitarisierte Rheinland.
+1936 | krupp | Hitler spricht in den Essener Krupp-Werken, drei Wochen nach dem Einmarsch ins entmilitarisierte Rheinland.
+1936 | edward viii | König Edward VIII. verzichtet auf den Thron, um die geschiedene Amerikanerin Wallis Simpson zu heiraten (11. Dezember 1936).
+1936-05-09 | mussolini | Mussolini nach der Eroberung Abessiniens, des heutigen Äthiopien. An diesem Tag rief er das italienische „Imperium“ aus.
+1936-07-31 | olymp.*(fire|feuer)|olymp.*feuer | Das Olympische Feuer kommt nach Berlin. Der Fackellauf von Olympia zum Austragungsort fand 1936 zum ersten Mal statt.
+1936-08-01 | . | Eröffnung der Olympischen Spiele in Berlin, mit denen sich das NS-Regime der Welt friedlich zeigen wollte.
+1936-08-09 | staffel | 4 × 100 Meter der Frauen: Die Deutschen führen klar, dann fällt beim letzten Wechsel der Stab. Gold geht an die USA.
+1936 | jesse owens | Jesse Owens im deutschen Rundfunk. Der schwarze US-Sprinter gewann in Berlin vier Goldmedaillen, der Star der Spiele.
+1936 | gestri | Marjorie Gestring aus den USA gewann mit 13 Jahren Gold vom 3-Meter-Brett, eine der jüngsten Olympiasiegerinnen überhaupt.
+1936 | ^(?!.*novel).*olympi | Rundfunk rund um die Olympischen Spiele 1936 in Berlin, ein Sportfest und zugleich eine große Propagandaschau.
+1937-01-20 | roosevelt | Roosevelts zweite Amtseinführung. Er spricht von einem Drittel der Nation, das schlecht wohnt, gekleidet und ernährt ist.
+1937-05-05 | gustloff | Stapellauf der „Wilhelm Gustloff“. 1945 wurde das Schiff mit Tausenden Flüchtlingen an Bord in der Ostsee versenkt.
+1937-05-06 | . | Das Luftschiff „Hindenburg“ geht in Lakehurst in Flammen auf, 36 Menschen sterben. Reporter Herb Morrison ruft: „Oh, the humanity!“
+1937 | hindenb[eu]rg.*(disaster|arrival|lakehurst)|lakehurst | Zum Unglück des Luftschiffs „Hindenburg“, das am 6. Mai 1937 bei der Landung in Lakehurst verbrannte. 36 Menschen starben.
+1937 | schiller.*(luftschiff|hindenburg) | Luftschiffkapitän Hans von Schiller gedenkt der Toten der „Hindenburg“, die am 6. Mai 1937 in Lakehurst verbrannte.
+1937-10-05 | quarantine|chicago | Roosevelts „Quarantäne-Rede“: Angreiferstaaten sollten wie eine ansteckende Krankheit isoliert werden.
+1937 | john f.? kennedy | John F. Kennedy als Student in Harvard, Übung aus einem Rhetorikkurs. Die früheste bekannte Tonaufnahme von ihm.
+1937-09-2[58] | mussolini | Mussolini auf Staatsbesuch in Deutschland. Vor Hunderttausenden sprach er auf dem Berliner Maifeld auf Deutsch.
+1937-09-28 | hitler | Hitler auf dem Berliner Maifeld bei der Großkundgebung für den Staatsgast Mussolini.
+1938-02-20 | hitler | Hitler vor dem Reichstag, kurz nachdem er die Wehrmachtsführung entlassen und den Oberbefehl selbst übernommen hatte.
+1938-02-24 | schus | Kanzler Schuschnigg beschwört Österreichs Unabhängigkeit. Zwei Wochen später musste er dem deutschen Druck weichen.
+1938-03-12 | hitler rede | Hitler in Linz am Tag des Einmarschs in Österreich. Am nächsten Tag wurde der „Anschluss“ Gesetz.
+1938-03-15 | hitler | Hitler verkündet auf dem Wiener Heldenplatz den „Anschluss“. Zur selben Zeit wurden in der Stadt Juden gedemütigt und Gegner verhaftet.
+1938-03-11 | schuschnigg | Unter Hitlers Drohungen tritt Kanzler Schuschnigg zurück. In der Nacht darauf marschierten deutsche Truppen in Österreich ein.
+1938-03 | wien|[öo]e?sterreich|einmarsch|deutsche truppen|1938 03 13 cbs | Der deutsche Einmarsch in Österreich im März 1938, aus Sicht des NS-Rundfunks. Verfolgung und Verhaftungen kamen nicht vor.
+1938-04-10 | abstimmung | Das amtliche Ergebnis zum „Anschluss“ Österreichs: über 99 Prozent Ja, bei einer Abstimmung ohne freie Wahl.
+1938-05-2[89] | goebbels | Goebbels bei den Reichsmusiktagen in Düsseldorf, zu denen auch die Hetzausstellung „Entartete Musik“ gehörte.
+1938-09-12 | . | Hitler droht auf dem Nürnberger Parteitag der Tschechoslowakei wegen der Sudetendeutschen. Europa fürchtet den Krieg.
+1938 | rede.*sudetenkrise | Hitler droht auf dem Nürnberger Parteitag der Tschechoslowakei wegen der Sudetendeutschen. Europa fürchtet den Krieg.
+1938-09-30 | m[üu]e?nch | Das Münchner Abkommen: Großbritannien und Frankreich überlassen Hitler das Sudetenland, um den Krieg zu vermeiden.
+1938-10-01 | sudeten | Deutsche Truppen marschieren ins Sudetenland ein, einen Tag nach dem Münchner Abkommen.
+1938 | war of the worlds | Orson Welles’ Hörspiel vom Angriff der Marsmenschen, als Nachrichtensendung gemacht. Manche Hörer hielten es für echt.
+1938 | freud | Sigmund Freud im Londoner Exil, wohl die einzige erhaltene Tonaufnahme von ihm. Er war vor den Nationalsozialisten geflohen.
+1938 | rassenpolitischen | Propagandagespräch zur „Rassenhygiene“. Mit dieser Lehre rechtfertigte das Regime Zwangssterilisationen und später Morde an Kranken.
+1938-12-02 | hitler | Hitler in Reichenberg, dem heutigen Liberec, zur Wahl im besetzten Sudetenland.
+1939-03-15 | . | Deutsche Truppen besetzen Prag und das restliche Tschechien. Damit brach Hitler das Münchner Abkommen.
+1939-04-28 | . | Hitler verspottet Roosevelts Friedensappell und kündigt das Flottenabkommen mit London und den Nichtangriffspakt mit Polen.
+1939 | hitler antwortet roosevelt | Hitler verspottet Roosevelts Friedensappell und kündigt das Flottenabkommen mit London und den Nichtangriffspakt mit Polen.
+1939-04 | 50.* geburtstag | Hitlers 50. Geburtstag wird als Propagandaspektakel gefeiert, vier Monate vor dem Kriegsbeginn.
+1939-05-22 | ciano | Italiens Außenminister Ciano zum „Stahlpakt“, dem Militärbündnis zwischen Deutschland und Italien.
+1939 | legion condor | Empfang der „Legion Condor“, die im Spanischen Bürgerkrieg für Franco kämpfte und 1937 Guernica zerstörte.
+1939 | gehrig | Baseballstar Lou Gehrig nimmt unheilbar krank Abschied: „Heute halte ich mich für den glücklichsten Mann der Welt.“
+1939-08-10 | forster | Gauleiter Forster hetzt in Danzig gegen Polen, drei Wochen vor dem deutschen Überfall.
+1939-08-23 | polen | Propaganda gegen Polen, eine Woche vor dem Überfall. An diesem Tag wurde auch der Hitler-Stalin-Pakt unterzeichnet.
+1939-09-01 | westerplatte | Der deutsche Angriff auf die Westerplatte bei Danzig, mit dem am 1. September 1939 der Zweite Weltkrieg begann.
+1939-09-01 | roosevelt | US-Präsident Roosevelt am Tag des deutschen Überfalls auf Polen.
+1939-09-01 | hitler|reichstag | Hitler verkündet den Überfall auf Polen: „Seit 5.45 Uhr wird jetzt zurückgeschossen.“ Das war gelogen, Deutschland war der Angreifer.
+1939 | (kriegserkl|zurueckgeschossen|schiessen zurueck) | Hitler verkündet den Überfall auf Polen: „Seit 5.45 Uhr wird jetzt zurückgeschossen.“ Das war gelogen, Deutschland war der Angreifer.
+1939-09-03 | chamberlain | Premierminister Chamberlain teilt den Briten mit, dass sich ihr Land im Krieg mit Deutschland befindet.
+1939 | chamberlain.*declaration | Premierminister Chamberlain teilt den Briten mit, dass sich ihr Land im Krieg mit Deutschland befindet (3. September 1939).
+1939-09-03 | roosevelt | Roosevelts Kaminplauderei am Tag der britischen Kriegserklärung: Die USA bleiben neutral, aber niemand müsse auch im Denken neutral sein.
+1939-09-08 | westerplatte | Der Rundfunk meldet den Fall der Westerplatte. Rund 200 polnische Soldaten hatten sieben Tage standgehalten.
+1939-09-19 | . | Hitler in Danzig nach dem Einmarsch. Polen war fast besiegt und auch von der Sowjetunion angegriffen worden.
+1939-10-06 | . | Hitler nach dem Sieg über Polen vor dem Reichstag. Sein „Friedensangebot“ lehnten London und Paris ab.
+1939-11-08 | hitler | Hitler im Münchner Bürgerbräukeller. Kurz nachdem er früher als geplant gegangen war, explodierte die Bombe des Tischlers Georg Elser.
+1939-11-09 | hitler | Hitlers Rückkehr nach Berlin, am Tag nach dem Bombenanschlag Georg Elsers in München.
+1939-12-24 | goebbels | Goebbels’ Weihnachtsansprache im ersten Kriegswinter.
+1939 | wunschkonzert | Das „Wunschkonzert für die Wehrmacht“, die beliebteste Radiosendung der Kriegszeit, verband Front und Heimat zu Propagandazwecken.
+1940-05-08 | lloyd george | Debatte über das Scheitern in Norwegen. Zwei Tage später trat Chamberlain zurück und Churchill wurde Premierminister.
+1940-05-10 | wilhelmina | Königin Wilhelmina protestiert gegen den deutschen Überfall auf die neutralen Niederlande.
+1940-05-10 | . | 10. Mai 1940: Beginn des deutschen Angriffs auf Frankreich, Belgien, die Niederlande und Luxemburg.
+1940-05-13 | churchill | Churchills erste Rede als Premierminister: „Ich habe nichts zu bieten als Blut, Mühsal, Tränen und Schweiß.“
+1940-05-19 | churchill | Churchills erste Rundfunkansprache als Premierminister: „Be ye men of valour“, während Frankreich zusammenbricht.
+1940 | men of valour | Churchills erste Rundfunkansprache als Premierminister (19. Mai 1940), während Frankreich zusammenbricht.
+1940-05-19 | lindbergh | Der Flugpionier Charles Lindbergh wirbt dafür, dass sich die USA aus dem Krieg in Europa heraushalten.
+1940-05-24 | george vi | König George VI. spricht zum Empire, während die britische Armee in Frankreich eingeschlossen wird.
+1940-05-28 | belgi | Belgien kapituliert nach 18 Tagen Kampf.
+1940 | fight on the beaches | „Wir werden an den Stränden kämpfen“: Churchills Rede vom 4. Juni 1940 nach der Rettung aus Dünkirchen. Er sprach sie erst später auf Band.
+1940-06-0[24] | dunkirk|d[üu]e?nkirch | Dünkirchen Anfang Juni 1940: Über 330.000 alliierte Soldaten entkamen über den Kanal nach England.
+1940-05-3[01] | dunkirk|d[üu]e?nkirch | Dünkirchen Ende Mai 1940: Über 330.000 alliierte Soldaten entkamen schließlich über den Kanal nach England.
+1940-06-10 | mussolini | Mussolini erklärt Frankreich und Großbritannien den Krieg.
+1940 | mussolini.*declaration | Mussolini erklärt Frankreich und Großbritannien den Krieg (10. Juni 1940).
+1940-06-10 | roosevelt | Roosevelt verurteilt Italiens Kriegseintritt: „Die Hand, die den Dolch hielt, hat ihn dem Nachbarn in den Rücken gestoßen.“
+1940-06-14 | paris | Deutsche Truppen ziehen kampflos in Paris ein.
+1940-06-1[78] | churchill | „This was their finest hour“: Churchill schwört die Briten nach dem Fall Frankreichs auf den Kampf um ihre Insel ein.
+1940-06-22 | frankreich | Frankreich unterzeichnet den Waffenstillstand in Compiègne, im selben Eisenbahnwagen wie Deutschland 1918.
+1940-06-24 | westfeldzug | Der Rundfunk meldet das Ende des Kriegs gegen Frankreich.
+1940-07-06 | . | Hitlers Triumphzug durch Berlin nach dem Sieg über Frankreich, der Höhepunkt seiner Popularität.
+1940-07-19 | . | Hitlers Reichstagsrede nach dem Sieg über Frankreich mit einem „Appell an die Vernunft“. London lehnte ab.
+1940-09-04 | hitler | Hitler droht im Sportpalast, britische Städte „auszuradieren“. Kurz darauf begannen die schweren Luftangriffe auf London.
+1940-12-29 | roosevelt | Roosevelt nennt die USA das „Arsenal der Demokratie“ und wirbt für Waffenhilfe an Großbritannien.
+1940 | roosevelt office conversation | Heimlich mitgeschnitten: Gespräche in Roosevelts Büro. 1940 ließ er dort ein Aufnahmegerät einbauen.
+1940 | radio oranje | Königin Wilhelmina spricht aus dem Londoner Exil über Radio Oranje zu den besetzten Niederlanden.
+1941-01-06 | roosevelt | Roosevelts „Vier Freiheiten“: Freiheit der Rede und des Glaubens, Freiheit von Not und von Furcht.
+1941-01-30 | hitler | Hitler am 8. Jahrestag der Machtübernahme. Er wiederholt seine öffentliche Drohung gegen die Juden Europas.
+1941-05-04 | . | Hitler zieht vor dem Reichstag Bilanz über den Balkanfeldzug, sieben Wochen vor dem Überfall auf die Sowjetunion.
+1941-05-24 | kreta | Bericht von der Landung deutscher Fallschirmjäger auf Kreta. Sie erlitten dort sehr hohe Verluste.
+1941 | hess.* englandflug | Der Rundfunk erklärt den Flug von Rudolf Heß nach Schottland. Hitlers Stellvertreter wurde kurzerhand für geistig verwirrt erklärt.
+1941 | bismarck.*versenkt | Die „Bismarck“ versenkt im Mai 1941 die „Hood“, das größte britische Kriegsschiff. Drei Tage später sank sie selbst.
+1941-08-24 | churchill | Churchill berichtet über sein Treffen mit Roosevelt auf See und die Atlantik-Charta.
+1941 | lindbergh | Charles Lindbergh wirbt für das „America First Committee“ gegen den Kriegseintritt der USA. Seine Rede in Des Moines galt vielen als antisemitisch.
+1941 | churchill.*harrow | „Never give in“: Churchill spricht im Herbst 1941 in Harrow, seiner alten Schule.
+1941-12-07 | pearl harbor|japan|news | 7. Dezember 1941: Japan greift den US-Stützpunkt Pearl Harbor an. Am nächsten Tag treten die USA in den Krieg ein.
+1941-12-08 | roosevelt|congress | „Ein Datum, das in Schande fortleben wird“: Roosevelt fordert am Tag nach Pearl Harbor die Kriegserklärung an Japan.
+1941 | ^(?!.*fireside).*roosevelt.*(infamy|pearl ?harbor|war on japan)|^fdr declares war | „Ein Datum, das in Schande fortleben wird“: Roosevelt fordert am Tag nach Pearl Harbor die Kriegserklärung an Japan.
+1941-12-08 | . | US-Radio am 8. Dezember 1941, dem Tag nach dem Angriff auf Pearl Harbor.
+1941-12-09 | roosevelt | Roosevelts Kaminplauderei zwei Tage nach Pearl Harbor. Er bereitet die Amerikaner auf einen langen Krieg vor.
+1941-12-11 | . | Deutschland und die USA erklären einander den Krieg.
+1941 | hitler.*war on america | Hitler erklärt den USA den Krieg (11. Dezember 1941), vier Tage nach Pearl Harbor.
+1941-12-17 | heydrich | Reinhard Heydrich in Prag. Einen Monat später leitete er die Wannsee-Konferenz zur Organisation des Mordes an den Juden Europas.
+1941-12-26 | churchill | Churchill spricht vor dem US-Kongress in Washington, zweieinhalb Wochen nach Pearl Harbor.
+1942 | mannerheim | Heimlich mitgeschnitten: Hitler im Privatgespräch mit dem finnischen Marschall Mannerheim am 4. Juni 1942. Die einzige längere Aufnahme seiner normalen Sprechstimme.
+1942 | heydrich | Trauerfeier für Reinhard Heydrich, einen Hauptorganisator des Holocaust, nach dem Attentat in Prag. Aus Rache ermordeten die Deutschen die Männer von Lidice und zerstörten das Dorf.
+1942-01-30 | hitler | Hitler droht im Sportpalast offen mit der „Vernichtung des Judentums“, zehn Tage nach der Wannsee-Konferenz.
+1942-09-30 | hitler | Hitler im Sportpalast: Er prahlt mit Stalingrad und wiederholt seine Vernichtungsdrohung gegen die Juden, die da schon millionenfach ermordet wurden.
+1942-09-30 | goebbels | Goebbels eröffnet das Kriegswinterhilfswerk im Berliner Sportpalast.
+1942 | goebbels rede 30.09 | Goebbels eröffnet das Kriegswinterhilfswerk im Berliner Sportpalast.
+1942-11-08 | hitler | Hitler behauptet im Münchner Löwenbräukeller, Stalingrad sei praktisch erobert. Elf Tage später begann die sowjetische Gegenoffensive.
+1942-12-24 | weihnachtsringsendung | „Stille Nacht“ von allen Fronten: Die Weihnachtsringsendung schaltete Soldaten zwischen Atlantik und Stalingrad zusammen, wohl teilweise vorproduziert.
+1942 | stalingrad | Aus der Zeit der Schlacht um Stalingrad, die Anfang 1943 mit dem Untergang der 6. Armee endete.
+1943-01-30 | goebbels | Goebbels zum 10. Jahrestag der Machtübernahme, während die 6. Armee in Stalingrad unterging.
+1943 | goebbels rede 30.01 | Goebbels zum 10. Jahrestag der Machtübernahme, während die 6. Armee in Stalingrad unterging.
+1943-02-18 | goebbels|sportpalast|totale | „Wollt ihr den totalen Krieg?“: Goebbels vor ausgewähltem Publikum im Berliner Sportpalast, zwei Wochen nach Stalingrad.
+1943-02 | kapitulation | Das Ende der 6. Armee in Stalingrad. Rund 90.000 Soldaten gingen in Gefangenschaft, nur etwa 6.000 kehrten heim.
+1943 | katyn | NS-Bericht über die Massengräber polnischer Offiziere bei Katyn. Die Täter waren hier wirklich die Sowjets, was Moskau erst 1990 zugab.
+1943-05-19 | churchill | Churchill spricht zum zweiten Mal vor dem US-Kongress.
+1943-07-12 | nkfd | Sendung des Nationalkomitees Freies Deutschland: Deutsche Kriegsgefangene und Exilkommunisten rufen aus Moskau zum Sturz Hitlers auf.
+1943 | duce.*skorzeny | Bericht über die Befreiung Mussolinis vom Gran Sasso im September 1943, die zur Propagandalegende um Otto Skorzeny wurde.
+1943-09-10 | hitler | Hitler reagiert auf den Seitenwechsel Italiens. Deutsche Truppen besetzten das Land.
+1943-10-04 | himmler | Himmler spricht in Posen vor SS-Führern offen über die Ermordung der Juden. Die Aufnahme ist ein zentrales Beweisstück für den Holocaust.
+1944 | himmler.*posen speech | Himmler spricht in Posen im Oktober 1943 offen über die Ermordung der Juden. Die Aufnahme ist ein zentrales Beweisstück für den Holocaust.
+1943-12-24 | roosevelt | Roosevelt berichtet zu Weihnachten über die Gipfeltreffen mit Churchill und Stalin in Teheran.
+1944-01-11 | roosevelt | Roosevelt fordert eine „zweite Bill of Rights“: das Recht auf Arbeit, Wohnung, Bildung und medizinische Versorgung.
+1944 | zero hour | Japanische Propagandasendung für US-Soldaten im Pazifik. Die Sprecherinnen nannten die Soldaten „Tokyo Rose“.
+1944-06-05 | roosevelt | Roosevelt über die Befreiung Roms. Dass wenige Stunden später die Landung in der Normandie begann, verriet er nicht.
+1944 | roosevelt.*prayer | Statt einer Rede ein Gebet: Roosevelt spricht am Abend des D-Day für die Soldaten in der Normandie.
+1944-06-06 | landung|invasion in der | Der deutsche Rundfunk meldet die Landung der Alliierten in der Normandie.
+1944-06-0[67] | d day|invasion|news|normandy|churchill|roosevelt | D-Day im US-Radio: Die Alliierten sind in der Normandie gelandet, die größte Landungsoperation der Geschichte.
+1944 | d.day|normandy invasion june | D-Day im US-Radio: Die Alliierten sind in der Normandie gelandet, die größte Landungsoperation der Geschichte.
+1944-07-04 | hitler | Hitler vor Rüstungsfabrikanten auf dem Obersalzberg, gut zwei Wochen vor dem Attentat auf ihn.
+1944-07-2[01] | hitler ansprache | Hitler meldet sich in der Nacht nach dem Attentat Stauffenbergs. Er sollte damit beweisen, dass er lebt.
+1944-07-2[01] | rundfunk|attentat|anschlag|nachrichten|kommentar | Der Rundfunk zum gescheiterten Attentat vom 20. Juli 1944. Stauffenberg und weitere Verschwörer waren noch in der Nacht erschossen worden.
+1944-07 | remer | Major Otto Ernst Remer, dessen Truppe in Berlin den Umsturz vom 20. Juli niederschlug. Nach dem Krieg war er als Rechtsextremist aktiv.
+1944-08-03 | himmler | Himmler kündigt nach dem 20. Juli Rache an den Familien der Verschwörer an, die sogenannte Sippenhaft.
+1944 | feindsender | Warnung vor „Feindsendern“. Wer BBC oder Radio Moskau hörte, riskierte Zuchthaus, wer Nachrichten weitergab, sogar den Tod.
+1944 | volkssturm | Zum „Volkssturm“: Alle Männer zwischen 16 und 60 sollten nun kämpfen, meist schlecht bewaffnet und kaum ausgebildet.
+1944-12-31 | hitler | Hitlers Neujahrsansprache, seine vorletzte Rundfunkrede. Die Ardennenoffensive war da schon gescheitert.
+1944-12-31 | george | Der Schauspieler Heinrich George liest Clausewitz als Durchhalteappell. Er starb 1946 in sowjetischer Lagerhaft.
+1944-12-29 | mcauliffe | US-General McAuliffe erzählt, wie er in Bastogne auf die deutsche Aufforderung zur Kapitulation antwortete: „Nuts!“
+1945-01-01 | hitler | Hitlers Neujahrsansprache 1945, vier Monate vor dem Ende.
+1945-01-30 | hitler|f[üu]e?hrer | Hitlers letzte Rundfunkrede. Genau zwölf Jahre nach der Machtübernahme stand die Rote Armee an der Oder.
+1945 | hitler.?s last speech | Hitlers letzte Rundfunkrede vom 30. Januar 1945. Genau zwölf Jahre nach der Machtübernahme stand die Rote Armee an der Oder.
+1945 | kolberg | Gespräch über „Kolberg“, den teuersten NS-Film. Er sollte zum Durchhalten aufrufen und lief kurz vor Kriegsende an.
+1945 | (luftangriff|bomb).*dresden|dresden.*bomb | Augenzeugen berichten vom Luftangriff auf Dresden im Februar 1945, bei dem bis zu 25.000 Menschen starben.
+1945 | festung breslau | Aus dem eingeschlossenen Breslau, das zur „Festung“ erklärt worden war und erst am 6. Mai 1945 kapitulierte.
+1945 | goebbels.*g[öo]e?rlitz | Goebbels spricht im März 1945 im schlesischen Frontgebiet, einer seiner letzten öffentlichen Auftritte.
+1945 | werwolf | Der Geheimsender „Werwolf“ ruft zum Kampf hinter den alliierten Linien und zum Mord an Deutschen auf, die sich ergeben.
+1945-03-01 | roosevelt | Roosevelt berichtet dem Kongress von der Konferenz in Jalta. Sechs Wochen später war er tot.
+1945-04-12 | . | US-Präsident Roosevelt ist tot. Er starb in Warm Springs, wenige Wochen vor dem Kriegsende in Europa. Nachfolger wird Harry Truman.
+1945 | death of president roosevelt | Zum Tod von US-Präsident Roosevelt am 12. April 1945.
+1945-04-15 | belsen | Eine Überlebende berichtet der BBC im gerade befreiten KZ Bergen-Belsen, was sie in Auschwitz erlebt hat.
+1945-04-16 | truman | Harry Truman spricht als neuer Präsident erstmals vor dem Kongress, vier Tage nach Roosevelts Tod.
+1945-04-2[15] | goebbels | Goebbels ruft die Berliner zum Endkampf auf. Am 1. Mai nahm er sich das Leben.
+1945-04-27 | naumann | Goebbels’ Staatssekretär Naumann ruft aus dem eingeschlossenen Berlin zum Durchhalten auf.
+1945 | d[öo]e?nitz.*letzte rede|08 ?\.? mai 1945.*d[öo]e?nitz | Großadmiral Dönitz verkündet über den Sender Flensburg die bedingungslose Kapitulation.
+1945 | hitler ist tot | Die BBC meldet auf Deutsch Hitlers Tod. Er hatte sich am 30. April 1945 im Berliner Bunker erschossen.
+1945-05-01 | d[öo]e?nitz|f[üu]e?hrer | Der Rundfunk meldet Hitlers Tod. Es hieß, er sei „gefallen“. In Wahrheit hatte er sich am 30. April im Bunker erschossen.
+1945 | 01 mai 1945 .*d[öo]e?nitz | Der Rundfunk meldet Hitlers Tod. Es hieß, er sei „gefallen“. In Wahrheit hatte er sich am 30. April im Bunker erschossen.
+1945-05-01 | kapitulation von berlin | Berlin gibt auf. Am 2. Mai 1945 endete die Schlacht um die Stadt.
+1945-05-02 | italy | Die deutschen Truppen in Italien haben kapituliert, sechs Tage vor dem Kriegsende in Europa.
+1945 | german forces in italy | Die deutschen Truppen in Italien haben kapituliert, sechs Tage vor dem Kriegsende in Europa.
+1945-05-07 | reims | In Reims unterzeichnet Generaloberst Jodl die bedingungslose Kapitulation der Wehrmacht.
+1945-05-08 | churchill.*(armistice|address) | Churchill verkündet das Kriegsende in Europa.
+1945-05-08 | truman | US-Präsident Truman verkündet das Kriegsende in Europa. Es war zugleich sein 61. Geburtstag.
+1945 | truman.*surrender of germany | US-Präsident Truman verkündet am 8. Mai 1945 das Kriegsende in Europa. Es war zugleich sein 61. Geburtstag.
+1945 | george vi.*v ?\.?e | König George VI. spricht am Abend des 8. Mai 1945 zum Sieg in Europa.
+1945 | stalin v e | Stalin verkündet am 9. Mai 1945 den Sieg über Deutschland.
+1945-05-08 | . | 8. Mai 1945: Der Krieg in Europa ist zu Ende.
+1945-05-09 | wehrmachtsbericht | Der letzte Wehrmachtsbericht: „Seit Mitternacht schweigen nun an allen Fronten die Waffen.“
+1945-05-13 | berliner rundfunk | Die erste Sendung des Berliner Rundfunks, elf Tage nach dem Ende der Kämpfe in der Stadt, unter sowjetischer Kontrolle.
+1945-06-18 | eisenhower | General Eisenhower, Oberbefehlshaber der Alliierten in Europa, wird im US-Kongress als Sieger empfangen.
+1945-08-06 | truman | Truman gibt bekannt, dass die USA eine Atombombe auf Hiroshima abgeworfen haben.
+1945 | truman on hiroshima | Truman gibt bekannt, dass die USA eine Atombombe auf Hiroshima abgeworfen haben (6. August 1945).
+1945-08-09 | . | 9. August 1945: Nach Hiroshima fällt eine zweite Atombombe, diesmal auf Nagasaki.
+1945-08-0[678] | atom|hiroshima | Die Atombombe von Hiroshima in den US-Medien. Bis Ende 1945 starben schätzungsweise 140.000 Menschen.
+1945-08-14 | hirohito | Kaiser Hirohito verkündet Japans Kapitulation. Zum ersten Mal hörte das Volk seine Stimme im Radio.
+1945-08-14 | surrender | 14. August 1945: Japan gibt auf. Im US-Radio jagen sich die Eilmeldungen.
+1945 | truman announcing surrender of japan | US-Präsident Truman verkündet die Kapitulation Japans (14. August 1945).
+1945-09-0[12] | . | Japan unterzeichnet auf dem Schlachtschiff „Missouri“ die Kapitulation. Der Zweite Weltkrieg ist zu Ende.
+1946-03-05 | churchill | „Von Stettin an der Ostsee bis Triest an der Adria ist ein Eiserner Vorhang heruntergegangen“: Churchill in Fulton, USA.
+1946 | eiserner vorhang|iron curtain | „Von Stettin an der Ostsee bis Triest an der Adria ist ein Eiserner Vorhang heruntergegangen“: Churchill in Fulton, USA.
+1946-09-06 | byrnes | US-Außenminister Byrnes macht in Stuttgart Hoffnung auf Wiederaufbau. Die „Rede der Hoffnung“ leitete die Wende der US-Politik ein.
+1946-(09-30|10-01) | n[üu]rnberg | Urteil im Nürnberger Hauptkriegsverbrecherprozess: zwölf Todesurteile, sieben Haftstrafen, drei Freisprüche.
+1946 | kaltenbrunner | Ernst Kaltenbrunner, Chef des Reichssicherheitshauptamts, vor dem Nürnberger Gerichtshof. Er wurde hingerichtet.
+1946 | streicher | Julius Streicher, Herausgeber des Hetzblatts „Der Stürmer“, verteidigt sich in Nürnberg. Er wurde hingerichtet.
+1947 | princess elizabeth | Prinzessin Elizabeth verspricht an ihrem 21. Geburtstag in Südafrika, ihr ganzes Leben, „ob lang oder kurz“, dem Dienst zu widmen.
+1947-06-24 | reuter | Ernst Reuter ist zum Berliner Oberbürgermeister gewählt, doch das sowjetische Veto verhinderte seinen Amtsantritt.
+1948 | gandhi$|(speech|meeting).*mahatma gandhi | Zum Gedenken an Mahatma Gandhi, der am 30. Januar 1948 in Delhi von einem Hindu-Nationalisten erschossen wurde.
+1948 | paulskirche | Die Frankfurter Paulskirche wird 100 Jahre nach der ersten deutschen Nationalversammlung wiedereröffnet.
+1948-09-09 | reuter|berlin ruft | „Ihr Völker der Welt, schaut auf diese Stadt!“: Ernst Reuter vor Hunderttausenden an der Reichstagsruine.
+1948 | luftbr[üu]cke|flugboote|blockade | Aus der Zeit der Berliner Blockade: Ab Juni 1948 versorgten Flugzeuge den Westen der Stadt fast ein Jahr lang aus der Luft.
+1948 | truman.*victory | Trumans überraschender Wahlsieg 1948. Fast alle hatten mit seiner Niederlage gerechnet.
+1949-01-20 | truman | Trumans Amtseinführung. Er verspricht armen Ländern technische Hilfe, ein Anfang der Entwicklungspolitik.
+1949-05-(05|12|13) | . | Das Ende der Berliner Blockade: In der Nacht zum 12. Mai 1949 öffneten sich die Straßen nach West-Berlin wieder.
+1949-09-15 | adenauer | Konrad Adenauer wird mit einer Stimme Mehrheit zum ersten Bundeskanzler gewählt.
+1949-09-20 | adenauer | Adenauers erste Regierungserklärung, fünf Tage nach seiner Wahl zum Bundeskanzler.
+1949-09-21 | schumacher | SPD-Chef Kurt Schumacher antwortet auf Adenauers Regierungserklärung.
+1949-09-21 | reimann | Tumult im jungen Bundestag: KPD-Chef Max Reimann verteidigt die Oder-Neiße-Grenze.
+1949-10-07 | . | 7. Oktober 1949: Gründung der DDR. Der Volksrat in Ost-Berlin erklärt sich selbst zur Volkskammer.
+1949-12-2[01] | stalin | Der ganze Ostblock feiert Stalins 70. Geburtstag, ein Beispiel für den Personenkult jener Jahre.
+1950 | theodor heuss | Theodor Heuss, der erste Bundespräsident, mit seiner Ansprache zum Jahreswechsel.
+1951-04-19 | macarthur | „Alte Soldaten sterben nie, sie verblassen nur“: Truman hatte General MacArthur im Koreakrieg entlassen.
+1951 | weltfestspiele | Die Weltfestspiele der Jugend 1951 in Ost-Berlin, organisiert von der FDJ unter Erich Honecker.
+1952-07 | linse | Stasi-Leute entführten den Juristen Walter Linse aus West-Berlin. Er wurde 1953 in Moskau hingerichtet.
+1952-08-21 | schumacher | Kurt Schumacher, der Vorsitzende der SPD, ist tot. Zehn Jahre KZ-Haft hatten seine Gesundheit zerstört.
+1952 | pankejeff|freud interviews | Aus der Interviewreihe des Psychoanalytikers Kurt Eissler mit Menschen, die Sigmund Freud persönlich kannten.
+1953 | freud interviews | Aus der Interviewreihe des Psychoanalytikers Kurt Eissler mit Menschen, die Sigmund Freud persönlich kannten.
+195[4-9] | freud interviews | Aus der Interviewreihe des Psychoanalytikers Kurt Eissler mit Menschen, die Sigmund Freud persönlich kannten.
+19[67].* | freud interviews | Aus der Interviewreihe des Psychoanalytikers Kurt Eissler mit Menschen, die Sigmund Freud persönlich kannten.
+1953-01-20 | eisenhower | Dwight D. Eisenhower, der General des D-Day, wird US-Präsident.
+1953-03-0[5-9] | stalin|trauerfeier | Stalin ist am 5. März 1953 gestorben. In der DDR wird Staatstrauer verordnet.
+1953-04-16 | eisenhower | „Chance for Peace“: Kurz nach Stalins Tod rechnet Eisenhower vor, was Rüstung an Schulen und Brot kostet.
+1953 | elizabeth ii|elisabeths? ii | Zur Krönung von Elizabeth II. in London am 2. Juni 1953.
+1953-06-16 | . | Der Tag vor dem Aufstand: Bauarbeiter der Ost-Berliner Stalinallee streiken gegen höhere Arbeitsnormen.
+1953-06-17 | . | 17. Juni 1953: Volksaufstand in der DDR. Sowjetische Panzer schlagen ihn nieder, mindestens 55 Menschen sterben.
+1953-06-18 | schnitzler | Die DDR-Lesart: Karl-Eduard von Schnitzler nennt den Aufstand vom 17. Juni eine Provokation des Westens.
+1953-(09-30|10-01) | reuter | Berlin trauert um Ernst Reuter, den Regierenden Bürgermeister der Blockadezeit.
+1953-12-08 | eisenhower | „Atoms for Peace“: Eisenhower schlägt vor der UNO die friedliche Nutzung der Atomkraft vor.
+1954-07-04 | endspiel | Das „Wunder von Bern“: Deutschland schlägt Ungarn im WM-Endspiel 3:2.
+1955-05-09 | nato | Die Bundesrepublik wird Mitglied der NATO, zehn Jahre nach dem Kriegsende.
+1955-09-22 | adenauer | Adenauer zur Hallstein-Doktrin: Bonn droht jedem Staat mit Folgen, der die DDR anerkennt.
+1955-12-31 | pieck | Wilhelm Pieck, der erste und einzige Präsident der DDR, zum Jahreswechsel.
+1956-01-02 | andernach | In Andernach rücken die ersten Freiwilligen der neuen Bundeswehr ein.
+1956-08-18 | brecht | Trauerfeier für Bertolt Brecht im Berliner Ensemble. Er war am 14. August 1956 gestorben.
+1956-08-23 | eisenhower | Eisenhower nimmt die erneute Kandidatur der Republikaner an. Im November wurde er wiedergewählt.
+1956-10-30 | nagy | Imre Nagy, der Hoffnungsträger des ungarischen Aufstands. 1958 wurde er dafür hingerichtet.
+1956-11-04 | budapest | „Helft Ungarn!“: letzter Hilferuf aus Budapest, während sowjetische Panzer den Aufstand niederschlagen.
+1957-01-01 | saar | Das Saarland wird das zehnte Land der Bundesrepublik, nachdem die Bevölkerung das Saarstatut abgelehnt hatte.
+1957-01-05 | eisenhower | Die „Eisenhower-Doktrin“: Die USA versprechen Staaten im Nahen Osten Hilfe gegen den Kommunismus.
+1957-09 | adenauer | Adenauers größter Sieg: Die Union gewann 1957 die absolute Mehrheit der Stimmen, das einzige Mal bei einer Bundestagswahl.
+1957-12-02 | haus des rundfunks | Das Haus des Rundfunks an der Masurenallee sendet wieder. Bis 1956 hatten es die Sowjets besetzt.
+1958-10-15 | murrow | US-Reporterlegende Edward R. Murrow liest dem Fernsehen die Leviten: Ohne Anspruch sei es nur „Drähte und Lichter in einem Kasten“.
+1958-10-20 | heuss | Theodor Heuss beim Staatsbankett der Königin. Es war der erste deutsche Staatsbesuch in London nach dem Krieg.
+1959-03-16 | eisenhower | Eisenhower zur Berlin-Krise: Chruschtschow hatte ultimativ den Abzug der Westmächte aus Berlin verlangt.
+1959-04-20 | castro | Fidel Castro in Washington, wenige Monate nach dem Sieg der kubanischen Revolution.
+1959-07-01 | l[üu]bke | Heinrich Lübke wird zum zweiten Bundespräsidenten gewählt.
+1960-05-25 | eisenhower | Eisenhower zum geplatzten Gipfel von Paris, nachdem die Sowjets ein US-Spionageflugzeug vom Typ U-2 abgeschossen hatten.
+1960-07-15 | kennedy | John F. Kennedy nimmt die Kandidatur an und ruft zum Aufbruch zu einer „New Frontier“ auf.
+1960-09-12 | kennedy | Kann ein Katholik Präsident der USA werden? Kennedy antwortet protestantischen Geistlichen in Houston.
+1961-01-09 | kennedy | „City upon a Hill“: Kennedy verabschiedet sich kurz vor seinem Amtsantritt aus Massachusetts.
+1961-01-17 | eisenhower | Eisenhower warnt zum Abschied vor der Macht des „militärisch-industriellen Komplexes“.
+1961 | eisenhower farewell | Eisenhower warnt zum Abschied vor der Macht des „militärisch-industriellen Komplexes“.
+1961-01-20 | kennedy | „Frage nicht, was dein Land für dich tun kann, frage, was du für dein Land tun kannst“: Kennedys Amtsantritt.
+1961 | (kennedy|jfk).*inaugural | „Frage nicht, was dein Land für dich tun kann, frage, was du für dein Land tun kannst“: Kennedys Amtsantritt am 20. Januar 1961.
+1961-03-01 | kennedy | Kennedy gründet das Peace Corps, das junge Amerikaner als Helfer in arme Länder schickt.
+1961-04-20 | kennedy | Kennedy nach der gescheiterten Invasion in der kubanischen Schweinebucht.
+1961-04-27 | kennedy | Kennedy vor Zeitungsverlegern über Geheimhaltung und Pressefreiheit im Kalten Krieg.
+1961-05-25 | kennedy | Kennedy verspricht: Noch vor Ende des Jahrzehnts soll ein Mensch auf dem Mond landen.
+1961 | kennedy.*berlin | Kennedy zur Berlin-Krise im Juli 1961: Die USA werden West-Berlin verteidigen. Knapp drei Wochen später begann der Mauerbau.
+1961 | gagarin | Zum Flug Juri Gagarins, der am 12. April 1961 als erster Mensch die Erde umkreiste.
+1961-04-21 | ulbricht | DDR-Staatschef Walter Ulbricht vier Monate vor dem Bau der Berliner Mauer.
+1961-08-13 | . | 13. August 1961: Die DDR riegelt West-Berlin ab, der Bau der Mauer beginnt.
+1961-08-14 | wunschkonzert | Musikwünsche, als wäre nichts geschehen: DDR-Rundfunk am Tag nach dem Beginn des Mauerbaus.
+1961-08-1[4-9] | nachrichten|zeit im funk | Berlin in den ersten Tagen nach dem Mauerbau.
+1961-08-16 | brandt | Willy Brandt, Regierender Bürgermeister, spricht vor dem Rathaus Schöneberg zu Hunderttausenden über den Mauerbau.
+1961 | max frisch.*d[üu]rrenmatt | Max Frisch und Friedrich Dürrenmatt, die beiden großen Schweizer Schriftsteller ihrer Zeit, im Gespräch.
+1961 | b[öo]ll.*grass | Heinrich Böll und Günter Grass im Gespräch. Beide erhielten später den Literaturnobelpreis.
+1962 | rice university | „Wir haben uns entschlossen, zum Mond zu fliegen“: Kennedys Rede vom 12. September 1962 in Houston.
+1962-09-12 | kennedy | „Wir haben uns entschlossen, zum Mond zu fliegen … nicht, weil es leicht ist, sondern weil es schwer ist.“
+1962-06-06 | kennedy | Kennedy vor den Absolventen der Militärakademie West Point.
+1962-10-22 | kennedy | Kubakrise: Kennedy macht die sowjetischen Raketen auf Kuba öffentlich und verhängt eine Seeblockade.
+1962 | buildup of arms in cuba | Kubakrise: Kennedy macht die sowjetischen Raketen auf Kuba öffentlich und verhängt eine Seeblockade.
+1962 | stevenson | Kubakrise im UN-Sicherheitsrat: US-Botschafter Stevenson stellt den sowjetischen Vertreter wegen der Raketen zur Rede.
+1962 | dictabelt | Kennedys eigene Diktate und Telefonate, aufgezeichnet auf Dictabelt-Bändern im Weißen Haus.
+1962-08-(18|20) | fechter|protest | Peter Fechter, 18 Jahre alt, verblutete am 17. August 1962 an der Mauer. Niemand half ihm rechtzeitig.
+1963-06-10 | kennedy | „Wir alle atmen dieselbe Luft“: Kennedy wirbt nach der Kubakrise für Frieden mit der Sowjetunion.
+1963-06-11 | kennedy | Kennedy nennt Bürgerrechte eine moralische Frage und kündigt ein Gesetz gegen die Rassentrennung an.
+1963-06-26 | kennedy | „Ich bin ein Berliner“: Kennedy vor dem Rathaus Schöneberg in West-Berlin.
+1963 | (jfk|kennedy).*berlin | „Ich bin ein Berliner“: Kennedy vor dem Rathaus Schöneberg in West-Berlin (26. Juni 1963).
+1963-07-26 | kennedy | Kennedy zum Atomteststopp-Vertrag, der Kernwaffentests in der Luft, unter Wasser und im All verbot.
+1963-09-20 | kennedy | Kennedy schlägt vor der UNO vor, gemeinsam mit der Sowjetunion zum Mond zu fliegen.
+1963-10-26 | kennedy | Kennedy ehrt in Amherst den Dichter Robert Frost und spricht über die Rolle der Kunst. Vier Wochen später war er tot.
+1963-05-1[23] | kennedy.*birmingham | Kennedy zu Birmingham, Alabama, wo die Polizei mit Hunden und Wasserwerfern gegen schwarze Demonstranten vorging.
+1963 | i have a dream | „Ich habe einen Traum“: Martin Luther King beim Marsch auf Washington vor rund 250.000 Menschen (28. August 1963).
+1963 | march on washington | Der Marsch auf Washington am 28. August 1963, bei dem Martin Luther King „I have a dream“ sagte.
+1963-10-1[35] | adenauer | Konrad Adenauer tritt nach 14 Jahren als Bundeskanzler ab, im Alter von 87 Jahren.
+1963-11-0[37] | lengede | Das „Wunder von Lengede“: Zwei Wochen nach dem Grubenunglück wurden elf totgeglaubte Bergleute lebend gerettet.
+1963-11-2[2-9] | . | John F. Kennedy wurde am 22. November 1963 in Dallas erschossen. Er wurde 46 Jahre alt.
+1963 | (jfk|kennedy) (assassination|murder)|castro on jfk | Zum Attentat auf John F. Kennedy am 22. November 1963 in Dallas.
+1963-12-15 | passierschein | Zu Weihnachten 1963 durften West-Berliner erstmals seit dem Mauerbau Verwandte im Ostteil besuchen.
+19(63|66|69) | lyndon b johnson recording | Heimlich mitgeschnitten: Telefongespräche von US-Präsident Lyndon B. Johnson.
+1964 | king arrives in west berlin | Martin Luther King in West-Berlin im September 1964. Er besuchte auch Ost-Berlin und predigte dort in überfüllten Kirchen.
+1964-10-16 | chruschtsch | Machtwechsel in Moskau: Chruschtschow wird abgesetzt, Leonid Breschnew übernimmt die Partei.
+1965-01-24 | churchill | Winston Churchill ist im Alter von 90 Jahren gestorben.
+1965 | voting rights | Präsident Johnson fordert das Wahlrecht für alle Schwarzen und zitiert die Hymne der Bewegung: „We shall overcome“.
+1965-07-14 | mariner | Die Sonde Mariner 4 fliegt am Mars vorbei und funkt die ersten Nahaufnahmen.
+1966 | day of affirmation | Robert F. Kennedy in Kapstadt gegen die Apartheid: Jeder mutige Einzelne sende eine „kleine Welle der Hoffnung“ aus.
+1966-03-(17|28) | gemini 8 | Gemini 8 musste notlanden, nachdem die Kapsel ins Trudeln geraten war. Kommandant war Neil Armstrong.
+1966-11-30 | erhard | Ludwig Erhard, der Vater des „Wirtschaftswunders“, tritt nach drei Jahren als Kanzler zurück.
+1966-12-01 | kiesinger | Kurt Georg Kiesinger wird Kanzler der ersten Großen Koalition der Bundesrepublik.
+1967-04-(19|2[0-9]) | adenauer | Konrad Adenauer ist im Alter von 91 Jahren gestorben. Staatsgäste aus aller Welt kamen zum Begräbnis.
+1967-06-08 | ohnesorg | Der Student Benno Ohnesorg wurde am 2. Juni 1967 bei einer Demonstration von einem Polizisten erschossen.
+1967-06-(0[5-9]|1[01]) | . | Sechstagekrieg: Israel besiegt im Juni 1967 Ägypten, Jordanien und Syrien.
+1967-08-25 | farbfernseh | Vizekanzler Willy Brandt gibt per Knopfdruck das deutsche Farbfernsehen frei. Die Farbe kam einen Moment zu früh.
+1968-08-21 | . | 21. August 1968: Truppen des Warschauer Pakts beenden den Prager Frühling.
+1968-07 | [čc]ssr|[čc]ierna | Der Prager Frühling unter Druck: Moskau verlangt das Ende der Reformen in der Tschechoslowakei.
+1968-12-2[01] | apollo 8 | Apollo 8: Erstmals fliegen Menschen zum Mond und umkreisen ihn.
+1969-03-05 | heinemann | Gustav Heinemann wird Bundespräsident, der erste Sozialdemokrat in diesem Amt seit Friedrich Ebert.
+1969-05-22 | mond | Apollo 10, die Generalprobe: Die Mondfähre nähert sich dem Mond bis auf rund 15 Kilometer.
+1969-07-20 | nixon | Das wohl weiteste Ferngespräch bis dahin: Präsident Nixon ruft die Astronauten auf dem Mond an.
+1969-07-2[01] | . | Apollo 11: Am 20. Juli 1969 landen Neil Armstrong und Buzz Aldrin als erste Menschen auf dem Mond.
+1969 | (small step|phrase de neil) | Neil Armstrong betritt den Mond: „Ein kleiner Schritt für einen Menschen, ein riesiger Sprung für die Menschheit.“
+1969-07-(1[67]|24) | . | Apollo 11, der Flug zur ersten Mondlandung, Start am 16. und Rückkehr am 24. Juli 1969.
+1969 | apollo 11 | Apollo 11: Am 20. Juli 1969 landeten Neil Armstrong und Buzz Aldrin als erste Menschen auf dem Mond.
+1969-10-2[12] | brandt | Willy Brandt wird Bundeskanzler, der erste Sozialdemokrat in diesem Amt nach dem Krieg.
+1971-07 | apollo 15 | Apollo 15: Zum ersten Mal fahren Astronauten mit einem Auto über den Mond.
+1971-02 | apollo 14 | Apollo 14, die dritte Mondlandung. Alan Shepard schlug dort auch zwei Golfbälle.
+1972-04-27 | misstrauen | Das Misstrauensvotum gegen Willy Brandt scheitert überraschend. Später kam heraus, dass die Stasi dabei Geld im Spiel hatte.
+1972-05 | ostvertr | Der Bundestag streitet über die Ostverträge, mit denen Brandt die Aussöhnung mit Moskau und Warschau suchte.
+1972-09-0[56] | . | Olympia-Attentat in München: Palästinensische Terroristen nehmen israelische Sportler als Geiseln. Elf Israelis und ein Polizist sterben.
+1972-11-07 | grundlagenvertrag | Der Grundlagenvertrag: Bundesrepublik und DDR regeln erstmals ihre Beziehungen.
+1972-11-19 | wahl | „Willy-Wahl“: Die SPD wird erstmals stärkste Partei im Bundestag, die Wahlbeteiligung liegt über 91 Prozent.
+1972-12-1[1-5] | apollo 17|mond | Apollo 17: Eugene Cernan und Harrison Schmitt sind die bisher letzten Menschen, die den Mond betraten.
+1973-08-01 | ulbricht | Walter Ulbricht, der die DDR zwei Jahrzehnte beherrschte, ist gestorben.
+1973 | watergate | Watergate: Der Einbruch bei den Demokraten und seine Vertuschung brachten Präsident Nixon 1974 zu Fall.
+1973 | nixon.*peace in vietnam | Nixon verkündet im Januar 1973 das Abkommen zum Abzug der USA aus Vietnam.
+1973 | ford for vp | Nixon macht Gerald Ford zum Vizepräsidenten. Zehn Monate später war Ford Präsident.
+1974-08-08 | . | Als erster und bisher einziger US-Präsident tritt Richard Nixon zurück, Folge der Watergate-Affäre.
+1974 | nixon.*resign|resign.*nixon | Als erster und bisher einziger US-Präsident tritt Richard Nixon zurück (8. August 1974), Folge der Watergate-Affäre.
+1974 | nixon farewell | Nixon verabschiedet sich am 9. August 1974 unter Tränen von seinen Mitarbeitern im Weißen Haus.
+1974-08-09 | ford | Gerald Ford übernimmt nach Nixons Rücktritt: „Unser langer nationaler Albtraum ist vorüber.“
+1975 | apollo suyuz | Händedruck im All: Im Juli 1975 koppeln ein amerikanisches und ein sowjetisches Raumschiff aneinander.
+1980 | reagan.*convention | Ronald Reagan nimmt in Detroit die Kandidatur der Republikaner an.
+1981 | reagan first inaugural | Ronald Reagans Amtsantritt: „Der Staat ist nicht die Lösung unseres Problems, der Staat ist das Problem.“
+1981-03-30 | . | Attentat auf Ronald Reagan in Washington. Der Präsident überlebt schwer verletzt.
+1981 | reagan shooting | Attentat auf Ronald Reagan am 30. März 1981 in Washington. Der Präsident überlebt schwer verletzt.
+1981 | christmas and the situation in poland | Reagan zu Weihnachten 1981: Er verurteilt das Kriegsrecht in Polen und die Unterdrückung der Gewerkschaft Solidarność.
+1982 | troops land on falklands | Die BBC meldet die Landung britischer Truppen auf den Falklandinseln, die Argentinien besetzt hatte.
+1984 | reagan ?begins ?bombing | Reagans Scherz bei einer Mikrofonprobe: „In fünf Minuten beginnen wir mit der Bombardierung.“ Gemeint war Russland, und er wurde weltweit bekannt.
+1984 | (d.day speech|ranger monument) | Reagan ehrt 40 Jahre nach dem D-Day in der Normandie die Männer, die die Klippen des Pointe du Hoc stürmten.
+1985 | 101st airborne | Reagan bei der Trauerfeier für 248 US-Soldaten, die beim Flugzeugabsturz von Gander ums Leben kamen.
+1986 | challenger|28 january 1986|january 28, 1986 | Die Raumfähre „Challenger“ zerbrach am 28. Januar 1986 kurz nach dem Start. Alle sieben Menschen an Bord starben, darunter die Lehrerin Christa McAuliffe.
+1986 | air strike against libya | Reagan begründet die Luftangriffe auf Libyen, zehn Tage nach dem Anschlag auf die Berliner Diskothek „La Belle“.
+198[67] | tschernobyl | Zur Reaktorkatastrophe von Tschernobyl am 26. April 1986, dem schwersten Unfall in der Geschichte der Kernkraft.
+1987 | brandenburg gate | „Mr. Gorbachev, tear down this wall!“: Reagan am 12. Juni 1987 vor dem Brandenburger Tor.
+1987 | platz der republik | David Bowie vor dem Reichstag, 6. Juni 1987. Auch jenseits der Mauer hörten Fans zu, die Volkspolizei ging gegen sie vor.
+1987 | abr[üu]stungsvertrag | Gorbatschow und Reagan unterzeichnen im Dezember 1987 den INF-Vertrag: Alle landgestützten Mittelstreckenraketen werden verschrottet.
+198[789] | gorbatschow in den nachrichten | Radiomitschnitte aus der Zeit, als Michail Gorbatschow mit Glasnost und Perestroika die Sowjetunion umbaute.
+1989 | honecker tritt ab | Erich Honecker wird am 18. Oktober 1989 gestürzt. Egon Krenz folgt ihm, drei Wochen später fällt die Mauer.
+1989 | gorbatschow in china | Gorbatschow besucht im Mai 1989 Peking, während auf dem Platz des Himmlischen Friedens Studenten für Demokratie demonstrieren.
+1989 | massaker|tiananmen|radio beijing | Peking, 4. Juni 1989: Die Armee schlägt die Demokratiebewegung nieder. Hunderte, vielleicht Tausende sterben.
+1989 | gorbatschow in deutschland | Gorbatschow im Juni 1989 in der Bundesrepublik, wo er wie ein Popstar gefeiert wurde.
+1989-10-09 | masur | Leipzig, 9. Oktober 1989: Kurt Masur ruft zur Gewaltlosigkeit auf. 70.000 Menschen demonstrieren, die Staatsmacht greift nicht ein.
+1989 | fall der mauer: (11\. )?november | Radiomitschnitte vom November 1989. Am 9. November öffnete die DDR ihre Grenzen.
+1989 | fall der mauer: dezember | Radiomitschnitte vom Dezember 1989, als die SED ihre Macht verlor und der Weg zur Einheit begann.
+1989 | fall of (the )?berlin wall | Der Fall der Berliner Mauer am 9. November 1989.
+1990 | gorbatschow stimmt der einheit zu | Moskau, Januar 1990: Gorbatschow erklärt, dass er gegen die deutsche Einheit grundsätzlich nichts einzuwenden hat.
+1990 | weg zur deutschen einheit | Radiomitschnitte aus dem Jahr der Wiedervereinigung. Am 3. Oktober 1990 trat die DDR der Bundesrepublik bei.
+1990 | (berlin international) | Radio Berlin International, der Auslandssender der DDR. Mit dem Ende des Staates verstummte er am 2. Oktober 1990.

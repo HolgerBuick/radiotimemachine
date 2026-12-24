@@ -35,6 +35,8 @@ Das ☰-Menü unten links in der Leiste springt direkt zu einem historischen Mom
 Die Tondokumente stehen in `moments.json` (erzeugt mit `python3 tools/build_moments.py`, 9/11 aus `specials.json` / `tools/build_specials.py`; die Momente nach 1990 sind von Hand ausgewählt, siehe `tools/add_modern.py`).
 
 Titel der Nachrichtensammlung verbessert `tools/fix_titles.py` nach der Liste `tools/newsbox_titel.txt`. Mehrteilige Aufnahmen tragen im Katalog `parts` (`[Datei, Sekunden, eigener Titel?]`); die App spielt die Teile auf einem Sender der Reihe nach. Werkzeuge: `tools/add_parts.py` (weitere Teile schon vorhandener Hörspiele und Vorträge), `tools/add_newsbox.py` (Nachrichtensammlung 1920–1976, braucht einmalig eine deutsche Wortliste), `tools/add_tapes.py` (Mitschnitte 1987–1990). Danach `resolve_direct.py`, `add_events.py` (deutsche Aufnahmen für die Historischen Momente) und `split_catalog.py`.
+
+Deutsche Kurztexte zu wichtigen Reden und Ereignissen stehen in `tools/kurztexte.txt` (`Datum | Titelmuster | Text`, der erste Treffer gilt). `split_catalog.py` trägt sie als `de` ein; `python3 tools/kurztexte.py` zeigt alle Zuordnungen zum Gegenlesen.
 Vor 1920 gibt es noch kein Radio: dort ist die Oberfläche ein Grammophon, und statt eines Senders wählt man eine Platte.
 
 ## Tests
