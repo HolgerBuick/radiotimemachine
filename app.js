@@ -649,6 +649,8 @@ function watch(s) {   // läuft der Ton wirklich weiter? Nach einem Netzwechsel 
 }
 const wake = () => { if (on && ctx && ctx.state !== "running" && !document.hidden) ctx.resume().then(update, () => {}); };   // nach Anruf oder Sperrbildschirm halten Handys den Ton an
 document.addEventListener("visibilitychange", wake);
+const newDay = async () => { if (momentsLoaded && special !== "heute" && await loadToday()) buildMenu(); };   // App blieb über Mitternacht offen (wer „Heute“ gerade hört, wird nicht unterbrochen)
+document.addEventListener("visibilitychange", () => { if (!document.hidden) newDay(); });
 function catchUp(s) {
   const pos = startOf(s, s.idx) + s.el.currentTime, T = total(s), late = ((clockPos(s) - pos) % T + T) % T, a = onAir(s);
   if (!s.heard || late < 90 || late > T - 30) { s.shift = (s.shift || 0) + pos - clockPos(s); return; }
@@ -751,16 +753,22 @@ function setYear(y) {
   if (langPass !== y) langPass = 0; enter(() => { special = null; year = y; }); needYear();
 }
 const VIDEO = /\.(mp4|m4v|ogv|webm|mpe?g|mov)(\?|$)/i;   // nie Videos abspielen: zu viel Datenvolumen (greift auch bei älteren, noch gespeicherten Listen)
+let todayKey = "";
+async function loadToday() {   // „Heute vor … Jahren“: Aufnahmen zum heutigen Kalendertag; true, wenn ein neuer Tag geladen wurde
+  try {
+    const n = new Date(), k = String(n.getMonth() + 1).padStart(2, 0) + "-" + String(n.getDate()).padStart(2, 0), tracks = k === todayKey ? null : unroll(await (await fetch(`data/days/${k}.json`)).json());
+    if (!tracks) return false; todayKey = k;
+    MOMENTS.heute = {id: "heute", title: "Heute vor … Jahren", shown: `Aufnahmen rund um den ${n.toLocaleDateString("de-DE", {day: "numeric", month: "long"})}`, from: "1949-01-01", tracks}; specials.heute = {tracks, chrono: true};
+    return true;
+  } catch { return false; }
+}
 let momentsLoaded = null;
 function loadMoments() {   // specials.json (9/11, Antike, Zukunft) + moments.json (historische Momente) einmal laden
   return momentsLoaded ||= (async () => {
     try { const j = await (await fetch("specials.json", {cache: "no-cache"})).json(); Object.values(j).forEach(s => s.tracks = s.tracks.filter(t => !t.gone && !VIDEO.test(t.url))); Object.assign(specials, j); } catch {}
     if (specials["911"]) MOMENTS["911"] = {id: "911", icon: "✈", title: "11. September 2001", shown: "11.–20.09.2001", from: "2001-09-11"};
     try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => (m.tracks = m.tracks.filter(t => !t.gone)).length >= 2).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch {}
-    try {
-      const n = new Date(), k = String(n.getMonth() + 1).padStart(2, 0) + "-" + String(n.getDate()).padStart(2, 0), tracks = unroll(await (await fetch(`data/days/${k}.json`)).json());
-      MOMENTS.heute = {id: "heute", title: "Heute vor … Jahren", shown: `Aufnahmen rund um den ${n.toLocaleDateString("de-DE", {day: "numeric", month: "long"})}`, from: "1949-01-01", tracks}; specials.heute = {tracks, chrono: true};
-    } catch {}
+    await loadToday();
     buildMenu();
   })();
 }
@@ -786,7 +794,7 @@ function buildMenu() {
     li.append(b); ul.append(li);
   });
 }
-const openMenu = () => { closeSheets("momentMenu"); loadMoments().then(() => { histDraw(); $("momentMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); }); };
+const openMenu = () => { newDay(); closeSheets("momentMenu"); loadMoments().then(() => { histDraw(); $("momentMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); }); };
 // ---------- Suche im ganzen Katalog ----------
 const fold = s => String(s || "").toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const ALSO = Object.fromEntries("mauer:berlin wall|mauerfall:berlin wall|mond:moon|mondlandung:apollo 11|krieg:war|weltkrieg:world war|frieden:peace|weihnacht:christmas|weihnachten:christmas|weihnachtslied:christmas|rede:speech,address|ansprache:address,speech|nachrichten:news|hoerspiel:radio play,theater,theatre|praesident:president|koenig:king|koenigin:queen|fruehling:spring|sommer:summer|herbst:autumn|winter:winter|liebe:love|walzer:waltz,valse|marsch:march|lied:song|maerchen:fairy tale|boxen:boxing,fight|fussball:football,soccer|olympia:olympic|wahl:election|frauen:women|frauenrechte:suffrage|kirche:church|papst:pope|juden:jewish,jews|atombombe:atomic bomb,hiroshima|raumfahrt:space,apollo|russland:russia|sowjetunion:soviet|amerika:america|wetter:weather|werbung:commercial,advertis|geschichte:history|musik:music|orchester:orchestra|angriff:attack|invasion:d-day,invasion|flugzeug:airplane,aviation|zeppelin:hindenburg|kurzwelle:shortwave|gedicht:poem,poetry|interview:interview".split("|").map(x => { const [k, v] = x.split(":"); return [k, v.split(",")]; }));   // deutsche Suchwörter finden auch englische Titel

@@ -108,6 +108,11 @@ const TESTS = {
     const p = await page("#1963/500"); await p.click("#tunerInfo"); if (await p.isVisible("#progTab")) await p.click("#progTab"); await p.waitForSelector("#progYear li"); assert(/Élysée/.test(await p.innerText("#progYear"))); if (process.env.SHOT3) await p.screenshot({path: process.env.SHOT3});
     const j = require("../jahre.json"); for (let y = 1900; y <= 1990; y++) assert.equal(j[y].length, 3, String(y)); await p.evaluate(() => { closeProg(); setYear(1912); }); await p.waitForTimeout(1200); await p.click("#tunerInfo"); await until(p, () => /Titanic/.test($("progYear").textContent) && !$("progYear").hidden); assert.deepEqual(p.errs, []);
   },
+  "Heute wechselt um Mitternacht": async () => {
+    const p = await page("#1962/500", {init: () => { const D = Date; window.shiftDay = 0; window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + window.shiftDay * 864e5); } }; }}); await p.evaluate(() => loadMoments());
+    const get = () => p.evaluate(() => [MOMENTS.heute.shown, specials.heute.tracks.map(t => t.id).join()]), a = await get(); await p.click("#menuBtn"); await p.waitForTimeout(400); assert.deepEqual(await get(), a, "ohne Tageswechsel neu geladen");
+    await p.evaluate(() => { closeMenu(); window.shiftDay = 1; }); await p.click("#menuBtn"); await until(p, x => MOMENTS.heute.shown !== x, a[0]); const b = await get(); assert.notEqual(a[1], b[1]); await until(p, x => document.querySelector("#momentMenu").textContent.includes(x), b[0]); assert.deepEqual(p.errs, []);
+  },
   "Momente nach 1990": async () => {
     for (const [id, re] of [["golfkrieg", /1991/], ["sowjetunion", /Sowjetunion/], ["irakkrieg", /Irakkrieg/], ["obama", /Obama/]]) {
       const p = await page("#" + id); await until(p, id => special === id && STATIONS.length, id); await p.click("#power"); await playing(p); assert(re.test(await p.innerText("#eraName")), id); assert.deepEqual(p.errs, []);
