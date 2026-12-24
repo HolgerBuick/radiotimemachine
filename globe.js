@@ -182,6 +182,7 @@ const GLOBE = (() => {
       kick();
     },
     stop() { active = false; fly++; flying = false; clearTimeout(settleT); clearTimeout(flyT); },
+    resume(s) { wantPick = s; lat0 = Math.max(-85, Math.min(85, s.lat)); lon0 = s.lon; },   // beim Öffnen: zuletzt gehörter Sender
     aim(uuid, lat, lon) { aimId = uuid; lat0 = Math.max(-85, Math.min(85, lat || 0)); lon0 = lon || 0; },   // Link auf einen bestimmten Sender
     mark(uuid) {
       if (hot !== uuid) {

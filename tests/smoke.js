@@ -160,6 +160,12 @@ const TESTS = {
       assert(r.c[1] <= 364 && r.c[2] <= r.d[0] + 2 && r.t[1] <= r.d[1] && r.t[2] <= 740 && r.g > 140 && r.p[0] > 0 && r.p[1] < 360 && r.p[2], y + ": " + JSON.stringify(r));
     } assert.deepEqual(p.errs, []);
   },
+  "Jahreswechsel: deutscher Sender, letzter Livesender": async () => {
+    const p = await page("#1953/500"); const go = async y => { await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1200)); }, y); return p.evaluate(() => { const s = nearest(); return {de: s && s.de, any: STATIONS.some(s => s.de)}; }); };
+    for (const y of [1938, 1905, 1961]) { const r = await go(y); assert(r.de, y + " aus"); } await p.click("#power"); for (const y of [1947, 1972, 1918]) { const r = await go(y); assert(r.de || !r.any, y + " an"); }
+    const h = await p.evaluate(() => location.hash); await p.reload(); await p.waitForTimeout(1500); assert.equal(await p.evaluate(() => location.hash), h, "Neuladen verstellt den Sender"); assert.deepEqual(p.errs, []);
+    const q = await page("", {init: () => localStorage.setItem("rtm-last", JSON.stringify({uuid: "u61", name: "Sender 61", url: "https://radio.test/61", home: "", lat: 52.5, lon: 13.4, cc: "DE", country: "Deutschland", state: "Berlin", lang: "german", tags: "", clicks: 1}))}); await until(q, () => nearest() && nearest().uuid === "u61" && nearest().started, null, 15000); assert.deepEqual(q.errs, []);
+  },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);

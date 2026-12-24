@@ -149,7 +149,7 @@ function globeArrived(list, pick, pg) {   // neue Senderliste nach dem Drehen de
   const same = list.length === globeList.length && list.every((x, i) => x.uuid === globeList[i].uuid); globeList = list;
   if (first) placeRadio(true);
   if (!same) { stopAll(); buildStations(); buildScale(); applyEra(); }
-  const want = pick || (list[0] && list[0].uuid), s = STATIONS.find(x => x.uuid === want);   // Sender am Fadenkreuz bzw. angetippter Sender
+  const want = pick || (list[0] && list[0].uuid), s = STATIONS.find(x => x.uuid === want) || (list[0] && STATIONS.find(x => x.uuid === list[0].uuid));   // Sender am Fadenkreuz bzw. angetippter Sender
   if (s && (pick || !same)) { tune = s.pos; raw = tune; }
   update();
 }
@@ -204,7 +204,7 @@ function stopAll() {
 
 let raw = .5;   // beim Grammophon rastet die Nadel auf eine Platte ein; "raw" ist die freie Knopfstellung
 const snapOn = () => (shownEra === "1900" || shownEra === "antike") && STATIONS.some(s => s.tracks.length);
-const setTune = v => { goal = null; goalRun++; if (Math.abs(v - raw) > .001) dir = v > raw ? 1 : -1; raw = clamp(v); tune = snapOn() ? closest(raw).pos : raw; update(); };
+const setTune = v => { wantDe = false; goal = null; goalRun++; if (Math.abs(v - raw) > .001) dir = v > raw ? 1 : -1; raw = clamp(v); tune = snapOn() ? closest(raw).pos : raw; update(); };
 
 // ---------- Knöpfe (Drehen im Kreis) ----------
 function knob(el, get, set, {step = .01, spin = 270}) {
@@ -416,12 +416,17 @@ function buildScale() {
 }
 let goal = null, goalRun = 0, dir = 1;
 function goTo(pos) {   // der Zielsender lädt schon, während die Nadel noch wandert
-  const from = tune, t0 = performance.now(), run = ++goalRun; if (pos !== from) dir = pos > from ? 1 : -1;
+  const from = tune, t0 = performance.now(), run = ++goalRun; wantDe = false; if (pos !== from) dir = pos > from ? 1 : -1;
   goal = closest(pos) || null;
   (function step(t) { if (run !== goalRun) return; const p = clamp((t - t0) / 450); if (p >= 1) goal = null; tune = from + (pos - from) * (1 - Math.pow(1 - p, 3)); raw = tune; update(); if (p < 1) requestAnimationFrame(step); })(t0);
 }
 
+let wantDe = false;   // nach einem Jahreswechsel bei der nächsten deutschen Station anhalten (gibt es keine, bei der nächsten überhaupt)
 function land() {   // nach dem Einschalten oder einem Jahreswechsel nicht im Rauschen stehen bleiben: die Nadel gleitet zum nächsten Sender
+  if (wantDe && !settling && STATIONS.some(s => s.tracks.length)) {
+    wantDe = false; const by = L => L.filter(s => s.tracks.length).sort((x, y) => Math.abs(x.pos - tune) - Math.abs(y.pos - tune))[0], d = !special && !goal && (by(STATIONS.filter(s => s.de)) || by(STATIONS));
+    if (d && Math.abs(d.pos - tune) > .001) { if (on) goTo(d.pos); else { tune = raw = d.pos; update(); } saveHash(); return; }
+  }
   const s = on && !settling && !goal && special !== "live" && closest(); if (s && s.q < .5) goTo(s.pos);
 }
 
@@ -847,7 +852,7 @@ function enter(fn) {
 }
 function setYear(y) {
   y = clamp(Math.round(y), 1900, 1990); if (y === year && !special) return;
-  if (langPass !== y) langPass = 0; enter(() => { special = null; year = y; }); needYear();
+  if (langPass !== y) langPass = 0; wantDe = true; enter(() => { special = null; year = y; }); needYear();
 }
 const VIDEO = /\.(mp4|m4v|ogv|webm|mpe?g|mov)(\?|$)/i;   // nie Videos abspielen: zu viel Datenvolumen (greift auch bei älteren, noch gespeicherten Listen)
 let todayKey = "";
@@ -916,7 +921,7 @@ async function playFrom({y, sp, id, title, pos = 0}) {   // Jahr (oder Sonderpro
   const hit = t => id ? t.id === id : t.title === title || t.first === title, find = () => { for (const s of STATIONS) { const i = s.tracks.findIndex(hit); if (i >= 0) return [s, i]; } };
   if (sp) await setSpecial(sp); else { setYear(y); await loadYear(y); }
   while (settling) await new Promise(r => setTimeout(r, 60));
-  if (sp ? special !== sp : special || year !== y) return false;   // inzwischen woanders hingedreht
+  wantDe = false; if (sp ? special !== sp : special || year !== y) return false;   // inzwischen woanders hingedreht
   if (!find() && !sp && onlyDe) { langPass = y; rebuild(); }   // fremdsprachige Aufnahme trotz „Nur Deutsch“
   const f = find(); if (f) playTrack(f[0], f[1], pos); if (!on) powerOn(); return !!f;
 }
@@ -1010,7 +1015,7 @@ function saveHash() { history.replaceState(null, "", `#${special || year}/${Math
 let deep = null;   // Link auf eine bestimmte Aufnahme (#1963/~id) oder einen Live-Sender (#live/~uuid@Breite,Länge)
 function readHash() {
   deep = null; startSpecial = false; const m = location.hash.match(/^#(\d{4}|[a-z0-9][a-z0-9-]*)(?:\/(?:~(.+)|(\d{1,4})))?$/);
-  if (!m) { startSpecial = "live"; introNext = true; return; }   // ohne Link: Start im Weltempfänger mit kleiner Vorführung
+  if (!m) { startSpecial = "live"; introNext = true; try { const l = JSON.parse(localStorage.getItem("rtm-last")); if (l && l.uuid && isFinite(l.lat) && isFinite(l.lon) && !isDead(l.uuid)) GLOBE.resume(l); } catch {} return; }   // ohne Link: Start im Weltempfänger mit kleiner Vorführung
   const y = /^\d{4}$/.test(m[1]) ? clamp(+m[1], 1900, 1990) : 0; if (y) year = y; else startSpecial = m[1];
   if (m[3]) tune = clamp(+m[3] / 1000); if (!m[2]) return;
   let id = m[2]; try { id = decodeURIComponent(id); } catch {}
@@ -1215,6 +1220,11 @@ $("tunerInfo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.pr
 $("progClose").onclick = closeProg;
 $("restartBtn").onclick = () => { const s = nearest(); if (clocked(s)) playTrack(s, s.idx % s.tracks.length); };
 setInterval(() => scout(), 1000);
+let lastLive = "", lastSec = 0;
+setInterval(() => {   // nach 20 s Hören merken, damit die App beim nächsten Öffnen mit diesem Livesender weitermacht
+  const s = special === "live" && on && nearest(); if (!s || !s.started) return; if (s.uuid !== lastLive) { lastLive = s.uuid; lastSec = 0; }
+  if (++lastSec === 20) { const g = globeList.find(x => x.uuid === s.uuid); if (g) try { localStorage.setItem("rtm-last", JSON.stringify(g)); } catch {} }
+}, 1000);
 setInterval(() => {   // Sekundentakt: hängende Sender anstoßen (Wächter) und gehörte Platten merken
   progTick(); if (!on) return; let b = null; STATIONS.forEach(s => { if (s.sig > .5 && (!b || s.sig > b.sig)) b = s; });
   if (b) { watch(b); mediaPos(b); histTick(b); }
