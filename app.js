@@ -328,18 +328,20 @@ const ARM = (() => {
   let wasDown = false;
   const isDown = () => !!G && ang !== null && performance.now() > loadUntil && Math.abs(ang - G.aRest) > .2;
   const rec = () => lastRec && lastRec.el && lastRec.sig > .3 ? lastRec : null;
-  function setA(a, smooth) { if (ang === null || !smooth) ang = a; else ang += (a - ang) * .18; rod.style.transform = `rotate(${ang}rad)`; }
-  function frame() {
+  let shownA = null, loop = 0;
+  const next = (id, ms) => { const go = () => id === loop && frame(id); ms ? setTimeout(go, ms) : requestAnimationFrame(go); };
+  function setA(a, smooth) { if (ang === null || !smooth || Math.abs(a - ang) < .0015) ang = a; else ang += (a - ang) * .18; if (ang === shownA) return; shownA = ang; rod.style.transform = `rotate(${ang}rad)`; }
+  function frame(id) {
     if (shownEra !== "1900") return;
-    if (!G || G.stale) layout(); if (!G) return requestAnimationFrame(frame);
-    const s = rec(), now = performance.now();
+    if (!G || G.stale) { layout(); shownA = null; } if (!G) return next(id, 50);
+    const s = rec(), now = performance.now(); let still = false;
     if (!drag) {
       let target = G.aRest;
       if (s && on && now > loadUntil && !s.done) { const d = s.el.duration, p = isFinite(d) && d > 0 ? s.el.currentTime / d : 0; target = G.aOut + (G.aIn - G.aOut) * Math.min(1, p); }
-      setA(target, true); arm.classList.toggle("down", target !== G.aRest);
+      setA(target, true); still = ang === target; arm.classList.toggle("down", target !== G.aRest);
       const dn = isDown(); if (dn !== wasDown) { wasDown = dn; update(); }   // Nadel setzt auf bzw. hebt ab: Ton an/aus
     }
-    requestAnimationFrame(frame);
+    next(id, still ? 100 : 0);   // Arm in Ruhe oder nur langsam mit der Rille: zehnmal pro Sekunde nachsehen genügt
   }
   // Stelle auf der Platte: außen = Anfang, innen am Etikett = Ende
   const pAt = e => { const r = $("glass").getBoundingClientRect(), q = Math.hypot(((e.clientX - r.left) / G.z - G.cx) / G.rx, ((e.clientY - r.top) / G.z - G.cy) / G.ry); return Math.max(0, Math.min(1, (.96 - q) / (.96 - .44))); };
@@ -365,7 +367,7 @@ const ARM = (() => {
     if (s) { const go = () => { const d = s.el.duration; if (!(isFinite(d) && d > 0)) return; s.el.currentTime = p > .96 ? Math.max(0, d - .4) : p * d; if (s.el.paused && on) s.el.play().catch(() => {}); }; s.el.readyState ? go() : s.el.addEventListener("loadedmetadata", go, {once: true}); sfx("flip"); }
   };
   gl.addEventListener("pointerup", up); gl.addEventListener("pointercancel", up);
-  return {stale() { if (G) G.stale = true; }, start() { G = null; ang = null; requestAnimationFrame(frame); }, load(ms) { loadUntil = performance.now() + ms; wasDown = false; }, isDown: () => drag || isDown()};
+  return {stale() { if (G) G.stale = true; }, start() { G = null; ang = null; next(++loop, 0); }, load(ms) { loadUntil = performance.now() + ms; wasDown = false; }, isDown: () => drag || isDown()};
 })();
 function showRecord(near) {   // aufgelegte Platte beschriften und im Stapel markieren
   const s = near && near.rec && Math.abs(near.pos - tune) < .002 ? near : null; if (s === lastRec) return; const prev = lastRec; lastRec = s;
@@ -480,14 +482,14 @@ setInterval(() => {
 const PULSE = (() => {
   const buf = new Float32Array(1024), calm = matchMedia("(prefers-reduced-motion:reduce)"), horn = $("horn"), cones = [...document.querySelectorAll(".speaker i")], me = {live: false, v: 0, start};
   let raf = 0, env = 0, t0 = 0;
+  const soon = () => { raf = setTimeout(() => requestAnimationFrame(step), 22); };   // rund 30 Bilder pro Sekunde, dazwischen darf das Gerät ruhen
   const source = () => { const s = !me.off && on && !document.hidden && !calm.matches && ctx && ctx.state === "running" && nearest(); return s && s.lev && s.started && s.el && !s.el.paused && s.sig > .3 && (shownEra !== "1900" || ARM.isDown()) ? s : null; };
   function start() { if (!raf && source()) raf = requestAnimationFrame(step); }
   function step(t) {
-    if (t - t0 < 30) { raf = requestAnimationFrame(step); return; }   // 30 Bilder pro Sekunde genügen und schonen den Akku
     const s = source(); let x = 0;
     if (s) { s.lev.a.getFloatTimeDomainData(buf); for (const v of buf) x += v * v; x = clamp(Math.sqrt(x / buf.length) * s.lev.g.gain.value / LOUD / 2.2); }
     const dt = Math.min(100, t - t0 || 16); t0 = t; env += (x - env) * (1 - Math.exp(-dt / (x > env ? 25 : 140)));   // schnell hinaus, langsamer zurück
-    if (!s && env < .01) { env = 0; raf = 0; } else raf = requestAnimationFrame(step);
+    if (!s && env < .01) { env = 0; raf = 0; } else soon();
     const v = me.v = env * Math.sqrt(vol) * 1.2, shake = Math.sin(t * .06) * v; me.live = raf > 0;   // leiser gedreht = weniger Bewegung
     if (shownEra === "1900") horn.style.transform = raf ? `rotate(${(shake * .7).toFixed(3)}deg) scale(${(1 + v * .022).toFixed(4)})` : "";
     else { const cloth = shownEra === "1931"; cones.forEach(c => { c.style.transform = raf ? `scale(${(1 + v * (cloth ? .022 : .16) + shake * .01).toFixed(4)})` : ""; c.style.opacity = raf && !cloth ? (.45 + v * .55).toFixed(3) : ""; }); }
@@ -878,7 +880,7 @@ async function setSpecial(key) {
   if (special === key) return;
   if (!specials[key] && key !== "live") await loadMoments();
   if (key === "live") {
-    if (!specials.live) { try { Object.assign(specials, await (await fetch("live.json", {cache: "no-cache"})).json()); } catch {} }
+    if (!specials.live) specials.live = {tracks: []};   // die Sender selbst kommen vom Globus
   }
   if (!specials[key]) return;
   enter(() => { special = key; });
@@ -1067,7 +1069,8 @@ $("share").onclick = e => shareNow(e.currentTarget);
 
 async function boot() {
   readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadIndex();
-  if (!startSpecial) await loadYear(year); needYear(); placeRadio(false);
+  if (!startSpecial) { await loadYear(year); needYear(); } else setTimeout(() => loadYear(year), 8000);   // Live zuerst: das Jahr kommt nach, wenn die Leitung frei ist
+  placeRadio(false);
   if (deep && !deep.live) return playFrom(deep);
   if (!startSpecial) return;
   const t = tune, intro = introNext; await setSpecial(startSpecial);

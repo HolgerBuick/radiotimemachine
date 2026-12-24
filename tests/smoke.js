@@ -166,6 +166,16 @@ const TESTS = {
     const h = await p.evaluate(() => location.hash); await p.reload(); await p.waitForTimeout(1500); assert.equal(await p.evaluate(() => location.hash), h, "Neuladen verstellt den Sender"); assert.deepEqual(p.errs, []);
     const q = await page("", {init: () => localStorage.setItem("rtm-last", JSON.stringify({uuid: "u61", name: "Sender 61", url: "https://radio.test/61", home: "", lat: 52.5, lon: 13.4, cc: "DE", country: "Deutschland", state: "Berlin", lang: "german", tags: "", clicks: 1}))}); await until(q, () => nearest() && nearest().uuid === "u61" && nearest().started, null, 15000); assert.deepEqual(q.errs, []);
   },
+  "Schneller Start, ruhiger Tonarm": async () => {
+    const p = await page(""), seen = []; p.on("request", r => seen.push(r.url())); await p.reload(); await until(p, () => special === "live" && STATIONS.length > 3, null, 12000);
+    assert(!seen.some(u => /data\/years/.test(u)), "Jahr schon vor dem Live-Radio geladen"); assert.equal(seen.filter(u => /geo_distance=350000/.test(u)).length, 1, "Senderliste nicht genau einmal geholt");
+    const q = await page("#1905/500", {init: () => { window.RAFS = 0; const r = window.requestAnimationFrame; window.requestAnimationFrame = f => { RAFS++; return r.call(window, f); }; }}); await q.click("#power"); await playing(q, 15000); await until(q, () => ARM.isDown()); await q.waitForTimeout(1500);
+    const n = await q.evaluate(async () => { PULSE.off = true; await new Promise(r => setTimeout(r, 1500)); RAFS = 0; await new Promise(r => setTimeout(r, 1000)); return RAFS; }); assert(n < 15, "Tonarm zeichnet unnötig: " + n);
+    await q.evaluate(() => { PULSE.off = false; }); const c = await q.context().newCDPSession(q); await c.send("Performance.enable"); const lay = async () => (await c.send("Performance.getMetrics")).metrics.find(m => m.name === "LayoutCount").value;
+    const l0 = await lay(); await q.waitForTimeout(1500); const l = await lay() - l0; assert(l < 15, "Seite wird ständig neu berechnet: " + l);
+    const a = await q.evaluate(async () => { const e = nearest().el, t = () => +$("armRod").style.transform.match(/-?[\d.]+/)[0], x = t(); e.currentTime = e.duration * .7; await new Promise(r => setTimeout(r, 1200)); return Math.abs(t() - x); }); assert(a > .05, "Arm folgt der Stelle nicht: " + a);
+    assert.deepEqual(p.errs.concat(q.errs), []);
+  },
   "Schnell weiterschalten": async () => {
     const p = await page("#1953/500"); await p.click("#power"); await playing(p);
     const r = await p.evaluate(async () => { const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(nearest()), w = ms => new Promise(r => setTimeout(r, ms)); for (let k = 0; k < 3; k++) { jump(1); await w(90); } await w(700); const a = L.indexOf(nearest()); jump(-1); await w(60); jump(-1); await w(700); return [i, a, L.indexOf(nearest()), L.length]; });

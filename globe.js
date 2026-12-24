@@ -128,12 +128,15 @@ const GLOBE = (() => {
   }
   const norm = x => ({uuid: x.stationuuid, name: String(x.name || "").replace(/\s+/g, " ").trim(), url: x.url_resolved || x.url, home: /^https?:\/\//i.test(x.homepage || "") ? x.homepage : "https://www.radio-browser.info/",
     lat: +x.geo_lat, lon: +x.geo_long, cc: x.countrycode || "", country: land(x.countrycode) || x.country || "", state: x.state || "", lang: String(x.language || "").split(",")[0].trim(), tags: x.tags || "", clicks: +x.clickcount || 0});
+  const around = (lat, lon, r) => api(`/json/stations/search?geo_lat=${lat.toFixed(3)}&geo_long=${lon.toFixed(3)}&geo_distance=${r * 1000}&has_geo_info=true&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=1200`);
+  let ahead = null;   // Senderliste des Ziels, schon während des Anflugs geholt
   async function query() {
     if (!active) return; const here = {lat: lat0, lon: lon0}; SS("rtm-globe", [lon0, lat0]);
     if (!(poolAt && km(poolAt, here) < poolR * .4)) {   // nur neu laden, wenn wir weit genug gedreht haben
       info.textContent = "… Sender werden gesucht";
       let got = null, ok = false, used = 350;
-      const get = r => api(`/json/stations/search?geo_lat=${lat0.toFixed(3)}&geo_long=${lon0.toFixed(3)}&geo_distance=${r * 1000}&has_geo_info=true&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=1200`);
+      const early = ahead; ahead = null;
+      const get = async r => (r === 350 && early && km(early, here) < 1 && await early.list) || around(here.lat, here.lon, r);
       const moved = () => !active || Math.abs(here.lat - lat0) > .01 || Math.abs(here.lon - lon0) > .01;
       for (const r of [350, 120, 40]) {   // dichte Gegend: enger suchen, damit ALLE Sender im Gebiet dabei sind (nicht nur die beliebten)
         const j = await get(r); if (moved()) return; if (!j) break; got = j; ok = true; used = r; if (j.length < 1200) break;
@@ -175,7 +178,7 @@ const GLOBE = (() => {
       onList = cb; active = true;
       if (!world) fetch("world.json").then(r => r.json()).then(d => { world = d; kick(); }).catch(() => {});
       if (intro) {   // Vorführung: die Kugel dreht sich aus der Ferne heran und leuchtet kurz auf
-        const tl = lon0, ta = lat0; lon0 = tl - 140; lat0 = 15; zoom = 1; glow = 0;
+        const tl = lon0, ta = lat0; ahead = {lat: ta, lon: tl, list: around(ta, tl, 350)}; lon0 = tl - 140; lat0 = 15; zoom = 1; glow = 0;
         setTimeout(() => active && flyTo(tl, ta, 1, () => { const t0 = performance.now(), f = now => { const k = (now - t0) / 900; glow = k < .3 ? k / .3 : Math.max(0, 1 - (k - .3) / .7); draw(); if (k < 1) requestAnimationFrame(f); else { glow = 0; draw(); } }; requestAnimationFrame(f); }), 250);
         setTimeout(() => { poolAt = null; query(); }, 1900);
       } else { poolAt = null; query(); }
