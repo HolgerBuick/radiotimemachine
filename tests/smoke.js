@@ -99,6 +99,7 @@ const TESTS = {
   "Gleiche Lautstärke, Pausenzeichen": async () => {
     const p = await page("#1962/500"), lev = () => p.evaluate(() => { const L = nearest().lev; return {ein: Math.sqrt(L.avg), aus: Math.sqrt(L.avg) * L.g.gain.value}; });
     const next = () => p.evaluate(() => { const s = nearest(); playTrack(s, (s.idx + 1) % s.tracks.length); });
+    await p.evaluate(() => { const s = STATIONS.find(s => s.tracks.length > 4 && s.tracks.every(t => !t.ser && t.p !== "c")); tune = raw = s.pos; update(); });   // Chronik und Folgen haben absichtlich kein Pausenzeichen
     await p.click("#power"); await playing(p); p.quiet = () => true; await next(); await p.waitForTimeout(1200); await playing(p); await p.waitForTimeout(6000); const a = await lev(); p.quiet = () => false; await next(); await p.waitForTimeout(1200); await playing(p); await p.waitForTimeout(6000); const b = await lev();
     assert(b.ein / a.ein > 4, `Testtöne: ${a.ein} ${b.ein}`); assert(b.aus / a.aus < 1.3 && a.aus / b.aus < 1.3, `ungleich laut: ${a.aus} ${b.aus}`);
     const i = await p.evaluate(() => { const s = nearest(); s.el.dispatchEvent(new Event("ended")); return s.idx; }); assert(/Pausenzeichen/.test(await p.innerText("#title"))); await playing(p); const s = await st(p); assert.equal(s.i, i); assert(s.cur < 3 && Math.abs(s.cur - s.clock) < 2, `nach dem Pausenzeichen: ${s.cur} ${s.clock}`); assert.deepEqual(p.errs, []);

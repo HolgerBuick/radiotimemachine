@@ -161,7 +161,7 @@ function buildStations() {
   // Spieldauer (deutsche zählen doppelt); kein Sender soll unter 15 Minuten Programm haben, solange sich das vermeiden lässt.
   // „Kultur“ ist nach Hörspiel, Radioshow, Musik und Schallplatten getrennt, damit jeder Sender ein erkennbares Profil hat.
   const chron = Object.keys(CATS).flatMap(yearList).filter(x => x.p === "c"); if (chron.length < 3) chron.length = 0;
-  const G = []; Object.keys(CATS).forEach(k => { const l = yearList(k); [true, false].forEach(de => new Set(l.map(x => x.p || "")).forEach(p => { const tr = l.filter(x => (x.lang === "de") === de && (x.p || "") === p); if (tr.length && (p !== "c" || !chron.length)) G.push({k, p, de, tr, n: 1, D: tr.reduce((h, t) => h + dur(t), 0)}); })); });
+  const G = []; Object.keys(CATS).forEach(k => { const l = yearList(k); [true, false].forEach(de => new Set(l.map(x => x.p || "")).forEach(p => { const tr = l.filter(x => (x.lang === "de") === de && (x.p || "") === p); if (tr.length && (p !== "c" || !chron.length)) G.push({k, p: p === "c" ? "" : p, de, tr, n: 1, D: tr.reduce((h, t) => h + dur(t), 0)}); })); });
   if (chron.length) G.push({k: "nachrichten", p: "c", de: true, tr: chron, n: 1, D: chron.reduce((h, t) => h + dur(t), 0)});   // ein Sender spielt die datierten Originalberichte des Jahres in zeitlicher Folge
   for (;;) {   // Kleinstgruppen (unter 15 min) in eine verwandte legen: gleiche Sprachgruppe, sonst gleiches Thema
     const s = G.filter(g => g.p === "c" ? g.D < 300 : g.D < 900 || G.length > cap * .75).sort((x, y) => x.D - y.D)[0]; if (!s) break;
