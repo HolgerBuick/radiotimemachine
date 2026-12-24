@@ -521,8 +521,8 @@ function saveBtn(t) {
 // Vorladen mit wenig Datenvolumen: Nachbarsender holen mit preload="metadata" nur Kopfdaten und den ersten Ton an der Sendestelle
 // (rund 0,15 MB statt mehrerer MB). Nur wenn der Browser das Vorladen ganz verweigert (manche Handys), spielt der Sender kurz stumm an.
 // Live-Sender mancher Dienste beginnen jede Verbindung mit Werbung (passend zum Land des Hörers). Als Nachbarn laufen sie deshalb stumm
-// so lange vor, bis die Werbung vorbei sein dürfte, und warten dann angehalten hinter ihr. Kostet einmalig rund 0,5 MB je Sender.
-const ADS = {sec: 35, re: /(^|\.)(zeno\.fm|zenolive\.com|streamtheworld\.com|amperwave\.net|live365\.com|ihrhls\.com|revma\.com)$/};
+// so lange vor, bis die Werbung vorbei sein dürfte, und warten dann angehalten hinter ihr. Kostet rund 0,1 MB je Sender.
+const ADS = {sec: 6, re: /(^|\.)(zeno\.fm|zenolive\.com|streamtheworld\.com|amperwave\.net|live365\.com|ihrhls\.com|revma\.com)$/};
 const hasAds = t => { try { return !!t.live && ADS.re.test(new URL(t.url).hostname); } catch { return false; } };
 function standBy(s, el) {
   if (on && s !== want && hasAds(s.track) && !navigator.connection?.saveData) {
@@ -556,10 +556,12 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
     if (reason && navigator.onLine === false && !cached) {
       const j = s.tracks.findIndex(isSaved); if (j >= 0) { s.idx = j; loadStation(s, true); if (clocked(s)) airNow(s, j); return; }   // ohne Netz: gespeicherte Aufnahme dieses Senders spielen
       s.resumeAt = seek; s.cool = performance.now() + 4000; s.status = "Keine Internetverbindung"; update(); return; }   // kein Netz: Stelle merken statt Aufnahmen zu überspringen
+    if (t.live && s !== want) { release(s); s.quiet = true; s.cool = performance.now() + 60000; return; }   // Fehler beim Vorladen: kein Urteil über den Sender, beim Einstellen wird frisch verbunden
+    if (t.live && reason && ++s.fail < 3) { s.cool = performance.now() + 1200 * s.fail; s.status = "neuer Versuch …"; setTimeout(update, 1200 * s.fail + 30); update(); return; }   // Livesender: erst nach drei Fehlschlägen „gestört“
     s.idx = (s.idx + 1) % s.tracks.length;
     if (reason) {
       t.bad = true; s.status = reason;
-      if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + 20000; s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); return; }
+      if (++s.fail > 3 || s.tracks.length < 2) { s.fail = 0; s.cool = performance.now() + (t.live ? 10000 : 20000); s.tracks.forEach(x => delete x.bad); s.status = "Sender gestört – neuer Versuch gleich"; update(); return; }
     }
     if (!reason && on && !special && s.sig > .5 && !document.hidden && clocked(s) && year >= 1923 && !(t.p === "c" && s.tracks[s.idx].p === "c") && !(t.ser && t.ser === s.tracks[s.idx].ser)) {   // Pausenzeichen, dann die nächste Aufnahme (im Hintergrund ohne Pause, sonst hält das Handy die App an)
       s.loading = true; s.started = false; s.track = null; s.status = ""; s.chime = true; airNow(s, s.idx); const k = ++s.tok; setTimeout(() => { if (k !== s.tok) return; s.chime = false; wantAt = performance.now(); loadStation(s, true); airNow(s, s.idx); }, chime(s)); update(); return;
@@ -593,7 +595,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
       if (s.started && !cached && performance.now() - (s.againAt || -1e6) > 30000) { again(s, el.currentTime); return; }   // Verbindung mitten im Spielen abgerissen
       el.pause(); el.removeAttribute("src");
       if (viaDirect && !cached && !s.started) { viaDirect = false; url = t.url; start(viaGraph); return; }   // direkter Link veraltet: normalen Link nehmen
-      if (viaGraph && !cached && !s.started) { start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
+      if (viaGraph && !cached && !s.started && !(t.live && el.currentTime > 0)) { start(false); return; }   // ohne CORS-Anfrage noch einmal versuchen
       s.started = false; next("Datei nicht abrufbar – nächste Aufnahme");
     });
     if (on && s === want && s.sig > .03 && (!s.rec || ARM.isDown())) { s.heard = true; el.play().catch(() => {}); }   // sonst startet ihn update(), sobald er hörbar wird
@@ -631,7 +633,7 @@ function update() {
   $("smeter").style.setProperty("--s", (-48 + lvl * 96) + "deg");
   document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", on && bq * a.length > a.length - 1 - k)); PULSE.start();   // Empfangsstärke, bewusst ruhig
   tuneIn(best, bq); const wait = !!best && bq > .5 && (!best.started || best.stuck > 2) && !best.done && !best.chime;   // Sender eingestellt, aber der Ton ist noch unterwegs
-  $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? (wait ? (best.cool > performance.now() ? "– gestört" : "… lädt") : "● EMPFANG") : bq > .05 ? "~ schwach" : "Rauschen";
+  $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? (wait ? (best.cool > performance.now() && !best.fail ? "– gestört" : "… lädt") : "● EMPFANG") : bq > .05 ? "~ schwach" : "Rauschen";
   if (ctx && on) {
     const t = ctx.currentTime;
     nodes.master.gain.setTargetAtTime(vol * vol * 1.3 * (sleepAt ? clamp((sleepAt - Date.now()) / 30000) : 1), t, .05);   // Einschlaftimer: die letzte halbe Minute wird leiser
@@ -688,7 +690,7 @@ function catchUp(s) {
 const DWELL = 120; let settling = false, want = null, wantAt = 0, everOn = false;
 function neighbours(b) {
   const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(b), n = L.length;
-  const steps = navigator.connection?.saveData ? [dir] : special === "live" ? [dir, -dir, 2 * dir] : [dir, -dir, 2 * dir, -2 * dir];
+  const steps = navigator.connection?.saveData ? [dir] : special === "live" ? [dir, -dir] : [dir, -dir, 2 * dir, -2 * dir];
   return [...new Set(steps.map(k => L[((i + k) % n + n) % n]))].filter(s => s !== b);
 }
 function tuneIn(best, bq) {
@@ -696,7 +698,7 @@ function tuneIn(best, bq) {
   const idle = settling || (!on && everOn), b = idle ? null : goal || (bq > .5 ? best : null);
   const near = b ? neighbours(b) : idle ? [] : STATIONS.filter(s => s.tracks.length).sort((x, y) => x.d - y.d).slice(0, 2),   // zwischen zwei Sendern: beide bereithalten
     cooling = s => s.cool && performance.now() < s.cool;
-  if (b !== want) { want = b; wantAt = performance.now(); setTimeout(update, DWELL + 10); }
+  if (b !== want) { if (b && b.quiet) { b.quiet = false; b.cool = b.fail = 0; } want = b; wantAt = performance.now(); setTimeout(update, DWELL + 10); }
   const busy = s => s.loading || (s.el && (s.warm || s.el.readyState < 2)), ok = !b ? !idle : (b.started || b.done || (!on && b.el && !busy(b)));
   STATIONS.forEach(s => { if ((s.el || s.loading) && s !== b && !(s.sig > .03 && s.started && on) && !(near.includes(s) && (ok || s.adRun || !busy(s)))) release(s); });
   if (idle || (!b && performance.now() - wantAt < DWELL)) return;

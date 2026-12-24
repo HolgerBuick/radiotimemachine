@@ -97,10 +97,18 @@ const TESTS = {
     await p.evaluate(() => { ADS.sec = 4; STATIONS.forEach((s, i) => { s.tracks[0].url = "https://stream.zeno.fm/x" + i; if (s !== nearest()) release(s); }); update(); window.K = STATIONS.indexOf(nearest()); });
     await until(p, () => neighbours(nearest()).some(s => s.adRun && !s.el.paused && s.el.muted));
     assert.equal(await p.evaluate(() => neighbours(nearest()).every(s => !s.el || s.el.muted || s.el.paused)), true, "Nachbar hörbar");
-    await until(p, () => { const L = neighbours(nearest()); return L.length === 3 && L.every(s => s.el && !s.adRun && s.el.paused && s.el.currentTime >= 4 && s.el.currentTime < 6); }, null, 20000);   // hinter der Werbung angehalten
+    await until(p, () => { const L = neighbours(nearest()); return L.length === 2 && L.every(s => s.el && !s.adRun && s.el.paused && s.el.currentTime >= 4 && s.el.currentTime < 6); }, null, 20000);   // hinter der Werbung angehalten
     await p.evaluate(() => jump(1)); await playing(p); assert(await p.evaluate(() => nearest().el.currentTime >= 4 && !nearest().el.muted), "nicht hinter der Werbung");
-    await p.evaluate(() => { ADS.sec = 60; STATIONS.forEach(s => s !== nearest() && release(s)); update(); }); await until(p, () => STATIONS[(K + 2) % 40].adRun && STATIONS[(K + 2) % 40].el.currentTime > 1);
+    await p.evaluate(() => { ADS.sec = 60; STATIONS.forEach(s => s !== nearest() && release(s)); update(); }); await until(p, () => STATIONS[(K + 2) % 40].adRun && STATIONS[(K + 2) % 40].el && STATIONS[(K + 2) % 40].el.currentTime > 1);
     await p.evaluate(() => jump(1)); await playing(p); assert(await p.evaluate(() => nearest().el.currentTime > 1 && !nearest().el.muted && !nearest().adRun), "mitten im Vorlauf eingeschaltet"); assert.deepEqual(p.errs, []);
+  },
+  "Livesender mit Aussetzern": async () => {
+    const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000);
+    p.dead = u => /radio\.test/.test(u); await p.evaluate(() => { STATIONS.forEach(s => s !== nearest() && release(s)); update(); });
+    await until(p, () => neighbours(nearest()).some(s => s.quiet)); assert.equal(await p.evaluate(() => nearest().started), true);   // Vorladen scheitert unbemerkt
+    p.dead = () => false; await p.evaluate(() => jump(neighbours(nearest())[0].quiet ? dir : -dir)); await playing(p, 4000);   // beim Einstellen sofort da, nicht „gestört“
+    let n = 0; p.dead = u => /radio\.test/.test(u) && ++n < 4; await p.evaluate(() => { STATIONS.forEach(s => release(s)); jump(3); }); await playing(p, 9000);   // kurzer Aussetzer: neuer Versuch gelingt
+    p.dead = u => /radio\.test/.test(u); await p.evaluate(() => { STATIONS.forEach(s => release(s)); jump(4); }); await until(p, () => /gestört/.test($("status").textContent)); assert.deepEqual(p.errs, []);
   },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
