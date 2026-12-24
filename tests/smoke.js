@@ -89,6 +89,13 @@ const TESTS = {
     const p = await page("#1963/500"); await p.click("#tunerInfo"); if (await p.isVisible("#progTab")) await p.click("#progTab"); await p.waitForSelector("#progYear li"); assert(/Élysée/.test(await p.innerText("#progYear"))); if (process.env.SHOT3) await p.screenshot({path: process.env.SHOT3});
     const j = require("../jahre.json"); for (let y = 1900; y <= 1990; y++) assert.equal(j[y].length, 3, String(y)); await p.evaluate(() => { closeProg(); setYear(1912); }); await p.waitForTimeout(1200); await p.click("#tunerInfo"); await until(p, () => /Titanic/.test($("progYear").textContent) && !$("progYear").hidden); assert.deepEqual(p.errs, []);
   },
+  "Momente nach 1990": async () => {
+    for (const [id, re] of [["golfkrieg", /1991/], ["sowjetunion", /Sowjetunion/], ["irakkrieg", /Irakkrieg/], ["obama", /Obama/]]) {
+      const p = await page("#" + id); await until(p, id => special === id && STATIONS.length, id); await p.click("#power"); await playing(p); assert(re.test(await p.innerText("#eraName")), id); assert.deepEqual(p.errs, []);
+      if (id === "golfkrieg") { assert(await p.evaluate(() => STATIONS.flatMap(s => s.tracks).filter(t => t.lang === "de").length) >= 26); if (process.env.SHOT4) { await p.screenshot({path: process.env.SHOT4 + "1.png"}); await p.click("#menuBtn"); await p.waitForTimeout(500); await p.evaluate(() => [...document.querySelectorAll("#momentMenu b")].find(b => /Obama/.test(b.textContent)).scrollIntoView({block: "center"})); await p.waitForTimeout(300); await p.screenshot({path: process.env.SHOT4 + "2.png"}); } }
+      await p.close();
+    }
+  },
   "Offline speichern": async () => {
     const p = await page("#1962/500"); await p.click("#power"); const id = await longOne(p); await p.waitForTimeout(700); await playing(p); await p.click("#tunerInfo"); assert(/ca\. \d+ MB/.test(await p.innerText(".save")));
     await p.context().route(u => u.hostname !== "localhost", r => p.cut ? r.abort() : r.fulfill({body: TONE, headers: {"content-type": "audio/wav", "access-control-allow-origin": "*"}}));

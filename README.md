@@ -32,7 +32,7 @@ Settings → Pages → *Deploy from a branch* → `main`, `/ (root)`. Teilen-Lin
 
 ## Historische Momente
 Das ☰-Menü unten links in der Leiste springt direkt zu einem historischen Moment (z. B. Mondlandung 1969, D-Day 1944, 11. September 2001).
-Die Tondokumente stehen in `moments.json` (erzeugt mit `python3 tools/build_moments.py`, 9/11 aus `specials.json` / `tools/build_specials.py`).
+Die Tondokumente stehen in `moments.json` (erzeugt mit `python3 tools/build_moments.py`, 9/11 aus `specials.json` / `tools/build_specials.py`; die Momente nach 1990 sind von Hand ausgewählt, siehe `tools/add_modern.py`).
 Vor 1920 gibt es noch kein Radio: dort ist die Oberfläche ein Grammophon, und statt eines Senders wählt man eine Platte.
 
 ## Tests
