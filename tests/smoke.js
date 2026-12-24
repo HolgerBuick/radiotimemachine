@@ -137,6 +137,13 @@ const TESTS = {
     await p.evaluate(() => jump(1)); await playing(p, 3000); await p.evaluate(() => jump(1)); await playing(p, 3000); assert.equal(await p.evaluate(() => nearest().uuid), ids[3]);
     await p.evaluate(() => { const s = STATIONS.filter(s => s.tracks.length), i = s.indexOf(nearest()); window.X = s[(i + 1) % s.length]; X.doubt = 1; release(X); jump(1); }); await playing(p, 3000); assert(await p.evaluate(() => nearest() !== X), "zweifelhafter Sender angefahren"); assert.deepEqual(p.errs, []);
   },
+  "Warten glüht und summt leise": async () => {
+    const p = await page("#1955/500"); await p.click("#power"); await playing(p); await until(p, () => !document.body.classList.contains("busy")); const n = await p.evaluate(() => BUSY.tones);
+    await p.evaluate(() => { const s = nearest(); s.started = false; s.loading = true; s.tok++; update(); }); await until(p, n => document.body.classList.contains("busy") && BUSY.tones > n, n, 4000);
+    await p.evaluate(() => { const s = nearest(); s.started = true; s.loading = false; update(); }); const m = await p.evaluate(() => BUSY.tones); await p.waitForTimeout(1900);
+    assert.deepEqual(await p.evaluate(() => [document.body.classList.contains("busy"), BUSY.tones]), [false, m], "Warteton läuft weiter");
+    await p.evaluate(() => { const s = nearest(); s.started = false; s.loading = true; update(); }); await until(p, () => document.body.classList.contains("busy")); await p.click("#power"); await until(p, () => !document.body.classList.contains("busy")); assert.deepEqual(p.errs, []);
+  },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);

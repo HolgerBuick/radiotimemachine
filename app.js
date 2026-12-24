@@ -435,6 +435,24 @@ function initAudio() {
   const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(n.noise).connect(n.hp); src.start();
   n.whistle = ctx.createGain(); n.whistle.gain.value = 0; n.osc = ctx.createOscillator(); n.osc.connect(n.whistle).connect(n.hp); n.osc.start();
 }
+// ---------- Warten: Glühfaden um den Einschaltknopf und ein ganz leiser, langsam wiederkehrender Ton, solange ein Sender noch unterwegs ist ----------
+const BUSY = (() => {
+  let since = 0, timer = 0, n = 0;
+  function tick() {   // Ring nach 0,3 s, Ton erst nach 0,9 s: kurze Wechsel bleiben ungestört
+    const ms = performance.now() - since; document.body.classList.add("busy");
+    if (ms > 850 && ctx && ctx.state === "running") {
+      const t = ctx.currentTime + .02, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = n++ % 2 ? 587 : 440;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.04, t + .18); g.gain.exponentialRampToValueAtTime(.0005, t + 1.1);
+      o.connect(g).connect(nodes.hp); o.start(t); o.stop(t + 1.15); me.tones++;
+    }
+    timer = setTimeout(tick, ms < 850 ? 600 : 1500);
+  }
+  const me = {tones: 0, set(w) {
+    if (w === !!since) return; clearTimeout(timer);
+    if (w) { since = performance.now(); n = 0; timer = setTimeout(tick, 300); } else { since = 0; document.body.classList.remove("busy"); }
+  }};
+  return me;
+})();
 // ---------- Gleiche Lautstärke: misst laufend, wie laut eine Aufnahme ist, und regelt sie langsam auf ein gemeinsames Maß ----------
 const LEVEL = new Map(), LOUD = .11, levBuf = new Float32Array(2048);
 function leveler(s, src, t) {
@@ -678,7 +696,8 @@ function update() {
   $("smeter").style.setProperty("--s", (-48 + lvl * 96) + "deg");
   document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", on && bq * a.length > a.length - 1 - k)); PULSE.start();   // Empfangsstärke, bewusst ruhig
   tuneIn(best, bq); const wait = !!best && bq > .5 && (!best.started || best.stuck > 2) && !best.done && !best.chime;   // Sender eingestellt, aber der Ton ist noch unterwegs
-  $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? (wait ? (best.cool > performance.now() && !best.fail ? "– gestört" : "… lädt") : "● EMPFANG") : bq > .05 ? "~ schwach" : "Rauschen";
+  BUSY.set(on && wait && ctx.state === "running" && !(best.cool > performance.now() && !best.fail) && !(best.rec && !ARM.isDown()));
+  $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? (wait ? (best.cool > performance.now() && !best.fail ? "– gestört" : "lädt") : "● EMPFANG") : bq > .05 ? "~ schwach" : "Rauschen";
   if (ctx && on) {
     const t = ctx.currentTime;
     nodes.master.gain.setTargetAtTime(vol * vol * 1.3 * (sleepAt ? clamp((sleepAt - Date.now()) / 30000) : 1), t, .05);   // Einschlaftimer: die letzte halbe Minute wird leiser

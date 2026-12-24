@@ -786,3 +786,8 @@ body.globe .volslider{min-width:0}body.globe .statusled{white-space:nowrap;font-
 @media(max-width:720px){[data-era="1960"] .speaker i{height:190%}}
 /* Schlagschatten des Geräts als box-shadow: ein drop-shadow-Filter würde bei jeder Bewegung (Platte, Membran) das ganze Radio neu berechnen */
 .bevel::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 26px 56px #000b}[data-era="2100"] .bevel::before{box-shadow:0 0 60px #00e5ff55}
+/* Warten auf den Sender: ein Glühfaden läuft in einer dunklen Rille um den Einschaltknopf, die Nadel atmet mit */
+.power span::before{content:"";position:absolute;inset:-7px;border-radius:50%;opacity:0;transition:opacity .4s;pointer-events:none;background:conic-gradient(#1a0c04 0 30%,#7a2a06 50%,#ff7a12 78%,#ffd890 97%,#1a0c04);-webkit-mask:radial-gradient(closest-side,#0000 82%,#000 85% 97%,#0000);mask:radial-gradient(closest-side,#0000 82%,#000 85% 97%,#0000)}
+body.busy .power span::before{opacity:1;animation:busy 1.8s linear infinite}
+body.busy .needle{animation:glow 1.8s ease-in-out infinite}
+@keyframes busy{to{transform:rotate(1turn)}}@keyframes glow{50%{opacity:.55}}
