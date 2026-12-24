@@ -113,6 +113,7 @@ const TESTS = {
     assert.equal((await look()).n, 1, "bewegt sich ohne Ton"); await p.click("#power"); await playing(p); await p.waitForTimeout(2500); const a = await look(); assert(a.v > .1, JSON.stringify(a)); await p.evaluate(() => { window.S1 = new Set(); window.obs = new MutationObserver(() => S1.add(document.querySelector(".speaker.l i").style.transform)); obs.observe(document.querySelector(".speaker.l i"), {attributes: true}); }); await until(p, () => S1.size > 5);
     await p.evaluate(() => { vol = .05; update(); }); await p.waitForTimeout(500); const b = await look(); assert(b.v < a.v * .5, `leise: ${a.v} ${b.v}`);
     await p.click("#power"); await until(p, () => !PULSE.live, null, 3000); assert.equal((await look()).n, 1, "steht nicht still"); assert.equal(await p.evaluate(() => document.querySelector(".speaker.l i").style.transform), "");
+    const m = await page("#1985/500"); await m.click("#power"); await playing(m); await m.waitForTimeout(1500); assert.equal(await m.evaluate(async () => { const S = new Set(); for (let i = 0; i < 20; i++) { S.add(document.querySelectorAll("#meter .lit").length); await new Promise(r => setTimeout(r, 50)); } return S.size; }), 1, "Balkenanzeige zappelt"); await m.close();
     const g = await page("#1905/500"); await g.click("#power"); await until(g, () => PULSE.v > .1, null, 25000); assert(await g.evaluate(() => /rotate/.test($("horn").style.transform))); assert.deepEqual([...p.errs, ...g.errs], []);
   },
   "Heute wechselt um Mitternacht": async () => {

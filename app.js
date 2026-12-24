@@ -451,8 +451,7 @@ setInterval(() => {
     if (L.n < 3) return; const k = clamp(LOUD / Math.sqrt(L.avg), .35, 4); L.g.gain.setTargetAtTime(k, ctx.currentTime, L.n < 15 ? .25 : 1.5); LEVEL.set(L.id, k);
   });
 }, 200);
-// ---------- Schalltrichter, Membran und Balkenanzeige bewegen sich mit dem Ton (nur wenn er wirklich läuft und messbar ist) ----------
-const meterTo = v => document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", v * a.length > a.length - 1 - k));
+// ---------- Schalltrichter und Membran bewegen sich mit dem Ton (nur wenn er wirklich läuft und messbar ist) ----------
 const PULSE = (() => {
   const buf = new Float32Array(1024), calm = matchMedia("(prefers-reduced-motion:reduce)"), horn = $("horn"), cones = [...document.querySelectorAll(".speaker i")], me = {live: false, v: 0, start};
   let raf = 0, env = 0, t0 = 0;
@@ -466,7 +465,7 @@ const PULSE = (() => {
     if (!s && env < .01) { env = 0; raf = 0; } else raf = requestAnimationFrame(step);
     const v = me.v = env * Math.sqrt(vol) * 1.2, shake = Math.sin(t * .06) * v; me.live = raf > 0;   // leiser gedreht = weniger Bewegung
     if (shownEra === "1900") horn.style.transform = raf ? `rotate(${(shake * .7).toFixed(3)}deg) scale(${(1 + v * .022).toFixed(4)})` : "";
-    else { const cloth = shownEra === "1931"; cones.forEach(c => { c.style.transform = raf ? `scale(${(1 + v * (cloth ? .022 : .16) + shake * .01).toFixed(4)})` : ""; c.style.opacity = raf && !cloth ? (.45 + v * .55).toFixed(3) : ""; }); if (shownEra === "1970" || shownEra === "1980") meterTo(raf ? Math.min(1, env * 1.25) : 0); if (!raf) update(); }
+    else { const cloth = shownEra === "1931"; cones.forEach(c => { c.style.transform = raf ? `scale(${(1 + v * (cloth ? .022 : .16) + shake * .01).toFixed(4)})` : ""; c.style.opacity = raf && !cloth ? (.45 + v * .55).toFixed(3) : ""; }); }
   }
   document.addEventListener("visibilitychange", start); return me;
 })();
@@ -622,7 +621,7 @@ function update() {
   const lvl = on ? bq : 0;
   $("eye").style.setProperty("--w", (1 - lvl) * 95 + "deg"); $("eye").style.setProperty("--lvl", lvl);
   $("smeter").style.setProperty("--s", (-48 + lvl * 96) + "deg");
-  if (!PULSE.live) meterTo(on ? bq : 0); PULSE.start();   // sonst zeigt die Balkenanzeige den Pegel der Aufnahme
+  document.querySelectorAll("#meter i").forEach((i, k, a) => i.classList.toggle("lit", on && bq * a.length > a.length - 1 - k)); PULSE.start();   // Empfangsstärke, bewusst ruhig
   tuneIn(best, bq); const wait = !!best && bq > .5 && (!best.started || best.stuck > 2) && !best.done && !best.chime;   // Sender eingestellt, aber der Ton ist noch unterwegs
   $("status").textContent = !on ? "AUS" : shownEra === "1900" ? (ARM.isDown() ? "● spielt" : "– Platte wird aufgelegt") : bq > .5 ? (wait ? (best.cool > performance.now() ? "– gestört" : "… lädt") : "● EMPFANG") : bq > .05 ? "~ schwach" : "Rauschen";
   if (ctx && on) {
