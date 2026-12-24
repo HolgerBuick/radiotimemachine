@@ -92,6 +92,16 @@ const TESTS = {
     await p.evaluate(() => GLOBE.toggleFav()); await p.evaluate(() => flipScale(1)); await until(p, () => STATIONS.length === 1); await p.evaluate(() => { flipping = false; flipScale(-1); }); await until(p, () => STATIONS.length === 40);
     await p.evaluate(() => setYear(1950)); await p.waitForTimeout(1500); assert.equal(await p.evaluate(() => special), null); assert.deepEqual(p.errs, []);
   },
+  "Werbung bei Nachbarn überspringen": async () => {
+    const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000);
+    await p.evaluate(() => { ADS.sec = 4; STATIONS.forEach((s, i) => { s.tracks[0].url = "https://stream.zeno.fm/x" + i; if (s !== nearest()) release(s); }); update(); window.K = STATIONS.indexOf(nearest()); });
+    await until(p, () => neighbours(nearest()).some(s => s.adRun && !s.el.paused && s.el.muted));
+    assert.equal(await p.evaluate(() => neighbours(nearest()).every(s => !s.el || s.el.muted || s.el.paused)), true, "Nachbar hörbar");
+    await until(p, () => { const L = neighbours(nearest()); return L.length === 3 && L.every(s => s.el && !s.adRun && s.el.paused && s.el.currentTime >= 4 && s.el.currentTime < 6); }, null, 20000);   // hinter der Werbung angehalten
+    await p.evaluate(() => jump(1)); await playing(p); assert(await p.evaluate(() => nearest().el.currentTime >= 4 && !nearest().el.muted), "nicht hinter der Werbung");
+    await p.evaluate(() => { ADS.sec = 60; STATIONS.forEach(s => s !== nearest() && release(s)); update(); }); await until(p, () => STATIONS[(K + 2) % 40].adRun && STATIONS[(K + 2) % 40].el.currentTime > 1);
+    await p.evaluate(() => jump(1)); await playing(p); assert(await p.evaluate(() => nearest().el.currentTime > 1 && !nearest().el.muted && !nearest().adRun), "mitten im Vorlauf eingeschaltet"); assert.deepEqual(p.errs, []);
+  },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);

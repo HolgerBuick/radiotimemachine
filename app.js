@@ -193,7 +193,7 @@ function buildStations() {
 const killEl = el => { try { if (el.src.startsWith("blob:")) URL.revokeObjectURL(el.src); el.pause(); el.removeAttribute("src"); el.load(); } catch {} };   // Verbindung wirklich schließen (pause() lässt den Download weiterlaufen)
 function release(s) {   // Sender loslassen: Verbindung schließen, damit die Leitung für den nächsten frei ist
   s.tok++; clearTimeout(s.timer); s.timer = 0; if (s.el) { killEl(s.el); s.el = null; }
-  s.started = s.loading = s.done = s.warm = false; s.heard = s.resumed = false; s.waitSince = s.stuck = 0; s.from = 0; s.resumeAt = null;
+  s.started = s.loading = s.done = s.warm = s.adRun = false; s.heard = s.resumed = false; s.waitSince = s.stuck = 0; s.from = 0; s.resumeAt = null;
   if (s.gain) { s.gain.disconnect(); s.gain = null; } s.lev = null; s.chime = false;
 }
 function stopAll() {
@@ -520,7 +520,15 @@ function saveBtn(t) {
 }
 // Vorladen mit wenig Datenvolumen: Nachbarsender holen mit preload="metadata" nur Kopfdaten und den ersten Ton an der Sendestelle
 // (rund 0,15 MB statt mehrerer MB). Nur wenn der Browser das Vorladen ganz verweigert (manche Handys), spielt der Sender kurz stumm an.
+// Live-Sender mancher Dienste beginnen jede Verbindung mit Werbung (passend zum Land des Hörers). Als Nachbarn laufen sie deshalb stumm
+// so lange vor, bis die Werbung vorbei sein dürfte, und warten dann angehalten hinter ihr. Kostet einmalig rund 0,5 MB je Sender.
+const ADS = {sec: 35, re: /(^|\.)(zeno\.fm|zenolive\.com|streamtheworld\.com|amperwave\.net|live365\.com|ihrhls\.com|revma\.com)$/};
+const hasAds = t => { try { return !!t.live && ADS.re.test(new URL(t.url).hostname); } catch { return false; } };
 function standBy(s, el) {
+  if (on && s !== want && hasAds(s.track) && !navigator.connection?.saveData) {
+    s.adRun = true; el.addEventListener("timeupdate", () => { if (s.el === el && s.adRun && s.warm && el.currentTime >= ADS.sec) { coolDown(s); update(); } });
+    warmUp(s, el); return;
+  }
   const look = n => setTimeout(() => {
     if (s.el !== el || s.started || !el.paused || el.readyState > 1) return;
     if (el.networkState === 2 && n < 8) return look(n + 1);   // lädt noch
@@ -531,7 +539,7 @@ function warmUp(s, el) {
   s.warm = true; el.muted = true;
   Promise.resolve(el.play()).catch(() => { if (s.el === el && s.warm) coolDown(s); });
 }
-function coolDown(s, keep) { s.warm = false; if (!s.el) return; if (!keep) s.el.pause(); s.el.muted = false; }
+function coolDown(s, keep) { s.warm = s.adRun = false; if (!s.el) return; if (!keep) s.el.pause(); s.el.muted = false; }
 async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von vorn; sonst dort einsteigen, wo die Sendeuhr steht
   if (!ctx) return; let seek = 0;
   s.resumed = s.resumeAt != null;
@@ -573,7 +581,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
     }
     let ready = 0; el.addEventListener("canplay", () => { if (!ready) { ready = performance.now(); setTimeout(update, 0); } });   // Platten: Wartezeit auf die Nadel zählt nicht als Ladezeit
     el.addEventListener("playing", () => {
-      if (s.el !== el) return; if (s.warm) { coolDown(s); update(); return; }   // nur vorgeladen: bereit, aber still
+      if (s.el !== el) return; if (s.warm && s.adRun) { if (!viaGraph) noCors(host); return; } if (s.warm) { coolDown(s); update(); return; }   // nur vorgeladen: bereit, aber still
       if (!s.started) { const w = Math.max(0, (s.rec && ready || performance.now()) - (cont ? s.t0 : wantAt)) / 1000, sec = w.toFixed(1).replace(".", ","); s.status = cached ? "💾 lokal" : w < .3 ? "⚡ sofort" : `📡 ${sec} s`; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
       s.started = true; s.fail = 0; s.waitSince = 0; if (!viaGraph) noCors(host); update();
     });
@@ -635,7 +643,7 @@ function update() {
       } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
       if (!s.el) return;
       if (!loud.includes(s)) s.done = false;   // erst wenn die Platte nicht mehr aufliegt, darf sie wieder von vorn spielen
-      if (g > 0 && s.warm) { coolDown(s, true); s.heard = true; s.el.play().catch(() => {}); }   // beim Vorladen eingestellt: einfach laut weiterspielen
+      if (g > 0 && s.warm) { if (s.adRun && s.el.currentTime > 0) { s.started = true; s.fail = 0; s.waitSince = 0; s.status = "⚡ sofort"; } coolDown(s, true); s.heard = true; s.el.play().catch(() => {}); }   // beim Vorladen eingestellt: einfach laut weiterspielen
       if (g === 0 && !s.el.paused && !s.warm) s.el.pause();   // nicht hörbar: anhalten, damit die Leitung frei bleibt
       else if (g > 0 && s.el.paused && !s.done) { if (clocked(s) && s.el.readyState) catchUp(s); s.heard = true; if (s.el) s.el.play().catch(() => {}); }
     });
@@ -680,7 +688,7 @@ function catchUp(s) {
 const DWELL = 120; let settling = false, want = null, wantAt = 0, everOn = false;
 function neighbours(b) {
   const L = STATIONS.filter(s => s.tracks.length), i = L.indexOf(b), n = L.length;
-  const steps = navigator.connection?.saveData ? [dir] : special === "live" ? [dir, -dir] : [dir, -dir, 2 * dir, -2 * dir];
+  const steps = navigator.connection?.saveData ? [dir] : special === "live" ? [dir, -dir, 2 * dir] : [dir, -dir, 2 * dir, -2 * dir];
   return [...new Set(steps.map(k => L[((i + k) % n + n) % n]))].filter(s => s !== b);
 }
 function tuneIn(best, bq) {
@@ -690,7 +698,7 @@ function tuneIn(best, bq) {
     cooling = s => s.cool && performance.now() < s.cool;
   if (b !== want) { want = b; wantAt = performance.now(); setTimeout(update, DWELL + 10); }
   const busy = s => s.loading || (s.el && (s.warm || s.el.readyState < 2)), ok = !b ? !idle : (b.started || b.done || (!on && b.el && !busy(b)));
-  STATIONS.forEach(s => { if ((s.el || s.loading) && s !== b && !(s.sig > .03 && s.started && on) && !(near.includes(s) && (ok || !busy(s)))) release(s); });
+  STATIONS.forEach(s => { if ((s.el || s.loading) && s !== b && !(s.sig > .03 && s.started && on) && !(near.includes(s) && (ok || s.adRun || !busy(s)))) release(s); });
   if (idle || (!b && performance.now() - wantAt < DWELL)) return;
   if (b && !b.el && !b.loading) { if (!cooling(b) && (goal || performance.now() - wantAt >= DWELL)) loadStation(b); return; }
   if (!ok || near.filter(s => busy(s) && performance.now() - s.t0 < 6000).length > 1) return;   // höchstens zwei zugleich; ein hängender Nachbar hält die anderen nicht auf
