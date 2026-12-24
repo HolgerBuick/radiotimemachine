@@ -26,6 +26,8 @@ const CITIES = ["Berlin", "Hamburg", "Leipzig", "München", "Wien", "Hilversum",
 // ---------- Zustand ----------
 let sleepAt = 0;
 let special = null, specials = {}, catalog = {}, on = false, year = 1949, tune = .5, vol = .6, tone = .5, ctx, nodes = {}, shownEra = "1949", STATIONS = [];
+let volKept = false, volT = 0; try { const v = parseFloat(localStorage.getItem("rtm-vol")); if (v >= .08 && v <= 1) { vol = v; volKept = true; } } catch {}   // zuletzt eingestellte Lautstärke; fast stumm wird nicht übernommen
+const keepVol = () => { volKept = true; clearTimeout(volT); volT = setTimeout(() => { try { localStorage.setItem("rtm-vol", vol.toFixed(2)); } catch {} }, 300); };
 
 const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
 const pref = t => t.lang === "de" || t.lang === "ar" ? 1 : 0;
@@ -122,11 +124,11 @@ function buildRecords() {   // Grammophon: jede Aufnahme ist eine eigene Platte 
   STATIONS.W = n > 1 ? Math.max(.004, Math.min(.045, .45 * .92 / (n - 1))) : .045;
   const s = closest(); if (s) tune = raw = s.pos;   // es liegt immer genau eine Platte bereit
 }
-let globeList = [];
+let globeList = [], globeSeen = false;
 function buildGlobeStations() {   // Weltempfänger: Sender rund um den Mittelpunkt der Erdkugel, von West nach Ost auf der Skala
   const L = globeList.slice().sort((a, b) => a.lon - b.lon || a.lat - b.lat), n = L.length;
   STATIONS = L.map((x, i) => ({k: "nachrichten", de: /^de/i.test(x.lang) || x.lang === "german", uuid: x.uuid, tag: [x.cc, x.state].filter(Boolean).join(" · ").slice(0, 26),
-    tracks: [{id: "rb:" + x.uuid, title: `${x.name}${x.tags ? " (" + x.tags.split(",").slice(0, 3).join(", ") + ")" : ""}`, station: x.name, url: x.url, source: x.home, license: "Live-Stream", lang: x.lang, live: true}],
+    tracks: [{id: "rb:" + x.uuid, title: `${x.name}${x.tags ? " (" + x.tags.split(",").slice(0, 3).join(", ") + ")" : ""}`, station: x.name, url: x.url, source: x.home, license: "Live-Stream", lang: x.lang, live: true, sub: [[...new Set([x.state, x.country])].filter(Boolean).join(", "), (x.tags || "").split(",").filter(Boolean).slice(0, 3).join(", ")].filter(Boolean).join(" · ")}],
     name: x.name.slice(0, 26), pos: n > 1 ? .05 + .90 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.006, Math.min(.045, .45 * .9 / (n - 1))) : .045;
 }
@@ -143,7 +145,7 @@ function pagebar(pg) {   // Achteck-Walze: welche Seite oben liegt; oben und unt
   $("glass").classList.toggle("favface", cur0 > 0);
 }
 function globeArrived(list, pick, pg) {   // neue Senderliste nach dem Drehen der Kugel (oder Favoriten bei geschlossener Klappe)
-  const first = !globeList.length; if (special !== "live") return; pagebar(pg);
+  const first = !globeList.length; if (special !== "live") return; globeSeen = true; pagebar(pg);
   const same = list.length === globeList.length && list.every((x, i) => x.uuid === globeList[i].uuid); globeList = list;
   if (first) placeRadio(true);
   if (!same) { stopAll(); buildStations(); buildScale(); applyEra(); }
@@ -156,7 +158,7 @@ function buildStations() {
   if (special) return buildSpecialStations();
   if (shownEra === "1900") return buildRecords();
   const E = ERAS.find(e => e.key === shownEra), r = seeded(year * 7919 + 13);
-  const cap = Math.max(4, Math.round(E.max * (innerWidth < 720 ? .55 : 1)));   // auf dem Handy passen weniger Namen auf die Skala
+  const cap = Math.max(4, Math.round(E.max * (innerWidth < 720 || FLAT.matches ? .55 : 1)));   // auf dem Handy passen weniger Namen auf die Skala
   // Jeder Sender hat ein Thema und eine Sprachgruppe (deutsch/andere). Wie viele Sender eine Gruppe bekommt, richtet sich nach ihrer
   // Spieldauer (deutsche zählen doppelt); kein Sender soll unter 15 Minuten Programm haben, solange sich das vermeiden lässt.
   // „Kultur“ ist nach Hörspiel, Radioshow, Musik und Schallplatten getrennt, damit jeder Sender ein erkennbares Profil hat.
@@ -228,7 +230,7 @@ function knob(el, get, set, {step = .01, spin = 270}) {
 }
 const drawTune = knob($("kTune"), () => snapOn() ? raw : tune, setTune, {step: .004, spin: 900});
 const drawTone = knob($("kTone"), () => tone, v => { tone = v; applyEra(); update(); }, {step: .05});
-const drawVol = knob($("kVol"), () => vol, v => { vol = v; update(); }, {step: .04});
+const drawVol = knob($("kVol"), () => vol, v => { vol = v; keepVol(); update(); }, {step: .04});
 $("glass").addEventListener("pointerdown", e => {
   if (shownEra === "1900") return;   // Grammophon: Platten wählt man im Stapel oder mit den Tasten
   const g = $("glass"), x0 = e.clientX, y0 = e.clientY; let axis = special === "live" ? null : "x";   // im Weltempfänger: hoch/runter wischen klappt die Skalenwalze um
@@ -647,7 +649,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
     let ready = 0; el.addEventListener("canplay", () => { if (!ready) { s.bgFail = s.doubt = 0; s.okAt = performance.now(); ready = performance.now(); setTimeout(update, 0); } });   // Platten: Wartezeit auf die Nadel zählt nicht als Ladezeit
     el.addEventListener("playing", () => {
       if (s.el !== el) return; if (s.warm && s.adRun) { if (!viaGraph) noCors(host); return; } if (s.warm) { coolDown(s); update(); return; }   // nur vorgeladen: bereit, aber still
-      if (!s.started) { const w = Math.max(0, (s.rec && ready || performance.now()) - (cont ? s.t0 : wantAt)) / 1000, sec = w.toFixed(1).replace(".", ","); s.status = cached ? "💾 lokal" : w < .3 ? "⚡ sofort" : `📡 ${sec} s`; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
+      if (!s.started) { const w = Math.max(0, (s.rec && ready || performance.now()) - (cont ? s.t0 : wantAt)) / 1000, sec = w.toFixed(1).replace(".", ","); s.status = cached ? "offline gespeichert" : ""; $("loadinfo").textContent = `Ladezeit zuletzt: ${sec} s${cached ? " (lokal gespeichert)" : s.from ? " (Einstieg mitten in der Aufnahme)" : " (vom Anfang)"}`; }
       s.started = true; s.fail = 0; s.waitSince = 0; skips = 0; if (!viaGraph) noCors(host); update();
     });
     el.addEventListener("ended", () => { if (dead || tok !== s.tok) return; s.started = false;
@@ -684,7 +686,7 @@ function update() {
   if (special === "live") GLOBE.mark(near && Math.abs(near.pos - tune) < .03 ? near.uuid : null);
   $("stnWord").textContent = shownEra === "1900" ? "Platte" : shownEra === "antike" ? "Rolle" : "Sender";
   { const L = STATIONS.filter(s => s.tracks.length), i = near && Math.abs(near.pos - tune) < .03 ? L.indexOf(near) : -1; $("stnIdx").textContent = (i >= 0 ? `${i + 1} / ${L.length}` : L.length ? `– / ${L.length}` : "") + (i >= 0 && near.tracks.length > 1 ? ` · Beitrag ${near.idx % near.tracks.length + 1}/${near.tracks.length}` : ""); }
-  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : special === "live" ? "hier keine Sender – Kugel weiterdrehen" : special || catalog[year] ? "keine Sender in diesem Jahr" : failed.has(year) ? "keine Verbindung" : `${year} wird geladen …`;
+  $("stnName").textContent = near && Math.abs(near.pos - tune) < .03 ? special === "live" ? near.name : `${near.name} · ${near.tag}` : STATIONS.some(s => s.tracks.length) ? "zwischen den Sendern" : special === "live" ? globeSeen ? "hier keine Sender – Kugel weiterdrehen" : "Sender werden gesucht …" : special || catalog[year] ? "keine Sender in diesem Jahr" : failed.has(year) ? "keine Verbindung" : `${year} wird geladen …`;
   let best = null, bq = 0; const W = STATIONS.W || .045;
   STATIONS.forEach(s => {
     s.d = Math.abs(tune - s.pos); s.q = s.d >= W ? 0 : Math.pow(1 - s.d / W, 1.6); s.sig = s.tracks.length ? s.q : 0;
@@ -709,7 +711,7 @@ function update() {
       } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
       if (!s.el) return;
       if (!loud.includes(s)) s.done = false;   // erst wenn die Platte nicht mehr aufliegt, darf sie wieder von vorn spielen
-      if (g > 0 && s.warm) { if (s.adRun && s.el.currentTime > 0) { s.started = true; s.fail = 0; s.waitSince = 0; s.status = "⚡ sofort"; } coolDown(s, true); s.heard = true; s.el.play().catch(() => {}); }   // beim Vorladen eingestellt: einfach laut weiterspielen
+      if (g > 0 && s.warm) { if (s.adRun && s.el.currentTime > 0) { s.started = true; s.fail = 0; s.waitSince = 0; s.status = ""; } coolDown(s, true); s.heard = true; s.el.play().catch(() => {}); }   // beim Vorladen eingestellt: einfach laut weiterspielen
       if (g === 0 && !s.el.paused && !s.warm) s.el.pause();   // nicht hörbar: anhalten, damit die Leitung frei bleibt
       else if (g > 0 && s.el.paused && !s.done) { if (clocked(s) && s.el.readyState) catchUp(s); s.heard = true; if (s.el) s.el.play().catch(() => {}); }
     });
@@ -784,9 +786,10 @@ function info(best, bq) {
   $("tuner").classList.toggle("rx", !!(on && best && bq > .5));   // eine gemeinsame Anzeige: Sender, Aufnahme, Quelle
   const air = !on && !special && best && bq > .5 && clocked(best) && best.tracks[onAir(best).i];
   if (air) { T.textContent = recTitle(air); T.title = air.title; M.html = ""; M.textContent = "gerade auf Sendung"; return; }
+  if (!on && special === "live") { T.textContent = "Radio einschalten und die Erdkugel drehen."; M.textContent = ""; return; }
   if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
-    const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); T.textContent = best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt; T.title = t.title;
+    const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); T.textContent = t.live ? t.sub || "Live" : best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt; T.title = t.title;
     const h = (best.status ? esc(best.status) + " · " : "") + (isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "")
       + `<span class="lic">${licenseBadge(t.license)}</span> <a href="${esc(webUrl(t.source))}" target="_blank" rel="noopener">Quelle</a>${t.live ? "" : ` · <a href="hinweise.html#rechte" class="report">Rechte / melden</a>`}`;
     if (M.html !== h || !M.firstElementChild) { M.html = h; M.innerHTML = h; }
@@ -804,7 +807,7 @@ function jump(step) {
 }
 $("favBtn").onclick = () => GLOBE.toggleFav();
 
-$("volSlider").oninput = e => { vol = +e.target.value; update(); };
+$("volSlider").oninput = e => { vol = +e.target.value; keepVol(); update(); };
 $("prevStn").onclick = () => jump(-1); $("nextStn").onclick = () => jump(1);
 
 // ---------- Jahr (Zeitmaschine), Ein/Aus ----------
@@ -816,15 +819,16 @@ function skin() {
   $("brand").textContent = (special && modeTxt(special).brand) || E.brand; $("eraName").textContent = (special && modeTxt(special).era) || E.name;
   document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : E.key === "antike" ? "Rolle" : E.key === "2100" ? "Frequenz" : "Sender";
 }
+const FLAT = matchMedia("(orientation:landscape) and (max-height:500px)");   // Handy quer: Radio links, Sendertasten und Zeitwalze rechts daneben
 function fitRadio() {   // Radio so weit verkleinern, dass es samt Sendertasten über die Zeitwalze passt – ohne Scrollen
-  const st = document.querySelector(".stage"), tn = document.querySelector(".tuner"), narrow = innerWidth <= 720, w0 = $("glass").clientWidth, avail = innerHeight - $("dock").offsetHeight - tn.offsetHeight - (narrow ? 26 : 44);
+  const st = document.querySelector(".stage"), tn = document.querySelector(".tuner"), flat = FLAT.matches, narrow = flat || innerWidth <= 720, w0 = $("glass").clientWidth, avail = flat ? innerHeight - 14 : innerHeight - $("dock").offsetHeight - tn.offsetHeight - (narrow ? 26 : 44);
   let k = 1; st.style.cssText = "";
   for (let i = 0; i < 4; i++) {
-    const h = st.offsetHeight, q = clamp(avail / h, narrow ? .66 : .6, 1); if (Math.abs(q - k) < .004) break; k = q;
+    const h = st.offsetHeight, q = clamp(avail / h, flat ? .4 : narrow ? .66 : .6, 1); if (Math.abs(q - k) < .004) break; k = q;
     if (k < 1) { const w = narrow ? 1 / k : 1; st.style.width = w * 100 + "%"; st.style.marginLeft = (1 - w) * 50 + "%"; } else st.style.cssText = "";   // schmales Display: dafür breiter, damit die Skala volle Breite behält
   }
   if (k < 1) { st.style.transform = `scale(${k.toFixed(4)})`; st.style.transformOrigin = "50% 0"; st.style.marginBottom = -(1 - k) * st.offsetHeight + "px"; }
-  document.querySelector(".room").style.paddingBottom = $("dock").offsetHeight + "px";
+  document.querySelector(".room").style.paddingBottom = flat ? 0 : $("dock").offsetHeight + "px";
   ARM.stale(); return $("glass").clientWidth !== w0;
 }
 let fitT; addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(() => { if (fitRadio()) { buildScale(); update(); } }, 150); });
@@ -832,7 +836,7 @@ function placeRadio(smooth, again) {   // Radio so hinschieben, dass die Sendert
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const t = document.querySelector(".tuner"); if (!t) return; if (fitRadio()) { buildScale(); update(); }
     const y = t.getBoundingClientRect().bottom + scrollY - (innerHeight - $("dock").offsetHeight - 10);
-    scrollTo({top: Math.max(0, y), behavior: smooth ? "smooth" : "auto"});
+    scrollTo({top: FLAT.matches ? 0 : Math.max(0, y), behavior: smooth ? "smooth" : "auto"});
     if (!again) setTimeout(() => placeRadio(smooth, true), 450);   // nach dem Nachladen von Schrift/Skala noch einmal nachjustieren
   }));
 }
@@ -999,7 +1003,7 @@ $("power").onclick = () => {
 };
 let startSpecial = false, introNext = false;
 function powerOn(quiet) {   // Radio einschalten; Browser erlauben Ton erst nach der ersten Berührung – dann geht es von selbst los
-  if (on) return; if (quiet) vol = .3; $("power").onclick();
+  if (on) return; if (quiet && !volKept) vol = .3; $("power").onclick();
   if (ctx && ctx.state !== "running") { const go = () => { ctx.resume(); update(); removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true); }; addEventListener("pointerdown", go, true); addEventListener("keydown", go, true); }
 }
 function saveHash() { history.replaceState(null, "", `#${special || year}/${Math.round(tune * 1000)}`); }
@@ -1146,20 +1150,28 @@ function histDraw() {
   });
 }
 function openProg(overview = false) {   // Programm des eingestellten Senders; overview: alle Sender mit dem, was dort gerade läuft
-  const ul = $("progList"); closeSheets("progSheet"); ul.innerHTML = "";
+  const ul = $("progList"); closeSheets("progSheet"); ul.innerHTML = ""; $("liveFind").hidden = true;
   const L = STATIONS.filter(s => s.tracks.length), cur = nearest();
   const li = (html, cls, fn) => { const e = document.createElement("li"); if (fn) { const b = document.createElement("button"); b.innerHTML = html; b.onclick = () => { fn(); closeProg(); }; e.append(b); } else e.innerHTML = html; if (cls) e.className = cls; ul.append(e); return e; };
   const tab = $("progTab"); tab.hidden = true; ul.scrollTop = 0; nowCard(special === "live" || overview ? null : cur);
   if (special === "live") {
     const {all, page, fav} = GLOBE.list(), onScale = new Set(page.map(x => x.uuid));
     $("progHead").textContent = fav ? "★ Favoriten" : "Sender in Reichweite";
-    $("progInfo").textContent = fav ? `${all.length} Favoriten. Antippen stellt den Sender ein.` : `${all.length} Sender rund um das Fadenkreuz, nach Entfernung sortiert. Die nächsten ${Math.min(40, all.length)} stehen auf der Skala; bei weiter entfernten dreht sich die Kugel hin.`;
-    all.slice(0, 400).forEach(x => {
+    $("progInfo").textContent = fav ? `${all.length} Favoriten. Antippen stellt den Sender ein.` : `${all.length} Sender rund um das Fadenkreuz, die nächsten zuerst.`;
+    const lf = $("liveFind"); lf.hidden = false; lf.value = "";
+    const show = (rows, far) => rows.slice(0, 400).forEach(x => {
       const where = [x.state, x.country].filter(Boolean).join(", "), tags = (x.tags || "").split(",").filter(Boolean).slice(0, 3).join(", ");
-      const e = li(`<span class="pn">${esc(x.name)}</span><small>${esc(where)}${tags ? " · " + esc(tags) : ""}${!fav && x.dist != null ? ` · ${Math.round(x.dist)} km` : ""}${isDead(x.uuid) ? " · sendet gerade nicht" : onScale.has(x.uuid) ? "" : " · ↻ Kugel dreht hin"}</small>`,
+      const e = li(`<span class="pn">${esc(x.name)}</span><small>${esc(where)}${tags ? " · " + esc(tags) : ""}${!far && !fav && x.dist != null ? ` · ${Math.round(x.dist)} km` : ""}${isDead(x.uuid) ? " · sendet gerade nicht" : far || onScale.has(x.uuid) ? "" : " · ↻ Kugel dreht hin"}</small>`,
         cur && cur.uuid === x.uuid ? "on" : "", () => { revive(x); const s = STATIONS.find(t => t.uuid === x.uuid); if (s) goTo(s.pos); else GLOBE.go(x); });
-      if (cur && cur.uuid === x.uuid) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
+      if (cur && cur.uuid === x.uuid && !far) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
     });
+    show(all); const text = $("progInfo").textContent; let lt = 0, job = 0;
+    lf.oninput = () => { clearTimeout(lt); const q = lf.value.trim(), my = ++job;
+      if (q.length < 2) { ul.innerHTML = ""; $("progInfo").textContent = text; show(all); return; }
+      lt = setTimeout(async () => {
+        $("progInfo").textContent = "Suche …"; const r = await GLOBE.find(q); if (my !== job || lf.hidden || special !== "live") return;
+        ul.innerHTML = ""; ul.scrollTop = 0; $("progInfo").textContent = !r ? "Senderverzeichnis nicht erreichbar." : r.length ? `${r.length} Sender gefunden. Antippen dreht die Kugel hin.` : "Nichts gefunden."; show(r || [], true);
+      }, 350); };
   } else if (shownEra === "1900") {   // Grammophon: der ganze Plattenstapel
     $("progHead").textContent = `Plattenstapel ${year}`; $("progInfo").textContent = `${L.length} Platten. Antippen legt sie auf.`;
     L.forEach((s, si) => {

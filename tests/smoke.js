@@ -148,6 +148,18 @@ const TESTS = {
     const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000); await p.click("#tunerInfo");
     assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll("*")].filter(e => !/, 0\)$/.test(getComputedStyle(e).webkitTapHighlightColor)).map(e => e.id || e.className || e.tagName)), []); assert.deepEqual(p.errs, []);
   },
+  "Livesender suchen, Lautstärke merken": async () => {
+    const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000); await p.click("#tunerInfo"); await p.fill("#liveFind", "Sender"); await until(p, () => /90 Sender gefunden/.test($("progInfo").textContent));
+    assert.equal(await p.evaluate(() => $("title").textContent), "Berlin, Deutschland"); await p.click("#progList li:nth-child(6) button"); await until(p, () => nearest() && nearest().uuid === "u5" && nearest().started, null, 15000);
+    await p.evaluate(() => { const v = $("volSlider"); v.value = .42; v.oninput({target: v}); }); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(600); assert.equal(await p.evaluate(() => vol), .42); assert.deepEqual(p.errs, []);
+  },
+  "Handy quer": async () => {
+    const p = await page("#1905/500", {size: {width: 740, height: 360}});
+    for (const y of [1905, 1925, 1935, 1945, 1955, 1965, 1975, 1985, "live"]) {
+      const r = await p.evaluate(async y => { if (y === "live") await setSpecial(y); else { setYear(y); await loadYear(y); } await new Promise(r => setTimeout(r, 1300)); const b = q => document.querySelector(q).getBoundingClientRect(), c = b(".cabinet"), t = b(".tuner"), d = b("#dock"); return {c: [c.top, c.bottom, c.right], t: [t.left, t.bottom, t.right], d: [d.left, d.top, d.bottom], g: b("#glass").width, p: [b("#power span").top, b("#power span").bottom, document.elementFromPoint(b("#power span").left + 8, b("#power span").top + 12)?.closest("#power") ? 1 : 0]}; }, y);
+      assert(r.c[1] <= 364 && r.c[2] <= r.d[0] + 2 && r.t[1] <= r.d[1] && r.t[2] <= 740 && r.g > 140 && r.p[0] > 0 && r.p[1] < 360 && r.p[2], y + ": " + JSON.stringify(r));
+    } assert.deepEqual(p.errs, []);
+  },
   "Start mit Vorführung, Sonderprogramme": async () => {
     const p = await page(""); await until(p, () => on && STATIONS.length === 40, null, 9000);
     for (const k of ["antike", "zukunft", "911", "heute"]) { await p.evaluate(k => setSpecial(k), k); await p.waitForTimeout(500); assert(await p.evaluate(() => STATIONS.length > 0 && !!nearest()), k); } assert.deepEqual(p.errs, []);

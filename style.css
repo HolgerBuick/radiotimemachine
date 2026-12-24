@@ -796,3 +796,16 @@ html{-webkit-tap-highlight-color:transparent}
 button:active,[role="button"]:active{filter:brightness(1.18)}
 .power span{transition:transform .08s}.power:active span{transform:translateY(1px) scale(.94)}
 .power:focus-visible span{outline:2px solid #ffb347;outline-offset:9px}
+#liveFind{margin:2px 0 8px;flex:none}#liveFind[hidden]{display:none}
+/* Handy quer: Radio links in voller Höhe, rechts daneben Sendertasten und Zeitwalze */
+@media(orientation:landscape) and (max-height:500px){
+ body{--side:min(330px,46vw);padding-bottom:0}
+ .room{max-width:none;margin:0 var(--side) 0 0;padding:7px 6px}.stage{padding:0;min-height:0}
+ .dock{left:auto;width:var(--side);border:1px solid #b8923f;border-width:2px 0 0 2px;border-radius:12px 0 0 0}.dockin.tm{grid-template-columns:80px minmax(110px,1fr);gap:10px}.dock .tminfo{display:none}
+ .tuner .seek{width:50px;height:50px;flex:none}.tuner{gap:7px;padding:7px}.tuner .restartbtn,.tuner .favbtn{width:28px;height:28px;font-size:.75rem;flex:none}.tunerinfo{padding:6px 8px}#stnWord{display:none}
+ [data-era="1970"] .speaker{display:none}[data-era="1970"] .front{grid-template-columns:1fr}.controls{flex-wrap:nowrap}
+ .tuner{position:fixed;z-index:9;top:44px;right:6px;width:calc(var(--side) - 12px);margin:0}
+ .momentmenu,.progsheet,.momentmenu.searching{top:6px;bottom:6px;left:6px;right:calc(var(--side) + 6px);width:auto;max-width:none;max-height:none;margin:0;z-index:60;border-radius:10px}
+ body.globe .panel{--gs:250px}body.globe .controls{left:0;right:0;top:calc(var(--gs) - 62px)}
+ .infosheet:not(.progsheet){max-height:calc(100dvh - 60px);overflow:auto;z-index:60}
+}

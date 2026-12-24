@@ -115,8 +115,19 @@ const GLOBE = (() => {
     for (const s of SERVERS) { try { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); const r = await fetch(s + path, {signal: c.signal}); clearTimeout(t); if (r.ok) return await r.json(); } catch {} }
     return null;
   }
+  const lands = (() => { try { return new Intl.DisplayNames(["de"], {type: "region"}); } catch { return null; } })();
+  const land = cc => { try { return lands && /^[A-Z]{2}$/.test(cc) ? lands.of(cc) : ""; } catch { return ""; } };
+  const usable = s => !!s.url && s.url.startsWith("https://") && !!s.name && !/\.m3u8?$|\.pls$/i.test(s.url);
+  const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  // Sender weltweit nach Name, Land (deutsch geschrieben) oder Musikrichtung suchen
+  async function find(q) {
+    const codes = []; if (q.length > 3) for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const c = String.fromCharCode(a, b), n = land(c); if (n && n !== c && plain(n).startsWith(plain(q))) codes.push(c); }
+    const get = (k, v, n) => api(`/json/stations/search?${k}=${encodeURIComponent(v)}&has_geo_info=true&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=${n}`);
+    const R = await Promise.all([get("name", q, 80), ...codes.slice(0, 2).map(c => get("countrycode", c, 120)), get("tag", q.toLowerCase(), 60)]); if (R.every(r => !r)) return null;
+    const ids = new Set(); return R.flatMap(r => r || []).map(norm).filter(s => usable(s) && !ids.has(s.uuid) && ids.add(s.uuid));
+  }
   const norm = x => ({uuid: x.stationuuid, name: String(x.name || "").replace(/\s+/g, " ").trim(), url: x.url_resolved || x.url, home: /^https?:\/\//i.test(x.homepage || "") ? x.homepage : "https://www.radio-browser.info/",
-    lat: +x.geo_lat, lon: +x.geo_long, cc: x.countrycode || "", country: x.country || "", state: x.state || "", lang: String(x.language || "").split(",")[0].trim(), tags: x.tags || "", clicks: +x.clickcount || 0});
+    lat: +x.geo_lat, lon: +x.geo_long, cc: x.countrycode || "", country: land(x.countrycode) || x.country || "", state: x.state || "", lang: String(x.language || "").split(",")[0].trim(), tags: x.tags || "", clicks: +x.clickcount || 0});
   async function query() {
     if (!active) return; const here = {lat: lat0, lon: lon0}; SS("rtm-globe", [lon0, lat0]);
     if (!(poolAt && km(poolAt, here) < poolR * .4)) {   // nur neu laden, wenn wir weit genug gedreht haben
@@ -130,7 +141,7 @@ const GLOBE = (() => {
       if (ok && got.length < PAGE && used === 350) for (const r of [1200, 3500, 9000]) { const j = await get(r); if (moved()) return; if (!j) break; got = j; used = r; if (j.length >= PAGE) break; }   // leere Gegend: etwas weiter suchen
       if (!ok) { info.textContent = "Senderverzeichnis nicht erreichbar"; return; }
       const names = new Set(); pool = [];
-      for (const x of got) { const s = norm(x); const key = s.name.toLowerCase(); if (!s.url || !s.url.startsWith("https://") || !s.name || names.has(key) || /\.m3u8?$|\.pls$/i.test(s.url)) continue; names.add(key); pool.push(s); }
+      for (const x of got) { const s = norm(x); const key = s.name.toLowerCase(); if (!usable(s) || names.has(key)) continue; names.add(key); pool.push(s); }
       if (used > 350) pool = pool.map(s => [km(s, here), s]).sort((a, b) => a[0] - b[0]).slice(0, 160).map(x => x[1]);   // abgelegene Gegend: nur die nächsten Sender, nicht die halbe Welt
       poolAt = here; poolR = used;
       pool.forEach(s => seen.push([+s.lat.toFixed(2), +s.lon.toFixed(2)])); seen = seen.slice(-2000); SS("rtm-globe-dots", seen);
@@ -192,6 +203,7 @@ const GLOBE = (() => {
       if (was && !fpage && home) { clearTimeout(flyT); flyTo(home.lon, home.lat, home.zoom); }   // … und beim Zurückklappen wieder dorthin drehen
       publish(); return true;
     },
+    find,
     online: async () => !!await api("/json/stats"),
     setSound(fn) { sound = fn; },
     list() { return {all: fpage ? favs : sorted, page, fav: !!fpage}; },   // für die lesbare Senderliste
