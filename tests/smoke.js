@@ -262,6 +262,18 @@ const TESTS = {
     for (const v of ["live", 1933]) { assert(await p.evaluate(async v => { await goSeq(SEQ.indexOf(v)); await new Promise(r => setTimeout(r, 900)); return [...document.querySelectorAll(".di")].filter(d => d.style.display !== "none").every(d => d.scrollWidth <= d.clientWidth + 1 && d.offsetHeight < 45); }, v), `Zeitwalze bei ${v}: Beschriftung passt nicht`); }
     assert.equal(await p.getAttribute("#kVol", "aria-valuemax"), "1"); assert.deepEqual(p.errs, []);
   },
+  "Breiter Bildschirm": async () => {
+    for (const size of [{width: 1366, height: 768}, {width: 1920, height: 1080}]) {
+      const p = await page("#1910/500", {size});
+      for (const y of [1910, 1933, 1975]) { const r = await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1200)); const b = s => document.querySelector(s).getBoundingClientRect(), c = b(".cabinet"), t = b(".tuner"), d = b("#dock"); return {left: c.left, right: c.right, top: c.top, bottom: c.bottom, col: Math.min(t.left, d.left), gap: d.top - t.bottom, h: innerHeight, scroll: document.documentElement.scrollHeight - innerHeight}; }, y);
+        assert(r.left >= 0 && r.right <= r.col && r.top >= 0 && r.bottom <= r.h && r.gap >= 0 && r.scroll < 4, `${y} ${size.width}: ${JSON.stringify(r)}`); }
+      await p.setViewportSize({width: 390, height: 780}); await p.waitForTimeout(900); assert(await p.evaluate(() => document.querySelector(".tuner").getBoundingClientRect().width > 300 && document.querySelector("#dock").getBoundingClientRect().left === 0), "zurück aufs Handy klappt nicht"); assert.deepEqual(p.errs, []);
+    }
+  },
+  "Lesbare Titel": async () => {
+    const p = await page("#1962/500"); const r = await p.evaluate(() => ["yula-in-louvre-abu-dhabi-59907", "Gv 19470511 01 02", "381027 Air Raid", "Paul Stampa Berliner 42193 (Schellack 1901)", "Address to Congress - DPLA - 2dcc89311d49a99488ab448a1a9f7e6a", "KaltenbrunnerNuremberg", "Jinga-Bula-Jing-Jing", "Rundreise-Billett-Lied"].map(title => recTitle({title})));
+    assert.deepEqual(r, ["Yula in louvre abu dhabi", "Aufnahme vom 11.05.1947, Teil 2", "Air Raid · 27.10.1938", "Paul Stampa", "Address to Congress", "Kaltenbrunner Nuremberg", "Jinga-Bula-Jing-Jing", "Rundreise-Billett-Lied"]); assert.deepEqual(p.errs, []);
+  },
   "Offline und lahmes Netz": async () => {
     const p = await page("#1962/500", {sw: true}); await until(p, () => navigator.serviceWorker.controller); await p.reload(); await until(p, () => catalog[1962]); await p.waitForTimeout(1500);
     await p.context().setOffline(true); await p.reload(); await until(p, () => STATIONS.length > 3, null, 8000); assert.deepEqual(p.errs, []);

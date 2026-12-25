@@ -97,6 +97,11 @@ function recTitle(t) {
   s = s.replace(/^R?adio 100: Festival 2017: (Hörstation: )?/, "Radio 100: ").replace(/^Radio 100: (?=Radio 100|Radio Glasnost)/, "").replace(/(Glasnost) (19\d\d)(\d\d)(\d\d)?\b/, (_, g, y, m, d) => `${g} · ${d ? d + "." : ""}${m}.${y}`);
   s = s.replace(/^(.+?) - (.+) - (19\d\d) (\p{Lu}[\p{L} .-]+)$/u, "$1: $2 ($3, mit $4)").replace(/(\d\d)-(\d\d)-(19\d\d)/, (x, d, m, y) => +m <= 12 ? `${d}.${m}.${y}` : x).replace(/\s+-\s+\((DE|AT|CH), ?([^)]*)\)?$/, " ($2)");   // Theater-Mitschnitte und Sportreportagen
   if (/^(to be deleted|test upload!*|untitled)$/i.test(s)) s = "Aufnahme ohne Titel";
+  // Dateinamen und Katalognummern, die als Titel im Archiv stehen
+  s = s.replace(/\s+-\s+DPLA\s+-\s+[0-9a-f]{20,}$/, "").replace(/^Gv (19\d\d)(\d\d)(\d\d) \d\d (\d\d)$/, (_, y, m, d, n) => `Aufnahme vom ${d}.${m}.${y}, Teil ${+n}`).replace(/^(\d\d)(0[1-9]|1[0-2])([0-2]\d|3[01]) (\p{Lu}.*)$/u, "$4 · $3.$2.19$1");
+  if (/Schellack \d{4}\)/.test(raw)) s = s.replace(/(\s+(Berliner|Columbia))?\s+\d{5,}( ?X)?$/, "");
+  if (!s.includes(" ") && (/^[a-z]+(-[a-z0-9]+){2,}$/.test(s) || s.split("-").length > 6 && s.length / s.split("-").length > 4)) s = s.replace(/-\d{5,}$/, "").replace(/-/g, " ").replace(/^\p{Ll}/u, c => c.toUpperCase());
+  if (!s.includes(" ") && s.length > 14) s = s.replace(/(\p{Ll})(\p{Lu})/gu, "$1 $2").replace(/(\p{Ll})(19\d\d)/u, "$1 $2 ").trim();
   const m = s.match(/^(.*?)[\s(\[,-]*\b(1[89]\d\d|20\d\d)[-. ](0[1-9]|1[0-2])[-. ](0[1-9]|[12]\d|3[01])\b[\s)\],:-]*(.*)$/);
   if (m) {
     d = `${m[4]}.${m[3]}.${m[2]}`; const show = m[1].replace(new RegExp("^" + m[2] + "\\s+"), "").replace(/[\s:–-]+$/, ""), rest = m[5].replace(/^\d{4}Z?\s+/, "");
@@ -827,8 +832,16 @@ function skin() {
   document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : E.key === "antike" ? "Rolle" : E.key === "2100" ? "Frequenz" : "Sender";
 }
 const FLAT = matchMedia("(orientation:landscape) and (max-height:500px)");   // Handy quer: Radio links, Sendertasten und Zeitwalze rechts daneben
+const WIDE = matchMedia("(orientation:landscape) and (min-width:1100px) and (min-height:501px)");   // Computer und Tablet quer: ebenso nebeneinander, das Radio darf dabei wachsen
+function fitWide(st) {
+  const radio = $("radio"), room = document.querySelector(".room"); room.style.paddingBottom = "14px";
+  document.body.style.setProperty("--dockh", $("dock").offsetHeight + "px"); st.style.cssText = "";
+  const w = Math.max(...[...radio.children].map(c => c.offsetWidth), 1), h = st.offsetHeight, k = clamp(Math.min((innerHeight - 40) / h, (room.clientWidth - 40) / w), .6, 1.5);
+  st.style.transform = `scale(${k.toFixed(4)})`; st.style.transformOrigin = "50% 0"; st.style.marginTop = Math.max(0, (innerHeight - 40 - h * k) / 2) + "px"; st.style.marginBottom = (k - 1) * h + "px";
+}
 function fitRadio() {   // Radio so weit verkleinern, dass es samt Sendertasten über die Zeitwalze passt – ohne Scrollen
   const st = document.querySelector(".stage"), tn = document.querySelector(".tuner"), flat = FLAT.matches, narrow = flat || innerWidth <= 720, w0 = $("glass").clientWidth, avail = flat ? innerHeight - 14 : innerHeight - $("dock").offsetHeight - tn.offsetHeight - (narrow ? 26 : 44);
+  if (WIDE.matches) { fitWide(st); ARM.stale(); return $("glass").clientWidth !== w0; }
   let k = 1; st.style.cssText = "";
   for (let i = 0; i < 4; i++) {
     const h = st.offsetHeight, q = clamp(avail / h, flat ? .4 : narrow ? .66 : .6, 1); if (Math.abs(q - k) < .004) break; k = q;
@@ -843,7 +856,7 @@ function placeRadio(smooth, again) {   // Radio so hinschieben, dass die Sendert
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const t = document.querySelector(".tuner"); if (!t) return; if (fitRadio()) { buildScale(); update(); }
     const y = t.getBoundingClientRect().bottom + scrollY - (innerHeight - $("dock").offsetHeight - 10);
-    scrollTo({top: FLAT.matches ? 0 : Math.max(0, y), behavior: smooth ? "smooth" : "auto"});
+    scrollTo({top: FLAT.matches || WIDE.matches ? 0 : Math.max(0, y), behavior: smooth ? "smooth" : "auto"});
     if (!again) setTimeout(() => placeRadio(smooth, true), 450);   // nach dem Nachladen von Schrift/Skala noch einmal nachjustieren
   }));
 }

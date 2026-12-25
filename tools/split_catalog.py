@@ -91,7 +91,15 @@ YEAR = {"ia:calodsjh_000002": 1963, "ia:C181_19xx-Lebenbaum_Peter": None, "ia:e7
         "ia:ntscvcrplayingpalspeedthefourseasonsdececember1963": None, "ia:die-letzte-schurkerei": 1989, "ia:1919ABaseballOpera": 1981,
         "ia:BlueVelvetOSTflac": 1986, "ia:1999-01-12-rense-radio-jordan-maxwell-end-times-never-change": None}
 
+# Beim Einlesen im Archiv verlorene Buchstaben
+SPELL = {"M\ufffdxico Espa\ufffda": "México España", "Nan\ufffd": "Naná"}
+
 def resort(cat):
+    for y in [k for k in cat if k.isdigit()]:
+        for l in cat[y].values():
+            for t in l:
+                for bad, good in SPELL.items():
+                    if bad in t["title"]: t["title"] = t["title"].replace(bad, good)
     move = []
     for y in [k for k in cat if k.isdigit()]:
         for k, l in cat[y].items():

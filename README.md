@@ -25,6 +25,9 @@ Deutsche Wortaufnahmen (1945–1990) ergänzt `tools/add_german.py`. Die Suche n
 Aufnahmen, die im Archiv unter einem falschen Jahr stehen, korrigiert die Liste `YEAR` in `tools/split_catalog.py`.
 Die Dateien erzeugt `python3 tools/split_catalog.py` aus `catalog.json`; nach jeder Änderung am Katalog ausführen (das wöchentliche Update macht es selbst).
 
+## Zweige
+Entwickelt und veröffentlicht wird nur auf `main`.
+
 ## Lokal starten
     python3 -m http.server 8000     # dann http://localhost:8000/
 
