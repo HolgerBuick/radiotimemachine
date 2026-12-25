@@ -25,6 +25,14 @@ const st = p => p.evaluate(() => { const s = nearest(); return {id: s.track.id, 
 const longOne = (p, min = 1200, max = 1700) => p.evaluate(([a, b]) => { for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.d > a && t.d < b); if (i >= 0) { playTrack(s, i); return s.tracks[i].id; } } }, [min, max]);
 
 const TESTS = {
+  "Im Rahmen des Baukastens": async () => {   // folgt einem neuen #… ohne Neuladen und meldet nur, was hier gedreht wurde
+    const p = await page("#1953/500"); assert.equal(await p.evaluate(() => RAHMEN), false);
+    await p.evaluate(() => { window.post = []; addEventListener("message", e => post.push(e.data)); const f = document.createElement("iframe"); f.id = "r"; f.style = "position:fixed;inset:0;width:390px;height:330px;z-index:999"; f.src = location.pathname + "?rahmen#mond"; document.body.append(f); });
+    const f = await (await p.waitForSelector("#r")).contentFrame(); await until(p, () => post.some(m => m.method === "bereit")); await until(f, () => special === "mond"); await f.waitForTimeout(900);
+    assert(await f.evaluate(() => !FLAT.matches)); await f.evaluate(() => { window.gleich = 1; location.replace("#1963"); }); await until(f, () => !special && year === 1963); await f.waitForTimeout(900);
+    assert.deepEqual(await p.evaluate(() => post.filter(m => m.method === "gewaehlt")), []); await f.evaluate(() => setYear(1961)); await until(p, () => post.some(m => m.method === "gewaehlt"));
+    assert.deepEqual(await p.evaluate(() => post.filter(m => m.method === "gewaehlt").map(m => m.params)), [{wert: "1961"}]); assert.equal(await f.evaluate(() => gleich), 1); assert.deepEqual(p.errs, []);
+  },
   "Chronik und Teil 1": async () => {
     const p = await page("#1953/500");
     for (const y of [1936, 1953, 1968]) { const r = await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1000)); const L = STATIONS.filter(s => s.tag === "Chronik"), k = L[0]?.tracks.map(dayKey) || []; return {n: L.length, len: k.length, sorted: k.every((x, i) => !i || x >= k[i - 1]), all: Object.values(catalog[y]).flat().filter(t => t.p === "c").length}; }, y); assert.equal(r.n, 1, `${y}: ${r.n} Chroniken`); assert(r.sorted && r.len >= r.all && r.all > 20, `${y}: ${JSON.stringify(r)}`); }

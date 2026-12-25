@@ -10,7 +10,7 @@ function skin() {
   $("brand").textContent = (special && modeTxt(special).brand) || E.brand; $("eraName").textContent = (special && modeTxt(special).era) || E.name;
   document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : E.key === "antike" ? "Rolle" : E.key === "2100" ? "Frequenz" : "Sender";
 }
-const FLAT = matchMedia("(orientation:landscape) and (max-height:500px)");   // Handy quer: Radio links, Sendertasten und Zeitwalze rechts daneben
+const FLAT = matchMedia("(orientation:landscape) and (min-width:560px) and (max-height:500px)");   // Handy quer: Radio links, Sendertasten und Zeitwalze rechts daneben
 const WIDE = matchMedia("(orientation:landscape) and (min-width:1100px) and (min-height:501px)");   // Computer und Tablet quer: ebenso nebeneinander, das Radio darf dabei wachsen
 function fitWide(st) {
   const radio = $("radio"), room = document.querySelector(".room"); room.style.paddingBottom = "14px";
@@ -209,7 +209,13 @@ function powerOn(quiet) {   // Radio einschalten; Browser erlauben Ton erst nach
   if (on) return; if (quiet && !volKept) vol = .3; $("power").onclick();
   if (ctx && ctx.state !== "running") { const go = () => { ctx.resume(); update(); removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true); }; addEventListener("pointerdown", go, true); addEventListener("keydown", go, true); }
 }
-function saveHash() { history.replaceState(null, "", `#${special || year}/${Math.round(tune * 1000)}`); }
+// Im Baukasten (anderes Projekt, gleiche Adresse) läuft die Seite in einem Rahmen: sie folgt seinem #… und meldet, wohin gedreht wurde
+const RAHMEN = parent !== window, melde = (method, params) => { if (RAHMEN) parent.postMessage({jsonrpc: "2.0", method, params}, location.origin); };
+let gemeldet = "";
+function saveHash() {
+  const wert = String(special || year); history.replaceState(null, "", `#${wert}/${Math.round(tune * 1000)}`);
+  if (wert !== gemeldet) melde("gewaehlt", {wert: gemeldet = wert});
+}
 let deep = null;   // Link auf eine bestimmte Aufnahme (#1963/~id) oder einen Live-Sender (#live/~uuid@Breite,Länge)
 function readHash() {
   deep = null; startSpecial = false; const m = location.hash.match(/^#(\d{4}|[a-z0-9][a-z0-9-]*)(?:\/(?:~(.+)|(\d{1,4})))?$/);
@@ -269,6 +275,7 @@ $("share").onclick = e => shareNow(e.currentTarget);
 
 async function boot() {
   readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadIndex();
+  melde("bereit"); gemeldet = String(startSpecial || year);
   if (!startSpecial) { await loadYear(year); needYear(); } else setTimeout(() => loadYear(year), 8000);   // Live zuerst: das Jahr kommt nach, wenn die Leitung frei ist
   placeRadio(false);
   if (deep && !deep.live) return playFrom(deep);
@@ -278,7 +285,7 @@ async function boot() {
   if (intro) setTimeout(() => powerOn(true), 2400); else { tune = t; update(); if (deep) powerOn(); }
 }
 addEventListener("hashchange", async () => {   // Link geöffnet, während die App schon läuft
-  const was = year; readHash(); const y = year; year = was; introNext = false; if (deep && !deep.live) return playFrom(deep);
+  const was = year; readHash(); const y = year; gemeldet = String(startSpecial || y); year = was; introNext = false; if (deep && !deep.live) return playFrom(deep);
   if (startSpecial) { if (special === "live" && startSpecial === "live") GLOBE.start(globeArrived, false); await setSpecial(startSpecial); } else setYear(y);
   if (deep) powerOn();
 });
