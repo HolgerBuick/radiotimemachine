@@ -11,6 +11,7 @@ catalog.json bleibt die Quelle; nach jeder Änderung daran dieses Skript ausfüh
 import json, os, re, shutil
 from datetime import date, timedelta
 import kurztexte   # deutsche Kurztexte aus kurztexte.txt
+from block import blocked
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data")
 ISO = re.compile(r"(?<!\d)(19\d\d)[-_. ]?(0[1-9]|1[0-2])[-_. ]?(0[1-9]|[12]\d|3[01])(?!\d)")
@@ -122,7 +123,7 @@ def main():
         for k, l in cat[y].items():
             out[k] = []
             for t in l:
-                if t.get("gone") or t["id"] in seen: continue   # nicht abrufbar bzw. dieselbe Aufnahme nicht zweimal im selben Jahr
+                if t.get("gone") or t["id"] in seen or blocked(t): continue   # nicht abrufbar, doppelt im selben Jahr oder gesperrter Inhalt
                 seen.add(t["id"]); t = tidy(t, y, k); kurztexte.add(t, y, k == "kultur"); n += len(t.get("parts", [0])); out[k].append(t); d = day_of(t["title"], int(y), t.get("lang") == "de") or (date.fromisoformat(t["date"]) if str(t.get("date", ""))[:4] == y else None)   # sonst der Aufnahmetag der Platte
                 if d: days.setdefault(d.strftime("%m-%d"), {})[t["id"]] = {**t, "station": y, "date": d.isoformat()}
         dump(os.path.join(OUT, "years", y + ".json"), out)

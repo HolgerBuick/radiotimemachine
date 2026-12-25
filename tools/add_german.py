@@ -64,7 +64,7 @@ def item(y, d, r):
         if n.lower().endswith(".mp3") and L >= 60 and L <= 4 * 3600 and 0 < size <= 130e6 and f.get("private") != "true": fs.append((n, L, size))
     if not fs: return None
     n, L, _ = sorted(fs)[0]; q = urllib.parse.quote(n); ident = d["identifier"]; md = m.get("metadata") or {}
-    t = re.sub(r"^\*", "", txt(d["title"])).strip(); parts = len(fs)
+    t = re.sub(r"^\*", "", txt(d["title"])).strip()
     e = {"id": "ia:" + ident, "title": t[:140], "url": f"https://archive.org/download/{ident}/{q}", "source": "https://archive.org/details/" + ident, "license": d.get("licenseurl") or "unklar",
          "lang": "de", "g": 1, "d": round(L), "c": clean(d.get("creator"), 80)}
     if m.get("d1") and m.get("dir"): e["u2"] = f"https://{m['d1']}{m['dir']}/{q}"

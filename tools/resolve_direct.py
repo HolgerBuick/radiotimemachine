@@ -8,7 +8,7 @@ Die App spielt zuerst "u2" (sofort) und fällt bei einem Fehler auf den normalen
   python3 tools/resolve_direct.py            # nur fehlende auflösen
   python3 tools/resolve_direct.py --refresh  # alle neu auflösen
 """
-import argparse, json, os, sys, threading, urllib.request, urllib.error
+import argparse, json, os, threading, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,7 +22,7 @@ def resolve(url):
     for _ in range(2):
         try:
             req = urllib.request.Request(url, headers=UA, method="HEAD")
-            with OPENER.open(req, timeout=40) as r:
+            with OPENER.open(req, timeout=40):
                 return None   # keine Weiterleitung
         except urllib.error.HTTPError as e:
             if e.code in (301, 302, 303, 307, 308):

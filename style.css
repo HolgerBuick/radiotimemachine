@@ -47,34 +47,20 @@ body.off .eye b{filter:brightness(.12)}
 .smeter i{position:absolute;left:50%;bottom:-6px;width:2px;height:46px;margin-left:-1px;background:#b0201a;transform-origin:50% 100%;transform:rotate(var(--s,-48deg));transition:transform .15s}
 .meter{flex-direction:column;gap:3px;justify-content:center}.meter i{display:block;width:34px;height:7px;background:#2a2a2a;border-radius:1px}
 .meter i.lit{background:#4dff7a;box-shadow:0 0 6px #4dff7a}.meter i.lit:nth-child(-n+2){background:#ff5a3a;box-shadow:0 0 6px #ff5a3a}
-.card{margin:20px auto 0;max-width:760px;padding:14px 18px;background:#f4ecd8;color:#2a2418;border-radius:3px;box-shadow:0 8px 16px #0006;font-family:'Courier New',monospace;font-size:.9rem;transform:rotate(-.4deg)}
-.card #meta{margin-top:6px;font-size:.78rem;opacity:.8}.card a{color:#7a1f1f}.card .lic{display:inline-block;padding:0 6px;border:1px solid;border-radius:3px;margin-right:6px}
-.foot{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:.78rem;color:#fff9}
-.foot button{font:inherit;background:#fff2;color:#fffd;border:1px solid #fff4;border-radius:4px;padding:6px 10px;cursor:pointer}.foot a{color:#fff}
+
 body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:blur(2px) brightness(1.7)}100%{filter:none}}
 
 /* ===== Zeitmaschinen-Leiste (immer unten, gehört nicht zum Radio) ===== */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#26211b,#0c0a08);border-top:3px solid #b8923f;box-shadow:0 -10px 30px #000c;font-family:'Courier New',monospace;color:#e9c46a;-webkit-user-select:none}
 .dockin{max-width:900px;margin:0 auto}
-.dockhead{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+
 .dtitle{letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;opacity:.85}
 .dyear{font-size:2.1rem;font-weight:700;color:#ffb347;text-shadow:0 0 12px #ff8c1a;line-height:1;min-width:4.2ch}
 .dera{font-size:.72rem;opacity:.7;margin-left:auto;text-align:right}
-.dockrow{display:flex;align-items:center;gap:8px}
-.stnrow{margin-top:2px;padding-bottom:2px}.step.wide{flex:0 0 auto;padding:9px 14px;letter-spacing:.06em}
+
 .stnname{flex:1;text-align:center;font-size:.85rem;color:#ffd58a;text-shadow:0 0 8px #ff8c1a88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .step{font:700 .8rem 'Courier New',monospace;color:#e9c46a;background:linear-gradient(#3a3228,#1a1612);border:1px solid #b8923f;border-radius:5px;padding:10px 9px;cursor:pointer;min-width:44px}
 .step:active{transform:translateY(1px)}
-.sliderwrap{position:relative;flex:1;padding-bottom:16px}
-#yearSlider{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer;touch-action:pan-y}
-#yearSlider::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(#000,#2a241c);box-shadow:inset 0 1px 3px #000,0 1px 0 #b8923f88}
-#yearSlider::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(#000,#2a241c);box-shadow:inset 0 1px 3px #000}
-#yearSlider::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:44px;margin-top:-17px;border-radius:5px;border:1px solid #5a4210;background:repeating-linear-gradient(90deg,#0000 0 3px,#0003 3px 4px),linear-gradient(#f5d37a,#b8923f 55%,#8a6a20);box-shadow:0 4px 8px #000a}
-#yearSlider::-moz-range-thumb{width:28px;height:44px;border-radius:5px;border:1px solid #5a4210;background:linear-gradient(#f5d37a,#b8923f 55%,#8a6a20);box-shadow:0 4px 8px #000a}
-#yearSlider:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
-.ticks{position:absolute;left:15px;right:15px;bottom:0;height:16px;pointer-events:none}
-.ticks span{position:absolute;transform:translateX(-50%);font-size:.62rem;opacity:.75}
-.ticks span::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:5px;background:#e9c46a}
 
 /* ===== 1920er: Batterie-Empfänger, Holzkasten, Ebonit-Frontplatte ===== */
 [data-era="1920"]{--ink:#2a1c0a;--needle:#c0281c;--mark:#fff;--glow:#ffb347;--lamp:radial-gradient(ellipse at 50% 130%,#ffb347aa,transparent 70%);--knobbg:radial-gradient(circle at 35% 30%,#f4f4f4,#8a8a8a);
@@ -110,7 +96,6 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
 [data-era="1900"] .cap{background:repeating-conic-gradient(#0000 0 5deg,#0002 5deg 10deg)}[data-era="1900"] .cap::after{background:#111}
 [data-era="1900"] .kw label,[data-era="1900"] .power label{color:#e0bb6a}
 
-
 /* Plattenteller statt Skala */
 [data-era="1900"] .glass{background:radial-gradient(ellipse at 50% 40%,#3a2a18,#120b05);border-color:#b08a38 #6e4f18 #4b3410 #8a6a28;height:150px}
 [data-era="1900"] .scale,[data-era="1900"] #needle,[data-era="1900"] .glare,[data-era="1900"] .lampglow,[data-era="1900"] .eye,[data-era="1900"] .smeter,[data-era="1900"] .meter{display:none}
@@ -121,7 +106,6 @@ body.warp .glass{animation:warp .9s}@keyframes warp{0%{filter:none}30%{filter:bl
 body.off[data-era="1900"] .glass::before,[data-era="1900"].off .glass::before{animation-play-state:paused}
 @keyframes rtmspin{to{transform:rotate(360deg)}}
 [data-era="1900"] .readout .freq{letter-spacing:.06em}
-[data-era="1900"] .card{background:#e9dcb8;color:#2a1c0a;border:2px solid #8a6a2a;border-radius:2px;font-family:Georgia,serif;transform:none}
 
 /* ===== 1931: Kathedral-Radio ===== */
 [data-era="1931"]{--ink:#3a2610;--needle:#a81e14;--mark:#f0d894;--glow:#ffc15a;--lamp:radial-gradient(ellipse at 50% 130%,#ffc15a99,transparent 70%);--knobbg:radial-gradient(circle at 35% 30%,#7a4a22,#1f0f05);
@@ -233,7 +217,7 @@ body.off[data-era="1900"] .glass::before,[data-era="1900"].off .glass::before{an
 [data-era="antike"] .cap::after{background:#2c1a08;width:5px;border-radius:0}
 [data-era="antike"] .kw label,[data-era="antike"] .power label{color:#3b2410;font-weight:700}
 [data-era="antike"] .power span{border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9b86a,#7a4a1a)}[data-era="antike"] .power span::after{border-color:#2c1a08;border-top-color:transparent}
-[data-era="antike"] .card{background:linear-gradient(#ecdcae,#d9c387);color:#3b2410;border:2px solid #8a6a2a;border-radius:3px 3px 12px 12px/3px 3px 18px 18px;box-shadow:0 8px 0 -4px #b99a62,0 12px 18px #0006;font-family:'Palatino Linotype',Palatino,serif}
+
 @media(max-width:720px){[data-era="antike"] .front{grid-template-columns:22px 1fr 22px}[data-era="antike"] .dialrow{grid-template-columns:1fr}[data-era="antike"] .glass{margin:0 10px}}
 
 /* ===== Zukunft: Holo-Resonator ===== */
@@ -262,11 +246,11 @@ body.off[data-era="1900"] .glass::before,[data-era="1900"].off .glass::before{an
 [data-era="2100"] .cap::after{background:#ff3df2;box-shadow:0 0 8px #ff3df2;height:14px;top:5px}
 [data-era="2100"] .kw label,[data-era="2100"] .power label{color:#0ff;text-shadow:0 0 6px #0ff;letter-spacing:.3em}
 [data-era="2100"] .power span{background:radial-gradient(circle,#06202e,#02070d);border:2px solid #0ff;box-shadow:0 0 12px #0ff8}[data-era="2100"] .power span::after{border-color:#ff3df2;border-top-color:transparent;filter:drop-shadow(0 0 4px #ff3df2)}
-[data-era="2100"] .card{background:linear-gradient(160deg,#04131fdd,#12062ccc);color:#8ff3ff;border:1px solid #0ff9;border-radius:18px;box-shadow:0 0 22px #0ff4,inset 0 0 18px #0ff2;font-family:'Orbitron','Eurostile','Segoe UI',Arial,sans-serif}
+
 @media(max-width:720px){[data-era="2100"] .front{grid-template-columns:1fr}[data-era="2100"] .speaker{display:none}[data-era="2100"] .dialrow{grid-template-columns:1fr}[data-era="2100"] .eye{justify-self:center}[data-era="2100"] .cabinet{border-radius:30px 30px 44px 44px/30px 30px 24px 24px}}
 
 @media(max-width:720px){
- .ticks span:nth-child(even){display:none}
+ 
  .glass{height:116px}.stn{font-size:.58rem}.stn small{display:none}.stn.row1{top:30px}.num{font-size:.58rem}
  .knob,[data-era] .knob{width:66px!important;height:66px!important}[data-era] .knob.small{width:46px!important;height:46px!important}
  [data-era="1920"] .knob::before{display:none}
@@ -274,10 +258,9 @@ body.off[data-era="1900"] .glass::before,[data-era="1900"].off .glass::before{an
  [data-era="1949"] .front,[data-era="1960"] .front{grid-template-columns:1fr}[data-era="1949"] .speaker.l{min-height:80px}[data-era="1960"] .speaker.l{aspect-ratio:auto;height:90px;border-radius:50px}
  [data-era="1970"] .front{grid-template-columns:1fr}[data-era="1970"] .speaker{display:none}[data-era="1970"] .dialrow,[data-era="1980"] .dialrow,[data-era="1949"] .dialrow,[data-era="1960"] .dialrow{grid-template-columns:1fr}
  .eye{width:64px;height:64px}.eye b,.eye i{inset:8px}[data-era="1949"] .eye{justify-self:center}.meter{flex-direction:row-reverse}.meter i{width:12px;height:18px}
- .step.wide{padding:9px 8px;font-size:.68rem}.stnname{font-size:.72rem}.keys button{font-size:.56rem}.dtitle{display:none}.dera{font-size:.6rem}.step{min-width:38px;padding:9px 6px}
+ .stnname{font-size:.72rem}.keys button{font-size:.56rem}.dtitle{display:none}.dera{font-size:.6rem}.step{min-width:38px;padding:9px 6px}
  [data-era="1960"] .stage{padding-top:90px}
 }
-
 
 .dock.special .dyear{color:#cfd6e2;text-shadow:0 0 10px #5b6a86}
 
@@ -285,28 +268,12 @@ body.off[data-era="1900"] .glass::before,[data-era="1900"].off .glass::before{an
 
 .keys button{min-width:0}.keys,.panel,.dialrow,.dial,.front{min-width:0}
 
-.card[hidden]{display:none}
 .dock.special .dyear{white-space:nowrap;font-size:1.6rem;min-width:0}
 
 /* Infokarte im Stil der jeweiligen Epoche */
-.card{transition:background .3s,color .3s}
-[data-era="1920"] .card{background:#e9dcb8;color:#2a1c0a;border:2px solid #8a6a2a;border-radius:2px;font-family:Georgia,'Times New Roman',serif;letter-spacing:.02em;box-shadow:0 8px 16px #0007,inset 0 0 0 3px #e9dcb8,inset 0 0 0 4px #8a6a2a}
-[data-era="1931"] .card{background:#c8a064;color:#2b1808;border:3px double #5a3a14;border-radius:3px;font-family:Georgia,serif;box-shadow:0 8px 16px #0007,inset 0 1px 0 #fff5}
-[data-era="1939"] .card{background:#2a1a10;color:#e8c88a;border:1px solid #8a6a3a;border-radius:6px;font-family:Georgia,serif;transform:none;box-shadow:0 8px 16px #0008,inset 0 1px 0 #fff2}
-[data-era="1939"] .card a,[data-era="1931"] .card a{color:#a81e14}[data-era="1939"] .card a{color:#ffb347}
-[data-era="1949"] .card{background:#f1e6c6;color:#3a2a1c;border-radius:10px;border:2px solid #b89a5a;font-family:Georgia,serif;transform:none}
-[data-era="1960"] .card{background:#f2efe6;color:#222;border-radius:14px;border:1px solid #cfc9b8;font-family:Helvetica,Arial,sans-serif;transform:none;box-shadow:0 6px 14px #0005}
-[data-era="1960"] .card a{color:#c0281c}
-[data-era="1970"] .card{background:linear-gradient(#3a2a1c,#2a1c10);color:#ffd9a0;border:1px solid #6a4a2a;border-radius:4px;font-family:Helvetica,Arial,sans-serif;text-transform:none;transform:none;box-shadow:0 8px 16px #0008,inset 0 1px 0 #fff2}
-[data-era="1970"] .card a{color:#ff8c1a}
-[data-era="1980"] .card{background:#050a06;color:#7dff9d;border:1px solid #1d5a2e;border-radius:3px;font-family:'Courier New',monospace;transform:none;text-shadow:0 0 6px #4dff7a88;box-shadow:0 0 18px #0cff7a22,inset 0 0 20px #0cff7a11}
-[data-era="1980"] .card a{color:#b6ffc8}
-.card #title{line-height:1.35}
-
-.ticks span.ico{display:block!important;font-size:.85rem;opacity:.95}
 
 /* ===== Menü: historische Momente ===== */
-.menubtn{background:none;border:1px solid #c9a24a88;color:#f0d78a;border-radius:6px;font-size:1.25rem;line-height:1;padding:4px 10px;cursor:pointer;margin-right:10px}
+
 .momentmenu{position:fixed;left:0;right:0;bottom:176px;max-height:62vh;overflow:auto;z-index:20;margin:0 auto;max-width:560px;background:#14110df2;border:1px solid #c9a24a;border-radius:10px 10px 0 0;padding:10px 12px;box-shadow:0 -10px 30px #000a;backdrop-filter:blur(6px)}
 .momentmenu[hidden]{display:none}
 .mmhead{display:flex;justify-content:space-between;align-items:center;color:#f0d78a}
@@ -321,7 +288,7 @@ body.off[data-era="1900"] .glass::before,[data-era="1900"].off .glass::before{an
 body.off .power span{animation:rtmpwr 2s ease-in-out infinite}
 @keyframes rtmpwr{50%{box-shadow:0 0 0 6px #ffd58a55,0 4px 8px #000a}}
 .stnname{white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-@media(max-width:720px){.step.wide .lbl{display:none}.step.wide{min-width:44px;padding:9px 12px;font-size:.9rem}.stnname{font-size:.78rem}}
+@media(max-width:720px){.stnname{font-size:.78rem}}
 
 /* ===== Zeitwalze (Dock) ===== */
 body{padding-bottom:190px}
@@ -345,7 +312,7 @@ body{padding-bottom:190px}
 .tminfo .dera{margin:0;text-align:left;font-size:.66rem;line-height:1.25}
 .tminfo .dhint{font-size:.6rem;opacity:.5}
 .momentbtn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:12px;cursor:pointer;color:#f6e2b0;font:inherit;background:radial-gradient(circle at 50% 0,#5a2a1a,#2a120c 70%);border:2px solid #c9a24a;box-shadow:0 4px 10px #000a,inset 0 1px 0 #fff3;text-align:center}
-.momentbtn .mbicons{font-size:1.15rem;letter-spacing:2px;filter:drop-shadow(0 0 4px #ffb34788)}.momentbtn .mbicons i{font-style:normal;display:inline-block;transform:rotate(-20deg)}
+
 .momentbtn b{font-size:.72rem;line-height:1.15;letter-spacing:.04em}.momentbtn small{font-size:.6rem;opacity:.75;color:#ffb347}
 .momentbtn[aria-expanded="true"]{background:radial-gradient(circle at 50% 0,#8a3a1a,#3a160c 70%);box-shadow:0 0 14px #ffb34788}
 .momentmenu{bottom:172px}
@@ -361,7 +328,7 @@ body{padding-bottom:190px}
  .drum{height:128px}.di.cur{font-size:1.8rem}
  .tuner .stnname{font-size:.82rem}.seek{width:52px;height:52px}
 }
-.momentbtn .mbicons{white-space:nowrap;font-size:1rem;letter-spacing:0}.momentbtn b{font-size:.68rem}
+.momentbtn b{font-size:.68rem}
 @media(max-width:720px){.momentbtn{padding:8px 4px}.momentbtn b{font-size:.62rem}}
 .stn .sn{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}.stn small{overflow:hidden;text-overflow:ellipsis}
 
@@ -457,14 +424,7 @@ body.globe .globebox{display:grid;justify-items:center;gap:10px;align-self:cente
 .ginfo{font:600 .72rem system-ui,sans-serif;letter-spacing:.03em;color:#7dff9d;text-shadow:0 0 8px #4dff7a88;text-align:center;max-width:300px}
 /* Stationstasten (Senderspeicher) */
 body.globe #keys.presets{display:grid!important;grid-template-columns:repeat(6,1fr);gap:5px}
-#keys .preset{height:auto;font-size:inherit;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:7px 3px 6px;border-radius:5px 5px 8px 8px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
- background:linear-gradient(#f4efe2,#cfc6b0 70%,#a89e86);color:#2a2418;border:1px solid #6a604a;box-shadow:0 4px 0 #4a4232,0 6px 8px #0008,inset 0 1px 0 #fff;transition:transform .08s,box-shadow .08s}
-#keys .preset i{font:800 .9rem Georgia,serif;font-style:normal}
-#keys .preset span{font:600 .55rem system-ui,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#keys .preset.empty span{color:#7a705a;font-weight:400}
-#keys .preset:active,#keys .preset.on{transform:translateY(3px);box-shadow:0 1px 0 #4a4232,0 2px 4px #0008,inset 0 1px 0 #fff}
-#keys .preset.on{background:linear-gradient(#fff6d0,#e8d58a 70%,#c9a24a)}
-#keys .preset.hold::after{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:3px;border-radius:2px;background:#c0392b;transform-origin:left;animation:hold .65s linear forwards}
+
 @keyframes hold{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* Skalenwalze (Achteck): Seitenanzeige und Umklappen */
 .pagebar{position:absolute;right:4px;top:6px;bottom:6px;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;pointer-events:none}
@@ -529,20 +489,12 @@ body.globe .volslider{display:flex;align-items:center;gap:6px;flex:1;margin:0 10
 .volslider input::-moz-range-thumb{width:16px;height:26px;border-radius:3px;cursor:pointer;background:repeating-linear-gradient(#ddd 0 2px,#888 2px 4px);border:1px solid #333}
 body.globe .readout{display:flex;align-items:center}
 /* ===== Skalenwalze: Nachbarflächen schauen oben und unten heraus ===== */
-.wpeek{display:none}
-body.globe .wpeek{display:flex;justify-content:center;align-items:center;width:92%;margin:0 auto;height:17px;border:0;cursor:pointer;padding:0;
- font:700 .58rem system-ui,sans-serif;letter-spacing:.08em;color:#7dff9dcc;text-shadow:0 0 6px #4dff7a66;
- background:linear-gradient(#0c1a10,#16301c);box-shadow:inset 0 0 0 1px #7dff9d33,0 2px 4px #0008}
-body.globe .wpeek.up{transform:perspective(160px) rotateX(48deg);transform-origin:50% 100%;border-radius:6px 6px 0 0;margin-bottom:-1px}
-body.globe .wpeek.dn{transform:perspective(160px) rotateX(-48deg);transform-origin:50% 0;border-radius:0 0 6px 6px;margin-top:-1px}
-body.globe .wpeek.dim{color:#7dff9d77}
-body.globe .wpeek:active{filter:brightness(1.5)}
-body.globe .wpeek span{animation:peekpulse 2.6s ease-in-out 3}
+
 @keyframes peekpulse{50%{text-shadow:0 0 12px #7dff9d;color:#c8ffd6}}
 body.globe .glass.nudge .scale{animation:nudge 1.6s ease-in-out}
 @keyframes nudge{20%{transform:rotateX(22deg)}45%{transform:rotateX(0)}65%{transform:rotateX(-14deg)}85%{transform:rotateX(0)}}
 body.globe .readout .freq{white-space:nowrap;font-size:1.15rem}body.globe .volslider{margin:0 6px}
-body.globe .wpeek{height:21px;font-size:.66rem}
+
 /* alte Platte abnehmen, dann neue auflegen */
 .dload.leaving{animation:dropout 1.05s cubic-bezier(.5,0,.7,.4) forwards;pointer-events:none}
 .dload.leaving .disc{animation-play-state:paused}
@@ -594,15 +546,9 @@ body.globe .wpeek{height:21px;font-size:.66rem}
 @media(max-width:720px){.sleeve{flex-basis:98px;height:106px}}
 .sleeve.out::before{opacity:1!important}.sleeve i{top:19px}
 /* ===== Skalenwalze als sichtbarer Zylinder mit Rändelrad ===== */
-.dwheel{display:none}
+
 body.globe .dial{position:relative}
-body.globe .dwheel{display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:absolute;right:0;top:-2px;width:26px;bottom:var(--rh,38px);border-radius:13px/22px;cursor:ns-resize;touch-action:none;z-index:4;padding:3px 0;
- font-size:.55rem;color:#0c1a10;text-shadow:0 1px 0 #fff6;
- background:linear-gradient(90deg,#000a,#0000 30%,#fff3 45%,#0000 60%,#000c),linear-gradient(#000c,#0000 22%,#0000 78%,#000c),
-  repeating-linear-gradient(180deg,#e9e9e9 0 2px,#8a8a8a 2px 4px,#3a3a3a 4px 6px);background-position:0 0,0 0,0 var(--wp,0px);
- box-shadow:0 0 0 1px #111,0 3px 6px #000a}
-body.globe .dwheel.spin{transition:background-position .35s cubic-bezier(.3,1.4,.5,1)}
-body.globe .dwheel span{background:#7dff9d;border-radius:50%;width:13px;height:13px;display:grid;place-items:center;box-shadow:0 0 6px #4dff7a}
+
 /* Zylinder-Schattierung der Skala: gewölbt, oben und unten im Dunkel verschwindend */
 body.globe .glass::before{height:28%!important;background:linear-gradient(#000e,#0000)!important}
 body.globe .glass::after{height:28%!important;background:linear-gradient(#0000,#000e)!important}
@@ -612,7 +558,6 @@ body.globe .glass .scale::after{content:"";position:absolute;left:0;right:0;top:
 body.globe .glass.favface{background-color:#1d1606}
 body.globe .glass.favface .scale{filter:sepia(1) saturate(3) hue-rotate(-12deg) brightness(1.05)}
 body.globe .pagebar{right:4px}
-body.globe .glass.favface ~ .wpeek,body.globe .glass.favface + .wpeek{color:#ffd23a}
 
 /* Skalenwalze: beim Öffnen des Weltempfängers einmal anwippen */
 body.globe .glass.nudge .scale{animation:nudge2 1.4s cubic-bezier(.4,0,.3,1)}
@@ -662,8 +607,7 @@ body.off[data-era="1900"] .crank{animation-play-state:paused}
 .labelbox a{font:.75rem system-ui,sans-serif;color:#c9a24a}.labelbox small{font:.65rem system-ui,sans-serif;color:#9a8a6a}
 
 /* Rechtliche Hinweise */
-.foot .legal{font:.72rem system-ui,sans-serif;color:#a8987a;text-decoration:none;border-bottom:1px dotted #a8987a88}
-.card .report{opacity:.75;font-size:.85em}
+
 .nsnote{margin-top:6px;padding:5px 8px;border-left:3px solid #c0392b;background:#c0392b22;font:.72rem/1.35 system-ui,sans-serif;color:#f3d9c8}
 .nsnote a{color:#ffb0a0}
 /* Schiebeleiste des Plattenstapels: Messing auf dunklem Holz statt Weiß */
@@ -833,3 +777,4 @@ button:active,[role="button"]:active{filter:brightness(1.18)}
 }
 /* 320–360 px: „☰ Liste“ und die Sendernummer nie abschneiden */
 @media(max-width:360px){.tunerinfo small{display:flex!important;flex-wrap:wrap;justify-content:center;column-gap:5px;letter-spacing:0;white-space:normal}.tunerinfo small b{white-space:nowrap}}
+[role=dialog]:focus{outline:none}

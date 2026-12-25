@@ -284,6 +284,14 @@ const TESTS = {
     await p.focus("#meta a[href^='http']"); await p.context().route(/archive\.org\/details/, r => r.fulfill({body: "ok"})); await p.keyboard.press("Enter"); await p.waitForTimeout(500); assert(await p.evaluate(() => $("progSheet").hidden), "Enter auf dem Link öffnet die Senderliste");
     await p.evaluate(() => setSpecial("live")); await p.waitForTimeout(2000); assert.deepEqual(csp, []); assert.deepEqual(p.errs, []);
   },
+  "Fenster per Tastatur": async () => {
+    const p = await page("#1962/500");
+    for (const [open, box] of [["#infoBtn", "infoSheet"], ["#menuBtn", "momentMenu"], ["#tunerInfo", "progSheet"]]) {
+      await p.focus(open); await p.keyboard.press("Enter"); await until(p, id => !$(id).hidden && $(id).contains(document.activeElement), box, 5000);
+      await p.keyboard.press("Escape"); await until(p, s => $(s[0]).hidden && document.activeElement === document.querySelector(s[1]), [box, open], 5000);
+    }
+    assert.deepEqual(p.errs, []);
+  },
   "Offline und lahmes Netz": async () => {
     const p = await page("#1962/500", {sw: true}); await until(p, () => navigator.serviceWorker.controller); await p.reload(); await until(p, () => catalog[1962]); await p.waitForTimeout(1500);
     await p.context().setOffline(true); await p.reload(); await until(p, () => STATIONS.length > 3, null, 8000); assert.deepEqual(p.errs, []);

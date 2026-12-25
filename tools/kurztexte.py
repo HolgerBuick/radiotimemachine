@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Deutsche Kurztexte (kurztexte.txt) den Aufnahmen zuordnen. split_catalog.py ruft das auf; direkt gestartet zeigt es alle Zuordnungen zum Gegenlesen."""
-import datetime, json, pathlib, re, sys
+import datetime, json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MON = {m: i + 1 for i, m in enumerate("january february march april may june july august september october november december".split())}
 D = [(re.compile(r"(?<!\d)(19\d\d|20\d\d)[-_. ](\d\d)[-_. ](\d\d)(?!\d)"), "ymd"), (re.compile(r"(?<!\d)(\d\d)\.(\d\d)\.(19\d\d|20\d\d)(?!\d)"), "dmy"), (re.compile(r"(?<!\d)(\d{1,2})[-_/ ](\d{1,2})[-_/ ](19\d\d)(?!\d)"), "mdy"),

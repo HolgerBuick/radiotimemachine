@@ -40,7 +40,7 @@ def title(name, D, miss):
     s = re.sub(r"\(\d+m \d+s\)", "", s); hour = ""; s = re.sub(r"\brep\.(?=\w)", "rep. ", s); s = re.sub(r"^(\d\d\.\d\d)\.(?=[a-z])", r"\1 ", s); s = re.sub(r"^[1-5] (?=kurt|konrad|bundestag|r )", "", s); h = re.match(r"([01]\d|2[0-4])[. ]([0-5]\d)\.?\s", s)
     if h: hour, s = f"{h[1]}.{h[2]} Uhr", s[h.end():]
     s = re.sub(r"^\d\d\.svv \d\d ?", lambda q: q[0].split(".")[0] + ". Stadtverordnetenversammlung: ", s); s = re.sub(r"70\.geb\.tag", "70. Geburtstag", s); src = ""
-    s = s.strip(); low = s.lower(); pre = re.match(r"\d+\. Stadt\w+: ", s); head = pre[0] if pre else ""; s = s[len(head):]
+    s = s.strip(); pre = re.match(r"\d+\. Stadt\w+: ", s); head = pre[0] if pre else ""; s = s[len(head):]
     if head and re.match(r"\d+\. ?svv", s): head = ""
     for a, b in MULTI:
         if s.lower().startswith(a): src, s = b, s[len(a):]; break

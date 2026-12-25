@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baut moments.json: Tondokumente zu den wichtigsten historischen Momenten (archive.org).
 Pro Moment: Zeitfenster + Stichwörter -> Treffer mit Datum im Fenster, plus Treffer nur über die Stichwörter im Titel.
-Aufruf: python3 tools/build_moments.py"""
+Aufruf: python3 tools/build_moments.py --neu
+Achtung: ersetzt moments.json komplett. Danach add_events.py, add_modern.py und split_catalog.py ausführen; Handarbeit geht verloren."""
 import json, re, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 UA = {"User-Agent": "radiotimemachine/0.4 (moments builder)"}
@@ -73,6 +74,7 @@ def moment(m, maxmb=60, cap=18):
     print(f"{mid}: {len(tr)} Aufnahmen", file=sys.stderr)
     return {"id": mid, "icon": icon, "title": title, "shown": shown, "from": a, "to": b, "tracks": tr}
 if __name__ == "__main__":
+    if "--neu" not in sys.argv: sys.exit("moments.json enthält von Hand Ergänztes. Wirklich komplett neu bauen: --neu")
     res = [moment(m) for m in M]
     json.dump({"moments": res}, open("moments.json", "w"), ensure_ascii=False, indent=1)
     print(sum(len(r["tracks"]) for r in res), "Aufnahmen,", len(res), "Momente")

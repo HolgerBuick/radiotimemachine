@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prüft die erzeugten Daten, bevor sie veröffentlicht werden (bricht mit Fehler ab, statt einen kaputten Katalog hochzuladen)."""
 import json, pathlib, re, sys
+from block import blocked
 VIDEO = re.compile(r"\.(mp4|m4v|ogv|webm|mpe?g|avi|mov|mkv|wmv|flv|3gp)(\?|#|$)", re.I)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 err, n = [], 0
@@ -15,6 +16,7 @@ for y in range(1900, 1991):
             if "parts" in t and (len(t["parts"]) < 2 or any(VIDEO.search(p[0]) or not p[1] or len(p) != len(t["parts"][0]) for p in t["parts"])): err.append(f"{y}: Folge fehlerhaft {t['id']}")
             if not t.get("id") or not t.get("title") or not str(t.get("url", "")).startswith("https://"): err.append(f"{y}: unvollständig {t.get('id')}")
             if VIDEO.search(t["url"]) or VIDEO.search(t.get("u2", "")): err.append(f"{y}: Video {t['id']}")
+            if blocked(t): err.append(f"{y}: gesperrter Inhalt {t['id']}")
             if t.get("id") in seen: err.append(f"{y}: doppelt {t['id']}")
             seen.add(t.get("id"))
     if not seen: err.append(f"{y}: keine Aufnahmen")

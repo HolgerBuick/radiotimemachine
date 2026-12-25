@@ -7,7 +7,7 @@ Spieldauern ergibt sich, welche Aufnahme gerade an welcher Stelle läuft.
 
   python3 tools/fill_durations.py             # nur fehlende
 """
-import argparse, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, json, os, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from resolve_direct import ROOT, tracks_of

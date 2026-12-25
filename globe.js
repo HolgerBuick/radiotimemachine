@@ -5,8 +5,8 @@
 const GLOBE = (() => {
   const $g = id => document.getElementById(id);
   const cv = $g("globe"), g = cv.getContext("2d"), info = $g("gInfo");
-  const D = Math.PI / 180, PAGE = 40, SLOTS = 6, SERVERS = ["https://de1.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
-  let lon0 = 10, lat0 = 50, zoom = 1, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0, sound = null;
+  const PAGE = 40, SERVERS = ["https://de1.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
+  let lon0 = 10, lat0 = 50, zoom = 1, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0;
   let retryMs = 0, home = null, flyT = 0, fly = 0, flying = false, aimId = null, pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
   const ptr = new Map(); let gest = null;
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } }, SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -213,7 +213,6 @@ const GLOBE = (() => {
     find,
     retry() { if (active) loadWorld(); if (active && retryMs) { clearTimeout(settleT); retryMs = 0; query(); } },
     online: async () => !!await api("/json/stats"),
-    setSound(fn) { sound = fn; },
     list() { return {all: fpage ? favs : sorted, page, fav: !!fpage}; },   // für die lesbare Senderliste
     go,
   };
