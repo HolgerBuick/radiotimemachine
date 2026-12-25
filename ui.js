@@ -211,6 +211,9 @@ function powerOn(quiet) {   // Radio einschalten; Browser erlauben Ton erst nach
 }
 // Im Baukasten (anderes Projekt, gleiche Adresse) läuft die Seite in einem Rahmen: sie folgt seinem #… und meldet, wohin gedreht wurde
 const RAHMEN = parent !== window, melde = (method, params) => { if (RAHMEN) parent.postMessage({jsonrpc: "2.0", method, params}, location.origin); };
+// Im kleinen Fenster einer anderen App liegt der Schalter sonst über dem sichtbaren Rand: dann sitzt er über der Zeitleiste
+const KLEIN = matchMedia("(max-height:500px)"), platzSchalter = () => { const klein = RAHMEN && KLEIN.matches && !FLAT.matches, b = $("power"); if (klein !== (b.parentNode === document.body)) klein ? document.body.append(b) : document.querySelector(".controls").insertBefore(b, $("bandSel")); };
+if (RAHMEN) { platzSchalter(); KLEIN.addEventListener("change", platzSchalter); FLAT.addEventListener("change", platzSchalter); }
 let gemeldet = "";
 function saveHash() {
   const wert = String(special || year); history.replaceState(null, "", `#${wert}/${Math.round(tune * 1000)}`);

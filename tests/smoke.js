@@ -31,7 +31,7 @@ const TESTS = {
     const f = await (await p.waitForSelector("#r")).contentFrame(); await until(p, () => post.some(m => m.method === "bereit")); await until(f, () => special === "mond"); await f.waitForTimeout(900);
     assert(await f.evaluate(() => !FLAT.matches)); await f.evaluate(() => { window.gleich = 1; location.replace("#1963"); }); await until(f, () => !special && year === 1963); await f.waitForTimeout(900);
     assert.deepEqual(await p.evaluate(() => post.filter(m => m.method === "gewaehlt")), []); await f.evaluate(() => setYear(1961)); await until(p, () => post.some(m => m.method === "gewaehlt"));
-    assert.deepEqual(await p.evaluate(() => post.filter(m => m.method === "gewaehlt").map(m => m.params)), [{wert: "1961"}]); assert.equal(await f.evaluate(() => gleich), 1); assert.deepEqual(p.errs, []);
+    assert.deepEqual(await p.evaluate(() => post.filter(m => m.method === "gewaehlt").map(m => m.params)), [{wert: "1961"}]); assert.equal(await f.evaluate(() => gleich), 1); await f.click("#power", {timeout: 4000}); assert.equal(await f.evaluate(() => on), true, "Schalter im kleinen Fenster nicht erreichbar"); await f.click("#power"); assert.deepEqual(p.errs, []);
   },
   "Chronik und Teil 1": async () => {
     const p = await page("#1953/500");
