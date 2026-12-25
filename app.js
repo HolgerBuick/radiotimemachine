@@ -139,17 +139,11 @@ function buildGlobeStations() {   // Weltempfänger: Sender rund um den Mittelpu
     name: x.name.slice(0, 26), pos: n > 1 ? .05 + .90 * i / (n - 1) : .5, q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));
   STATIONS.W = n > 1 ? Math.max(.006, Math.min(.045, .45 * .9 / (n - 1))) : .045;
 }
-let nudged = false;
-function nudgeDrum() {   // Skalenwalze dreht sich ein Stück an und federt zurück – mit Klack-Geräusch
-  if (special !== "live") return; const g = $("glass"); g.classList.remove("nudge"); void g.offsetWidth; g.classList.add("nudge");
-  sfx("flip"); setTimeout(() => special === "live" && sfx("flip"), 700); setTimeout(() => g.classList.remove("nudge"), 1500);
-}
 function pagebar(pg) {   // Achteck-Walze: welche Seite oben liegt; oben und unten schauen die Nachbarflächen heraus
   const pages = pg ? pg.pages : 1, cur0 = pg ? pg.page : 0;
-  if (!nudged) { nudged = true; setTimeout(nudgeDrum, 2200); }   // beim Öffnen kurz anwippen: zeigt, dass sich die Walze drehen lässt
   const b = $("pagebar"); b.hidden = false; const n = Math.min(pages, 12), cur = Math.round(cur0 * (n - 1) / Math.max(1, pages - 1));
   b.innerHTML = Array.from({length: Math.max(2, n)}, (_, i) => `<i class="${i === cur ? "on" : ""}${i ? " f" : ""}"></i>`).join("");
-  $("glass").classList.toggle("favface", cur0 > 0);
+  $("glass").classList.toggle("favface", cur0 > 0); $("bandNear").setAttribute("aria-pressed", !cur0); $("bandFav").setAttribute("aria-pressed", cur0 > 0);
 }
 function globeArrived(list, pick, pg) {   // neue Senderliste nach dem Drehen der Kugel (oder Favoriten bei geschlossener Klappe)
   const first = !globeList.length; if (special !== "live") return; globeSeen = true; pagebar(pg);

@@ -93,6 +93,22 @@ const TESTS = {
     await p.evaluate(() => GLOBE.toggleFav()); await p.evaluate(() => flipScale(1)); await until(p, () => STATIONS.length === 1); await p.evaluate(() => { flipping = false; flipScale(-1); }); await until(p, () => STATIONS.length === 40);
     await p.evaluate(() => setYear(1950)); await p.waitForTimeout(1500); assert.equal(await p.evaluate(() => special), null); assert.deepEqual(p.errs, []);
   },
+  "Umschalter Umgebung/Favoriten": async () => {
+    for (const size of [{width: 390, height: 780}, {width: 320, height: 568}, {width: 740, height: 360}, {width: 1280, height: 800}]) {
+      const p = await page("#live/~u77@52.5,13.4", {size}), lit = () => p.evaluate(() => [...document.querySelectorAll("#bandSel [aria-pressed=true]")].map(b => b.id).join()); await playing(p, 15000);
+      const free = async () => assert.deepEqual(await p.evaluate(() => {
+        const r = e => document.querySelector(e).getBoundingClientRect(), b = r("#bandSel"), g = r(".gstage"), hit = c => b.left < c.right && c.left < b.right && b.top < c.bottom && c.top < b.bottom, near = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const x = (g.left + g.right) / 2, y = (g.top + g.bottom) / 2, t = document.createRange(); t.selectNodeContents($("gInfo"));
+        return [Math.hypot(near(x, b.left, b.right) - x, near(y, b.top, b.bottom) - y) < g.width / 2 && "Kugel", hit(r("#glass")) && "Skala", hit(r("#infoBtn")) && "Info", [...t.getClientRects()].some(hit) && "Text", b.right > innerWidth && "Rand", [...document.querySelectorAll("#bandSel button")].some(e => e.scrollWidth > e.clientWidth) && "Schrift"].filter(Boolean);
+      }), [], `Umschalter verdeckt etwas bei ${size.width}`);
+      await free();
+      assert.equal(await lit(), "bandNear"); await p.click("#bandFav"); await until(p, () => /Noch keine Favoriten/.test($("gInfo").textContent)); if (process.env.SHOT4) { await p.screenshot({path: `${process.env.SHOT4}-leer-${size.width}.png`}); } await free(); await until(p, () => !flipping); assert.equal(await lit(), "bandNear");
+      await p.evaluate(() => GLOBE.toggleFav()); await p.click("#bandFav"); await until(p, () => STATIONS.length === 1 && !flipping); assert.equal(await lit(), "bandFav");
+      if (process.env.SHOT4) await p.screenshot({path: `${process.env.SHOT4}-${size.width}.png`});
+      await p.click("#bandFav"); await p.waitForTimeout(500); assert.equal(await lit(), "bandFav", "zweites Antippen bleibt bei den Favoriten");
+      await p.click("#bandNear"); await until(p, () => STATIONS.length === 40); assert.equal(await lit(), "bandNear"); assert.deepEqual(p.errs, []); await p.context().close();
+    }
+  },
   "Werbung bei Nachbarn überspringen": async () => {
     const p = await page("#live/~u77@52.5,13.4"); await playing(p, 15000);
     await p.evaluate(() => { ADS.sec = 4; STATIONS.forEach((s, i) => { s.tracks[0].url = "https://stream.zeno.fm/x" + i; if (s !== nearest()) release(s); }); update(); window.K = STATIONS.indexOf(nearest()); });

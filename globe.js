@@ -203,9 +203,9 @@ const GLOBE = (() => {
       if (i >= 0) favs.splice(i, 1); else { const s = pool.find(x => x.uuid === hot) || page.find(x => x.uuid === hot); if (!s) return; favs.push({...s, dist: 0}); try { navigator.vibrate && navigator.vibrate(15); } catch {} }
       SS("rtm-favs", favs); favState(); if (fpage) publish(); else { const pages = 1 + Math.ceil(favs.length / PAGE); onList(page, null, {page: 0, pages}); }
     },
-    flip(dir) {
+    flip(dir, to) {
       const n = 1 + Math.ceil(favs.length / PAGE); if (n < 2) { info.textContent = "★ Noch keine Favoriten – beim Sender ☆ antippen"; return false; }
-      const was = fpage; fpage = (fpage + dir + n) % n;
+      const was = fpage; fpage = to ?? (fpage + dir + n) % n;
       if (!was && fpage) home = {lon: lon0, lat: lat0, zoom};   // Blick merken …
       if (was && !fpage && home) { clearTimeout(flyT); flyTo(home.lon, home.lat, home.zoom); }   // … und beim Zurückklappen wieder dorthin drehen
       publish(); return true;

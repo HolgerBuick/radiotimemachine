@@ -1,6 +1,6 @@
 // Mit Version (?v=) aufgerufene Dateien und Daten: sofort aus dem Cache, im Hintergrund erneuert. Seiten: Netz zuerst, bei lahmer
 // Verbindung nach 2,5 s aus dem Cache. Offline gespeicherte Aufnahmen liegen in "rtm-saved".
-const SHELL = "rtm-shell-v89", DATA = "rtm-data";
+const SHELL = "rtm-shell-v90", DATA = "rtm-data";
 const FILES = ["./", "index.html", "hinweise.html", "style.css", "app.js", "dial.js", "player.js", "ui.js", "globe.js", "lib/d3-geo.min.js", "world.json", "manifest.webmanifest", "icon.svg", "icon-192.png", "specials.json", "moments.json", "live.json", "jahre.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, {cache: "reload"})))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("rtm-shell") && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())));

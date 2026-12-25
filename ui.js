@@ -81,7 +81,7 @@ async function setSpecial(key) {
   if (!specials[key]) return;
   enter(() => { special = key; });
   tune = STATIONS.length ? STATIONS[0].pos : .5; update();
-  if (key === "live") { nudged = false; GLOBE.start(globeArrived, introNext); introNext = false; }
+  if (key === "live") { GLOBE.start(globeArrived, introNext); introNext = false; }
 }
 const goSeq = i => { const v = SEQ[clamp(i, 0, SEQ.length - 1)]; typeof v === "number" ? setYear(v) : setSpecial(v); };
 function buildMenu() {

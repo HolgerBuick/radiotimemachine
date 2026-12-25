@@ -44,15 +44,17 @@ $("glass").addEventListener("pointerdown", e => {
 });
 
 let flipping = false;
-function flipScale(dir) {   // Skalenwalze (Achteck) eine Seite weiter klappen – mit Geräusch
+function flipScale(dir, to) {   // Skalenwalze (Achteck) eine Seite weiter klappen (oder auf Seite „to“) – mit Geräusch
   if (flipping || special !== "live") return; const sc = $("scale"); flipping = true;
   sc.className = sc.className.replace(/ ?flip\S*/g, "") + (dir > 0 ? " flipout-up" : " flipout-down"); sfx("flip");
   setTimeout(() => {
-    if (!GLOBE.flip(dir)) { sc.className = sc.className.replace(/ ?flip\S*/g, ""); flipping = false; return; }
+    if (!GLOBE.flip(dir, to)) { sc.className = sc.className.replace(/ ?flip\S*/g, ""); flipping = false; return; }
     const s2 = $("scale"); s2.className = s2.className.replace(/ ?flip\S*/g, "") + (dir > 0 ? " flipin-up" : " flipin-down");
     setTimeout(() => { s2.className = s2.className.replace(/ ?flip\S*/g, ""); flipping = false; }, 190);
   }, 170);
 }
+$("bandNear").onclick = () => GLOBE.list().fav && flipScale(-1, 0);   // Umschalter neben der Kugel
+$("bandFav").onclick = () => !GLOBE.list().fav && flipScale(1, 1);
 function sfx(kind) {   // mechanisches Geräusch: Walze klappt, Nadel setzt auf
   try {
     if (!ctx) return; if (ctx.state === "suspended") ctx.resume(); const t = ctx.currentTime, sr = ctx.sampleRate;
@@ -211,7 +213,7 @@ function buildScale() {
   });
   lastRec = null;
   const keys = $("keys"); keys.innerHTML = ""; keys.classList.remove("presets");
-  if (special === "live") return;   // Weltempfänger: keine Tasten, Favoriten liegen auf der Skalenwalze
+  if (special === "live") return;   // Weltempfänger: keine Tasten, Favoriten liegen auf der Skalenwalze (Umschalter neben der Kugel)
   const n = STATIONS.length, picks = n <= 5 ? STATIONS : [0, 1, 2, 3, 4].map(i => STATIONS[Math.round(i * (n - 1) / 4)]);
   picks.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.onclick = () => goTo(s.pos); keys.append(b); });
 }
