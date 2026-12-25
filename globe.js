@@ -144,7 +144,7 @@ const GLOBE = (() => {
       if (ok && got.length < PAGE && used === 350) for (const r of [1200, 3500, 9000]) { const j = await get(r); if (moved()) return; if (!j) break; got = j; used = r; if (j.length >= PAGE) break; }   // leere Gegend: etwas weiter suchen
       if (!ok) {   // nicht erreichbar: von selbst neu versuchen, sonst bliebe die Skala leer, bis jemand die Kugel dreht
           info.textContent = "Senderverzeichnis nicht erreichbar – neuer Versuch folgt"; retryMs = Math.min(60000, (retryMs || 2500) * 2); clearTimeout(settleT); settleT = setTimeout(query, retryMs); return; }
-        retryMs = 0;
+        retryMs = 0; loadWorld();
       const names = new Set(); pool = [];
       for (const x of got) { const s = norm(x); const key = s.name.toLowerCase(); if (!usable(s) || names.has(key)) continue; names.add(key); pool.push(s); }
       if (used > 350) pool = pool.map(s => [km(s, here), s]).sort((a, b) => a[0] - b[0]).slice(0, 160).map(x => x[1]);   // abgelegene Gegend: nur die nächsten Sender, nicht die halbe Welt
@@ -175,10 +175,11 @@ const GLOBE = (() => {
     wantPick = s; flyTo(s.lon, s.lat, zoom, () => { clearTimeout(settleT); query(); });
   }
   const favState = () => { const b = $g("favBtn"); if (b) { b.classList.toggle("on", !!hot && favs.some(f => f.uuid === hot)); b.disabled = !hot; } };
+  const loadWorld = () => { if (!world) fetch("world.json").then(r => r.json()).then(d => { world = d; kick(); }).catch(() => {}); };
   return {
     start(cb, intro) {
       onList = cb; active = true;
-      if (!world) fetch("world.json").then(r => r.json()).then(d => { world = d; kick(); }).catch(() => {});
+      loadWorld();
       if (intro) {   // Vorführung: die Kugel dreht sich aus der Ferne heran und leuchtet kurz auf
         const tl = lon0, ta = lat0; ahead = {lat: ta, lon: tl, list: around(ta, tl, 350)}; lon0 = tl - 140; lat0 = 15; zoom = 1; glow = 0;
         setTimeout(() => active && flyTo(tl, ta, 1, () => { const t0 = performance.now(), f = now => { const k = (now - t0) / 900; glow = k < .3 ? k / .3 : Math.max(0, 1 - (k - .3) / .7); draw(); if (k < 1) requestAnimationFrame(f); else { glow = 0; draw(); } }; requestAnimationFrame(f); }), 250);
@@ -210,7 +211,7 @@ const GLOBE = (() => {
       publish(); return true;
     },
     find,
-    retry() { if (active && retryMs) { clearTimeout(settleT); retryMs = 0; query(); } },
+    retry() { if (active) loadWorld(); if (active && retryMs) { clearTimeout(settleT); retryMs = 0; query(); } },
     online: async () => !!await api("/json/stats"),
     setSound(fn) { sound = fn; },
     list() { return {all: fpage ? favs : sorted, page, fav: !!fpage}; },   // für die lesbare Senderliste

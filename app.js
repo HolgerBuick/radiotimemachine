@@ -717,9 +717,9 @@ function update() {
     nodes.master.gain.setTargetAtTime(vol * vol * 1.3 * (sleepAt ? clamp((sleepAt - Date.now()) / 30000) : 1), t, .05);   // Einschlaftimer: die letzte halbe Minute wird leiser
     const loud = STATIONS.filter(s => s.sig > .03).sort((a, b) => b.sig - a.sig).slice(0, 2);   // hörbar sind nie mehr als 2 Sender (die beiden nächsten)
     STATIONS.forEach(s => {
-      const g = loud.includes(s) && !(s.rec && !ARM.isDown()) ? s.sig * s.sig : 0;   // Grammophon: erst hörbar, wenn die Nadel aufsitzt
+      const g = loud.includes(s) && !(s.rec && !ARM.isDown()) ? s.sig * s.sig : 0, fade = sleepAt ? clamp((sleepAt - Date.now()) / 30000) : 1;   // Grammophon: erst hörbar, wenn die Nadel aufsitzt
       if (s.direct && s.el) {   // ohne Klangfilter: iPhones ignorieren .volume, deshalb stumm schalten bzw. pausieren
-        s.el.muted = g === 0 || !!s.warm; s.el.volume = clamp(g * vol);
+        s.el.muted = g === 0 || !!s.warm; s.el.volume = clamp(g * vol * fade);
       } else if (s.gain) s.gain.gain.setTargetAtTime(g, t, .04);
       if (!s.el) return;
       if (!loud.includes(s)) s.done = false;   // erst wenn die Platte nicht mehr aufliegt, darf sie wieder von vorn spielen
@@ -798,8 +798,8 @@ function info(best, bq) {
   $("tuner").classList.toggle("rx", !!(on && best && bq > .5));   // eine gemeinsame Anzeige: Sender, Aufnahme, Quelle
   const air = !on && !special && best && bq > .5 && clocked(best) && best.tracks[onAir(best).i];
   if (air) { T.textContent = recTitle(air); T.title = air.title; M.html = ""; M.textContent = "gerade auf Sendung"; return; }
-  if (!on && special === "live") { T.textContent = "Radio einschalten und die Erdkugel drehen."; M.textContent = ""; return; }
-  if (!on) { T.textContent = "Radio einschalten, mit dem Zeitregler unten ein Jahr wählen und Sender suchen."; M.textContent = ""; return; }
+  if (!on && special === "live") { T.textContent = "Einschalten und die Kugel drehen."; M.textContent = ""; return; }
+  if (!on) { T.textContent = "Einschalten und unten ein Jahr wählen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
     const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); about(t.live ? t.sub || "Live" : best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt, t.de); T.title = t.title;
     const h = (best.status ? esc(best.status) + " · " : "") + (isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "")
@@ -1080,6 +1080,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").then(r => setInterval(() => r.update(), 36e5));
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { $("updated").hidden = false; setTimeout(() => $("updated").hidden = true, 12000); } });
 }
+$("reload").onclick = e => { e.preventDefault(); location.reload(); };
 let deferred;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("install").hidden = false; });
 $("install").onclick = async () => { deferred.prompt(); await deferred.userChoice; $("install").hidden = true; };
@@ -1238,7 +1239,7 @@ async function yearCard(show) {   // was in diesem Jahr geschah, dazu passende h
 }
 const closeProg = () => { $("progSheet").hidden = true; };
 $("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet").hidden ? openProg() : closeProg(); };
-$("tunerInfo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProg(); } };
+$("tunerInfo").onkeydown = e => { if (e.target !== e.currentTarget) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProg(); } };
 $("progClose").onclick = closeProg;
 $("restartBtn").onclick = () => { const s = nearest(); if (clocked(s)) playTrack(s, s.idx % s.tracks.length); };
 setInterval(() => scout(), 1000);
@@ -1294,7 +1295,14 @@ const TOUR = (() => {
 })();
 
 // ---------- Einschlaftimer ----------
-document.querySelectorAll("#sleep button").forEach(b => b.onclick = () => { const m = +b.dataset.m; sleepAt = m ? Date.now() + m * 6e4 : 0; sleepInfo(); if (m && !on) powerOn(); update(); });
+document.querySelectorAll("#sleep button").forEach(b => b.onclick = () => {
+  let ms = +b.dataset.m * 6e4;
+  if (b.dataset.m === "end") {   // so lange, wie die laufende Aufnahme noch dauert
+    const s = nearest(); if (!(on && s && s.started && s.el && s.track && !s.track.live)) { $("sleepInfo").textContent = "erst eine Aufnahme einstellen"; return; }
+    ms = Math.max(5, recLen(s) - s.el.currentTime) * 1000;
+  }
+  sleepAt = ms ? Date.now() + ms : 0; sleepInfo(); if (ms && !on) powerOn(); update();
+});
 function sleepInfo() {
   const left = sleepAt ? Math.ceil((sleepAt - Date.now()) / 6e4) : 0; $("sleepInfo").textContent = sleepAt ? `aus in ${left} min` : "";
   document.querySelectorAll("#sleep button").forEach(b => b.classList.toggle("on", !sleepAt ? b.dataset.m === "0" : false));

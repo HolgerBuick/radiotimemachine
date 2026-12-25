@@ -274,6 +274,16 @@ const TESTS = {
     const p = await page("#1962/500"); const r = await p.evaluate(() => ["yula-in-louvre-abu-dhabi-59907", "Gv 19470511 01 02", "381027 Air Raid", "Paul Stampa Berliner 42193 (Schellack 1901)", "Address to Congress - DPLA - 2dcc89311d49a99488ab448a1a9f7e6a", "KaltenbrunnerNuremberg", "Jinga-Bula-Jing-Jing", "Rundreise-Billett-Lied"].map(title => recTitle({title})));
     assert.deepEqual(r, ["Yula in louvre abu dhabi", "Aufnahme vom 11.05.1947, Teil 2", "Air Raid · 27.10.1938", "Paul Stampa", "Address to Congress", "Kaltenbrunner Nuremberg", "Jinga-Bula-Jing-Jing", "Rundreise-Billett-Lied"]); assert.deepEqual(p.errs, []);
   },
+  "Einschlafen am Sendungsende, Tastatur, Sicherheitsregel": async () => {
+    const p = await page("#1962/500"), csp = []; p.on("console", m => /Content Security Policy/.test(m.text()) && csp.push(m.text()));
+    await p.click("#infoBtn"); await p.click("#sleep [data-m='end']"); assert(/Aufnahme/.test(await p.innerText("#sleepInfo"))); await p.click("#infoClose");
+    await p.click("#power"); await playing(p); await longOne(p); await p.waitForTimeout(700); await playing(p); await p.click("#infoBtn"); await p.click("#sleep [data-m='end']");
+    const r = await p.evaluate(() => { const s = nearest(); return [(sleepAt - Date.now()) / 1000, recLen(s) - s.el.currentTime]; }); assert(Math.abs(r[0] - r[1]) < 3, "Restzeit: " + r); assert(/aus in \d+ min/.test(await p.innerText("#sleepInfo"))); await p.click("#infoClose");
+    await p.evaluate(() => { sleepAt = Date.now() + 1000; }); await until(p, () => !on, null, 5000);
+    await p.click("#power"); await playing(p); await until(p, () => $("meta").querySelector("a[href^='http']"));
+    await p.focus("#meta a[href^='http']"); await p.context().route(/archive\.org\/details/, r => r.fulfill({body: "ok"})); await p.keyboard.press("Enter"); await p.waitForTimeout(500); assert(await p.evaluate(() => $("progSheet").hidden), "Enter auf dem Link öffnet die Senderliste");
+    await p.evaluate(() => setSpecial("live")); await p.waitForTimeout(2000); assert.deepEqual(csp, []); assert.deepEqual(p.errs, []);
+  },
   "Offline und lahmes Netz": async () => {
     const p = await page("#1962/500", {sw: true}); await until(p, () => navigator.serviceWorker.controller); await p.reload(); await until(p, () => catalog[1962]); await p.waitForTimeout(1500);
     await p.context().setOffline(true); await p.reload(); await until(p, () => STATIONS.length > 3, null, 8000); assert.deepEqual(p.errs, []);
