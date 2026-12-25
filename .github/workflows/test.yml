@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths: ["*.js", "*.html", "*.css", "*.json", "data/**", "tests/**", "tools/**", ".github/workflows/test.yml"]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read

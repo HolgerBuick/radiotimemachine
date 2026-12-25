@@ -83,6 +83,23 @@ def tidy(t, y, k):
     if len(x) > 24 and not re.search(r"sound recording, 1\d{3}[-\d]*\.?$", x): t["x"] = x
     return t
 
+# Falsch einsortiert (Datum im Eintrag = Datum des Hochladens o. Ä.): Kennung → richtiges Jahr, None = weglassen
+YEAR = {"ia:calodsjh_000002": 1963, "ia:C181_19xx-Lebenbaum_Peter": None, "ia:e760b551-009e-4393-818b-a0e5bde968c2": 1963,
+        "wc:File:Himno Nacional del Perú - Coro de Hombres - New York 30 Julio 1926.ogg": 1926, "ia:1960JiminyCricket": 1960,
+        "ia:Just-A-Minute": 1967, "ia:soundtrack_film_1973": 1973, "ia:06.-love-lights": None, "ia:lbj631102": 1963, "ia:wsl_wx_1977": 1977,
+        "ia:radio-difusora-nacional-de-nicaragua-5.945-mhz-december-1978": 1978, "ia:radio-havana-cuba-9.525-mhz-21-may-1985-0630-utc": 1985,
+        "ia:ntscvcrplayingpalspeedthefourseasonsdececember1963": None, "ia:die-letzte-schurkerei": 1989, "ia:1919ABaseballOpera": 1981,
+        "ia:BlueVelvetOSTflac": 1986, "ia:1999-01-12-rense-radio-jordan-maxwell-end-times-never-change": None}
+
+def resort(cat):
+    move = []
+    for y in [k for k in cat if k.isdigit()]:
+        for k, l in cat[y].items():
+            move += [(t, k, YEAR[t["id"]]) for t in l if t["id"] in YEAR and str(YEAR[t["id"]]) != y]
+            l[:] = [t for t in l if t["id"] not in YEAR or str(YEAR[t["id"]]) == y]
+    for t, k, to in move:
+        if to: cat.setdefault(str(to), {}).setdefault(k, []).append(t)
+
 def dump(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f: json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
@@ -91,6 +108,7 @@ def main():
     cat = json.load(open(os.path.join(ROOT, "catalog.json"), encoding="utf-8"))
     for d in ("years", "days"): shutil.rmtree(os.path.join(OUT, d), ignore_errors=True)
     n, double, days, find = 0, 0, {}, {}
+    resort(cat)
     for y in sorted(k for k in cat if k.isdigit()):
         seen, out = twins([t for l in cat[y].values() for t in l if not t.get("gone")]), {}; double += len(seen)
         for k, l in cat[y].items():

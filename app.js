@@ -208,7 +208,7 @@ const setTune = v => { wantDe = false; goal = null; goalRun++; if (Math.abs(v - 
 
 // ---------- Knöpfe (Drehen im Kreis) ----------
 function knob(el, get, set, {step = .01, spin = 270}) {
-  const draw = () => { el.style.setProperty("--a", (get() * spin - spin / 2) + "deg"); el.setAttribute("aria-valuenow", get().toFixed(3)); };
+  const draw = () => { el.style.setProperty("--a", (get() * spin - spin / 2) + "deg"); el.setAttribute("aria-valuemin", 0); el.setAttribute("aria-valuemax", 1); el.setAttribute("aria-valuenow", get().toFixed(3)); };
   // Der Winkel des Fingers um die Knopfmitte steuert die Drehung. Die Mitte wird bei jeder Bewegung neu gemessen.
   let lx, ly, drag = false;
   const angle = (x, y) => { const r = el.getBoundingClientRect(); return Math.atan2(y - (r.top + r.height / 2), x - (r.left + r.width / 2)) * 180 / Math.PI; };
@@ -612,7 +612,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
   if (!ctx) return; let seek = 0;
   s.resumed = s.resumeAt != null;
   if (s.resumed) { seek = s.resumeAt; s.resumeAt = null; if (clocked(s)) airNow(s, s.idx %= s.tracks.length, seek); }   // genau dort weiter, wo es unterbrochen wurde
-  else if (!cont && clocked(s)) { const a = onAir(s); s.idx = a.i; seek = a.off < 4 ? 0 : a.off; }
+  else if (!cont && clocked(s)) { const a = onAir(s); s.idx = a.i; seek = a.off < 4 || !s.tracks[a.i].d ? 0 : a.off; }   // ohne bekannte Länge (Sendeuhr rechnet mit 10 min) lieber von vorn, sonst landet man am Ende
   s.loading = true; s.live = true; s.from = seek; const tok = ++s.tok, t = s.tracks[s.idx % s.tracks.length]; s.track = t; s.t0 = performance.now(); s.status = "lädt …";
   let url = t.u2 || t.url, cached = false, viaDirect = !!t.u2;   // u2 = direkte Server-Adresse (spart die langsame archive.org-Weiterleitung)
   try {   // schon lokal gespeichert?
@@ -869,11 +869,13 @@ async function loadToday() {   // „Heute vor … Jahren“: Aufnahmen zum heut
 let momentsLoaded = null;
 function loadMoments() {   // specials.json (9/11, Antike, Zukunft) + moments.json (historische Momente) einmal laden
   return momentsLoaded ||= (async () => {
-    try { const j = await (await fetch("specials.json", {cache: "no-cache"})).json(); Object.values(j).forEach(s => s.tracks = s.tracks.filter(t => !t.gone && !VIDEO.test(t.url))); Object.assign(specials, j); } catch {}
+    let ok = true;
+    try { const j = await (await fetch("specials.json", {cache: "no-cache"})).json(); Object.values(j).forEach(s => s.tracks = s.tracks.filter(t => !t.gone && !VIDEO.test(t.url))); Object.assign(specials, j); } catch { ok = false; }
     if (specials["911"]) MOMENTS["911"] = {id: "911", icon: "✈", title: "11. September 2001", shown: "11.–20.09.2001", from: "2001-09-11"};
-    try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => (m.tracks = m.tracks.filter(t => !t.gone)).length >= 2).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch {}
+    try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => (m.tracks = m.tracks.filter(t => !t.gone)).length >= 2).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch { ok = false; }
     await loadToday();
     buildMenu();
+    if (!ok) momentsLoaded = null;   // ohne Netz geladen: beim nächsten Öffnen noch einmal versuchen
   })();
 }
 async function setSpecial(key) {
@@ -931,7 +933,7 @@ const closeMenu = () => { $("momentMenu").classList.remove("searching"); $("mome
 $("menuBtn").onclick = () => $("momentMenu").hidden ? openMenu() : closeMenu();
 $("menuClose").onclick = closeMenu;
 addEventListener("keydown", e => {   // Computer: Pfeile = Sender und Jahr, Leertaste = Ein/Aus, Esc schließt Fenster
-  if (e.key === "Escape") return closeSheets(); if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input,[role=slider],[role=dialog]")) return;
+  if (e.key === "Escape") { if (!$("labelBox").hidden) $("labelBox").click(); return closeSheets(); } if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input,[role=slider],[role=dialog]")) return;
   const f = {ArrowRight: () => jump(1), ArrowLeft: () => jump(-1), ArrowUp: () => special || setYear(year + 1), ArrowDown: () => special || setYear(year - 1), " ": () => $("power").onclick()}[e.key];
   if (!f || (e.key === " " && e.target.closest("button,a,[role=button]"))) return; e.preventDefault(); f();
 });
@@ -1038,13 +1040,16 @@ async function shareNow(btn) {
 
 // ---------- Katalog, PWA, Teilen ----------
 const rebuild = () => { stopAll(); buildStations(); buildScale(); fitRadio(); update(); land(); };
-const yearJobs = {};
+const yearJobs = {}, yearWait = {};
 function loadYear(y) {   // Aufnahmen eines Jahres holen; danach still die Nachbarjahre
   if (catalog[y]) return Promise.resolve(); if (y < 1900 || y > 1990) return Promise.resolve();
   return yearJobs[y] ||= (async () => {
     try {
-      const r = await fetch(`data/years/${y}.json`); if (!r.ok) throw 0; const j = await r.json(); for (const k in j) j[k] = unroll(j[k]); catalog[y] = j; failed.delete(y);
-    } catch { failed.add(y); }
+      const r = await fetch(`data/years/${y}.json`); if (!r.ok) throw 0; const j = await r.json(); for (const k in j) j[k] = unroll(j[k]); catalog[y] = j; failed.delete(y); delete yearWait[y];
+    } catch {
+      failed.add(y); yearWait[y] = Math.min(60000, (yearWait[y] || 2500) * 2);   // auch ohne „online“-Meldung (Server kurz weg) von selbst neu versuchen
+      setTimeout(() => { if (year === y && !special && !catalog[y]) loadYear(y); }, yearWait[y]);
+    }
     delete yearJobs[y]; if (!special && year === y) { rebuild(); }
   })();
 }
@@ -1056,7 +1061,7 @@ async function loadIndex() {
     $("catinfo").textContent = `Katalog: ${c.n.toLocaleString("de-DE")} Aufnahmen${c.updated ? " · Stand " + new Date(c.updated).toLocaleDateString("de-DE") : ""}`;
   } catch { $("catinfo").textContent = "Katalog nicht erreichbar"; }
 }
-addEventListener("online", () => { failed.clear(); STATIONS.forEach(s => s.cool = 0); needYear(); update(); });
+addEventListener("online", () => { failed.clear(); STATIONS.forEach(s => s.cool = 0); needYear(); GLOBE.retry(); update(); });
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").then(r => setInterval(() => r.update(), 36e5));
@@ -1074,6 +1079,7 @@ async function boot() {
   if (deep && !deep.live) return playFrom(deep);
   if (!startSpecial) return;
   const t = tune, intro = introNext; await setSpecial(startSpecial);
+  if (special !== startSpecial) { await loadYear(year); return needYear(); }   // Link auf ein unbekanntes Sonderprogramm: das Jahr zeigen
   if (intro) setTimeout(() => powerOn(true), 2400); else { tune = t; update(); if (deep) powerOn(); }
 }
 addEventListener("hashchange", async () => {   // Link geöffnet, während die App schon läuft

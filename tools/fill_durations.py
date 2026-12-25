@@ -45,6 +45,7 @@ def ia_item(ident, ts):
         if not f: continue
         d = secs(f.get("length") or 0) or secs((files.get(f.get("original")) or {}).get("length") or 0)
         if d >= 1: t["d"] = round(d)
+        elif t["url"].lower().endswith(".mp3"): mp3_one([t])   # Archiv nennt keine Länge: aus MP3-Kopf und Dateigröße rechnen
 
 BR1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320]   # MPEG1 Layer III
 BR2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160]       # MPEG2/2.5 Layer III

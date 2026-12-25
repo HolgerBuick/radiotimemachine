@@ -22,6 +22,7 @@ stündlich auf eine neue Version.
 ### Kleine Dateien für die App
 Die App lädt nicht `catalog.json` (7 MB), sondern nur das eingestellte Jahr aus `data/years/`. „Heute vor … Jahren“ kommt aus `data/days/`.
 Deutsche Wortaufnahmen (1945–1990) ergänzt `tools/add_german.py`. Die Suche nutzt `data/search.json`; Sprache, Urheber und Beschreibung holt `tools/fill_info.py` aus dem Internet Archive. Deutsche Schellackplatten für 1900–1930 ergänzt `tools/add_records.py`.
+Aufnahmen, die im Archiv unter einem falschen Jahr stehen, korrigiert die Liste `YEAR` in `tools/split_catalog.py`.
 Die Dateien erzeugt `python3 tools/split_catalog.py` aus `catalog.json`; nach jeder Änderung am Katalog ausführen (das wöchentliche Update macht es selbst).
 
 ## Lokal starten

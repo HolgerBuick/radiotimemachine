@@ -247,6 +247,21 @@ const TESTS = {
     if (process.env.SHOT) await p.screenshot({path: process.env.SHOT}); await p.evaluate(() => setYear(1950)); await until(p, () => !TOUR.on && $("tourBar").hidden, null, 4000); await p.waitForTimeout(3500); assert.equal(await p.evaluate(() => year), 1950, "Fahrt läuft trotz eigener Wahl weiter");
     await p.evaluate(() => { document.querySelector("#tour button").click(); }); await p.waitForTimeout(900); await p.click("#power"); await until(p, () => !TOUR.on, null, 4000); assert.deepEqual(p.errs, []);
   },
+  "Netzfehler heilen von selbst": async () => {
+    const p = await page("#1962/500"); let cut = true;
+    await p.context().route(/moments\.json|data\/years\/1944|radio-browser/, r => cut ? r.abort() : r.fallback());
+    await p.evaluate(() => { setYear(1944); loadMoments(); }); await until(p, () => failed.has(1944)); await p.click("#menuBtn"); await p.waitForTimeout(500);
+    assert(!(await p.evaluate(() => Object.values(MOMENTS).some(m => m.id === "dday"))), "Momente trotz Netzfehler da"); await p.click("#menuClose");
+    await p.evaluate(() => setSpecial("live")); await until(p, () => /neuer Versuch/.test($("gInfo").textContent));
+    cut = false; await until(p, () => STATIONS.length > 10, null, 15000);
+    await p.click("#menuBtn"); await until(p, () => Object.keys(MOMENTS).length > 10);
+    await p.click("#menuClose"); await p.evaluate(() => setYear(1944)); await until(p, () => catalog[1944] && STATIONS.length > 3, null, 15000); assert.deepEqual(p.errs, []);
+  },
+  "Unbekannter Link, schmales Handy": async () => {
+    const p = await page("#gibtsnicht", {size: {width: 320, height: 568}}); await until(p, () => STATIONS.length > 3, null, 5000);
+    for (const v of ["live", 1933]) { assert(await p.evaluate(async v => { await goSeq(SEQ.indexOf(v)); await new Promise(r => setTimeout(r, 900)); return [...document.querySelectorAll(".di")].filter(d => d.style.display !== "none").every(d => d.scrollWidth <= d.clientWidth + 1 && d.offsetHeight < 45); }, v), `Zeitwalze bei ${v}: Beschriftung passt nicht`); }
+    assert.equal(await p.getAttribute("#kVol", "aria-valuemax"), "1"); assert.deepEqual(p.errs, []);
+  },
   "Offline und lahmes Netz": async () => {
     const p = await page("#1962/500", {sw: true}); await until(p, () => navigator.serviceWorker.controller); await p.reload(); await until(p, () => catalog[1962]); await p.waitForTimeout(1500);
     await p.context().setOffline(true); await p.reload(); await until(p, () => STATIONS.length > 3, null, 8000); assert.deepEqual(p.errs, []);

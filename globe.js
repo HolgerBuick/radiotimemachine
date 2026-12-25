@@ -7,7 +7,7 @@ const GLOBE = (() => {
   const cv = $g("globe"), g = cv.getContext("2d"), info = $g("gInfo");
   const D = Math.PI / 180, PAGE = 40, SLOTS = 6, SERVERS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
   let lon0 = 10, lat0 = 50, zoom = 1, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0, sound = null;
-  let home = null, flyT = 0, fly = 0, flying = false, aimId = null, pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
+  let retryMs = 0, home = null, flyT = 0, fly = 0, flying = false, aimId = null, pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
   const ptr = new Map(); let gest = null;
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } }, SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   { const p = LS("rtm-globe", null); if (p) { lon0 = p[0]; lat0 = p[1]; } }
@@ -142,7 +142,9 @@ const GLOBE = (() => {
         const j = await get(r); if (moved()) return; if (!j) break; got = j; ok = true; used = r; if (j.length < 1200) break;
       }
       if (ok && got.length < PAGE && used === 350) for (const r of [1200, 3500, 9000]) { const j = await get(r); if (moved()) return; if (!j) break; got = j; used = r; if (j.length >= PAGE) break; }   // leere Gegend: etwas weiter suchen
-      if (!ok) { info.textContent = "Senderverzeichnis nicht erreichbar"; return; }
+      if (!ok) {   // nicht erreichbar: von selbst neu versuchen, sonst bliebe die Skala leer, bis jemand die Kugel dreht
+          info.textContent = "Senderverzeichnis nicht erreichbar – neuer Versuch folgt"; retryMs = Math.min(60000, (retryMs || 2500) * 2); clearTimeout(settleT); settleT = setTimeout(query, retryMs); return; }
+        retryMs = 0;
       const names = new Set(); pool = [];
       for (const x of got) { const s = norm(x); const key = s.name.toLowerCase(); if (!usable(s) || names.has(key)) continue; names.add(key); pool.push(s); }
       if (used > 350) pool = pool.map(s => [km(s, here), s]).sort((a, b) => a[0] - b[0]).slice(0, 160).map(x => x[1]);   // abgelegene Gegend: nur die nächsten Sender, nicht die halbe Welt
@@ -208,6 +210,7 @@ const GLOBE = (() => {
       publish(); return true;
     },
     find,
+    retry() { if (active && retryMs) { clearTimeout(settleT); retryMs = 0; query(); } },
     online: async () => !!await api("/json/stats"),
     setSound(fn) { sound = fn; },
     list() { return {all: fpage ? favs : sorted, page, fav: !!fpage}; },   // für die lesbare Senderliste

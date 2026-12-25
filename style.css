@@ -811,3 +811,13 @@ button:active,[role="button"]:active{filter:brightness(1.18)}
  .infosheet:not(.progsheet){max-height:calc(100dvh - 60px);overflow:auto;z-index:60}
 }
 .nowcard p.kurz{font-size:.86rem;line-height:1.45;opacity:1}
+
+/* Zeitwalze auf sehr schmalen Handys (320–360 px): nichts darf umbrechen oder über die Pfeile ragen */
+.di{white-space:nowrap}
+@media(max-width:360px) and (orientation:portrait){
+ .dockin.tm{grid-template-columns:74px minmax(0,1fr) 56px;gap:6px}
+ .momentbtn{padding:8px 1px}.momentbtn b{font-size:.58rem;letter-spacing:0}
+ .di.cur{font-size:1.55rem}.di.mode,.di.mode.cur{font-size:.8rem}
+ .tminfo .dera,.tminfo .dhint{display:none}.tminfo .dtitle{letter-spacing:0;font-size:.55rem}
+ .tminfo .dyear,.tminfo .dyear.long{font-size:.72rem!important}
+}
