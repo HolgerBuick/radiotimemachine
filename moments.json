@@ -11464,6 +11464,635 @@
      "de": "Zur Reaktorkatastrophe von Tschernobyl am 26. April 1986, dem schwersten Unfall in der Geschichte der Kernkraft."
     }
    ]
+  },
+  {
+   "id": "suedpol",
+   "title": "Wettlauf zum Südpol",
+   "shown": "1907–1912",
+   "from": "1909-01-09",
+   "to": "1912-12-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 227,
+     "id": "ia:hdl-cyl-1859/cusb-cyl1859d.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/hdl-cyl-1859",
+     "title": "Ernest Shackleton über seine Reise Richtung Südpol 1909 (Wachswalze)",
+     "url": "https://archive.org/download/hdl-cyl-1859/cusb-cyl1859d.mp3",
+     "station": "Ernest Shackleton",
+     "date": "1909",
+     "u2": "https://dn711600.ca.archive.org/0/items/hdl-cyl-1859/cusb-cyl1859d.mp3"
+    }
+   ]
+  },
+  {
+   "id": "titanic",
+   "title": "Untergang der Titanic 1912",
+   "shown": "14.–15.04.1912",
+   "from": "1912-04-14",
+   "to": "1912-04-15",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 117,
+     "id": "ia:6d8a1e21-78ca-4205-85bc-380c51c0e265/american_history_through_the_eyes_of_radio_19xx-xx-xx_1912_charles_lightoller_-_sinking_of_the_titanic - 25ae6fa2a68c05dd.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/6d8a1e21-78ca-4205-85bc-380c51c0e265",
+     "title": "Charles Lightoller, Offizier der Titanic, erzählt vom Untergang",
+     "url": "https://archive.org/download/6d8a1e21-78ca-4205-85bc-380c51c0e265/american_history_through_the_eyes_of_radio_19xx-xx-xx_1912_charles_lightoller_-_sinking_of_the_titanic%20-%2025ae6fa2a68c05dd.mp3",
+     "station": "Charles Lightoller",
+     "date": "",
+     "u2": "https://dn711201.ca.archive.org/0/items/6d8a1e21-78ca-4205-85bc-380c51c0e265/american_history_through_the_eyes_of_radio_19xx-xx-xx_1912_charles_lightoller_-_sinking_of_the_titanic%20-%2025ae6fa2a68c05dd.mp3"
+    },
+    {
+     "d": 1021,
+     "id": "ia:TitanicSurvivorInterviewWithAnnaHystenGustafson/018_titanicsurvivor_gustafson.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/TitanicSurvivorInterviewWithAnnaHystenGustafson",
+     "title": "Anna Hysten Gustafson, Überlebende der Titanic, im Gespräch (1974)",
+     "url": "https://archive.org/download/TitanicSurvivorInterviewWithAnnaHystenGustafson/018_titanicsurvivor_gustafson.mp3",
+     "station": "Überlebende",
+     "date": "1974",
+     "u2": "https://dn801705.us.archive.org/0/items/TitanicSurvivorInterviewWithAnnaHystenGustafson/018_titanicsurvivor_gustafson.mp3"
+    },
+    {
+     "d": 3748,
+     "id": "ia:Titanic_Tragodie_eines_Ozeanriesen_1950",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/Titanic_Tragodie_eines_Ozeanriesen_1950",
+     "title": "Titanic, Tragödie eines Ozeanriesen (1950)",
+     "u2": "https://dn801701.us.archive.org/0/items/Titanic_Tragodie_eines_Ozeanriesen_1950/Titanic%20-%20Trag%C3%B6die%20eines%20Ozeanriesen%20%E2%80%93%20Josef%20Pelz%20von%20Felinau%20%281950%29.mp3",
+     "url": "https://archive.org/download/Titanic_Tragodie_eines_Ozeanriesen_1950/Titanic%20-%20Trag%C3%B6die%20eines%20Ozeanriesen%20%E2%80%93%20Josef%20Pelz%20von%20Felinau%20%281950%29.mp3",
+     "c": "Josef Pelz von Felinau",
+     "x": "CATEGORY: audio drama TITLE: Titanic - Tragödie eines Ozeanriesen AUTHOR: Josef Pelz von Felinau DIRECTOR: Karl Peter Biltz MUSIC: Karl Sczuka PRODUCTION: SWF YEAR: 1950 DESCRIPTION: In der Nacht zum 15.",
+     "station": "Josef Pelz von Felinau",
+     "date": "1950"
+    }
+   ]
+  },
+  {
+   "id": "kriegsausbruch14",
+   "title": "Kriegsausbruch 1914",
+   "shown": "Sommer 1914",
+   "from": "1914-06-28",
+   "to": "1914-12-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 153,
+     "id": "ia:1914-08-xx-Kaiser-Wilhelm-II-Aufruf-an-das-deutsche-Volk/1914-08-xx-KaiserWilhelmIi.-AufrufAnDasDeutscheVolkAnlaesslichDesKriegsausbruchs2m33s.mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/1914-08-xx-Kaiser-Wilhelm-II-Aufruf-an-das-deutsche-Volk",
+     "title": "Kaiser Wilhelm II.: An das deutsche Volk, Aufruf vom August 1914 (1918 nachgesprochen)",
+     "url": "https://archive.org/download/1914-08-xx-Kaiser-Wilhelm-II-Aufruf-an-das-deutsche-Volk/1914-08-xx-KaiserWilhelmIi.-AufrufAnDasDeutscheVolkAnlaesslichDesKriegsausbruchs2m33s.mp3",
+     "station": "Kaiser Wilhelm II.",
+     "date": "1914-08",
+     "u2": "https://dn710303.ca.archive.org/0/items/1914-08-xx-Kaiser-Wilhelm-II-Aufruf-an-das-deutsche-Volk/1914-08-xx-KaiserWilhelmIi.-AufrufAnDasDeutscheVolkAnlaesslichDesKriegsausbruchs2m33s.mp3"
+    },
+    {
+     "d": 26,
+     "id": "ia:1914-12-14-Kaiser-Franz-Josef-1/1914-12-14-KaiserFranzJosefI.VonOesterreich-ungarn-RedeAufDemWitwen-UndWaisenfond26s.mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/1914-12-14-Kaiser-Franz-Josef-1",
+     "title": "Kaiser Franz Joseph I. für die Witwen und Waisen des Krieges",
+     "url": "https://archive.org/download/1914-12-14-Kaiser-Franz-Josef-1/1914-12-14-KaiserFranzJosefI.VonOesterreich-ungarn-RedeAufDemWitwen-UndWaisenfond26s.mp3",
+     "station": "Kaiser Franz Joseph I.",
+     "date": "1914-12-14",
+     "u2": "https://dn710804.ca.archive.org/0/items/1914-12-14-Kaiser-Franz-Josef-1/1914-12-14-KaiserFranzJosefI.VonOesterreich-ungarn-RedeAufDemWitwen-UndWaisenfond26s.mp3"
+    }
+   ]
+  },
+  {
+   "id": "verdun",
+   "title": "Verdun 1916",
+   "shown": "21.02.–18.12.1916",
+   "from": "1916-02-21",
+   "to": "1916-12-18",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 517,
+     "id": "ia:MauriceGenevoixProposDuCinquantenaireDeVerdun/Maurice Genevoix à propos du cinquantenaire de Verdun.mp3",
+     "lang": "fr",
+     "license": "unklar",
+     "source": "https://archive.org/details/MauriceGenevoixProposDuCinquantenaireDeVerdun",
+     "title": "Der Schriftsteller und Frontsoldat Maurice Genevoix über Verdun, 50 Jahre danach (1966)",
+     "url": "https://archive.org/download/MauriceGenevoixProposDuCinquantenaireDeVerdun/Maurice%20Genevoix%20%C3%A0%20propos%20du%20cinquantenaire%20de%20Verdun.mp3",
+     "station": "Maurice Genevoix",
+     "date": "1966-10",
+     "u2": "https://dn711207.ca.archive.org/0/items/MauriceGenevoixProposDuCinquantenaireDeVerdun/Maurice%20Genevoix%20%C3%A0%20propos%20du%20cinquantenaire%20de%20Verdun.mp3"
+    }
+   ]
+  },
+  {
+   "id": "oktoberrevolution",
+   "title": "Oktoberrevolution: Lenin spricht",
+   "shown": "1917–1920",
+   "from": "1917-11-07",
+   "to": "1920-12-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 155,
+     "id": "ia:V_I_Lenin_speeches_1919_1920/05.  What is Soviet power [1919-1920].mp3",
+     "lang": "ru",
+     "license": "unklar",
+     "source": "https://archive.org/details/V_I_Lenin_speeches_1919_1920",
+     "title": "Lenin: Was ist die Sowjetmacht?",
+     "url": "https://archive.org/download/V_I_Lenin_speeches_1919_1920/05.%20%20What%20is%20Soviet%20power%20%5B1919-1920%5D.mp3",
+     "station": "Wladimir Lenin",
+     "date": "1919",
+     "de": "Lenin, der Führer der russischen Revolution, auf Schallplatte. Zwischen 1919 und 1921 sprach er mehrere kurze Reden ein.",
+     "u2": "https://dn720309.ca.archive.org/0/items/V_I_Lenin_speeches_1919_1920/05.%20%20What%20is%20Soviet%20power%20%5B1919-1920%5D.mp3"
+    },
+    {
+     "d": 264,
+     "id": "ia:V_I_Lenin_speeches_1919_1920/04.  Appeal to the Red Army [1919].mp3",
+     "lang": "ru",
+     "license": "unklar",
+     "source": "https://archive.org/details/V_I_Lenin_speeches_1919_1920",
+     "title": "Lenin: Aufruf an die Rote Armee",
+     "url": "https://archive.org/download/V_I_Lenin_speeches_1919_1920/04.%20%20Appeal%20to%20the%20Red%20Army%20%5B1919%5D.mp3",
+     "station": "Wladimir Lenin",
+     "date": "1919",
+     "de": "Lenin, der Führer der russischen Revolution, auf Schallplatte. Zwischen 1919 und 1921 sprach er mehrere kurze Reden ein.",
+     "u2": "https://dn720309.ca.archive.org/0/items/V_I_Lenin_speeches_1919_1920/04.%20%20Appeal%20to%20the%20Red%20Army%20%5B1919%5D.mp3"
+    },
+    {
+     "d": 172,
+     "id": "ia:V_I_Lenin_speeches_1919_1920/02.  III Communist International [1919].mp3",
+     "lang": "ru",
+     "license": "unklar",
+     "source": "https://archive.org/details/V_I_Lenin_speeches_1919_1920",
+     "title": "Lenin: Die Dritte Internationale",
+     "url": "https://archive.org/download/V_I_Lenin_speeches_1919_1920/02.%20%20III%20Communist%20International%20%5B1919%5D.mp3",
+     "station": "Wladimir Lenin",
+     "date": "1919",
+     "de": "Lenin, der Führer der russischen Revolution, auf Schallplatte. Zwischen 1919 und 1921 sprach er mehrere kurze Reden ein.",
+     "u2": "https://dn601306.us.archive.org/0/items/V_I_Lenin_speeches_1919_1920/02.%20%20III%20Communist%20International%20%5B1919%5D.mp3"
+    },
+    {
+     "d": 129,
+     "id": "ia:V_I_Lenin_speeches_1919_1920/06.  How to save the working masses from the oppression by landlords and capitalists for good [1919-1920].mp3",
+     "lang": "ru",
+     "license": "unklar",
+     "source": "https://archive.org/details/V_I_Lenin_speeches_1919_1920",
+     "title": "Lenin: Wie man die Werktätigen für immer von Gutsbesitzern und Kapitalisten befreit",
+     "url": "https://archive.org/download/V_I_Lenin_speeches_1919_1920/06.%20%20How%20to%20save%20the%20working%20masses%20from%20the%20oppression%20by%20landlords%20and%20capitalists%20for%20good%20%5B1919-1920%5D.mp3",
+     "station": "Wladimir Lenin",
+     "date": "1919",
+     "de": "Lenin, der Führer der russischen Revolution, auf Schallplatte. Zwischen 1919 und 1921 sprach er mehrere kurze Reden ein.",
+     "u2": "https://dn720309.ca.archive.org/0/items/V_I_Lenin_speeches_1919_1920/06.%20%20How%20to%20save%20the%20working%20masses%20from%20the%20oppression%20by%20landlords%20and%20capitalists%20for%20good%20%5B1919-1920%5D.mp3"
+    },
+    {
+     "d": 120,
+     "id": "ia:V_I_Lenin_speeches_1919_1920/07.  On the work for transport [1919-1920].mp3",
+     "lang": "ru",
+     "license": "unklar",
+     "source": "https://archive.org/details/V_I_Lenin_speeches_1919_1920",
+     "title": "Lenin: Über die Arbeit für das Verkehrswesen",
+     "url": "https://archive.org/download/V_I_Lenin_speeches_1919_1920/07.%20%20On%20the%20work%20for%20transport%20%5B1919-1920%5D.mp3",
+     "station": "Wladimir Lenin",
+     "date": "1920",
+     "u2": "https://dn720309.ca.archive.org/0/items/V_I_Lenin_speeches_1919_1920/07.%20%20On%20the%20work%20for%20transport%20%5B1919-1920%5D.mp3"
+    },
+    {
+     "d": 117,
+     "id": "ia:V_I_Lenin_speeches_1919_1920/08.  On labour discipline [1919-1920].mp3",
+     "lang": "ru",
+     "license": "unklar",
+     "source": "https://archive.org/details/V_I_Lenin_speeches_1919_1920",
+     "title": "Lenin: Über die Arbeitsdisziplin",
+     "url": "https://archive.org/download/V_I_Lenin_speeches_1919_1920/08.%20%20On%20labour%20discipline%20%5B1919-1920%5D.mp3",
+     "station": "Wladimir Lenin",
+     "date": "1920",
+     "u2": "https://dn720309.ca.archive.org/0/items/V_I_Lenin_speeches_1919_1920/08.%20%20On%20labour%20discipline%20%5B1919-1920%5D.mp3"
+    }
+   ]
+  },
+  {
+   "id": "republik18",
+   "title": "Ausrufung der Republik 1918",
+   "shown": "09.11.1918",
+   "from": "1918-11-09",
+   "to": "1918-11-09",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 242,
+     "id": "ia:1918-11-09-Philipp-Scheidemann-Ausrufung-der-Republik/1918-11-09-PhilippScheidemann-AusrufungDerRepublik4m02s.mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/1918-11-09-Philipp-Scheidemann-Ausrufung-der-Republik",
+     "title": "Philipp Scheidemann ruft die Republik aus (später nachgesprochen)",
+     "url": "https://archive.org/download/1918-11-09-Philipp-Scheidemann-Ausrufung-der-Republik/1918-11-09-PhilippScheidemann-AusrufungDerRepublik4m02s.mp3",
+     "station": "Philipp Scheidemann",
+     "date": "1918-11-09",
+     "u2": "https://dn710306.ca.archive.org/0/items/1918-11-09-Philipp-Scheidemann-Ausrufung-der-Republik/1918-11-09-PhilippScheidemann-AusrufungDerRepublik4m02s.mp3"
+    }
+   ]
+  },
+  {
+   "id": "penicillin",
+   "title": "Entdeckung des Penicillins 1928",
+   "shown": "September 1928",
+   "from": "1928-09-03",
+   "to": "1928-09-28",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 1072,
+     "id": "ia:Alexander_Fleming_entdeckt_das_Penicillin__1971",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/Alexander_Fleming_entdeckt_das_Penicillin__1971",
+     "title": "Alexander Fleming entdeckt das Penicillin (Schulfunk 1971)",
+     "u2": "https://dn801207.us.archive.org/0/items/Alexander_Fleming_entdeckt_das_Penicillin__1971/Alexander%20Fleming%20entdeckt%20das%20Penicillin%20%281971%29.mp3",
+     "url": "https://archive.org/download/Alexander_Fleming_entdeckt_das_Penicillin__1971/Alexander%20Fleming%20entdeckt%20das%20Penicillin%20%281971%29.mp3",
+     "x": "TITLE: Alexander Fleming entdeckt das Penicillin DESCRIPTION: Schulfunksendung YEAR: 1971 CATEGORY: feature RECORDING DATE: 1971 (NDR I) PROVENANCE: digitized cassette tape, private archive of Winfried Noack FORMAT: WAV 44.1 KHz 16 Bit PCM, mono LANGUAGE: …",
+     "station": "Schulfunk",
+     "date": "1971"
+    },
+    {
+     "d": 405,
+     "id": "ia:79efbccf-5f96-4bb7-92ae-864274096d65/UN Radio Pencillin Featurette - 4f9dda198ec62b42.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/79efbccf-5f96-4bb7-92ae-864274096d65",
+     "title": "UN-Radio: Penicillin",
+     "url": "https://archive.org/download/79efbccf-5f96-4bb7-92ae-864274096d65/UN%20Radio%20Pencillin%20Featurette%20-%204f9dda198ec62b42.mp3",
+     "station": "UN-Radio",
+     "date": "",
+     "u2": "https://dn711409.ca.archive.org/0/items/79efbccf-5f96-4bb7-92ae-864274096d65/UN%20Radio%20Pencillin%20Featurette%20-%204f9dda198ec62b42.mp3"
+    },
+    {
+     "d": 1887,
+     "id": "ia:5ce339c9-cffb-4547-bfbe-3a28621b511b/Calv440424380TheStoryOfPenicillin - 4506342005f85d83.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/5ce339c9-cffb-4547-bfbe-3a28621b511b",
+     "title": "Hörspiel: Die Geschichte des Penicillins (Cavalcade of America, 1944)",
+     "url": "https://archive.org/download/5ce339c9-cffb-4547-bfbe-3a28621b511b/Calv440424380TheStoryOfPenicillin%20-%204506342005f85d83.mp3",
+     "station": "Cavalcade of America",
+     "date": "1944-04-24",
+     "u2": "https://ia903204.us.archive.org/6/items/5ce339c9-cffb-4547-bfbe-3a28621b511b/Calv440424380TheStoryOfPenicillin%20-%204506342005f85d83.mp3"
+    }
+   ]
+  },
+  {
+   "id": "boersenkrach",
+   "title": "Börsenkrach und Wirtschaftskrise",
+   "shown": "1929–1932",
+   "from": "1929-10-24",
+   "to": "1932-12-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 564,
+     "id": "ia:7ef1aa50-fd58-4534-9f16-f753e889e165/will_rogers_1931-10-xx_bacon_and_beans_and_limousines - 0caaf4787b56903b.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/7ef1aa50-fd58-4534-9f16-f753e889e165",
+     "title": "Will Rogers über Arbeitslosigkeit und Not",
+     "url": "https://archive.org/download/7ef1aa50-fd58-4534-9f16-f753e889e165/will_rogers_1931-10-xx_bacon_and_beans_and_limousines%20-%200caaf4787b56903b.mp3",
+     "station": "Will Rogers",
+     "date": "1931-10",
+     "u2": "https://dn720608.ca.archive.org/0/items/7ef1aa50-fd58-4534-9f16-f753e889e165/will_rogers_1931-10-xx_bacon_and_beans_and_limousines%20-%200caaf4787b56903b.mp3"
+    },
+    {
+     "d": 323,
+     "id": "ia:19311013HeinrichBrueningRegierungserklaerung5m22s",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19311013HeinrichBrueningRegierungserklaerung5m22s",
+     "title": "Heinrich Brüning: Regierungserklärung mitten in der Krise",
+     "u2": "https://dn710605.ca.archive.org/0/items/19311013HeinrichBrueningRegierungserklaerung5m22s/1931-10-13%20-%20Heinrich%20Bruening%20-%20Regierungserklaerung%20%285m%2022s%29.mp3",
+     "url": "https://archive.org/download/19311013HeinrichBrueningRegierungserklaerung5m22s/1931-10-13%20-%20Heinrich%20Bruening%20-%20Regierungserklaerung%20%285m%2022s%29.mp3",
+     "x": "1931-10-13 - Heinrich Brüning - Regierungserklärung (5m 22s)",
+     "station": "Reichstag",
+     "date": "1931-10-13",
+     "de": "Reichskanzler Heinrich Brüning stellt sein zweites Kabinett vor. Er regierte mit Notverordnungen, ohne feste Mehrheit im Reichstag."
+    },
+    {
+     "d": 730,
+     "id": "ia:HerbertHooverPreElectionAddress",
+     "lang": "en",
+     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://archive.org/details/HerbertHooverPreElectionAddress",
+     "title": "Präsident Hoover am Abend vor der Wahl",
+     "u2": "https://dn721504.ca.archive.org/0/items/HerbertHooverPreElectionAddress/DB3606.mp3",
+     "url": "https://archive.org/download/HerbertHooverPreElectionAddress/DB3606.mp3",
+     "c": "Herbert Hoover",
+     "x": "This is an address from Herbert Hoover, given the night before the 1932 Election. It is full of static. This is available on other sources, which is where I uploaded from. Listed below. Locations",
+     "station": "Herbert Hoover",
+     "date": "1932-11-07"
+    }
+   ]
+  },
+  {
+   "id": "nordafrika42",
+   "title": "Krieg in Nordafrika 1942",
+   "shown": "Herbst 1942",
+   "from": "1942-10-23",
+   "to": "1942-11-30",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 1424,
+     "id": "ia:37c564e3-7d6b-4f67-8822-8c27c2217bbc",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/37c564e3-7d6b-4f67-8822-8c27c2217bbc",
+     "title": "CBS-Weltnachrichten: Algier nach der Landung",
+     "u2": "https://dn721807.ca.archive.org/0/items/37c564e3-7d6b-4f67-8822-8c27c2217bbc/AHTER_xx-xx-xx_1942_1115_CBS_World_News_Today%20-%2072ab03a238cf62a7.mp3",
+     "url": "https://archive.org/download/37c564e3-7d6b-4f67-8822-8c27c2217bbc/AHTER_xx-xx-xx_1942_1115_CBS_World_News_Today%20-%2072ab03a238cf62a7.mp3",
+     "station": "CBS",
+     "date": "1942-11-15"
+    },
+    {
+     "d": 884,
+     "id": "ia:ed0779b3-27d3-4b64-a0f1-605bb780fce9",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/ed0779b3-27d3-4b64-a0f1-605bb780fce9",
+     "title": "Weltnachrichten: Angriff auf die Achsenmächte in Tunesien",
+     "u2": "https://dn711402.ca.archive.org/0/items/ed0779b3-27d3-4b64-a0f1-605bb780fce9/e6df676323275e61264c8094486f8104eff66ce913e74c988c26c598dd265fd2.mp3",
+     "url": "https://archive.org/download/ed0779b3-27d3-4b64-a0f1-605bb780fce9/e6df676323275e61264c8094486f8104eff66ce913e74c988c26c598dd265fd2.mp3",
+     "station": "US-Rundfunk",
+     "date": "1942-11-19"
+    },
+    {
+     "d": 55,
+     "id": "ia:1942XxXxDeutscherRundfunkDieErfolgeVonGeneralRommelInNordafrika54s",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/1942XxXxDeutscherRundfunkDieErfolgeVonGeneralRommelInNordafrika54s",
+     "title": "Deutsche Propaganda: Rommel in Nordafrika",
+     "u2": "https://dn711204.ca.archive.org/0/items/1942XxXxDeutscherRundfunkDieErfolgeVonGeneralRommelInNordafrika54s/1942-xx-xx%20-%20Deutscher%20Rundfunk%20-%20Die%20Erfolge%20von%20General%20Rommel%20in%20Nordafrika%20%2854s%29.mp3",
+     "url": "https://archive.org/download/1942XxXxDeutscherRundfunkDieErfolgeVonGeneralRommelInNordafrika54s/1942-xx-xx%20-%20Deutscher%20Rundfunk%20-%20Die%20Erfolge%20von%20General%20Rommel%20in%20Nordafrika%20%2854s%29.mp3",
+     "station": "Deutscher Rundfunk",
+     "date": "1942"
+    }
+   ]
+  },
+  {
+   "id": "ostfront43",
+   "title": "Kursk und die Ostfront 1943",
+   "shown": "Juli–August 1943",
+   "from": "1943-07-05",
+   "to": "1943-08-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 210,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430000 propagandakommando sowjetischer angriff .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Sowjetischer Angriff (Propagandakompanie)",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430000%20propagandakommando%20sowjetischer%20angriff%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430000%20propagandakommando%20sowjetischer%20angriff%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Propagandakompanie",
+     "date": "1943"
+    },
+    {
+     "d": 443,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430713 sender freies deutschland weinert manifest teil1 2 .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Sender Freies Deutschland: Weinert verliest das Manifest",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430713%20sender%20freies%20deutschland%20weinert%20manifest%20teil1%202%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430713%20sender%20freies%20deutschland%20weinert%20manifest%20teil1%202%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Freies Deutschland",
+     "date": "1943-07-13"
+    },
+    {
+     "d": 865,
+     "id": "ia:5eb5cd0c-0257-431c-8a14-ecc5823d86e1",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/5eb5cd0c-0257-431c-8a14-ecc5823d86e1",
+     "title": "Paul Schubert: Die Schlacht um Charkow",
+     "u2": "https://dn711507.ca.archive.org/0/items/5eb5cd0c-0257-431c-8a14-ecc5823d86e1/1943_radio_news_1943-08-26_mbs_-_paul_schubert%20-%2050024a65a76d4f63.mp3",
+     "url": "https://archive.org/download/5eb5cd0c-0257-431c-8a14-ecc5823d86e1/1943_radio_news_1943-08-26_mbs_-_paul_schubert%20-%2050024a65a76d4f63.mp3",
+     "station": "Paul Schubert",
+     "date": "1943-08-26"
+    }
+   ]
+  },
+  {
+   "id": "israel",
+   "title": "Gründung Israels 1948",
+   "shown": "14.05.1948",
+   "from": "1948-05-14",
+   "to": "1948-05-14",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 2707,
+     "id": "ia:AV_2673/AV_2673_a_streaming.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/AV_2673",
+     "title": "David Ben-Gurion, der Gründer Israels, in New York (1960)",
+     "url": "https://archive.org/download/AV_2673/AV_2673_a_streaming.mp3",
+     "station": "David Ben-Gurion",
+     "date": "1960-03-15",
+     "u2": "https://dn721607.ca.archive.org/0/items/AV_2673/AV_2673_a_streaming.mp3"
+    }
+   ]
+  },
+  {
+   "id": "menschenrechte",
+   "title": "Erklärung der Menschenrechte 1948",
+   "shown": "10.12.1948",
+   "from": "1948-12-10",
+   "to": "1948-12-10",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 1047,
+     "id": "ia:lp_the-marshall-plan-the-universal-declarati_rayy-heatherton/disc1/02.01. The Universal Declaration Of Human Rights.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/lp_the-marshall-plan-the-universal-declarati_rayy-heatherton",
+     "title": "Die Allgemeine Erklärung der Menschenrechte (Schallplatte 1964)",
+     "url": "https://archive.org/download/lp_the-marshall-plan-the-universal-declarati_rayy-heatherton/disc1/02.01.%20The%20Universal%20Declaration%20Of%20Human%20Rights.mp3",
+     "station": "Schallplatte 1964",
+     "date": "1964",
+     "u2": "https://dn720303.ca.archive.org/0/items/lp_the-marshall-plan-the-universal-declarati_rayy-heatherton/disc1/02.01.%20The%20Universal%20Declaration%20Of%20Human%20Rights.mp3"
+    }
+   ]
+  },
+  {
+   "id": "china49",
+   "title": "China wird Volksrepublik 1949",
+   "shown": "01.10.1949",
+   "from": "1949-10-01",
+   "to": "1949-11-30",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 797,
+     "id": "ia:phonographrecord095_01",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/phonographrecord095_01",
+     "title": "Grace Yaukey: China und die Chinesen",
+     "u2": "https://dn601704.us.archive.org/0/items/phonographrecord095_01/phonographrecord095_a.mp3",
+     "url": "https://archive.org/download/phonographrecord095_01/phonographrecord095_a.mp3",
+     "c": "Women’s International League for Peace and Freedom (WILPF)",
+     "x": "Public-interest radio installment. This is the third in a series produced by the Women's International League for Peace and Freedom (WILPF). In this episode, Grace Yaukey, also known as the author Cornelia Spencer, talks to Mrs.",
+     "station": "Grace Yaukey",
+     "date": "1949-11-03"
+    }
+   ]
+  },
+  {
+   "id": "everest",
+   "title": "Mount Everest und Krönung 1953",
+   "shown": "29.05.–02.06.1953",
+   "from": "1953-05-29",
+   "to": "1953-06-02",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 264,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19530602 rep.kroenung elisabeths ii. .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Krönung Elisabeths II., an dem Morgen kam die Nachricht vom Everest",
+     "u2": "https://ia601600.us.archive.org/22/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19530602%20rep.kroenung%20elisabeths%20ii.%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19530602%20rep.kroenung%20elisabeths%20ii.%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "RIAS",
+     "date": "1953-06-02",
+     "de": "Zur Krönung von Elizabeth II. in London am 2. Juni 1953."
+    },
+    {
+     "d": 364,
+     "id": "wc:File:Elizabeth II Coronation speech.ogg",
+     "lang": "en",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_II_Coronation_speech.ogg",
+     "title": "Elisabeth II.: Ansprache am Krönungstag",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Elizabeth_II_Coronation_speech.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "station": "BBC",
+     "date": "1953-06-02",
+     "de": "Zur Krönung von Elizabeth II. in London am 2. Juni 1953."
+    }
+   ]
+  },
+  {
+   "id": "dienbienphu",
+   "title": "Dien Bien Phu 1954",
+   "shown": "13.03.–07.05.1954",
+   "from": "1954-03-13",
+   "to": "1954-09-30",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 2073,
+     "id": "ia:BROOKSRuby/BrooksRuby.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/BROOKSRuby",
+     "title": "Die Krankenschwester Ruby Brooks über die Verwundeten von Dien Bien Phu (2004)",
+     "url": "https://archive.org/download/BROOKSRuby/BrooksRuby.mp3",
+     "station": "Augenzeugin",
+     "date": "2004-06-28",
+     "u2": "https://dn710901.ca.archive.org/0/items/BROOKSRuby/BrooksRuby.mp3"
+    }
+   ]
+  },
+  {
+   "id": "busboykott",
+   "title": "Rosa Parks und der Busboykott 1955",
+   "shown": "01.12.1955",
+   "from": "1955-12-01",
+   "to": "1956-12-20",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 250,
+     "id": "ia:pacifica_radio_archives-KZ2466/PRA_NHPRC1_KZ2466_00_000_00.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/pacifica_radio_archives-KZ2466",
+     "title": "Rosa Parks erzählt selbst, wie sie im Bus sitzen blieb",
+     "url": "https://archive.org/download/pacifica_radio_archives-KZ2466/PRA_NHPRC1_KZ2466_00_000_00.mp3",
+     "station": "Rosa Parks",
+     "date": "",
+     "u2": "https://ia601509.us.archive.org/32/items/pacifica_radio_archives-KZ2466/PRA_NHPRC1_KZ2466_00_000_00.mp3"
+    }
+   ]
+  },
+  {
+   "id": "woodstock",
+   "title": "Woodstock 1969",
+   "shown": "15.–18.08.1969",
+   "from": "1969-08-15",
+   "to": "1969-08-18",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 123,
+     "id": "ia:41f9c68b-87cb-4ab4-925c-8ba2a3a381f4/psychedelic_promos_and_radio_spots_196x-xx-xx_n_b_c_news_-_woodstock_story - 69c1441ebf50b546.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/41f9c68b-87cb-4ab4-925c-8ba2a3a381f4",
+     "title": "NBC-Nachrichten über das Festival in Woodstock",
+     "url": "https://archive.org/download/41f9c68b-87cb-4ab4-925c-8ba2a3a381f4/psychedelic_promos_and_radio_spots_196x-xx-xx_n_b_c_news_-_woodstock_story%20-%2069c1441ebf50b546.mp3",
+     "station": "NBC",
+     "date": "1969-08",
+     "u2": "https://dn711308.ca.archive.org/0/items/41f9c68b-87cb-4ab4-925c-8ba2a3a381f4/psychedelic_promos_and_radio_spots_196x-xx-xx_n_b_c_news_-_woodstock_story%20-%2069c1441ebf50b546.mp3"
+    }
+   ]
+  },
+  {
+   "id": "mandela",
+   "title": "Nelson Mandela frei 1990",
+   "shown": "11.02.1990",
+   "from": "1990-02-11",
+   "to": "1990-06-21",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 3592,
+     "id": "ia:sraa-nelson-mandela-release-radio-rsa-february-11th-1990/sraa-nelson-mandela-release-radio-rsa-february-11th-1990.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/sraa-nelson-mandela-release-radio-rsa-february-11th-1990",
+     "title": "Radio RSA am Tag der Freilassung Nelson Mandelas",
+     "url": "https://archive.org/download/sraa-nelson-mandela-release-radio-rsa-february-11th-1990/sraa-nelson-mandela-release-radio-rsa-february-11th-1990.mp3",
+     "station": "Radio RSA",
+     "date": "1990-02-11",
+     "u2": "https://dn710005.ca.archive.org/0/items/sraa-nelson-mandela-release-radio-rsa-february-11th-1990/sraa-nelson-mandela-release-radio-rsa-february-11th-1990.mp3"
+    },
+    {
+     "d": 4027,
+     "id": "ia:1990TownHallMeetingWithNelsonMandela/1990_Town_Hall_Meeting_With_Nelson_Mandela.mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/1990TownHallMeetingWithNelsonMandela",
+     "title": "Nelson Mandela stellt sich in den USA den Fragen des Publikums",
+     "url": "https://archive.org/download/1990TownHallMeetingWithNelsonMandela/1990_Town_Hall_Meeting_With_Nelson_Mandela.mp3",
+     "station": "Nelson Mandela",
+     "date": "1990",
+     "u2": "https://dn711207.ca.archive.org/0/items/1990TownHallMeetingWithNelsonMandela/1990_Town_Hall_Meeting_With_Nelson_Mandela.mp3"
+    }
+   ]
   }
  ]
 }
