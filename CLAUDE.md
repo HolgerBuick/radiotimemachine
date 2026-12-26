@@ -6,6 +6,7 @@
 - Bei Änderungen an App-Dateien die Version erhöhen (`?v=` in `index.html`, `SHELL` in `sw.js`).
 
 ## Gehört zum Baukasten
+Auch **Neues** zählt: Neue Momente oder Sondersendungen, die zu einem Ereignis gehören, brauchen in ChronoGlobe das Feld `radio`, sonst findet der Baukasten sie nicht. Danach `python3 tests/bezuege.py` (dort; mit `--hier` schon vor dem Hochladen).
 
 `HolgerBuick/baukasten` verbindet Radio, ChronoGlobe, Lern-App und HumanMed; Module sprechen nur mit ihm, nie miteinander. Architektur und Schnittstelle: dort `VERTRAG.md` (Regeln) und `UEBERGABE.md` (Gründe, Offenes); vor Änderungen am Zusammenspiel lesen.
 Von hier nutzt er `#1930` und `#mauerfall` in der Adresse, die Meldung `gewaehlt` beim Drehen (`ui.js`) und die Kennungen in `moments.json` und `specials.json` (ChronoGlobe trägt sie im Feld `radio` seiner Ereignisse): nicht umbenennen, ohne dort mitzuändern. Nach Änderungen an Kennungen im Baukasten `python3 tests/bezuege.py`.
