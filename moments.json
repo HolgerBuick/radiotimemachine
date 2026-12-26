@@ -10808,6 +10808,662 @@
      "de": "Olympia-Attentat in München: Palästinensische Terroristen nehmen israelische Sportler als Geiseln. Elf Israelis und ein Polizist sterben."
     }
    ]
+  },
+  {
+   "id": "voelkerbund",
+   "title": "Streit um Frieden und Völkerbund",
+   "shown": "1919–1920",
+   "from": "1919-06-28",
+   "to": "1920-12-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 243,
+     "id": "loc:https://www.loc.gov/item/2004650542/",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://www.loc.gov/item/2004650542/",
+     "title": "Rede zum Völkerbund (1)",
+     "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000004.mp3",
+     "station": "Washington",
+     "date": "1919"
+    },
+    {
+     "d": 271,
+     "id": "loc:https://www.loc.gov/item/2004650543/",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://www.loc.gov/item/2004650543/",
+     "title": "Rede zum Völkerbund (2)",
+     "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000006.mp3",
+     "station": "Washington",
+     "date": "1919"
+    },
+    {
+     "d": 244,
+     "id": "loc:https://www.loc.gov/item/2004650544/",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://www.loc.gov/item/2004650544/",
+     "title": "Rede zum Völkerbund (3)",
+     "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000036.mp3",
+     "station": "Washington",
+     "date": "1919"
+    },
+    {
+     "d": 196,
+     "id": "loc:https://www.loc.gov/item/2004650545/",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://www.loc.gov/item/2004650545/",
+     "title": "Rede zum Völkerbund (4)",
+     "url": "https://tile.loc.gov/storage-services/media/ammem/NationsForum/nforum-9000037.mp3",
+     "station": "Washington",
+     "date": "1919"
+    },
+    {
+     "id": "wc:File:League of Nations (Warren G. Harding).ogg",
+     "lang": "en",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:League_of_Nations_(Warren_G._Harding).ogg",
+     "title": "Warren G. Harding: Gegen den Völkerbund",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/League_of_Nations_%28Warren_G._Harding%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "station": "Warren G. Harding",
+     "date": "1920",
+     "de": "Warren G. Harding über den Völkerbund, den er ablehnte. Im selben Jahr wurde er zum US-Präsidenten gewählt."
+    },
+    {
+     "id": "wc:File:On League of Nations (Newton D. Baker).ogg",
+     "lang": "en",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:On_League_of_Nations_(Newton_D._Baker).ogg",
+     "title": "Newton D. Baker: Für den Völkerbund",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/On_League_of_Nations_%28Newton_D._Baker%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "station": "Newton D. Baker",
+     "date": "1920"
+    }
+   ]
+  },
+  {
+   "id": "rundfunk",
+   "title": "Die erste Radiosendung 1920",
+   "shown": "02.11.1920",
+   "from": "1920-11-02",
+   "to": "1920-11-02",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 27,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19201102 kdka radio pitsburgh first radio broadcast .mp3",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "KDKA Pittsburgh: die erste Radiosendung",
+     "u2": "https://ia601600.us.archive.org/22/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19201102%20kdka%20radio%20pitsburgh%20first%20radio%20broadcast%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19201102%20kdka%20radio%20pitsburgh%20first%20radio%20broadcast%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "KDKA Pittsburgh",
+     "date": "1920-11-02"
+    }
+   ]
+  },
+  {
+   "id": "salzmarsch",
+   "title": "Gandhi und der Salzmarsch 1930",
+   "shown": "12.03.–06.04.1930",
+   "from": "1930-03-12",
+   "to": "1931-12-31",
+   "fest": true,
+   "tracks": [
+    {
+     "id": "wc:File:M. K. Gandhi's public message on satyagraha.oga",
+     "lang": "en",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:M._K._Gandhi%27s_public_message_on_satyagraha.oga",
+     "title": "Mahatma Gandhi: Botschaft zum gewaltlosen Widerstand",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/M._K._Gandhi%27s_public_message_on_satyagraha.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "station": "Mahatma Gandhi",
+     "date": "1930"
+    },
+    {
+     "d": 141,
+     "id": "ia:aumgen1931055001",
+     "lang": "en",
+     "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+     "source": "https://archive.org/details/aumgen1931055001",
+     "title": "Mahatma Gandhi im Gespräch mit einem US-Reporter",
+     "u2": "https://dn711307.ca.archive.org/0/items/aumgen1931055001/AUMGEN1931055001.mp3",
+     "url": "https://archive.org/download/aumgen1931055001/AUMGEN1931055001.mp3",
+     "c": "GandhiServe",
+     "x": "In an interview with an US-American journalist Gandhi said in summer 1931: Journalist: \"Mr. Gandhi, you may tell us, please, when you expect to leave for London for the second Round Table Conference.\" Gandhi: \"I have no notion and I don't expect to go there …",
+     "station": "US-Reporter",
+     "date": "1931",
+     "de": "Mahatma Gandhi 1931, als er zur Konferenz über die Zukunft Indiens nach London reiste."
+    }
+   ]
+  },
+  {
+   "id": "luftschlacht",
+   "title": "Luftschlacht um England 1940",
+   "shown": "Juni–Oktober 1940",
+   "from": "1940-06-18",
+   "to": "1940-10-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 95,
+     "id": "ia:3bf027d9-7838-4bb5-b6ae-feb8a51a4df2",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/3bf027d9-7838-4bb5-b6ae-feb8a51a4df2",
+     "title": "Winston Churchill: „Finest Hour“, die Luftschlacht um England steht bevor",
+     "u2": "https://dn720608.ca.archive.org/0/items/3bf027d9-7838-4bb5-b6ae-feb8a51a4df2/1940_radio_news_1940-06-18_bbc_-_chirchill_-_finest_hour_speech%20-%203f5f013fca2dbad5.mp3",
+     "url": "https://archive.org/download/3bf027d9-7838-4bb5-b6ae-feb8a51a4df2/1940_radio_news_1940-06-18_bbc_-_chirchill_-_finest_hour_speech%20-%203f5f013fca2dbad5.mp3",
+     "station": "BBC",
+     "date": "1940-06-18",
+     "de": "„This was their finest hour“: Churchill schwört die Briten nach dem Fall Frankreichs auf den Kampf um ihre Insel ein."
+    },
+    {
+     "d": 1779,
+     "id": "ia:otr_cbsspecialbroadcast",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/otr_cbsspecialbroadcast",
+     "title": "CBS: London bei Nacht",
+     "u2": "https://dn721801.ca.archive.org/0/items/otr_cbsspecialbroadcast/1940-08-24-Xxxx-CbsSpecialBroadcast-LondonAfterDark.mp3",
+     "url": "https://archive.org/download/otr_cbsspecialbroadcast/1940-08-24-Xxxx-CbsSpecialBroadcast-LondonAfterDark.mp3",
+     "station": "CBS",
+     "date": "1940-08-24"
+    },
+    {
+     "d": 135,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19400907 propagandakommando 1 luftangriff auf london goering .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Erster Luftangriff auf London (Göring, Propagandakompanie)",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19400907%20propagandakommando%201%20luftangriff%20auf%20london%20goering%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19400907%20propagandakommando%201%20luftangriff%20auf%20london%20goering%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Propagandakompanie",
+     "date": "1940-09-07"
+    },
+    {
+     "d": 215,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19401010 deutschlandsender reportage ueber luftangriff auf berlin .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Reportage über Luftangriff auf Berlin (Deutschlandsender)",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19401010%20deutschlandsender%20reportage%20ueber%20luftangriff%20auf%20berlin%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19401010%20deutschlandsender%20reportage%20ueber%20luftangriff%20auf%20berlin%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Deutschlandsender",
+     "date": "1940-10-10"
+    }
+   ]
+  },
+  {
+   "id": "midway",
+   "title": "Schlacht um Midway 1942",
+   "shown": "04.–07.06.1942",
+   "from": "1942-06-04",
+   "to": "1942-06-10",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 1213,
+     "id": "ia:9be77671-2b18-4aa2-b3f9-2a935db2a6fa",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/9be77671-2b18-4aa2-b3f9-2a935db2a6fa",
+     "title": "Augenzeugen der US-Marines über die Schlacht um Midway",
+     "u2": "https://dn710402.ca.archive.org/0/items/9be77671-2b18-4aa2-b3f9-2a935db2a6fa/726042df96ff5588ffcfeef93b7172594b4388e8b9aa238dbca31352ea71b6a8.mp3",
+     "url": "https://archive.org/download/9be77671-2b18-4aa2-b3f9-2a935db2a6fa/726042df96ff5588ffcfeef93b7172594b4388e8b9aa238dbca31352ea71b6a8.mp3",
+     "station": "US-Rundfunk",
+     "date": "1942-06-07"
+    },
+    {
+     "d": 805,
+     "id": "ia:7fac90eb-6e3b-493b-9cfb-a49cbd2dcd7c",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/7fac90eb-6e3b-493b-9cfb-a49cbd2dcd7c",
+     "title": "CBS-Nachrichten: Japans Meldung zur Schlacht um Midway",
+     "u2": "https://dn721907.ca.archive.org/0/items/7fac90eb-6e3b-493b-9cfb-a49cbd2dcd7c/1942_radio_news_1942-06-10_cbs_-_news_of_the_world_-_am_edition%20-%20e2577761df761efc.mp3",
+     "url": "https://archive.org/download/7fac90eb-6e3b-493b-9cfb-a49cbd2dcd7c/1942_radio_news_1942-06-10_cbs_-_news_of_the_world_-_am_edition%20-%20e2577761df761efc.mp3",
+     "station": "CBS",
+     "date": "1942-06-10"
+    }
+   ]
+  },
+  {
+   "id": "stalingrad",
+   "title": "Stalingrad 1942/43",
+   "shown": "September 1942–Februar 1943",
+   "from": "1942-09-01",
+   "to": "1943-02-03",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 181,
+     "id": "ia:1942XxXxDeutscherRundfunkBerichtUeberDieStrassenkaempfeInStalingrad3m01s",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/1942XxXxDeutscherRundfunkBerichtUeberDieStrassenkaempfeInStalingrad3m01s",
+     "title": "Bericht über die Straßenkämpfe in Stalingrad",
+     "u2": "https://ia601503.us.archive.org/32/items/1942XxXxDeutscherRundfunkBerichtUeberDieStrassenkaempfeInStalingrad3m01s/1942-xx-xx%20-%20Deutscher%20Rundfunk%20-%20Bericht%20ueber%20die%20Strassenkaempfe%20in%20Stalingrad%20%283m%2001s%29.mp3",
+     "url": "https://archive.org/download/1942XxXxDeutscherRundfunkBerichtUeberDieStrassenkaempfeInStalingrad3m01s/1942-xx-xx%20-%20Deutscher%20Rundfunk%20-%20Bericht%20ueber%20die%20Strassenkaempfe%20in%20Stalingrad%20%283m%2001s%29.mp3",
+     "station": "Deutscher Rundfunk",
+     "date": "1942",
+     "de": "Aus der Zeit der Schlacht um Stalingrad, die Anfang 1943 mit dem Untergang der 6. Armee endete."
+    },
+    {
+     "d": 67,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19420919 okw terek stalingrad .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Terek, Stalingrad (Wehrmachtsbericht)",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19420919%20okw%20terek%20stalingrad%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19420919%20okw%20terek%20stalingrad%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Deutscher Rundfunk",
+     "date": "1942-09-19",
+     "de": "Aus der Zeit der Schlacht um Stalingrad, die Anfang 1943 mit dem Untergang der 6. Armee endete."
+    },
+    {
+     "d": 72,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19421017 okw westkaukasus terek stalingrad .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Westkaukasus, Terek, Stalingrad (Wehrmachtsbericht)",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19421017%20okw%20westkaukasus%20terek%20stalingrad%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19421017%20okw%20westkaukasus%20terek%20stalingrad%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Deutscher Rundfunk",
+     "date": "1942-10-17",
+     "de": "Aus der Zeit der Schlacht um Stalingrad, die Anfang 1943 mit dem Untergang der 6. Armee endete."
+    },
+    {
+     "d": 69,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19421210 20 01 drahtlosdienst kaukasus bolsch angriffe bei stalingrad .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Kaukasus, sowjetische Angriffe bei Stalingrad (Drahtloser Dienst)",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19421210%2020%2001%20drahtlosdienst%20kaukasus%20bolsch%20angriffe%20bei%20stalingrad%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19421210%2020%2001%20drahtlosdienst%20kaukasus%20bolsch%20angriffe%20bei%20stalingrad%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Deutscher Rundfunk",
+     "date": "1942-12-10",
+     "de": "Aus der Zeit der Schlacht um Stalingrad, die Anfang 1943 mit dem Untergang der 6. Armee endete."
+    },
+    {
+     "d": 190,
+     "id": "ia:19430203DeutscherRundfunkOKWKapitulationDer6.ArmeeInStalingrad3m10s",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19430203DeutscherRundfunkOKWKapitulationDer6.ArmeeInStalingrad3m10s",
+     "title": "Kapitulation der 6. Armee in Stalingrad (Wehrmachtsbericht)",
+     "u2": "https://dn710709.ca.archive.org/0/items/19430203DeutscherRundfunkOKWKapitulationDer6.ArmeeInStalingrad3m10s/1943-02-03%20-%20Deutscher%20Rundfunk%20%28OKW%29%20-%20Kapitulation%20der%206.%20Armee%20in%20Stalingrad%20%283m%2010s%29.mp3",
+     "url": "https://archive.org/download/19430203DeutscherRundfunkOKWKapitulationDer6.ArmeeInStalingrad3m10s/1943-02-03%20-%20Deutscher%20Rundfunk%20%28OKW%29%20-%20Kapitulation%20der%206.%20Armee%20in%20Stalingrad%20%283m%2010s%29.mp3",
+     "station": "Februar 1943",
+     "date": "1943-02-03",
+     "de": "Das Ende der 6. Armee in Stalingrad. Rund 90.000 Soldaten gingen in Gefangenschaft, nur etwa 6.000 kehrten heim."
+    },
+    {
+     "d": 114,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430203 sondermeldung fall von stalingrad .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Sondermeldung: Fall von Stalingrad",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430203%20sondermeldung%20fall%20von%20stalingrad%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430203%20sondermeldung%20fall%20von%20stalingrad%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Februar 1943",
+     "date": "1943-02-03"
+    },
+    {
+     "d": 91,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430200 kommentar zum ende der kaempfe um stalingrad .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Kommentar zum Ende der Kämpfe um Stalingrad",
+     "u2": "https://ia801600.us.archive.org/22/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430200%20kommentar%20zum%20ende%20der%20kaempfe%20um%20stalingrad%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430200%20kommentar%20zum%20ende%20der%20kaempfe%20um%20stalingrad%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Februar 1943",
+     "date": "1943"
+    },
+    {
+     "d": 109,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430200 reichssender koenigsberg letzte meldungen aus stalingrad geisterstimme .mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Letzte Meldungen aus Stalingrad, gestört durch eine „Geisterstimme“",
+     "u2": "https://dn710706.ca.archive.org/0/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430200%20reichssender%20koenigsberg%20letzte%20meldungen%20aus%20stalingrad%20geisterstimme%20.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19430200%20reichssender%20koenigsberg%20letzte%20meldungen%20aus%20stalingrad%20geisterstimme%20.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Reichssender Königsberg",
+     "date": "1943"
+    },
+    {
+     "d": 464,
+     "id": "ia:19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19440130 sender freies deutschland stalingrad wendepunkt und lehre.mp3",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg",
+     "title": "Sender Freies Deutschland: Stalingrad, Wendepunkt und Lehre",
+     "u2": "https://ia601600.us.archive.org/22/items/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19440130%20sender%20freies%20deutschland%20stalingrad%20wendepunkt%20und%20lehre.mp3",
+     "url": "https://archive.org/download/19490920KonradAdenauerRegierungserklaerungImBundestag68m20sNewsGeschichteImSpieg/19440130%20sender%20freies%20deutschland%20stalingrad%20wendepunkt%20und%20lehre.mp3",
+     "c": "Geschichte im Spiegel der Nachrichten",
+     "station": "Freies Deutschland",
+     "date": "1944-01-30"
+    }
+   ]
+  },
+  {
+   "id": "befreiung-lager",
+   "title": "Befreiung der Lager 1945",
+   "shown": "Januar–April 1945",
+   "from": "1945-01-27",
+   "to": "1945-04-15",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 408,
+     "id": "ia:19450415BBCInterviewInBergenBelsenBerichtVonLotteGrunowUeberIhreZeitInAuschwitzUndBergenBelsen6m47s",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/19450415BBCInterviewInBergenBelsenBerichtVonLotteGrunowUeberIhreZeitInAuschwitzUndBergenBelsen6m47s",
+     "title": "Lotte Grunow berichtet der BBC über ihre Zeit in Auschwitz und Bergen-Belsen",
+     "u2": "https://dn711205.ca.archive.org/0/items/19450415BBCInterviewInBergenBelsenBerichtVonLotteGrunowUeberIhreZeitInAuschwitzUndBergenBelsen6m47s/1945-04-15%20-%20BBC-Interview%20in%20Bergen-Belsen%20-%20Bericht%20von%20Lotte%20Grunow%20ueber%20ihre%20Zeit%20in%20Auschwitz%20und%20Bergen-Belsen%20%286m%2047s%29.mp3",
+     "url": "https://archive.org/download/19450415BBCInterviewInBergenBelsenBerichtVonLotteGrunowUeberIhreZeitInAuschwitzUndBergenBelsen6m47s/1945-04-15%20-%20BBC-Interview%20in%20Bergen-Belsen%20-%20Bericht%20von%20Lotte%20Grunow%20ueber%20ihre%20Zeit%20in%20Auschwitz%20und%20Bergen-Belsen%20%286m%2047s%29.mp3",
+     "station": "BBC",
+     "date": "1945-04-15",
+     "de": "Eine Überlebende berichtet der BBC im gerade befreiten KZ Bergen-Belsen, was sie in Auschwitz erlebt hat."
+    }
+   ]
+  },
+  {
+   "id": "vereinte-nationen",
+   "title": "Gründung der Vereinten Nationen 1945",
+   "shown": "25.04.–26.06.1945",
+   "from": "1945-04-25",
+   "to": "1945-06-26",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 752,
+     "id": "ia:TrumanUNCharter",
+     "lang": "en",
+     "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+     "source": "https://archive.org/details/TrumanUNCharter",
+     "title": "Harry S. Truman eröffnet die Konferenz von San Francisco",
+     "u2": "https://dn710308.ca.archive.org/0/items/TrumanUNCharter/Harry%20S%20Truman%2527s%20Address%20to%20the%20Opening%20of%20the%20San%20Francisco%20Conference%20Drafting%20the%20United%20Nation%2527s%20Charter%2C%2004%3A25%3A1945.mp3",
+     "url": "https://archive.org/download/TrumanUNCharter/Harry%20S%20Truman%2527s%20Address%20to%20the%20Opening%20of%20the%20San%20Francisco%20Conference%20Drafting%20the%20United%20Nation%2527s%20Charter%2C%2004%3A25%3A1945.mp3",
+     "c": "National Broadcasting Company, Inc.",
+     "x": "\"This sound recording captures a broadcast made by President Harry S. Truman from the White House to the conference in San Francisco that drafted the United Nation's (U.N.) Charter. On the task facing the new U.N.",
+     "station": "NBC",
+     "date": "1945-04-25"
+    },
+    {
+     "d": 869,
+     "id": "ia:eb1313f3-ad45-4b0b-9222-3bde42b838b0",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/eb1313f3-ad45-4b0b-9222-3bde42b838b0",
+     "title": "CBS: Vor der Konferenz in San Francisco",
+     "u2": "https://dn721804.ca.archive.org/0/items/eb1313f3-ad45-4b0b-9222-3bde42b838b0/1945-03-20-CBS-Feature-Story-UN-Conference-In-San-Francisco-Harry-Marble%20-%20b670ad1fbba1aafe.mp3",
+     "url": "https://archive.org/download/eb1313f3-ad45-4b0b-9222-3bde42b838b0/1945-03-20-CBS-Feature-Story-UN-Conference-In-San-Francisco-Harry-Marble%20-%20b670ad1fbba1aafe.mp3",
+     "station": "CBS",
+     "date": "1945-03-20"
+    }
+   ]
+  },
+  {
+   "id": "indien",
+   "title": "Indien wird unabhängig 1947",
+   "shown": "15.08.1947",
+   "from": "1947-08-14",
+   "to": "1947-08-15",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 280,
+     "id": "ia:HindSwaraj-Speech-03-1",
+     "lang": "en",
+     "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+     "source": "https://archive.org/details/HindSwaraj-Speech-03-1",
+     "title": "Jawaharlal Nehru: „Tryst with Destiny“, Rede in der Nacht der Unabhängigkeit",
+     "u2": "https://dn710904.ca.archive.org/0/items/HindSwaraj-Speech-03-1/tryst.mp3",
+     "url": "https://archive.org/download/HindSwaraj-Speech-03-1/tryst.mp3",
+     "c": "Pandit Jawaharlal Nehru",
+     "x": "Historical Speeches A Tryst with destiny Pandit Jawaharlal Nehru Audio Source: All India Radio",
+     "station": "All India Radio",
+     "date": "1947-08-14"
+    },
+    {
+     "d": 226,
+     "id": "ia:HindSwaraj-Speech-03-2",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/HindSwaraj-Speech-03-2",
+     "title": "Jawaharlal Nehru: erste Rundfunkrede als Premierminister",
+     "u2": "https://dn710305.ca.archive.org/0/items/HindSwaraj-Speech-03-2/disk03/track_2.mp3",
+     "url": "https://archive.org/download/HindSwaraj-Speech-03-2/disk03/track_2.mp3",
+     "c": "Pandit Jawaharlal Nehru",
+     "x": "Historical Speeches The First Servant of the Indian People Pandit Jawaharlal Nehru First Broadcast to the Nation as Prime Minister Audio Source: All India Radio Fellow Countrymen, it has been my privilege to serve India and the cause of India's freedom for …",
+     "station": "All India Radio",
+     "date": "1947-08-15"
+    },
+    {
+     "d": 1974,
+     "id": "ia:Swaraj-Gandhi-1947-06-04",
+     "lang": "hi",
+     "license": "http://creativecommons.org/licenses/publicdomain/mark/1.0/",
+     "source": "https://archive.org/details/Swaraj-Gandhi-1947-06-04",
+     "title": "Mahatma Gandhi: Ansprache nach dem Gebet",
+     "u2": "https://dn711003.ca.archive.org/0/items/Swaraj-Gandhi-1947-06-04/prayer_speech_7.mp3",
+     "url": "https://archive.org/download/Swaraj-Gandhi-1947-06-04/prayer_speech_7.mp3",
+     "c": "Mahatma Gandhi",
+     "x": "Post Prayer Meeting Speech by Mahatma Gandhi Date: 1947-06-04 Previous Speech: 1947-06-01 Next Speech: 1947-06-05 Location: New Delhi Annotation from Collected Works of Mahatma Gandhi CWMG, Volume 88, No.",
+     "station": "Neu-Delhi",
+     "date": "1947-06-04"
+    }
+   ]
+  },
+  {
+   "id": "korea",
+   "title": "Koreakrieg: MacArthurs Abschied 1951",
+   "shown": "19.04.1951",
+   "from": "1951-04-19",
+   "to": "1951-04-19",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 3709,
+     "id": "ia:d60046a4-3ac2-4666-a761-2daa5f04d262",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/d60046a4-3ac2-4666-a761-2daa5f04d262",
+     "title": "General Douglas MacArthur vor dem US-Kongress",
+     "u2": "https://dn710107.ca.archive.org/0/items/d60046a4-3ac2-4666-a761-2daa5f04d262/general_douglas_macarthur_1951-04-19_address_to_joint_meeting_of_congress%20-%207c56e6d30330deca.mp3",
+     "url": "https://archive.org/download/d60046a4-3ac2-4666-a761-2daa5f04d262/general_douglas_macarthur_1951-04-19_address_to_joint_meeting_of_congress%20-%207c56e6d30330deca.mp3",
+     "station": "Washington",
+     "date": "1951-04-19",
+     "de": "„Alte Soldaten sterben nie, sie verblassen nur“: Truman hatte General MacArthur im Koreakrieg entlassen."
+    }
+   ]
+  },
+  {
+   "id": "sputnik",
+   "title": "Sputnik 1957",
+   "shown": "04.10.1957",
+   "from": "1957-10-04",
+   "to": "1957-10-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 629,
+     "id": "ia:wtcnam1280khzsputnik120005khz101957",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/wtcnam1280khzsputnik120005khz101957",
+     "title": "Hörer und Reporter lauschen Sputnik 1 (WTCN Minneapolis)",
+     "u2": "https://dn720700.ca.archive.org/0/items/wtcnam1280khzsputnik120005khz101957/WTCN-AM_1280_kHz_Sputnik-1_20005khz_10-1957.mp3",
+     "url": "https://archive.org/download/wtcnam1280khzsputnik120005khz101957/WTCN-AM_1280_kHz_Sputnik-1_20005khz_10-1957.mp3",
+     "c": "Tom Gavaras",
+     "x": "WTCN-AM (Minneapolis, MN) \"Twin Cities at Night\" interviews by Bill Diehl on Sputnik 1 with calls from listeners including one listener playing audio from Sputnik 1 as heard on his shortwave on 20005 kHz.",
+     "station": "WTCN Minneapolis",
+     "date": "1957-10"
+    },
+    {
+     "d": 4,
+     "id": "wc:File:Sputnik beep.ogg",
+     "lang": "",
+     "license": "Public domain",
+     "source": "https://commons.wikimedia.org/wiki/File:Sputnik_beep.ogg",
+     "title": "Das Piepsen von Sputnik 1",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Sputnik_beep.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "station": "Sputnik 1",
+     "date": "1957-10-04"
+    }
+   ]
+  },
+  {
+   "id": "gagarin",
+   "title": "Gagarin im All 1961",
+   "shown": "12.04.1961",
+   "from": "1961-04-12",
+   "to": "1961-05-25",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 420,
+     "id": "ia:GagarinConquest",
+     "lang": "en",
+     "license": "http://creativecommons.org/licenses/by-nc-nd/3.0/",
+     "source": "https://archive.org/details/GagarinConquest",
+     "title": "Juri Gagarin: Die Eroberung des Weltalls (Schallplatte zum Flug)",
+     "u2": "https://dn710601.ca.archive.org/0/items/GagarinConquest/Gagarin%20Conquest%20-%20Side%2001.mp3",
+     "url": "https://archive.org/download/GagarinConquest/Gagarin%20Conquest%20-%20Side%2001.mp3",
+     "c": "Britone",
+     "x": "Major Yuri Gagarin ‎– Conquest Of Space Record subtitled \"Historical Documentary Record Of The First manned Space-Orbit Flight By Major Yuri Gagarin\". Commemorative mono record released in collaboration with Mezhdunarodnaya Kniga, U.S.S.R.",
+     "station": "Juri Gagarin",
+     "date": "1961",
+     "de": "Zum Flug Juri Gagarins, der am 12. April 1961 als erster Mensch die Erde umkreiste."
+    },
+    {
+     "d": 1474,
+     "id": "ia:cbs-news-610505-alan-shepard-jr",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/cbs-news-610505-alan-shepard-jr",
+     "title": "CBS: Alan Shepard, der erste Amerikaner im All",
+     "u2": "https://dn710203.ca.archive.org/0/items/cbs-news-610505-alan-shepard-jr/CBS%20News%20610505%20Alan%20Shepard%20Jr.mp3",
+     "url": "https://archive.org/download/cbs-news-610505-alan-shepard-jr/CBS%20News%20610505%20Alan%20Shepard%20Jr.mp3",
+     "c": "Columbia Broadcasting System",
+     "x": "May 5, 1961 CBS News report on Alan Shepard Jr., the first American in space. Incomplete.",
+     "station": "CBS",
+     "date": "1961-05-05"
+    },
+    {
+     "d": 478,
+     "id": "ia:jfks19610525",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/jfks19610525",
+     "title": "John F. Kennedy: Noch in diesem Jahrzehnt zum Mond",
+     "u2": "https://dn710002.ca.archive.org/0/items/jfks19610525/jfk_1961_0525_moon.mp3",
+     "url": "https://archive.org/download/jfks19610525/jfk_1961_0525_moon.mp3",
+     "c": "John F. Kennedy",
+     "x": "Establishing the goal of sending a man to the moon. U.S. Capitol. Washington, DC.",
+     "station": "Washington",
+     "date": "1961-05-25",
+     "de": "Kennedy verspricht: Noch vor Ende des Jahrzehnts soll ein Mensch auf dem Mond landen."
+    }
+   ]
+  },
+  {
+   "id": "vietnam68",
+   "title": "Vietnamkrieg 1968",
+   "shown": "Januar–März 1968",
+   "from": "1968-01-30",
+   "to": "1968-03-31",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 2647,
+     "id": "ia:0d241bfe-4ac1-4fc2-ac3f-b6bbee991621",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/0d241bfe-4ac1-4fc2-ac3f-b6bbee991621",
+     "title": "Soldatensender KLIK in Lai Khe, Vietnam",
+     "u2": "https://dn721802.ca.archive.org/0/items/0d241bfe-4ac1-4fc2-ac3f-b6bbee991621/american_forces_radio_vietnam_1968-01-0x_66775a_-_k_l_i_k_radio_lai_khe%20-%20a9701f7edf52f442.mp3",
+     "url": "https://archive.org/download/0d241bfe-4ac1-4fc2-ac3f-b6bbee991621/american_forces_radio_vietnam_1968-01-0x_66775a_-_k_l_i_k_radio_lai_khe%20-%20a9701f7edf52f442.mp3",
+     "station": "Radio Lai Khe",
+     "date": "1968"
+    },
+    {
+     "d": 1068,
+     "id": "ia:Chomsky-1968-xx-xx-TheUnitedStatesInterestInVietnam-SpeechAtA",
+     "lang": "en",
+     "license": "unklar",
+     "source": "https://archive.org/details/Chomsky-1968-xx-xx-TheUnitedStatesInterestInVietnam-SpeechAtA",
+     "title": "Noam Chomsky: Rede gegen den Vietnamkrieg",
+     "u2": "https://dn710304.ca.archive.org/0/items/Chomsky-1968-xx-xx-TheUnitedStatesInterestInVietnam-SpeechAtA/Chomsky-Xx-xx-68-TheUnitedStatesInterestInVietnam-SpeechAtADraftResistanceTeach-in-NewYork.mp3",
+     "url": "https://archive.org/download/Chomsky-1968-xx-xx-TheUnitedStatesInterestInVietnam-SpeechAtA/Chomsky-Xx-xx-68-TheUnitedStatesInterestInVietnam-SpeechAtADraftResistanceTeach-in-NewYork.mp3",
+     "x": "Noam Chomsky gave this short speech at a draft resistance teach-in, in New York City. on March 13, 1968. This is one of the earliest recorded political speeches by Noam Chomsky.",
+     "station": "New York",
+     "date": "1968-03-13"
+    }
+   ]
+  },
+  {
+   "id": "tschernobyl",
+   "title": "Tschernobyl 1986",
+   "shown": "26.04.1986",
+   "from": "1986-04-26",
+   "to": "1987-04-26",
+   "fest": true,
+   "tracks": [
+    {
+     "d": 3253,
+     "id": "ia:die_reaktorkatastrophe_von_tschernobyl_und_die_folgen",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/die_reaktorkatastrophe_von_tschernobyl_und_die_folgen",
+     "title": "Die Reaktorkatastrophe von Tschernobyl und die Folgen",
+     "u2": "https://dn601706.us.archive.org/0/items/die_reaktorkatastrophe_von_tschernobyl_und_die_folgen/die_reaktorkatastrophe_von_tschernobyl_und_die_folgen.m.mp3",
+     "url": "https://archive.org/download/die_reaktorkatastrophe_von_tschernobyl_und_die_folgen/die_reaktorkatastrophe_von_tschernobyl_und_die_folgen.m.mp3",
+     "c": "Miriam Mörtel",
+     "x": "German Public Radio Die Reaktorkatastrophe von Tschernobyl und die Folgen von Miriam Mörtel Produktion: SWR 1986, 55 Minuten 26. April 1986: In einem vermeintlich fernen sowjetischen Kernkraftwerk explodiert der Kernreaktor.",
+     "station": "SWR",
+     "date": "1986",
+     "de": "Zur Reaktorkatastrophe von Tschernobyl am 26. April 1986, dem schwersten Unfall in der Geschichte der Kernkraft."
+    },
+    {
+     "d": 3444,
+     "id": "ia:Der_Schock_Tschernobyl_und_die_Folgen_Ein_Jahr_nach_dem_Super_GAU_1987",
+     "lang": "de",
+     "license": "unklar",
+     "source": "https://archive.org/details/Der_Schock_Tschernobyl_und_die_Folgen_Ein_Jahr_nach_dem_Super_GAU_1987",
+     "title": "Der Schock: Tschernobyl, ein Jahr nach dem Super-GAU",
+     "u2": "https://dn801206.us.archive.org/0/items/Der_Schock_Tschernobyl_und_die_Folgen_Ein_Jahr_nach_dem_Super_GAU_1987/Der%20Schock%20-%20Tschernobyl%20und%20die%20Folgen%20-%20Ein%20Jahr%20nach%20dem%20Super-GAU%20%E2%80%93%20Marianne%20Butensch%C3%B6n%20und%20Rolf-Martin%20Korda%20%281987%29.mp3",
+     "url": "https://archive.org/download/Der_Schock_Tschernobyl_und_die_Folgen_Ein_Jahr_nach_dem_Super_GAU_1987/Der%20Schock%20-%20Tschernobyl%20und%20die%20Folgen%20-%20Ein%20Jahr%20nach%20dem%20Super-GAU%20%E2%80%93%20Marianne%20Butensch%C3%B6n%20und%20Rolf-Martin%20Korda%20%281987%29.mp3",
+     "c": "Marianne Butenschön und Rolf-Martin Korda",
+     "x": "CATEGORY: feature TITLE: Der Schock - Tschernobyl und die Folgen - Ein Jahr nach dem Super-GAU AUTHOR: Marianne Butenschön und Rolf-Martin Korda PRODUCTION: NDR YEAR: 1987 RECORDING DATE: 1987-04-22 (NDR III) PROVENANCE: digitized cassette tape, private …",
+     "station": "NDR",
+     "date": "1987-04-22",
+     "de": "Zur Reaktorkatastrophe von Tschernobyl am 26. April 1986, dem schwersten Unfall in der Geschichte der Kernkraft."
+    }
+   ]
   }
  ]
 }

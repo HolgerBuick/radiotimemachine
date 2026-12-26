@@ -82,9 +82,10 @@ const LANGS = {en: "EN", de: "DE", ar: "AR", es: "ES", nl: "NL", it: "IT", pl: "
 function buildSpecialStations() {
   const by = {}; (specials[special]?.tracks || []).forEach(t => (by[t.station || "Sender"] ||= []).push(t));
   const T = Object.entries(by), r = seeded(911);   // gleicher Sendername = ein Sender mit Playlist
-  for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
+  const fest = MOMENTS[special]?.fest;   // von Hand ausgesucht: Reihenfolge wie in der Datei, das Wichtigste zuerst
+  if (!fest) for (let i = T.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [T[i], T[j]] = [T[j], T[i]]; }
   const chrono = specials[special]?.chrono; if (chrono) T.sort((a, b) => (+a[0] || 9999) - (+b[0] || 9999));   // „Heute vor … Jahren“: die Skala ist ein Zeitstrahl
-  else T.sort((a, b) => pref(b[1][0]) - pref(a[1][0]));   // deutsche und arabische Sender zuerst (am linken Rand der Skala)
+  else if (!fest) T.sort((a, b) => pref(b[1][0]) - pref(a[1][0]));   // deutsche und arabische Sender zuerst (am linken Rand der Skala)
   const n = T.length;
   STATIONS = T.map(([name, tr], i) => ({k: "geschichte", de: tr[0].lang === "de", pri: pref(tr[0]), tag: chrono && +name ? `vor ${new Date().getFullYear() - name} Jahren` : (LANGS[tr[0].lang] || "") + (tr[0].live ? " · LIVE" : ""), tracks: seededShuffle(units(tr), 77 + i).flat(), name, pos: n > 1 ? .10 + .80 * i / (n - 1) : .5,
     q: 0, sig: 0, tok: 0, fail: 0, idx: 0}));

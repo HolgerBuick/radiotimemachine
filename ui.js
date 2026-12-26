@@ -66,7 +66,7 @@ function loadMoments() {   // specials.json (9/11, Antike, Zukunft) + moments.js
     let ok = true;
     try { const j = await (await fetch("specials.json", {cache: "no-cache"})).json(); Object.values(j).forEach(s => s.tracks = s.tracks.filter(t => !t.gone && !VIDEO.test(t.url))); Object.assign(specials, j); } catch { ok = false; }
     if (specials["911"]) MOMENTS["911"] = {id: "911", icon: "✈", title: "11. September 2001", shown: "11.–20.09.2001", from: "2001-09-11"};
-    try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => (m.tracks = m.tracks.filter(t => !t.gone)).length >= 2).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch { ok = false; }
+    try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => (m.tracks = m.tracks.filter(t => !t.gone)).length >= (m.fest ? 1 : 2)).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch { ok = false; }
     await loadToday();
     buildMenu();
     if (!ok) momentsLoaded = null;   // ohne Netz geladen: beim nächsten Öffnen noch einmal versuchen
@@ -226,12 +226,13 @@ function saveHash() {
   $("kasten").hidden = RAHMEN; $("kasten").href = "https://holgerbuick.github.io/baukasten/?app=radioglobus&von=radio&" + [special, year].filter(Boolean).map(w => "wert=" + w).join("&");
   if (wert !== gemeldet) melde("gewaehlt", {wert: gemeldet = wert});
 }
+let ort = false;   // der Link nennt auch die Stelle auf der Skala (#mond/500)
 let deep = null;   // Link auf eine bestimmte Aufnahme (#1963/~id) oder einen Live-Sender (#live/~uuid@Breite,Länge)
 function readHash() {
   deep = null; startSpecial = false; const m = location.hash.match(/^#(\d{4}|[a-z0-9][a-z0-9-]*)(?:\/(?:~(.+)|(\d{1,4})))?$/);
   if (!m) { startSpecial = "live"; introNext = true; try { const l = JSON.parse(localStorage.getItem("rtm-last")); if (l && l.uuid && isFinite(l.lat) && isFinite(l.lon) && !isDead(l.uuid)) GLOBE.resume(l); } catch {} return; }   // ohne Link: Start im Weltempfänger mit kleiner Vorführung
   const y = /^\d{4}$/.test(m[1]) ? clamp(+m[1], 1900, 1990) : 0; if (y) year = y; else startSpecial = m[1];
-  if (m[3]) tune = clamp(+m[3] / 1000); if (!m[2]) return;
+  ort = !!m[3]; if (ort) tune = clamp(+m[3] / 1000); if (!m[2]) return;
   let id = m[2]; try { id = decodeURIComponent(id); } catch {}
   if (startSpecial === "live") { const l = id.match(/^([\w-]+)@(-?[\d.]+),(-?[\d.]+)$/); if (l) { deep = {live: true}; GLOBE.aim(l[1], +l[2], +l[3]); } }
   else deep = {y, sp: startSpecial || undefined, id};
@@ -292,7 +293,7 @@ async function boot() {
   if (!startSpecial) return;
   const t = tune, intro = introNext; await setSpecial(startSpecial);
   if (special !== startSpecial) { await loadYear(year); return needYear(); }   // Link auf ein unbekanntes Sonderprogramm: das Jahr zeigen
-  if (intro) setTimeout(() => powerOn(true), 2400); else { tune = t; update(); if (deep) powerOn(); }
+  if (intro) setTimeout(() => powerOn(true), 2400); else { if (ort) tune = t; update(); if (deep) powerOn(); }
 }
 addEventListener("hashchange", async () => {   // Link geöffnet, während die App schon läuft
   const was = year; readHash(); const y = year; gemeldet = String(startSpecial || y); year = was; introNext = false; if (deep && !deep.live) return playFrom(deep);

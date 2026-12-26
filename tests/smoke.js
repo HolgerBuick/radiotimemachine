@@ -25,6 +25,13 @@ const st = p => p.evaluate(() => { const s = nearest(); return {id: s.track.id, 
 const longOne = (p, min = 1200, max = 1700) => p.evaluate(([a, b]) => { for (const s of STATIONS) { const i = s.tracks.findIndex(t => t.d > a && t.d < b); if (i >= 0) { playTrack(s, i); return s.tracks[i].id; } } }, [min, max]);
 
 const TESTS = {
+  "Ausgesuchte Momente": async () => {   // ein Ereignis öffnet passende Aufnahmen, die wichtigste zuerst
+    const p = await page("#gagarin"); await until(p, () => special === "gagarin"); await p.waitForTimeout(600);
+    assert.deepEqual(await p.evaluate(() => [nearest().name, STATIONS.map(s => s.name)]), ["Juri Gagarin", ["Juri Gagarin", "CBS", "Washington"]]);
+    await p.evaluate(() => location.replace("#korea")); await until(p, () => special === "korea"); assert.equal(await p.evaluate(() => STATIONS.length), 1);   // auch ein einzelnes Tondokument zählt
+    for (const m of JSON.parse(fs.readFileSync(path.join(ROOT, "moments.json"))).moments.filter(m => m.fest)) { await p.evaluate(id => setSpecial(id), m.id); assert.equal(await p.evaluate(() => special + "/" + nearest().name), m.id + "/" + m.tracks[0].station); }
+    assert.deepEqual(p.errs, []);
+  },
   "Im Rahmen des Baukastens": async () => {   // folgt einem neuen #… ohne Neuladen und meldet nur, was hier gedreht wurde
     const p = await page("#1953/500"); assert.equal(await p.evaluate(() => RAHMEN), false); assert.match(await p.evaluate(() => (saveHash(), $("kasten").href)), /baukasten\/\?app=radioglobus&von=radio&wert=1953$/);
     await p.evaluate(() => { window.post = []; addEventListener("message", e => post.push(e.data)); const f = document.createElement("iframe"); f.id = "r"; f.style = "position:fixed;inset:0;width:390px;height:330px;z-index:999"; f.src = location.pathname + "?rahmen#mond"; document.body.append(f); });

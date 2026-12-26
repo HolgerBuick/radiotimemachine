@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Historische Momente aus dem eigenen Katalog: sucht die deutschen Aufnahmen der jeweiligen Tage heraus und trägt sie, zeitlich geordnet und nach Sender getrennt, in moments.json ein.
-Neue Momente werden angelegt, vorhandene ergänzt. Aufruf (nach add_newsbox.py, add_tapes.py, add_parts.py, resolve_direct.py): python3 tools/add_events.py [--show]"""
+Neue Momente werden angelegt, vorhandene ergänzt. Aufruf (nach add_newsbox.py, add_tapes.py, add_parts.py, resolve_direct.py): python3 tools/add_events.py [--show | --ausgesucht]"""
 import json, pathlib, re, sys, urllib.parse
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from split_catalog import ISO, DMY, tidy
@@ -24,6 +24,36 @@ E = [
  ("sowjetunion", None, None, "1990-01-01", "1991-12-31", "Das Ende Der UDSSR", []),
 ]
 SEND = re.compile(r"\((RIAS|SFB|NWDR|NDR|SWF|BBC|AFN|ARD|DDR-Rundfunk|DDR-Fernsehen|Berliner Rundfunk|Deutschlandsender|Drahtloser Dienst|Wehrmachtsbericht|Propagandakompanie|Großdeutscher Rundfunk|Stimme Amerikas|Radio \w+|Kol Israel|Sender 1212|Stadtfunk Leipzig|Freiheitssender 904)[,)]")
+# Von Hand ausgesuchte Aufnahmen aus dem Katalog, je Moment in fester Reihenfolge: die erste ist die, bei der das Radio beginnt.
+# Moment: id, Titel, Anzeige, von, bis, [(Anfang der Kennung oder Teil davon, Titel, Sender, Sprache, Datum)]
+NEWS = "NewsGeschichteImSpieg/"
+K = [
+ ("voelkerbund", "Streit um Frieden und Völkerbund", "1919–1920", "1919-06-28", "1920-12-31", [("2004650542", "Rede zum Völkerbund (1)", "Washington", "en", "1919"), ("2004650543", "Rede zum Völkerbund (2)", "Washington", "en", "1919"), ("2004650544", "Rede zum Völkerbund (3)", "Washington", "en", "1919"), ("2004650545", "Rede zum Völkerbund (4)", "Washington", "en", "1919"), ("League of Nations (Warren", "Warren G. Harding: Gegen den Völkerbund", "Warren G. Harding", "en", "1920"), ("On League of Nations (Newton", "Newton D. Baker: Für den Völkerbund", "Newton D. Baker", "en", "1920")]),
+ ("rundfunk", "Die erste Radiosendung 1920", "02.11.1920", "1920-11-02", "1920-11-02", [(NEWS + "19201102 kdka", "KDKA Pittsburgh: die erste Radiosendung", "KDKA Pittsburgh", "en", "1920-11-02")]),
+ ("salzmarsch", "Gandhi und der Salzmarsch 1930", "12.03.–06.04.1930", "1930-03-12", "1931-12-31", [("public message on satyagraha", "Mahatma Gandhi: Botschaft zum gewaltlosen Widerstand", "Mahatma Gandhi", "en", "1930"), ("aumgen1931055001", "Mahatma Gandhi im Gespräch mit einem US-Reporter", "US-Reporter", "en", "1931")]),
+ ("luftschlacht", "Luftschlacht um England 1940", "Juni–Oktober 1940", "1940-06-18", "1940-10-31", [("3bf027d9-", "Winston Churchill: „Finest Hour“, die Luftschlacht um England steht bevor", "BBC", "en", "1940-06-18"), ("otr_cbsspecialbroadcast", "CBS: London bei Nacht", "CBS", "en", "1940-08-24"), (NEWS + "19400907", "Erster Luftangriff auf London (Göring, Propagandakompanie)", "Propagandakompanie", "de", "1940-09-07"), (NEWS + "19401010", "Reportage über Luftangriff auf Berlin (Deutschlandsender)", "Deutschlandsender", "de", "1940-10-10")]),
+ ("midway", "Schlacht um Midway 1942", "04.–07.06.1942", "1942-06-04", "1942-06-10", [("9be77671-", "Augenzeugen der US-Marines über die Schlacht um Midway", "US-Rundfunk", "en", "1942-06-07"), ("7fac90eb-", "CBS-Nachrichten: Japans Meldung zur Schlacht um Midway", "CBS", "en", "1942-06-10")]),
+ ("stalingrad", "Stalingrad 1942/43", "September 1942–Februar 1943", "1942-09-01", "1943-02-03", [("StrassenkaempfeInStalingrad", "Bericht über die Straßenkämpfe in Stalingrad", "Deutscher Rundfunk", "de", "1942"), (NEWS + "19420919", "Terek, Stalingrad (Wehrmachtsbericht)", "Deutscher Rundfunk", "de", "1942-09-19"), (NEWS + "19421017", "Westkaukasus, Terek, Stalingrad (Wehrmachtsbericht)", "Deutscher Rundfunk", "de", "1942-10-17"), (NEWS + "19421210", "Kaukasus, sowjetische Angriffe bei Stalingrad (Drahtloser Dienst)", "Deutscher Rundfunk", "de", "1942-12-10"), ("KapitulationDer6.ArmeeInStalingrad3m10s", "Kapitulation der 6. Armee in Stalingrad (Wehrmachtsbericht)", "Februar 1943", "de", "1943-02-03"), (NEWS + "19430203", "Sondermeldung: Fall von Stalingrad", "Februar 1943", "de", "1943-02-03"), (NEWS + "19430200 kommentar", "Kommentar zum Ende der Kämpfe um Stalingrad", "Februar 1943", "de", "1943"), (NEWS + "19430200 reichs", "Letzte Meldungen aus Stalingrad, gestört durch eine „Geisterstimme“", "Reichssender Königsberg", "de", "1943"), (NEWS + "19440130 sender freies", "Sender Freies Deutschland: Stalingrad, Wendepunkt und Lehre", "Freies Deutschland", "de", "1944-01-30")]),
+ ("befreiung-lager", "Befreiung der Lager 1945", "Januar–April 1945", "1945-01-27", "1945-04-15", [("LotteGrunow", "Lotte Grunow berichtet der BBC über ihre Zeit in Auschwitz und Bergen-Belsen", "BBC", "de", "1945-04-15")]),
+ ("vereinte-nationen", "Gründung der Vereinten Nationen 1945", "25.04.–26.06.1945", "1945-04-25", "1945-06-26", [("TrumanUNCharter", "Harry S. Truman eröffnet die Konferenz von San Francisco", "NBC", "en", "1945-04-25"), ("eb1313f3-", "CBS: Vor der Konferenz in San Francisco", "CBS", "en", "1945-03-20")]),
+ ("indien", "Indien wird unabhängig 1947", "15.08.1947", "1947-08-14", "1947-08-15", [("HindSwaraj-Speech-03-1", "Jawaharlal Nehru: „Tryst with Destiny“, Rede in der Nacht der Unabhängigkeit", "All India Radio", "en", "1947-08-14"), ("HindSwaraj-Speech-03-2", "Jawaharlal Nehru: erste Rundfunkrede als Premierminister", "All India Radio", "en", "1947-08-15"), ("Swaraj-Gandhi-1947-06-04", "Mahatma Gandhi: Ansprache nach dem Gebet", "Neu-Delhi", "hi", "1947-06-04")]),
+ ("korea", "Koreakrieg: MacArthurs Abschied 1951", "19.04.1951", "1951-04-19", "1951-04-19", [("d60046a4-", "General Douglas MacArthur vor dem US-Kongress", "Washington", "en", "1951-04-19")]),
+ ("sputnik", "Sputnik 1957", "04.10.1957", "1957-10-04", "1957-10-31", [("wtcnam1280khzsputnik", "Hörer und Reporter lauschen Sputnik 1 (WTCN Minneapolis)", "WTCN Minneapolis", "en", "1957-10"), ("Sputnik beep", "Das Piepsen von Sputnik 1", "Sputnik 1", "", "1957-10-04")]),
+ ("gagarin", "Gagarin im All 1961", "12.04.1961", "1961-04-12", "1961-05-25", [("GagarinConquest", "Juri Gagarin: Die Eroberung des Weltalls (Schallplatte zum Flug)", "Juri Gagarin", "en", "1961"), ("cbs-news-610505", "CBS: Alan Shepard, der erste Amerikaner im All", "CBS", "en", "1961-05-05"), ("jfks19610525", "John F. Kennedy: Noch in diesem Jahrzehnt zum Mond", "Washington", "en", "1961-05-25")]),
+ ("vietnam68", "Vietnamkrieg 1968", "Januar–März 1968", "1968-01-30", "1968-03-31", [("0d241bfe-", "Soldatensender KLIK in Lai Khe, Vietnam", "Radio Lai Khe", "en", "1968"), ("Chomsky-1968", "Noam Chomsky: Rede gegen den Vietnamkrieg", "New York", "en", "1968-03-13")]),
+ ("tschernobyl", "Tschernobyl 1986", "26.04.1986", "1986-04-26", "1987-04-26", [("die_reaktorkatastrophe_von", "Die Reaktorkatastrophe von Tschernobyl und die Folgen", "SWR", "de", "1986"), ("Der_Schock_Tsch", "Der Schock: Tschernobyl, ein Jahr nach dem Super-GAU", "NDR", "de", "1987-04-22")]),
+]
+def ausgesucht(C, D):
+    """Legt die Momente aus K an (oder neu). Findet eine Kennung nichts oder Mehrdeutiges, bricht es ab."""
+    alle = {t["id"]: (t, y, k) for y, c in C.items() if y.isdigit() for k, l in c.items() for t in l if not t.get("gone")}
+    for mid, title, shown, a, b, liste in K:
+        tracks = []
+        for teil, t2, station, lang, d in liste:
+            ids = [i for i in alle if teil in i]
+            if len(ids) != 1: sys.exit(f"{mid}: „{teil}“ passt auf {len(ids)} Aufnahmen")
+            t, y, k = alle[ids[0]]; x = tidy(t, y, k); x.pop("p", None); x.update(title=t2, station=station, lang=lang, date=d); tracks.append(x)
+        m = {"id": mid, "title": title, "shown": shown, "from": a, "to": b, "fest": True, "tracks": tracks}   # fest: Sender in dieser Reihenfolge
+        D["moments"] = [x for x in D["moments"] if x["id"] != mid] + [m]; print(mid, "=", len(tracks))
 def parts(t):
     if "parts" not in t: return [t]
     item = t["url"].split("/download/")[1].split("/")[0]; at = t.get("u2", "").find(f"/{item}/"); out = []
@@ -38,6 +68,7 @@ def when(s):
     m = DMY.search(s); return f"{m[3]}-{int(m[2]):02}-{int(m[1]):02}" if m else ""
 def main():
     C = json.loads((ROOT / "catalog.json").read_text()); p = ROOT / "moments.json"; D = json.loads(p.read_text()); by = {m["id"]: m for m in D["moments"]}
+    if "--ausgesucht" in sys.argv: ausgesucht(C, D); p.write_text(json.dumps(D, ensure_ascii=False, indent=1)); return   # nur die Liste K, alles andere bleibt unberührt
     for mid, title, shown, a, b, pat, extra in E:
         m = by.get(mid)
         if not m: m = {"id": mid, "title": title, "shown": shown, "from": a, "to": b, "tracks": []}; D["moments"].append(m)
@@ -61,5 +92,6 @@ def main():
         for x in new: x["ser"] = f"{mid}/{x['station']}"   # auf jedem Sender der zeitlichen Reihe nach
         m["tracks"] += new; print(mid, "+", len(new), "=", len(m["tracks"]), f"{sum(x['d'] for x in new) / 3600:.1f} h", sorted({x['station'] for x in new}))
         if "--show" in sys.argv: [print("     ", x["date"], x["d"], x["title"][:90]) for x in new[:: max(1, len(new) // 9)]]
+    ausgesucht(C, D)
     if "--show" not in sys.argv: p.write_text(json.dumps(D, ensure_ascii=False, indent=1))
 if __name__ == "__main__": main()
