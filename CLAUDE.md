@@ -4,3 +4,8 @@
 - Code: `app.js`, `dial.js`, `player.js`, `ui.js` (in dieser Reihenfolge geladen), `globe.js`. Sperrliste für Inhalte: `tools/block.py`.
 - Vor dem Push: `node tests/smoke.js` und `python3 tools/check_data.py`.
 - Bei Änderungen an App-Dateien die Version erhöhen (`?v=` in `index.html`, `SHELL` in `sw.js`).
+
+## Gehört zum Baukasten
+
+`HolgerBuick/baukasten` verbindet Radio, ChronoGlobe, Lern-App und HumanMed; Module sprechen nur mit ihm, nie miteinander. Architektur und Schnittstelle: dort `VERTRAG.md` (Regeln) und `UEBERGABE.md` (Gründe, Offenes); vor Änderungen am Zusammenspiel lesen.
+Von hier nutzt er `#1930` und `#mauerfall` in der Adresse, die Meldung `gewaehlt` beim Drehen (`ui.js`) und die Kennungen in `moments.json` und `specials.json` (ChronoGlobe trägt sie im Feld `radio` seiner Ereignisse): nicht umbenennen, ohne dort mitzuändern. Nach Änderungen an Kennungen im Baukasten `python3 tests/bezuege.py`.
