@@ -217,6 +217,8 @@ if (RAHMEN) { platzSchalter(); KLEIN.addEventListener("change", platzSchalter); 
 let gemeldet = "";
 function saveHash() {
   const wert = String(special || year); history.replaceState(null, "", `#${wert}/${Math.round(tune * 1000)}`);
+  // Im Baukasten steht das Radio neben dem Globus. Er findet zum besonderen Datum oder sonst zum Jahr das Ereignis.
+  $("kasten").hidden = RAHMEN; $("kasten").href = "https://holgerbuick.github.io/baukasten/?app=radioglobus&von=radio&" + [special, year].filter(Boolean).map(w => "wert=" + w).join("&");
   if (wert !== gemeldet) melde("gewaehlt", {wert: gemeldet = wert});
 }
 let deep = null;   // Link auf eine bestimmte Aufnahme (#1963/~id) oder einen Live-Sender (#live/~uuid@Breite,Länge)
