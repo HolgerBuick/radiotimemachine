@@ -214,6 +214,11 @@ const RAHMEN = parent !== window, melde = (method, params) => { if (RAHMEN) pare
 // Im kleinen Fenster einer anderen App liegt der Schalter sonst über dem sichtbaren Rand: dann sitzt er über der Zeitleiste
 const KLEIN = matchMedia("(max-height:500px)"), platzSchalter = () => { const klein = RAHMEN && KLEIN.matches && !FLAT.matches, b = $("power"); if (klein !== (b.parentNode === document.body)) klein ? document.body.append(b) : document.querySelector(".controls").insertBefore(b, $("bandSel")); };
 if (RAHMEN) { platzSchalter(); KLEIN.addEventListener("change", platzSchalter); FLAT.addEventListener("change", platzSchalter); }
+// Ein offenes Fenster (Momente, Senderliste, Info) braucht mehr Höhe, als der Baukasten einer halben Seite gibt: Er macht das Radio solange groß
+if (RAHMEN) { const blaetter = ["momentMenu", "progSheet", "infoSheet"].map($); let ganz = false;
+  const wache = new MutationObserver(() => { const offen = blaetter.some(b => !b.hidden) && (ganz || innerHeight < 560); if (offen !== ganz) melde("platz", {ganz: ganz = offen}); });
+  blaetter.forEach(b => wache.observe(b, {attributes: true, attributeFilter: ["hidden"]}));
+  let hoehe = innerHeight; addEventListener("resize", () => { if (Math.abs(innerHeight - hoehe) > 80) { hoehe = innerHeight; placeRadio(false); } }); }   // danach steht das Radio wieder richtig
 let gemeldet = "";
 function saveHash() {
   const wert = String(special || year); history.replaceState(null, "", `#${wert}/${Math.round(tune * 1000)}`);
