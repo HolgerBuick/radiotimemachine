@@ -2,6 +2,8 @@
 // Alle Apps liegen unter derselben Adresse und teilen sich darum die Wahl; offene Fenster ziehen sofort mit.
 // Knöpfe mit data-aussehen="dunkel|hell|auto" schalten um. Die Farben macht jede App selbst: html[data-theme=light].
 (() => {
+  // Im Baukasten braucht keine App den Knopf dorthin. Hier, weil diese Datei vor dem ersten Bild läuft: So blitzt er nie auf.
+  if (window.parent !== window) document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.bk-knopf{display:none!important}' }));
   const NAME = 'hb:aussehen', geraet = matchMedia('(prefers-color-scheme: light)'), wurzel = document.documentElement;
   let bisZu;   // gilt, wenn der Browser nichts speichern darf
   const wahl = () => { try { return localStorage.getItem(NAME) || bisZu || 'dunkel'; } catch { return bisZu || 'dunkel'; } };
