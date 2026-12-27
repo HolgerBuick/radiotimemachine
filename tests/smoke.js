@@ -33,7 +33,7 @@ const TESTS = {
     assert.deepEqual(p.errs, []);
   },
   "Im Rahmen des Baukastens": async () => {   // folgt einem neuen #… ohne Neuladen und meldet nur, was hier gedreht wurde
-    const p = await page("#1953/500"); assert.equal(await p.evaluate(() => RAHMEN), false); assert.match(await p.evaluate(() => (saveHash(), $("kasten").href)), /baukasten\/\?app=radioglobus&von=radio&wert=1953$/);
+    const p = await page("#1953/500"); assert.equal(await p.evaluate(() => RAHMEN), false); assert.match(await p.evaluate(() => (saveHash(), $("kasten").href)), /baukasten\/\?apps=radio&von=radio&wert=1953$/);
     await p.evaluate(() => { window.post = []; addEventListener("message", e => post.push(e.data)); const f = document.createElement("iframe"); f.id = "r"; f.style = "position:fixed;inset:0;width:390px;height:330px;z-index:999"; f.src = location.pathname + "?rahmen#mond"; document.body.append(f); });
     const f = await (await p.waitForSelector("#r")).contentFrame(); await until(p, () => post.some(m => m.method === "bereit")); await until(f, () => special === "mond"); await f.waitForTimeout(900);
     assert(await f.evaluate(() => !FLAT.matches && (saveHash(), $("kasten").hidden))); await f.evaluate(() => { window.gleich = 1; location.replace("#1963"); }); await until(f, () => !special && year === 1963); await f.waitForTimeout(900);
