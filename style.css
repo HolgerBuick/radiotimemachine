@@ -793,3 +793,12 @@ body>.power{position:fixed;left:29px;bottom:109px;z-index:21}body>.power span{wi
 /* Menü ⋯ wie in allen Apps: oben ganz rechts, daneben der Baukasten */
 .infobtn{top:calc(3px + env(safe-area-inset-top));right:4px;width:44px;height:44px;font:20px/1 system-ui,sans-serif;font-style:normal;opacity:1}
 .bk-knopf{right:52px}
+/* Hell oder dunkel (aussehen.js): Das Radio bleibt das Gerät seiner Zeit, hell werden das Zimmer und die Blätter davor. */
+.isbtns [data-aussehen][aria-pressed=true]{background:#c9a24a;color:#14110d;border-color:#c9a24a}
+html[data-theme=light] body{background:radial-gradient(ellipse at 50% 0,#fff,#d9dfec 75%)!important}
+html[data-theme=light] .tuner{background:linear-gradient(#2a241c,#1b1611)}
+html[data-theme=light] :is(.infosheet,.momentmenu){background:#fbf7ee!important;color:#2b2112;box-shadow:0 10px 34px #0004}
+html[data-theme=light] :is(.infosheet,.momentmenu) :is(.mmhead,.mmhead b,.legal,.mmhint,li.pg,h3,.star,.pn){color:#6b4a0d}
+html[data-theme=light] :is(.infosheet,.momentmenu) :is(button,input,li button,.nowcard){background:#fff;color:#2b2112;border-color:#d8c69c}
+html[data-theme=light] :is(.infosheet,.momentmenu) :is(button.on,button[aria-pressed=true],li.on button){background:#f3e3b8;color:#2b2112;border-color:#b8923f}
+html[data-theme=light] .progsheet li>.star{background:none!important;color:#8a6410}
