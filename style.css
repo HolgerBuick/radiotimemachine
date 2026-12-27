@@ -790,3 +790,6 @@ body>.power{position:fixed;left:29px;bottom:109px;z-index:21}body>.power span{wi
 /* Der Knopf in den Baukasten sieht in allen Apps gleich aus (dort VERTRAG.md, „Gemeinsame Bedienung“) */
 .bk-knopf { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none; } .bk-knopf[hidden] { display:none; }
 .bk-knopf{position:fixed;top:calc(3px + env(safe-area-inset-top));right:48px;z-index:25;border:1px solid #c9a24a99;background:#14110dcc}
+/* Menü ⋯ wie in allen Apps: oben ganz rechts, daneben der Baukasten */
+.infobtn{top:calc(3px + env(safe-area-inset-top));right:4px;width:44px;height:44px;font:20px/1 system-ui,sans-serif;font-style:normal;opacity:1}
+.bk-knopf{right:52px}
