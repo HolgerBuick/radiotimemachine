@@ -4,6 +4,8 @@
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
+// Fenster: Am Handy kommt jedes von unten (jeder modale <dialog>, sonst Klasse hb-blatt), zu geht es mit ✕ oben rechts (hb-zu)
+// oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
 // Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
 (() => {
   if (window.customElements.get('hb-menue')) return;
@@ -27,12 +29,24 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
 .hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name{display:none!important}' : '');
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const FENSTER = `@media (max-width:700px){dialog:modal,.hb-blatt{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:88dvh!important;border-radius:18px 18px 0 0!important;overflow:auto!important;transform:none!important;overscroll-behavior:contain}.hb-blatt{z-index:40!important}}
+.hb-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1}.hb-titel{font:700 18px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
+.hb-zu{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:50%!important;background:transparent!important;color:inherit!important;font:18px/1 system-ui,sans-serif!important;flex:none!important;cursor:pointer;box-shadow:none!important}
+.hb-zu[hidden]{display:none!important}.hb-zu.hb-schwebt{float:right!important;position:sticky!important;top:0!important;z-index:2;background:inherit!important;margin:-6px -6px 4px 8px!important}`;
   let angebot = null, fertig = false;
+  // Antippen neben ein Fenster schließt es, außer man hat dort etwas zum Tippen (nichts soll verloren gehen)
+  let unten = null;
+  addEventListener('pointerdown', e => { unten = e.target; }, true);
+  addEventListener('click', e => {
+    const d = e.target; if (d !== unten || !(d instanceof window.HTMLDialogElement) || !d.open || d.querySelector('textarea')) return;
+    const r = d.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+    if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close();
+  });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
   addEventListener('appinstalled', () => { angebot = null; fertig = true; neu(); });
   new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL + LEISTE }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL + LEISTE + FENSTER }));
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }

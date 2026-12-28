@@ -3,9 +3,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https: http: blob:; connect-src 'self' https: http: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio-Zeitmaschine</title>
-<link rel="stylesheet" href="style.css?v=101"><link rel="manifest" href="manifest.webmanifest">
-<script src="aussehen.js?v=101"></script>
-<script src="menue.js?v=101"></script>
+<link rel="stylesheet" href="style.css?v=102"><link rel="manifest" href="manifest.webmanifest">
+<script src="aussehen.js?v=102"></script>
+<script src="menue.js?v=102"></script>
 <link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="description" content="Dreh am Radio durch die Zeit: über 14.000 historische Aufnahmen von 1900 bis 1990, dazu Live-Radio aus aller Welt auf der Erdkugel."><meta name="theme-color" content="#14110d"></head>
 <body data-era="1949" class="off">
 <div class="room">
@@ -54,23 +54,23 @@
 <span class="hb-name">Radio</span>
 <a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="Im Baukasten öffnen" title="Im Baukasten öffnen" href="https://holgerbuick.github.io/baukasten/?apps=radio"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path fill="#ffc93c" d="M142 116h78v38h72v-38h78v38h36v116H106V154h36z"/><path fill="#fff" d="M106 270h150v116H106z"/><path fill="#c8302b" d="M256 270h150v116H256z"/></svg></a>
 <button class="infobtn hb-rund hb-mehr" id="infoBtn" aria-label="Menü" title="Menü" aria-expanded="false">⋯</button>
-<div class="infosheet" id="infoSheet" hidden role="dialog" aria-label="Info">
- <div class="mmhead"><b>Radio-Zeitmaschine</b><button id="infoClose" aria-label="Schließen">✕</button></div>
+<div class="infosheet hb-blatt" id="infoSheet" hidden role="dialog" aria-label="Info">
+ <div class="mmhead"><b>Radio-Zeitmaschine</b><button class="hb-zu" id="infoClose" aria-label="Schließen">✕</button></div>
  <p id="catinfo"></p><p id="loadinfo"></p>
   <div class="sleep" id="langSel"><span>Sprache der Sender</span><div class="isbtns"><button data-l="all">Alle</button><button data-l="de">Nur Deutsch</button></div></div>
  <div class="sleep" id="sleep"><span>Einschlaftimer <i id="sleepInfo"></i></span><div class="isbtns"><button data-m="0" class="on">Aus</button><button data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="60">60 min</button><button data-m="end" title="Ausschalten, wenn die laufende Aufnahme zu Ende ist">Sendungsende</button></div></div>
   <hb-menue name="Radio-Zeitmaschine" recht="hinweise.html"></hb-menue>
  <p class="keyhelp">Tastatur: ← → Sender · ↑ ↓ Jahr · Leertaste Ein/Aus · Esc schließt</p>
 </div>
-<div class="infosheet progsheet" id="progSheet" hidden role="dialog" aria-label="Senderliste">
- <div class="mmhead"><b id="progHead">Senderliste</b><button id="progClose" aria-label="Schließen">✕</button></div>
+<div class="infosheet progsheet hb-blatt" id="progSheet" hidden role="dialog" aria-label="Senderliste">
+ <div class="mmhead"><b id="progHead">Senderliste</b><button class="hb-zu" id="progClose" aria-label="Schließen">✕</button></div>
  <div id="progNow" class="nowcard" hidden></div><div id="progYear" class="nowcard yearcard" hidden></div><p id="progInfo"></p><input id="liveFind" class="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="Weltweit suchen: Name, Land, Jazz …" aria-label="Livesender weltweit suchen" hidden><button id="progTab" class="progtab" hidden></button><ul id="progList"></ul>
 </div>
 <div class="tourbar" id="tourBar" hidden><span id="tourTxt" aria-live="off"></span><button id="tourNext">Weiter</button><button id="tourStop">Beenden</button></div>
 <div class="updtoast" id="updated" hidden>Neue Version geladen – <a href="" id="reload">neu laden</a></div>
 <div class="labelbox" id="labelBox" hidden><div class="lbdisc" id="lbImg"></div><p id="lbTitle"></p><a id="lbSrc" target="_blank" rel="noopener">Quelle: Internet Archive ↗</a><small>Antippen zum Schließen</small></div>
-<div class="momentmenu" id="momentMenu" hidden role="dialog" aria-label="Historische Momente">
- <div class="mmhead"><b>Suche und historische Momente</b><button id="menuClose" aria-label="Schließen">✕</button></div>
+<div class="momentmenu hb-blatt" id="momentMenu" hidden role="dialog" aria-label="Historische Momente">
+ <div class="mmhead"><b>Suche und historische Momente</b><button class="hb-zu" id="menuClose" aria-label="Schließen">✕</button></div>
  <input id="find" class="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="Suchen: Kennedy, Reichstag, Jazz …" aria-label="Alle Aufnahmen durchsuchen">
  <div id="findBox" hidden><p id="findInfo" class="mmhint" aria-live="polite"></p><ul id="findList"></ul></div>
  <div id="momentBox"><button id="randomBtn" class="randombtn">Zufällige Zeitreise</button>
@@ -92,4 +92,4 @@
   <div class="tminfo"><span class="dtitle">Zeitwalze</span><span class="dyear" id="year">1949</span><span class="dera" id="dockEra"></span><span class="dhint">⇅ wischen</span></div>
  </div>
 </div>
-<script src="lib/d3-geo.min.js?v=101"></script><script src="globe.js?v=101"></script><script src="app.js?v=101"></script><script src="dial.js?v=101"></script><script src="player.js?v=101"></script><script src="ui.js?v=101"></script></body></html>
+<script src="lib/d3-geo.min.js?v=102"></script><script src="globe.js?v=102"></script><script src="app.js?v=102"></script><script src="dial.js?v=102"></script><script src="player.js?v=102"></script><script src="ui.js?v=102"></script></body></html>
