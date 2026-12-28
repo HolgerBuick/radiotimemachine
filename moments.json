@@ -1798,7 +1798,8 @@
      "station": "Winston Churchill Speeches",
      "date": "1944-06-07",
      "u2": "https://dn721905.ca.archive.org/0/items/2ffda666-2ad4-408f-9934-94e4d8020e0e/253c0b2993545dd50f9743ae3dbc4743a0debfc333944a2e0048e795b131e86a.mp3",
-     "de": "D-Day im US-Radio: Die Alliierten sind in der Normandie gelandet, die größte Landungsoperation der Geschichte."
+     "de": "D-Day im US-Radio: Die Alliierten sind in der Normandie gelandet, die größte Landungsoperation der Geschichte.",
+     "d": 870
     },
     {
      "id": "ia:7d2b4005-c78d-4df5-b04e-83654c3b24f7",
@@ -2614,7 +2615,8 @@
      "lang": "",
      "station": "Historical News and Speech",
      "date": "",
-     "u2": "https://dn720609.ca.archive.org/0/items/1df8842a-d2e2-4e97-9282-37a028607a4a/american_history_through_the_eyes_of_radio_19xx-xx-xx_1962_john_kennedy_-_birmingham_crisis%20-%206d3a189db5d63742.mp3"
+     "u2": "https://dn720609.ca.archive.org/0/items/1df8842a-d2e2-4e97-9282-37a028607a4a/american_history_through_the_eyes_of_radio_19xx-xx-xx_1962_john_kennedy_-_birmingham_crisis%20-%206d3a189db5d63742.mp3",
+     "d": 272
     },
     {
      "id": "ia:64efafe2-f56f-4d17-b7ec-9177af0b1b7e",
@@ -10870,7 +10872,8 @@
      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/League_of_Nations_%28Warren_G._Harding%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
      "station": "Warren G. Harding",
      "date": "1920",
-     "de": "Warren G. Harding über den Völkerbund, den er ablehnte. Im selben Jahr wurde er zum US-Präsidenten gewählt."
+     "de": "Warren G. Harding über den Völkerbund, den er ablehnte. Im selben Jahr wurde er zum US-Präsidenten gewählt.",
+     "d": 269
     },
     {
      "id": "wc:File:On League of Nations (Newton D. Baker).ogg",
@@ -10880,7 +10883,8 @@
      "title": "Newton D. Baker: Für den Völkerbund",
      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/On_League_of_Nations_%28Newton_D._Baker%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
      "station": "Newton D. Baker",
-     "date": "1920"
+     "date": "1920",
+     "d": 194
     }
    ]
   },
@@ -10923,7 +10927,8 @@
      "title": "Mahatma Gandhi: Botschaft zum gewaltlosen Widerstand",
      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/M._K._Gandhi%27s_public_message_on_satyagraha.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
      "station": "Mahatma Gandhi",
-     "date": "1930"
+     "date": "1930",
+     "d": 44
     },
     {
      "d": 141,
