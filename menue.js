@@ -1,4 +1,6 @@
-// Das Gemeinsame im Menü ⋯ jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Diese Datei ist in jeder App gleich.
+// Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Diese Datei ist in jeder App gleich.
+// Die Leiste: links der Name (Klasse hb-name), rechts Lego-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
+// Maße und Schrift stehen hier; wo die Leiste liegt und welche Farben sie hat, sagt die App: oben 8px (plus Rand des Geräts), seitlich 10px, Abstand 8px.
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
@@ -20,6 +22,9 @@ hb-menue .hb-wort{font-size:13px;opacity:.75;margin-top:4px}
 hb-menue .hb-melde:empty{display:none}hb-menue .hb-melde{margin:0;font-size:14px}
 hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-decoration:underline}`;
   const drin = window.parent !== window;
+  const LEISTE = `.hb-name{box-sizing:border-box!important;height:44px!important;margin:0!important;padding:0!important;font:700 16px/44px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;white-space:nowrap!important;flex:none!important}
+.hb-name *{color:inherit!important;font:inherit!important}
+.hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name{display:none!important}' : '');
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let angebot = null, fertig = false;
@@ -27,7 +32,7 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
   addEventListener('appinstalled', () => { angebot = null; fertig = true; neu(); });
   new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL + LEISTE }));
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }

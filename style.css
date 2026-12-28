@@ -789,10 +789,10 @@ body>.power{position:fixed;left:29px;bottom:109px;z-index:21}body>.power span{wi
 
 /* Der Knopf in den Baukasten sieht in allen Apps gleich aus (dort VERTRAG.md, „Gemeinsame Bedienung“) */
 .bk-knopf { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none; } .bk-knopf[hidden] { display:none; }
-.bk-knopf{position:fixed;top:calc(3px + env(safe-area-inset-top));right:48px;z-index:25;border:1px solid #c9a24a99;background:#14110dcc}
+.bk-knopf{position:fixed;top:calc(8px + env(safe-area-inset-top));right:62px;z-index:25;border:1px solid #c9a24a99;background:#14110dcc}
 /* Menü ⋯ wie in allen Apps: oben ganz rechts, daneben der Baukasten */
-.infobtn{top:calc(3px + env(safe-area-inset-top));right:4px;width:44px;height:44px;font:20px/1 system-ui,sans-serif;font-style:normal;opacity:1}
-.bk-knopf{right:52px}
+.infobtn{top:calc(8px + env(safe-area-inset-top));right:10px;width:44px;height:44px;font:20px/1 system-ui,sans-serif;font-style:normal;opacity:1}
+.hb-name{position:fixed;top:calc(8px + env(safe-area-inset-top));left:10px;z-index:25;color:#f0d78a;text-shadow:0 1px 3px #000;pointer-events:none}
 /* Hell oder dunkel (aussehen.js): Das Radio bleibt das Gerät seiner Zeit, hell werden das Zimmer und die Blätter davor. */
 .isbtns [data-aussehen][aria-pressed=true]{background:#c9a24a;color:#14110d;border-color:#c9a24a}
 html[data-theme=light] body{background:radial-gradient(ellipse at 50% 0,#fff,#d9dfec 75%)!important}
@@ -802,3 +802,4 @@ html[data-theme=light] :is(.infosheet,.momentmenu) :is(.mmhead,.mmhead b,.legal,
 html[data-theme=light] :is(.infosheet,.momentmenu) :is(button,input,li button,.nowcard){background:#fff;color:#2b2112;border-color:#d8c69c}
 html[data-theme=light] :is(.infosheet,.momentmenu) :is(button.on,button[aria-pressed=true],li.on button){background:#f3e3b8;color:#2b2112;border-color:#b8923f}
 html[data-theme=light] .progsheet li>.star{background:none!important;color:#8a6410}
+@media(max-width:360px){body.globe .bandsel{position:relative;top:9px}}
