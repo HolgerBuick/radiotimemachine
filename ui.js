@@ -282,15 +282,6 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { $("updated").hidden = false; setTimeout(() => $("updated").hidden = true, 12000); } });
 }
 $("reload").onclick = e => { e.preventDefault(); location.reload(); };
-let deferred;
-addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
-addEventListener("appinstalled", () => $("install").hidden = true);
-if (parent !== window || matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("install").hidden = true;
-$("install").onclick = async () => {
-  if (!deferred) return alert(/iphone|ipad|ipod/i.test(navigator.userAgent) ? "In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“." : "Im Menü des Browsers (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.");
-  const a = deferred; deferred = null; a.prompt(); if ((await a.userChoice).outcome === "accepted") $("install").hidden = true;
-};
-$("share").onclick = e => shareNow(e.currentTarget);
 
 async function boot() {
   readHash(); skin(); initAudio(); buildStations(); buildScale(); update(); loadIndex();
