@@ -299,8 +299,8 @@ const TESTS = {
   "Breiter Bildschirm": async () => {
     for (const size of [{width: 1366, height: 768}, {width: 1920, height: 1080}]) {
       const p = await page("#1910/500", {size});
-      for (const y of [1910, 1933, 1975]) { const r = await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1200)); const b = s => document.querySelector(s).getBoundingClientRect(), c = b(".cabinet"), t = b(".tuner"), d = b("#dock"); return {left: c.left, right: c.right, top: c.top, bottom: c.bottom, col: Math.min(t.left, d.left), gap: d.top - t.bottom, h: innerHeight, scroll: document.documentElement.scrollHeight - innerHeight}; }, y);
-        assert(r.left >= 0 && r.right <= r.col && r.top >= 0 && r.bottom <= r.h && r.gap >= 0 && r.scroll < 4, `${y} ${size.width}: ${JSON.stringify(r)}`); }
+      for (const y of [1910, 1933, 1975]) { const r = await p.evaluate(async y => { setYear(y); await loadYear(y); await new Promise(r => setTimeout(r, 1200)); const b = s => document.querySelector(s).getBoundingClientRect(), c = b(".cabinet"), t = b(".tuner"), d = b("#dock"); return {left: c.left, right: c.right, top: c.top, bottom: c.bottom, t: t.top, mid: [c, t, d].map(r => Math.round(r.left + r.width / 2)), dw: d.width, w: document.documentElement.clientWidth, gap: d.top - t.bottom, h: innerHeight, scroll: document.documentElement.scrollHeight - innerHeight}; }, y);
+        assert(r.left >= 0 && r.right <= r.w && r.top >= 0 && r.bottom <= r.t + 1 && r.dw >= r.w - 1 && r.mid.every(m => Math.abs(m - r.w / 2) < 3) && r.gap >= 0 && r.scroll < 4, `${y} ${size.width}: ${JSON.stringify(r)}`); }
       await p.setViewportSize({width: 390, height: 780}); await p.waitForTimeout(900); assert(await p.evaluate(() => document.querySelector(".tuner").getBoundingClientRect().width > 300 && document.querySelector("#dock").getBoundingClientRect().left === 0), "zurück aufs Handy klappt nicht"); assert.deepEqual(p.errs, []);
     }
   },

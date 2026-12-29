@@ -8,6 +8,8 @@
 // oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
 // Zurück-Taste: 1. schließt das zuletzt Geöffnete (Fenster wie oben; alles andere mit data-hb-zurueck="Wähler des Knopfs, der es schließt"),
 // 2. geht durch die Ansichten rückwärts (history.pushState, das macht die App selbst), 3. verlässt die installierte App erst beim zweiten Mal.
+// Suche: Im Baukasten gibt es nur ein Suchfeld, das oben. Das der App (Klasse hb-suche) ist dort weg. Damit nichts verloren geht, fragt der Baukasten sie mit:
+// window.hbSuche = text => [{ name, text, id, tu }] (auch als Promise), `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn wie nach dem Antippen.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
 // Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
 (() => {
@@ -29,7 +31,7 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
   const drin = window.parent !== window;
   const LEISTE = `.hb-name{box-sizing:border-box!important;height:44px!important;margin:0!important;padding:0!important;font:700 16px/44px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;white-space:nowrap!important;flex:none!important}
 .hb-name *{color:inherit!important;font:inherit!important}
-.hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name{display:none!important}' : '');
+.hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name,.hb-suche{display:none!important}' : '');
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const FENSTER = `@media (max-width:700px){dialog:modal,.hb-blatt{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:88dvh!important;border-radius:18px 18px 0 0!important;overflow:auto!important;transform:none!important;overscroll-behavior:contain}.hb-blatt{z-index:40!important}}
@@ -82,6 +84,17 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
     const d = e.target; if (d !== unten || !(d instanceof window.HTMLDialogElement) || !d.open || d.querySelector('textarea')) return;
     const r = d.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
     if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close();
+  });
+  // Der Baukasten sucht hier mit. Nur Seiten derselben Adresse dürfen fragen: Die Funde können Eigenes enthalten.
+  const funde = new Map(); let fund = 0;
+  if (drin) addEventListener('message', async e => {
+    const { jsonrpc, id, method, params } = e.data ?? {}; if (jsonrpc !== '2.0' || e.source !== window.parent || e.origin !== location.origin) return;
+    if (method === 'oeffne') funde.get(params?.nr)?.();
+    if (method !== 'suche' || id == null) return;
+    let l = []; try { l = await window.hbSuche?.(String(params?.text ?? '')) ?? []; } catch (f) { console.error(f); }
+    const treffer = l.slice(0, params?.anzahl || 20).map(({ name, text, id, tu }) => { funde.set(++fund, tu); return { nr: fund, name, text, id }; });
+    for (const nr of funde.keys()) { if (funde.size <= 200) break; funde.delete(nr); }
+    window.parent.postMessage({ jsonrpc: '2.0', id, result: { treffer } }, e.origin);
   });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });

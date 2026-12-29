@@ -11,16 +11,15 @@ function skin() {
   document.querySelector("#kTune + label").textContent = E.key === "1900" ? "Platte" : E.key === "antike" ? "Rolle" : E.key === "2100" ? "Frequenz" : "Sender";
 }
 const FLAT = matchMedia("(orientation:landscape) and (min-width:560px) and (max-height:500px)");   // Handy quer: Radio links, Sendertasten und Zeitwalze rechts daneben
-const WIDE = matchMedia("(orientation:landscape) and (min-width:1100px) and (min-height:501px)");   // Computer und Tablet quer: ebenso nebeneinander, das Radio darf dabei wachsen
-function fitWide(st) {
-  const radio = $("radio"), room = document.querySelector(".room"); room.style.paddingBottom = "14px";
-  document.body.style.setProperty("--dockh", $("dock").offsetHeight + "px"); st.style.cssText = "";
-  const w = Math.max(...[...radio.children].map(c => c.offsetWidth), 1), h = st.offsetHeight, k = clamp(Math.min((innerHeight - 40) / h, (room.clientWidth - 40) / w), .6, 1.5);
-  st.style.transform = `scale(${k.toFixed(4)})`; st.style.transformOrigin = "50% 0"; st.style.marginTop = Math.max(0, (innerHeight - 40 - h * k) / 2) + "px"; st.style.marginBottom = (k - 1) * h + "px";
+const WIDE = matchMedia("(min-width:1100px) and (min-height:501px)");   // Computer und Tablet quer: Anordnung wie sonst, das Radio darf dabei wachsen
+function fitWide(st, avail) {   // Radio so groß, wie zwischen oberem Rand und Sendertasten Platz ist; was übrig bleibt, verteilt sich oben und unten
+  const room = document.querySelector(".room"); room.style.paddingBottom = $("dock").offsetHeight + "px"; st.style.cssText = "";
+  const w = Math.max(...[...$("radio").children].map(c => c.offsetWidth), 1), h = st.offsetHeight, k = clamp(Math.min(avail / h, (room.clientWidth - 40) / w), .5, 1.5);
+  st.style.transform = `scale(${k.toFixed(4)})`; st.style.transformOrigin = "50% 0"; st.style.marginTop = Math.max(0, (avail - h * k) / 2) + "px"; st.style.marginBottom = (k - 1) * h + (k > 1 ? 14 : 0) + "px";   // größer: der Abstand zu den Sendertasten bliebe sonst weg
 }
 function fitRadio() {   // Radio so weit verkleinern, dass es samt Sendertasten über die Zeitwalze passt – ohne Scrollen
   const st = document.querySelector(".stage"), tn = document.querySelector(".tuner"), flat = FLAT.matches, narrow = flat || innerWidth <= 720, w0 = $("glass").clientWidth, avail = flat ? innerHeight - 14 : innerHeight - $("dock").offsetHeight - tn.offsetHeight - (narrow ? 26 : 44);
-  if (WIDE.matches) { fitWide(st); ARM.stale(); return $("glass").clientWidth !== w0; }
+  if (WIDE.matches) { fitWide(st, avail); ARM.stale(); return $("glass").clientWidth !== w0; }
   let k = 1; st.style.cssText = "";
   for (let i = 0; i < 4; i++) {
     const h = st.offsetHeight, q = clamp(avail / h, flat ? .4 : narrow ? .66 : .6, 1); if (Math.abs(q - k) < .004) break; k = q;
