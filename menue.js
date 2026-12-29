@@ -9,7 +9,10 @@
 // Zurück-Taste: 1. schließt das zuletzt Geöffnete (Fenster wie oben; alles andere mit data-hb-zurueck="Wähler des Knopfs, der es schließt"),
 // 2. geht durch die Ansichten rückwärts (history.pushState, das macht die App selbst), 3. verlässt die installierte App erst beim zweiten Mal.
 // Suche: Im Baukasten gibt es nur ein Suchfeld, das oben. Das der App (Klasse hb-suche) ist dort weg. Damit nichts verloren geht, fragt der Baukasten sie mit:
-// window.hbSuche = text => [{ name, text, id, tu }] (auch als Promise), `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn wie nach dem Antippen.
+// window.hbSuche = text => [{ name, text, id, tu, guete, auch }] (auch als Promise), das Beste zuerst. `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn
+// wie nach dem Antippen. `guete` (0 = genau so heißt es, je höher, desto schlechter) rechnet hbGuete aus, `auch` ist der andere Name, unter dem es gefunden wurde.
+// Kommt noch mehr, weil gerade geladen wird, trägt die Liste `laedt = true`: Der Baukasten zeigt sie schon und fragt gleich noch einmal.
+// window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft der Baukasten mit den Büchern aus.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
 // Eine App, die beim Teilen oder Installieren mehr kann, fängt 'hb-teilen' oder 'hb-installieren' mit preventDefault() ab.
 (() => {
@@ -85,6 +88,30 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
     const r = d.getBoundingClientRect(); if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
     if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close();
   });
+  // Was ein guter Treffer ist, gilt in allen Apps gleich: hbWort bereitet Name oder Frage vor, hbGuete vergleicht beide.
+  // 0 genau, 1 der Name fängt so an, 2 ein Wort darin, 3 mittendrin, 4 alle Wörter irgendwo, -1 nichts davon.
+  // Dreimal geschrieben: ohne Striche (Mohacs, Muller), mit ae/oe/ue (Mueller), britisch und amerikanisch gleich (haemoglobin, hemoglobin).
+  const glatt = s => s.replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  window.hbWort = text => {
+    const t = String(text ?? '').normalize('NFC').toLowerCase(), p = glatt(t);
+    return { p, a: /[äöü]/.test(t) ? glatt(t.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')) : p,
+      u: p.replace(/ae|oe/g, 'e').replace(/our\b/g, 'or').replace(/([bt])re\b/g, '$1er').replace(/([bt])res\b/g, '$1ers').replace(/grey/g, 'gray').replace(/sulph/g, 'sulf').replace(/([iy])s(e|ed|es|ing|ation)\b/g, '$1z$2').replace(/ll(ing|ed)\b/g, 'l$1') };
+  };
+  window.hbGuete = (name, frage) => {
+    let best = -1; if (!frage.p) return best;
+    for (const k of ['p', 'a', 'u']) {
+      const x = name[k], y = frage[k]; if (k !== 'p' && x === name.p && y === frage.p) continue;
+      const g = x.includes(y) ? x === y ? 0 : x.startsWith(y) ? 1 : x.includes(' ' + y) ? 2 : 3 : y.includes(' ') && y.split(' ').every(w => x.includes(w)) ? 4 : -1;
+      if (g >= 0 && (best < 0 || g < best)) best = g;
+    }
+    return best;
+  };
+  /** Der beste von mehreren Namen, der erste ist der eigentliche: { guete, nr } oder null. `nr` 0: Der eigentliche Name passt selbst, dann braucht der andere keine Erwähnung */
+  window.hbBester = (namen, frage) => {
+    let b = null;
+    namen.forEach((n, i) => { const g = n ? window.hbGuete(typeof n === 'string' ? window.hbWort(n) : n, frage) : -1; if (g >= 0 && (!b || g + (i ? .2 : 0) < b.guete)) b = { guete: g + (i ? .2 : 0), nr: b?.nr === 0 ? 0 : i }; });
+    return b;
+  };
   // Der Baukasten sucht hier mit. Nur Seiten derselben Adresse dürfen fragen: Die Funde können Eigenes enthalten.
   const funde = new Map(); let fund = 0;
   if (drin) addEventListener('message', async e => {
@@ -92,9 +119,9 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
     if (method === 'oeffne') funde.get(params?.nr)?.();
     if (method !== 'suche' || id == null) return;
     let l = []; try { l = await window.hbSuche?.(String(params?.text ?? '')) ?? []; } catch (f) { console.error(f); }
-    const treffer = l.slice(0, params?.anzahl || 20).map(({ name, text, id, tu }) => { funde.set(++fund, tu); return { nr: fund, name, text, id }; });
+    const treffer = l.slice(0, params?.anzahl || 20).map(({ name, text, id, tu, guete, auch }) => { funde.set(++fund, tu); return { nr: fund, name, text, id, guete, auch }; });
     for (const nr of funde.keys()) { if (funde.size <= 200) break; funde.delete(nr); }
-    window.parent.postMessage({ jsonrpc: '2.0', id, result: { treffer } }, e.origin);
+    window.parent.postMessage({ jsonrpc: '2.0', id, result: { treffer, laedt: !!l.laedt, alles: !!window.hbSuche?.alles } }, e.origin);
   });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
