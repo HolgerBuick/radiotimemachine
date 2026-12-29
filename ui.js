@@ -94,22 +94,46 @@ function buildMenu() {
   });
 }
 const openMenu = () => { newDay(); closeSheets("momentMenu"); loadMoments().then(() => { histDraw(); $("momentMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); }); };
-// ---------- Suche im ganzen Katalog ----------
+// ---------- Suche: Ereignisse der Bücher, Momente, Jahre und jede Aufnahme. Lupe oben (menue.js), das Fenster „Historische Momente“ und das Suchfeld des Baukastens finden dasselbe ----------
 const fold = s => String(s || "").toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const ALSO = Object.fromEntries("mauer:berlin wall|mauerfall:berlin wall|mond:moon|mondlandung:apollo 11|krieg:war|weltkrieg:world war|frieden:peace|weihnacht:christmas|weihnachten:christmas|weihnachtslied:christmas|rede:speech,address|ansprache:address,speech|nachrichten:news|hoerspiel:radio play,theater,theatre|praesident:president|koenig:king|koenigin:queen|fruehling:spring|sommer:summer|herbst:autumn|winter:winter|liebe:love|walzer:waltz,valse|marsch:march|lied:song|maerchen:fairy tale|boxen:boxing,fight|fussball:football,soccer|olympia:olympic|wahl:election|frauen:women|frauenrechte:suffrage|kirche:church|papst:pope|juden:jewish,jews|atombombe:atomic bomb,hiroshima|raumfahrt:space,apollo|russland:russia|sowjetunion:soviet|amerika:america|wetter:weather|werbung:commercial,advertis|geschichte:history|musik:music|orchester:orchestra|angriff:attack|invasion:d-day,invasion|flugzeug:airplane,aviation|zeppelin:hindenburg|kurzwelle:shortwave|gedicht:poem,poetry|interview:interview".split("|").map(x => { const [k, v] = x.split(":"); return [k, v.split(",")]; }));   // deutsche Suchwörter finden auch englische Titel
-let findJob = null, findT;
-const loadFind = () => findJob ||= fetch("data/search.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => Object.entries(j).flatMap(([y, l]) => l.map(([title, c, lang]) => ({y: +y, title, c, lang, ft: fold(`${title} ${y}`), f: fold(`${title} ${c || ""} ${y}`)})))).catch(() => { findJob = null; return null; });
+let EREIGNISSE = [], AUFNAHMEN = [], findJob = null, findT, findAuf = false;   // findAuf: Die Aufnahmen sind da
+const findEreignis = hbRegister(() => EREIGNISSE, e => [e.name, ...e.auch, MOMENTS[e.radio]?.title]);
+let MOMENTLISTE = []; const findMoment = hbRegister(() => MOMENTLISTE, m => [m.title]);
+const findAufnahme = hbRegister(() => AUFNAHMEN, x => [x.title, `${x.title} ${x.c || ""} ${x.y}`]);
+const loadFind = () => findJob ||= Promise.all([
+  Promise.all([fetch("ereignisse.json").then(r => r.json()), Promise.race([loadMoments(), new Promise(ja => setTimeout(ja, 6000))])]).then(([l]) => {
+    const mit = new Set(l.map(e => e.radio)); EREIGNISSE = l;
+    MOMENTLISTE = [...Object.values(MOMENTS).filter(m => !["merk", "heute"].includes(m.id) && !mit.has(m.id)), ...["antike", "zukunft"].filter(k => specials[k]).map(k => ({id: k, title: modeTxt(k).era, shown: "Sonderprogramm"}))];
+  }).catch(() => { findJob = null; }),
+  fetch("data/search.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { const da = new Set(); AUFNAHMEN = Object.entries(j).flatMap(([y, l]) => l.flatMap(([title, c, lang]) => da.has(y + title) ? [] : (da.add(y + title), [{y: +y, title, c, lang}]))); findAuf = true; }).catch(() => { findJob = null; })
+]);
+// Viele Titel sind englisch: „Mond“ findet auch „Moon“
+function uebersetzt(text) { const w = fold(text).split(/\s+/); return w.some(x => ALSO[x]) ? [0, 1, 2].flatMap(i => { const n = w.map(x => ALSO[x]?.[Math.min(i, ALSO[x].length - 1)] || x).join(" "); return w.some(x => ALSO[x]?.[i]) ? [n] : []; }) : []; }
+/** → [{name, text, id, guete, auch, jahr, tu}], das Beste zuerst; Aufnahmen eine Stufe hinter Ereignissen und Momenten, deutsche vor fremdsprachigen */
+function finde(text, anzahl = 40) {
+  const stelle = r => /^\d{4}$/.test(r) ? setYear(+r) : setSpecial(r), wert = r => /^\d{4}$/.test(r) ? "Radio von " + r : MOMENTS[r]?.shown || modeTxt(r).year || "";
+  const l = findEreignis(text, {anzahl}).map(({ding: e, guete, auch}) => ({name: e.name, text: wert(e.radio), id: e.id, guete, auch, jahr: e.jahr, tu: () => stelle(e.radio)}));
+  l.push(...findMoment(text, {anzahl}).map(({ding: m, guete}) => ({name: m.title, text: m.shown, guete, jahr: String(m.from || "").slice(0, 4), tu: () => setSpecial(m.id)})));
+  const j = text.trim(); if (/^\d{4}$/.test(j) && +j >= 1900 && +j <= 1990) l.push({name: j, text: "Das Radio dieses Jahres", guete: 0, jahr: j, tu: () => setYear(+j)});
+  const da = new Map(), malus = (x, g) => 1 + (x.lang === "de" ? 0 : .1);
+  [text, ...uebersetzt(text)].forEach((t, i) => findAufnahme(t, {anzahl, malus}).forEach(f => { if (!da.has(f.ding)) da.set(f.ding, {...f, guete: f.guete + (i ? .3 : 0)}); }));
+  l.push(...[...da.values()].map(({ding: x, guete}) => ({name: recTitle(x), text: [x.y, x.c && !recTitle(x).includes(x.c) && x.c, x.lang && langName(x.lang)].filter(Boolean).join(" · "), guete, jahr: x.y, tu: () => playFrom(x)})));
+  return l.map((x, i) => [x, i]).sort(([a, i], [b, k]) => a.guete - b.guete || i - k).slice(0, anzahl).map(([x]) => x);
+}
+window.hbSuche = text => { loadFind(); return Object.assign(finde(text), {laedt: !!findJob && !findAuf}); };
+window.hbSuche.alles = true;
 async function find() {
-  const q = fold($("find").value).split(/\s+/).filter(Boolean), has = q.join("").length > 1, ul = $("findList");
+  const text = $("find").value.trim(), has = hbWort(text).p.length > 1, ul = $("findList");
   $("findBox").hidden = !has; $("momentBox").hidden = has; if (!has) return;
-  if (!findJob) $("findInfo").textContent = "Suche …"; const L = await loadFind(); if (!L) { $("findInfo").textContent = "Die Suche braucht gerade Internet."; ul.innerHTML = ""; return; }
-  if (fold($("find").value).split(/\s+/).filter(Boolean).join() !== q.join()) return;   // inzwischen weitergetippt
-  const hit = L.filter(x => q.every(w => x.f.includes(w) || ALSO[w]?.some(v => x.f.includes(v)))).map(x => (x.r = (x.lang === "de" ? 2 : 0) + (q.every(w => x.ft.includes(w) || ALSO[w]?.some(v => x.ft.includes(v))) ? 1 : 0), x)).sort((a, b) => b.r - a.r || a.y - b.y);   // deutsch zuerst, dann Treffer im Titel vor Treffern beim Namen
-  $("findInfo").textContent = hit.length ? `${hit.length} Aufnahme${hit.length > 1 ? "n" : ""}${hit.length > 100 ? ", die ersten 100" : ""}` : "Nichts gefunden. Viele Titel sind englisch – probier das englische Wort oder nur einen Namen."; ul.innerHTML = "";
-  hit.slice(0, 100).forEach(x => {
-    const li = document.createElement("li"), b = document.createElement("button"), t = recTitle(x);
-    b.innerHTML = `<span class="mi">${x.y}</span><span class="mt"><b>${esc(t)}</b><small>${[x.c && !t.includes(x.c) && esc(x.c), x.lang && esc(langName(x.lang))].filter(Boolean).join(" · ")}</small></span>`;
-    b.onclick = () => { $("find").blur(); closeMenu(); playFrom(x); }; li.append(b); ul.append(li);
+  if (!findAuf) $("findInfo").textContent = "Suche …"; await loadFind();
+  if ($("find").value.trim() !== text) return;   // inzwischen weitergetippt
+  const hit = finde(text, 100); ul.innerHTML = "";
+  $("findInfo").textContent = !findAuf ? "Nach Aufnahmen suchen braucht gerade Internet." : !hit.length ? "Nichts gefunden. Viele Titel sind englisch – probier das englische Wort oder nur einen Namen." : hit.length > 99 ? "Die ersten 100" : `${hit.length} gefunden`;
+  hit.forEach(x => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.innerHTML = `<span class="mi">${x.jahr || ""}</span><span class="mt"><b>${esc(x.name)}</b><small>${esc([x.auch && `auch „${x.auch}“`, x.text].filter(Boolean).join(" · "))}</small></span>`;
+    b.onclick = () => { $("find").blur(); closeMenu(); x.tu(); }; li.append(b); ul.append(li);
   });
   $("momentMenu").scrollTop = 0;
 }
