@@ -63,5 +63,14 @@
 {"id": "weltgeschichte-1900-1991/mauerfall", "radio": "mauerfall", "jahr": 1989, "name": "Fall der Berliner Mauer", "auch": ["Fall of the Berlin Wall", "Mauerfall", "Maueröffnung", "Öffnung der Berliner Mauer", "Opening of the Berlin Wall"]},
 {"id": "weltgeschichte-1900-1991/mandela", "radio": "mandela", "jahr": 1990, "name": "Nelson Mandela kommt frei", "auch": ["Nelson Mandela Is Released", "Freilassung Nelson Mandelas", "Release of Nelson Mandela"]},
 {"id": "weltgeschichte-1900-1991/einheit", "radio": "einheit", "jahr": 1990, "name": "Deutsche Einheit", "auch": ["German Reunification", "Wiedervereinigung", "Tag der Deutschen Einheit", "Reunification of Germany", "German Unity Day"]},
-{"id": "weltgeschichte-1900-1991/sowjetunion", "radio": "sowjetunion", "jahr": 1991, "name": "Ende der Sowjetunion", "auch": ["End of the Soviet Union", "Zerfall der Sowjetunion", "Auflösung der Sowjetunion", "Dissolution of the Soviet Union", "Collapse of the Soviet Union"]}
+{"id": "weltgeschichte-1900-1991/sowjetunion", "radio": "sowjetunion", "jahr": 1991, "name": "Ende der Sowjetunion", "auch": ["End of the Soviet Union", "Zerfall der Sowjetunion", "Auflösung der Sowjetunion", "Dissolution of the Soviet Union", "Collapse of the Soviet Union"]},
+{"id": "weltgeschichte-kontinente/australien-bund", "radio": "1901", "jahr": 1901, "name": "Australien wird ein Bundesstaat", "auch": ["Australia Becomes a Federation", "Australische Föderation", "Federation of Australia"]},
+{"id": "weltgeschichte-kontinente/mexiko-revolution", "radio": "1910", "jahr": 1910, "name": "Die Mexikanische Revolution", "auch": ["The Mexican Revolution", "Zapata", "Pancho Villa"]},
+{"id": "weltgeschichte-kontinente/china-republik", "radio": "1911", "jahr": 1911, "name": "Das Ende des chinesischen Kaiserreichs", "auch": ["The End of China's Empire", "Xinhai-Revolution", "Sun Yat-sen", "Xinhai Revolution"]},
+{"id": "weltgeschichte-kontinente/panamakanal", "radio": "1914", "jahr": 1914, "name": "Der Panamakanal wird eröffnet", "auch": ["The Panama Canal Opens"]},
+{"id": "weltgeschichte-kontinente/bikini", "radio": "1946", "jahr": 1946, "name": "Atomtests auf dem Bikini-Atoll", "auch": ["Nuclear Tests on Bikini Atoll", "Castle Bravo", "Kernwaffentests im Pazifik"]},
+{"id": "weltgeschichte-kontinente/apartheid", "radio": "1948", "jahr": 1948, "name": "Apartheid in Südafrika", "auch": ["Apartheid in South Africa", "Rassentrennung in Südafrika", "Racial segregation in South Africa"]},
+{"id": "weltgeschichte-kontinente/bandung", "radio": "1955", "jahr": 1955, "name": "Die Konferenz von Bandung", "auch": ["The Bandung Conference", "Blockfreie Staaten", "Non-Aligned Movement"]},
+{"id": "weltgeschichte-kontinente/ghana-unabhaengig", "radio": "1957", "jahr": 1957, "name": "Ghana wird unabhängig", "auch": ["Ghana Becomes Independent", "Unabhängigkeit der Goldküste", "Nkrumah", "Independence of the Gold Coast"]},
+{"id": "weltgeschichte-kontinente/afrikanisches-jahr", "radio": "1960", "jahr": 1960, "name": "Das Afrikanische Jahr", "auch": ["The Year of Africa", "Entkolonialisierung Afrikas", "Decolonisation of Africa"]}
 ]
