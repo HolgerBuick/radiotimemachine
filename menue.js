@@ -14,6 +14,7 @@
 // window.hbSuche = text => [{ name, text, id, tu, guete, auch }] (auch als Promise), das Beste zuerst. `id` wie bei `gewaehlt`, `tu` öffnet den Fund und meldet ihn
 // wie nach dem Antippen. `guete` (0 = genau so heißt es, je höher, desto schlechter) rechnet hbGuete aus, `auch` ist der andere Name, unter dem es gefunden wurde.
 // Kommt noch mehr, weil gerade geladen wird, trägt die Liste `laedt = true`: Der Baukasten zeigt sie schon und fragt gleich noch einmal.
+// `aehnlich` an der Liste sagt: Genau das gibt es nicht, aber Ähnliches.
 // window.hbSuche.alles = true sagt: Hier ist alles dabei, was die App zeigen kann, allein findet sie dasselbe. Fehlt es, hilft der Baukasten mit den Büchern aus.
 // hbRegister(dinge, namen) sucht in einer Liste nach diesen Regeln, dann braucht hbSuche nur noch die Funde zu beschriften.
 // Eine App, die das Dritte selbst macht, setzt vorher window.hbZurueckSelbst = true.
@@ -143,13 +144,13 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
   });
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
   // Die Lupe allein: dasselbe hbSuche, das auch der Baukasten fragt, also dieselben Funde
-  const SUCHE = { de: { suchen: 'Suchen', zu: 'Schließen', nichts: 'Nichts gefunden.', laedt: 'Suche …', auch: 'auch' }, en: { suchen: 'Search', zu: 'Close', nichts: 'Nothing found.', laedt: 'Searching …', auch: 'also' } };
+  const SUCHE = { de: { suchen: 'Suchen', zu: 'Schließen', nichts: 'Nichts gefunden.', aehnlich: 'Nichts gefunden. Ähnlich:', laedt: 'Suche …', auch: 'auch' }, en: { suchen: 'Search', zu: 'Close', nichts: 'Nothing found.', aehnlich: 'Nothing found. Similar:', laedt: 'Searching …', auch: 'also' } };
   const SUCHSTIL = `hb-suche{display:block;flex:none;pointer-events:auto}hb-suche[breit]{flex:0 1 420px;min-width:44px;margin-left:auto}
 hb-suche[breit] .hb-lupe{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%!important;border-radius:99px!important;padding:0 14px!important;font-size:15px!important;overflow:hidden;white-space:nowrap}hb-suche:not([breit]) .hb-lupe span,.hb-suchblatt[hidden]{display:none!important}hb-suche .hb-lupe span{opacity:.7;overflow:hidden;text-overflow:ellipsis}
 .hb-suchblatt{position:fixed;z-index:60;top:calc(8px + env(safe-area-inset-top,0px));right:10px;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px));box-sizing:border-box;display:flex;flex-direction:column;border-radius:22px;border:1px solid #ffffff2e;background:#141c31;color:#eef2fb;box-shadow:0 10px 40px #000a;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;user-select:text;overflow:hidden}
 .hb-suchblatt input::-webkit-search-cancel-button{display:none}
 html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:#c6cfe2;box-shadow:0 10px 40px #0003}
-.hb-suchzeile{display:flex;align-items:center;gap:6px;padding:0;flex:none}.hb-suchzeile input{all:unset;box-sizing:border-box;flex:1;min-width:0;height:44px;padding:0 4px 0 16px;font:inherit;color:inherit;-webkit-user-select:text;user-select:text}.hb-suchzeile input::placeholder{color:inherit;opacity:.6}.hb-suchzeile .hb-zu{border-color:transparent!important}
+.hb-suchzeile{display:flex;align-items:center;gap:6px;padding:0;flex:none}.hb-suchzeile input{all:unset;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;box-sizing:border-box;flex:1;min-width:0;height:44px;padding:0 4px 0 16px;font:inherit;color:inherit;-webkit-user-select:text;user-select:text}.hb-suchzeile input::placeholder{color:inherit;opacity:.6}.hb-suchzeile .hb-zu{border-color:transparent!important}
 .hb-funde{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}.hb-funde:not(:empty){border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);padding:4px 0 8px}
 .hb-funde .hb-fund{display:block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:44px!important;margin:0!important;padding:7px 16px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit!important;font:inherit!important;letter-spacing:normal!important;text-transform:none!important;text-align:left!important;white-space:normal!important;cursor:pointer}.hb-funde .hb-fund:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 10%,transparent)!important}
 .hb-funde small{display:block;font-size:13px;opacity:.7}.hb-funde p{margin:0;padding:10px 16px;opacity:.75}`;
@@ -164,8 +165,9 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
       const schliesse = () => { lauf++; blatt.hidden = true; feld.blur(); };
       const zeige = (l, text) => {
         const hier = funde.contains(document.activeElement);
-        funde.replaceChildren(...l.map(f => { const b = e('button', { type: 'button', className: 'hb-fund', onclick: () => { schliesse(); f.tu(); } }, f.name), k = [f.auch && `${wort().auch} „${f.auch}“`, f.text].filter(Boolean).join(' · '); if (k) b.append(e('small', {}, k)); return b; }),
-          ...l.length ? [] : [e('p', {}, wort()[l.laedt ? 'laedt' : 'nichts'])], ...[window.hbSuche.mehr?.(text, schliesse)].filter(Boolean));
+        const satz = !l.length ? wort()[l.laedt ? 'laedt' : 'nichts'] : l.aehnlich && !l.laedt ? wort().aehnlich : '';
+        funde.replaceChildren(...satz ? [e('p', {}, satz)] : [], ...l.map(f => { const b = e('button', { type: 'button', className: 'hb-fund', onclick: () => { schliesse(); f.tu(); } }, f.name), k = [f.auch && `${wort().auch} „${f.auch}“`, f.text].filter(Boolean).join(' · '); if (k) b.append(e('small', {}, k)); return b; }),
+          ...[window.hbSuche.mehr?.(text, schliesse)].filter(Boolean));
         if (hier) feld.focus();
       };
       const suche = async () => {
