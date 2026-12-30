@@ -2,11 +2,13 @@
 // Die Leiste: links der Name (Klasse hb-name), rechts Lego-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
 // Maße und Schrift stehen hier; wo die Leiste liegt und welche Farben sie hat, sagt die App: oben 8px (plus Rand des Geräts), seitlich 10px, Abstand 8px.
 // Werkzeugleisten tragen die Klasse hb-werk (siehe WERKSTIL).
+// Eigene Knöpfe einer App im Menü ⋯ bekommen die Klasse hb-k, dann sehen sie aus wie die gemeinsamen.
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
 // Fenster: Am Handy kommt jedes von unten (jeder modale <dialog>, sonst Klasse hb-blatt), zu geht es mit ✕ oben rechts (hb-zu)
 // oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
+// Aufklapp-Listen (<select>) sehen in jeder App gleich aus und kommen am Handy von unten.
 // Zurück-Taste: 1. schließt das zuletzt Geöffnete (Fenster wie oben; alles andere mit data-hb-zurueck="Wähler des Knopfs, der es schließt"),
 // 2. geht durch die Ansichten rückwärts (history.pushState, das macht die App selbst), 3. verlässt die installierte App erst beim zweiten Mal.
 // Suche: <hb-suche platz="Struktur suchen"> links vom Lego-Knopf ist in jeder App dieselbe Lupe mit demselben Fenster: Sie fragt window.hbSuche und zeigt die Funde.
@@ -43,8 +45,8 @@ html[data-theme=light] .hb-werk{background:#ffffffeb;border-color:#c6cfe2;box-sh
 html[data-theme=light] .hb-werk.hb-werk.hb-werk>:is(button,a,#_):hover{background:#1b223410}
 html[data-theme=light] .hb-werk.hb-werk.hb-werk>:is([aria-pressed=true],[aria-expanded=true],.on,#_){background:color-mix(in srgb,var(--hb-ton) 18%,transparent)}`;
   const STIL = `hb-menue{display:flex;flex-direction:column;gap:8px;margin:8px 0;text-align:center}
-hb-menue .hb-k{display:flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box!important;width:100%!important;min-height:48px!important;margin:0!important;padding:8px 12px!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:8px!important;background:transparent!important;color:inherit!important;font:inherit!important;font-size:15px!important;line-height:1.25!important;text-align:center!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important}
-hb-menue .hb-k[hidden]{display:none!important}
+.hb-k{display:flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box!important;width:100%!important;min-height:48px!important;margin:0!important;padding:8px 12px!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:8px!important;background:transparent!important;color:inherit!important;font:inherit!important;font-size:15px!important;line-height:1.25!important;text-align:center!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important}
+.hb-k[hidden]{display:none!important}:not(hb-menue,.hb-ton)>.hb-k{margin:8px 0 0!important}
 hb-menue .hb-ton{display:flex;gap:6px}hb-menue .hb-ton .hb-k{flex:1;min-width:0;padding:8px 4px!important}
 hb-menue .hb-k[aria-pressed=true]{background:color-mix(in srgb,currentColor 18%,transparent)!important;border-color:currentColor!important;font-weight:700!important}
 hb-menue .hb-wort{font-size:13px;opacity:.75;margin-top:4px}
@@ -135,11 +137,29 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
 .hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name,.hb-suche,hb-suche{display:none!important}' : '');
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Aufklapp-Listen: in jeder App dieselbe. Am Handy kommt sie von unten, sonst hängt sie am Knopf. Wie der Knopf selbst aussieht (Farbe, Breite), sagt die App.
+  // Kann der Browser das nicht (appearance:base-select), bleibt seine eigene Liste.
+  const WAHL = 'select:not([multiple]):not([size])';
+  const LISTE = `@supports (appearance:base-select){${WAHL},${WAHL}::picker(select){appearance:base-select!important}
+${WAHL}{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-radius:var(--hb-ecke);white-space:nowrap;overflow:hidden;cursor:pointer}
+${WAHL}[hidden]{display:none}
+${WAHL}::picker-icon{content:"";flex:none;width:7px;height:7px;margin:0 2px 3px auto;border-right:1.8px solid;border-bottom:1.8px solid;transform:rotate(45deg);opacity:.65}
+${WAHL}:open::picker-icon{transform:rotate(225deg);margin-bottom:-3px}
+${WAHL}::picker(select){box-sizing:border-box;border:1px solid #ffffff24!important;border-radius:var(--hb-tafel)!important;background:#161d2f!important;color:#eef2fb!important;padding:6px!important;margin-block:4px;box-shadow:0 14px 40px #0008;max-height:min(64vh,480px);overflow-y:auto;overscroll-behavior:contain;font:15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal;text-transform:none}
+${WAHL} option{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 12px;border-radius:var(--hb-ecke);white-space:normal;background:transparent;color:inherit;font:inherit;cursor:pointer}
+${WAHL} option:is(:hover,:focus-visible){background:#ffffff14}
+${WAHL} option:checked{background:color-mix(in srgb,var(--akzent,#7aa2ff) 24%,transparent);font-weight:600}
+${WAHL} option[hidden]{display:none}
+${WAHL} option::checkmark{order:1;margin-left:auto;color:var(--akzent,#7aa2ff)}
+html[data-theme=light] ${WAHL}::picker(select){background:#fff!important;color:#1b2234!important;border-color:#c6cfe2!important;box-shadow:0 14px 40px #1b22343a}
+html[data-theme=light] ${WAHL} option:is(:hover,:focus-visible){background:#1b223410}
+@media (max-width:700px){${WAHL}::picker(select){position:fixed!important;position-area:none!important;position-try-fallbacks:none!important;inset:auto 0 0 0!important;margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:70dvh;border-radius:12px 12px 0 0!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 0 0 100vmax #0008}
+${WAHL} option{min-height:48px;font-size:16px}}}`;
   const FENSTER = `@media (max-width:700px){dialog:modal,.hb-blatt{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:88dvh!important;border-radius:12px 12px 0 0!important;overflow:auto!important;transform:none!important;overscroll-behavior:contain}.hb-blatt{z-index:40!important}}
 .hb-hinweis{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:99;max-width:86vw;width:max-content;padding:10px 16px;border-radius:8px;background:#222a3df2;color:#fff;font:14px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px #0006}
 .hb-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1}.hb-titel{font:700 18px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
 .hb-zu{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:50%!important;background:transparent!important;color:inherit!important;font:18px/1 system-ui,sans-serif!important;flex:none!important;cursor:pointer;box-shadow:none!important}
-.hb-zu[hidden]{display:none!important}.hb-zu.hb-schwebt{float:right!important;position:sticky!important;top:0!important;z-index:2;background:inherit!important;margin:-6px -6px 4px 8px!important}`;
+.hb-zu[hidden]{display:none!important}.hb-zu.hb-schwebt{float:right!important;align-self:flex-end;position:sticky!important;top:0!important;z-index:2;background:inherit!important;margin:-6px -6px 4px 8px!important}`;
   let angebot = null, fertig = false;
   // Schritt 1: Jedes offene Fenster bekommt einen CloseWatcher, dann gilt ihm die Zurück-Taste (ein modaler <dialog> hat das von selbst)
   const waechter = new Map(), da = x => x && x.checkVisibility({ visibilityProperty: true }) && (r => r.width && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth)(x.getBoundingClientRect());
@@ -291,7 +311,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
   addEventListener('appinstalled', () => { angebot = null; fertig = true; neu(); });
   new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: ZSTIL + STIL + WERKSTIL + SUCHSTIL + LEISTE + FENSTER }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: ZSTIL + STIL + WERKSTIL + SUCHSTIL + LEISTE + FENSTER + LISTE }));
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }

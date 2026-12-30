@@ -811,6 +811,6 @@ html[data-theme=light] :is(.infosheet,.momentmenu) :is(button,input,li button,.n
 html[data-theme=light] :is(.infosheet,.momentmenu) :is(button.on,button[aria-pressed=true],li.on button){background:#f3e3b8;color:#2b2112;border-color:#b8923f}
 html[data-theme=light] .progsheet li>.star{background:none!important;color:#8a6410}
 @media(max-width:360px){body.globe .bandsel{position:relative;top:9px}}
-.hb-blatt .mmhead b{font-size:18px}
+.hb-blatt .mmhead b{font-size:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 /* Hochkant am Handy bekommt die Leiste oben ihren eigenen Platz, statt auf dem Gerät zu liegen */
 @media(max-width:720px) and (orientation:portrait){html:not(.drin) .room{padding-top:calc(58px + env(safe-area-inset-top))}}
