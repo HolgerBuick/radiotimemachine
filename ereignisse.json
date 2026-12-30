@@ -68,9 +68,14 @@
 {"id": "weltgeschichte-kontinente/mexiko-revolution", "radio": "1910", "jahr": 1910, "name": "Die Mexikanische Revolution", "auch": ["The Mexican Revolution", "Zapata", "Pancho Villa"]},
 {"id": "weltgeschichte-kontinente/china-republik", "radio": "1911", "jahr": 1911, "name": "Das Ende des chinesischen Kaiserreichs", "auch": ["The End of China's Empire", "Xinhai-Revolution", "Sun Yat-sen", "Xinhai Revolution"]},
 {"id": "weltgeschichte-kontinente/panamakanal", "radio": "1914", "jahr": 1914, "name": "Der Panamakanal wird eröffnet", "auch": ["The Panama Canal Opens"]},
+{"id": "weltgeschichte-kontinente/tuerkei", "radio": "1923", "jahr": 1923, "name": "Atatürk gründet die Republik Türkei", "auch": ["Atatürk Founds the Turkish Republic", "Mustafa Kemal"]},
+{"id": "weltgeschichte-kontinente/indonesien", "radio": "1945", "jahr": 1945, "name": "Indonesien erklärt seine Unabhängigkeit", "auch": ["Indonesia Declares Independence", "Sukarno"]},
 {"id": "weltgeschichte-kontinente/bikini", "radio": "1946", "jahr": 1946, "name": "Atomtests auf dem Bikini-Atoll", "auch": ["Nuclear Tests on Bikini Atoll", "Castle Bravo", "Kernwaffentests im Pazifik"]},
 {"id": "weltgeschichte-kontinente/apartheid", "radio": "1948", "jahr": 1948, "name": "Apartheid in Südafrika", "auch": ["Apartheid in South Africa", "Rassentrennung in Südafrika", "Racial segregation in South Africa"]},
 {"id": "weltgeschichte-kontinente/bandung", "radio": "1955", "jahr": 1955, "name": "Die Konferenz von Bandung", "auch": ["The Bandung Conference", "Blockfreie Staaten", "Non-Aligned Movement"]},
 {"id": "weltgeschichte-kontinente/ghana-unabhaengig", "radio": "1957", "jahr": 1957, "name": "Ghana wird unabhängig", "auch": ["Ghana Becomes Independent", "Unabhängigkeit der Goldküste", "Nkrumah", "Independence of the Gold Coast"]},
-{"id": "weltgeschichte-kontinente/afrikanisches-jahr", "radio": "1960", "jahr": 1960, "name": "Das Afrikanische Jahr", "auch": ["The Year of Africa", "Entkolonialisierung Afrikas", "Decolonisation of Africa"]}
+{"id": "weltgeschichte-kontinente/kuba-revolution", "radio": "1959", "jahr": 1959, "name": "Die Kubanische Revolution", "auch": ["The Cuban Revolution", "Fidel Castro"]},
+{"id": "weltgeschichte-kontinente/afrikanisches-jahr", "radio": "1960", "jahr": 1960, "name": "Das Afrikanische Jahr", "auch": ["The Year of Africa", "Entkolonialisierung Afrikas", "Decolonisation of Africa"]},
+{"id": "weltgeschichte-kontinente/chile-putsch", "radio": "1973", "jahr": 1973, "name": "Der Militärputsch in Chile", "auch": ["The Military Coup in Chile", "Pinochet", "Allende"]},
+{"id": "weltgeschichte-kontinente/iran-revolution", "radio": "1979", "jahr": 1979, "name": "Die Islamische Revolution in Iran", "auch": ["The Islamic Revolution in Iran", "Chomeini"]}
 ]
