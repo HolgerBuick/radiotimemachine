@@ -35,10 +35,10 @@ const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294
 const pref = t => t.lang === "de" || t.lang === "ar" ? 1 : 0;
 const SEQ = ["antike", ...Array.from({length: 91}, (_, i) => 1900 + i), "live", "zukunft"];
 const MODE_TXT = {
-  antike: {brand: "Chronos", era: "Ferne Vergangenheit – Hörspiele", dock: "Ferne Vergangenheit · Radio-Hörspiele", year: "🏛 Antike", era_key: "1920",
+  antike: {brand: "Chronos", era: "Ferne Vergangenheit – Hörspiele", dock: "Ferne Vergangenheit · Radio-Hörspiele", year: "Antike", era_key: "1920",
     info: "Ferne Vergangenheit – Reporter berichten live aus der Antike („You Are There“) und Hörspiele."},
   live: {brand: "Weltempfänger", era: "Jetzt – Erdkugel drehen, Sender rund um das Fadenkreuz", dock: "Jetzt · Weltempfänger: Kugel drehen", info: "Heute – Live-Sender aus aller Welt. Dreh die Erdkugel: die Sender rund um das Fadenkreuz erscheinen auf der Skala."},
-  zukunft: {brand: "Futura", era: "Zukunft – Science-Fiction-Hörspiele", dock: "Zukunft · Science-Fiction-Hörspiele", year: "🚀 Zukunft",
+  zukunft: {brand: "Futura", era: "Zukunft – Science-Fiction-Hörspiele", dock: "Zukunft · Science-Fiction-Hörspiele", year: "Zukunft",
     info: "Zukunft – Science-Fiction-Hörspiele aus dem Radio."}
 };
 let MOMENTS = {};

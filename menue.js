@@ -28,21 +28,100 @@
       kopiert: 'Link copied', ios: 'In Safari tap “Share”, then “Add to Home Screen”.', weg: 'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.' }
   };
   const STIL = `hb-menue{display:flex;flex-direction:column;gap:8px;margin:8px 0;text-align:center}
-hb-menue .hb-k{display:flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box!important;width:100%!important;min-height:48px!important;margin:0!important;padding:8px 12px!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:12px!important;background:transparent!important;color:inherit!important;font:inherit!important;font-size:15px!important;line-height:1.25!important;text-align:center!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important}
+hb-menue .hb-k{display:flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box!important;width:100%!important;min-height:48px!important;margin:0!important;padding:8px 12px!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:8px!important;background:transparent!important;color:inherit!important;font:inherit!important;font-size:15px!important;line-height:1.25!important;text-align:center!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important}
 hb-menue .hb-k[hidden]{display:none!important}
 hb-menue .hb-ton{display:flex;gap:6px}hb-menue .hb-ton .hb-k{flex:1;min-width:0;padding:8px 4px!important}
 hb-menue .hb-k[aria-pressed=true]{background:color-mix(in srgb,currentColor 18%,transparent)!important;border-color:currentColor!important;font-weight:700!important}
 hb-menue .hb-wort{font-size:13px;opacity:.75;margin-top:4px}
 hb-menue .hb-melde:empty{display:none}hb-menue .hb-melde{margin:0;font-size:14px}
 hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-decoration:underline}`;
+
+  // Die Zeichen aller Apps: Linienzeichnungen auf 24 × 24, nie Emojis (VERTRAG.md, „Ein Design“). In HTML <hb-z n="suchen"></hb-z>,
+  // in Skripten hbZ('suchen') als Text oder hbZeige(element, 'suchen', 'Wort'). Farbe und Größe kommen von der Schrift drumherum.
+  const PFADE = {
+    suchen: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    zu: '<path d="M6 6l12 12M18 6 6 18"/>', haken: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+    links: '<path d="m15 5-7 7 7 7"/>', rechts: '<path d="m9 5 7 7-7 7"/>', auf: '<path d="m6 15 6-6 6 6"/>', ab: '<path d="m6 9 6 6 6-6"/>', weiter: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    start: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', pause: '<path d="M8.5 5v14M15.5 5v14"/>',
+    vorher: '<path d="M6 5v14"/><path d="m19 5.5-10 6.5 10 6.5z" fill="currentColor"/>', nachher: '<path d="M18 5v14"/><path d="m5 5.5 10 6.5-10 6.5z" fill="currentColor"/>',
+    zurueckspulen: '<path d="M11.5 6 3 12l8.5 6zM21 6l-8.5 6 8.5 6z" fill="currentColor"/>', vorspulen: '<path d="m12.500 6 8.5 6-8.500 6zM3 6l8.5 6L3 18z" fill="currentColor"/>',
+    stern: '<path d="m12 4 2.400 5 5.400.700-4 3.800 1 5.400-4.800-2.700-4.800 2.700 1-5.400-4-3.800 5.400-.700z"/>',
+    'stern-voll': '<path d="m12 4 2.400 5 5.400.700-4 3.800 1 5.400-4.800-2.700-4.800 2.700 1-5.400-4-3.800 5.400-.700z" fill="currentColor"/>',
+    punkt: '<circle cx="12" cy="12" r="5" fill="currentColor"/>', liste: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    ebenen: '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+    ort: '<path d="M12 21s-6.5-5.700-6.500-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
+    welt: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>',
+    warnung: '<path d="M12 4 3 19.500h18z"/><path d="M12 10v4M12 17h.01"/>', info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+    leise: '<path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/>', laut: '<path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',
+    ton: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    vollbild: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+    laden: '<path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 20h14"/>', hoch: '<path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M5 20h14"/>',
+    teilen: '<circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.300 10.900 7-3.700m-7 5.900 7 3.700"/>',
+    sichern: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+    buch: '<path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.500 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
+    lernen: '<path d="M2.500 9 12 4.500 21.500 9 12 13.500z"/><path d="M6.500 11.200V16c3 2.500 8 2.500 11 0v-4.800M21.500 9v5"/>',
+    heim: '<path d="m4 11 8-7 8 7M6 9.500V20h12V9.500"/>',
+    funkeln: '<path d="M11 4l1.800 5.200L18 11l-5.200 1.800L11 18l-1.800-5.200L4 11l5.200-1.800zM19 3v4M17 5h4"/>',
+    kopieren: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 6 .400l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.400l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/>',
+    mischen: '<path d="M16 4h4v4M4 19 20 4M20 16v4h-4M14 14l6 6M4 5l5 5"/>',
+    erneuern: '<path d="M20 11a8 8 0 0 0-14-4.500L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.500l2-2.500M20 20v-5h-5"/>',
+    kalender: '<rect x="4" y="5.500" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>', uhr: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.500 2"/>',
+    waage: '<path d="M12 4v16M7 20h10M4 7h16M4 7l-2.500 6a3 3 0 0 0 5.500 0L4.500 7M19.500 7 17 13a3 3 0 0 0 5.500 0L20 7"/>',
+    bild: '<rect x="3.500" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="m5 18 5-5 3 3 3-3 4.500 4.500"/>',
+    ordner: '<path d="M3.500 6.500a1 1 0 0 1 1-1H9l2 2.500h8.500a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/>',
+    datei: '<path d="M6 3.500h8l4 4V20.500H6zM14 3.500v4h4M9 12h6M9 16h6"/>',
+    loeschen: '<path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/>', stift: '<path d="m4 20 1-4.500L15.500 5a2.100 2.100 0 0 1 3 3L8.500 19zM13.500 7l3 3"/>',
+    menschen: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-7 13-7 13 0M16 5a3.500 3.500 0 0 1 0 6.500M17.500 14.500c2.500.500 4 2.500 4 5.500"/>',
+    wolke: '<path d="M7 18.500a4.500 4.500 0 0 1-.500-9 6 6 0 0 1 11.500 1.500 3.800 3.800 0 0 1-.500 7.500z"/>',
+    kompass: '<circle cx="12" cy="12" r="8.500"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>', karte: '<path d="m3.500 6 5.500-2 6 2 5.500-2v14L15 20l-6-2-5.500 2zM9 4v14M15 6v14"/>',
+    rad: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>',
+    flamme: '<path d="M12 3c1 4 6 5.500 6 11a6 6 0 0 1-12 0c0-3 2-4.500 3-6 0 2 1 3 2 3 1.500-2 0-5 1-8z"/>',
+    karten: '<rect x="7" y="7" width="12" height="14" rx="2"/><path d="M5 17V5a2 2 0 0 1 2-2h8"/>',
+    schloss: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.500-2"/>', drucken: '<path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/>',
+    etikett: '<path d="M4 4h7.500L20 12.500 12.500 20 4 11.500z"/><path d="M8 8h.01"/>',
+    wuerfel: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01"/>',
+    stoppuhr: '<circle cx="12" cy="13.500" r="7.500"/><path d="M9.500 3h5M12 9.500v4l2.500 1.500"/>',
+    pokal: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3.500 3.500 0 0 0 3.500 4.500M17 6h3a3.500 3.500 0 0 1-3.500 4.500M12 14v5M8 20h8"/>',
+    idee: '<path d="M9 17c0-2.500-3-3.500-3-8a6 6 0 0 1 12 0c0 4.500-3 5.500-3 8zM9.500 20.500h5"/>',
+    puzzle: '<path d="M9 5h2a2 2 0 1 1 3 0h5v5a2 2 0 1 0 0 3v6h-6a2 2 0 1 0-3 0H4v-5a2 2 0 1 0 0-3V5z"/>',
+    weg: '<circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="6" r="2.500"/><path d="M8.500 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.500"/>',
+    pruefen: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12.500 3 3 5-6"/>', feld: '<rect x="4" y="4" width="16" height="16" rx="2"/>',
+    'feld-teil': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8"/>',
+    auge: '<path d="M2.500 12c5-8.500 14-8.500 19 0-5 8.500-14 8.500-19 0z"/><circle cx="12" cy="12" r="3"/>',
+    'auge-zu': '<path d="M3 9c4 6 14 6 18 0M5.500 12.500 4 15M12 14v3M18.500 12.500 20 15"/>',
+    diagramm: '<path d="M4 4v16h16M7 15l4-4 3 3 5-6"/>', schrift: '<path d="m3 19 5.500-14L14 19M5 14h7M15 19l3-7 3 7M16 17h4"/>',
+    hand: '<path d="M8 12.500V6a1.500 1.500 0 0 1 3 0v5V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v8c0 4-2.500 7-6 7-3 0-4.500-1.500-7.500-7-.800-1.800 1.500-2.700 2.700-1z"/>',
+    herz: '<path d="M12 20C5.500 15.500 3 12.500 3 9a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2.500 6.500-9 11z"/>',
+    gehen: '<circle cx="13" cy="4.500" r="1.800"/><path d="m9 21 3-6-1-5 2-2 3 4 3 1M11 10l-3 2v3M13 15l2.500 6"/>',
+    ohr: '<path d="M6.500 9a5.500 5.500 0 0 1 11 0c0 3.500-3 4-3.500 7.500-.300 4-4.500 5-6 2.500M9.500 9.500a2.500 2.500 0 0 1 5-.500"/>',
+    hoeren: '<path d="M4 17v-5a8 8 0 0 1 16 0v5M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>',
+    gehirn: '<path d="M12 5.500C10 3 5.500 4 6 8c-3 1-3 6 0 7-.500 4 4 5.500 6 3.500 2 2 6.500.500 6-3.500 3-1 3-6 0-7 .500-4-4-5-6-2.500zM12 5.500v13"/>',
+    knochen: '<path d="M8.500 15.500l7-7a2.500 2.500 0 1 1 3-3 2.500 2.500 0 1 1-3 3m-7 7a2.500 2.500 0 1 0-3 3 2.500 2.500 0 1 0 3-3"/>',
+    lunge: '<path d="M12 4v8M12 9c-1.500 2-3 2.500-3 2.500M12 9c1.500 2 3 2.500 3 2.500M9 7C5.500 8 3.500 14 4 19c2 1.500 5 0 5-2zM15 7c3.500 1 5.500 7 5 12-2 1.500-5 0-5-2z"/>',
+    mund: '<path d="M3 12c3-3 5.500-5 9-3 3.500-2 6 0 9 3-5 7-13 7-18 0zM3 12h18"/>',
+    fuss: '<path d="M8 3c4 0 5.500 3 5 7-.500 3 0 4 1.500 6s0 5-3 5-4-2-4-5-2-4-2-7 .500-6 2.500-6zM16.500 6h.01M18 9h.01M19 12.500h.01"/>',
+    rakete: '<path d="M14 4c3-1 6-1 6-1s0 3-1 6l-6 7-5-5zM9 9H5l-2 4 5-1M15 15v4l-4 2 1-5M6 16l-2.500 4.500L8 18"/>',
+    museum: '<path d="M3 9 12 4l9 5zM5 9v8M9.500 9v8M14.500 9v8M19 9v8M3 20h18"/>', flugzeug: '<path d="M10.500 4.500a1.500 1.500 0 0 1 3 0V9l8 5v2l-8-2.500V18l2.500 2v1.500L12 20.500l-4 1V20l2.500-2v-4.500L2.500 16v-2l8-5z"/>'
+  };
+  window.hbZ = n => `<svg class="hb-z" viewBox="0 0 24 24" aria-hidden="true">${PFADE[n] || PFADE.punkt}</svg>`;
+  window.hbZeige = (el, n, wort) => { el.innerHTML = window.hbZ(n); if (wort) el.append(' ' + wort); return el; };
+  const ZSTIL = `:root{--hb-ecke:8px;--hb-tafel:12px}hb-z{display:contents}
+.hb-z{width:1.25em;height:1.25em;flex:none;display:inline-block;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}`;
+  window.customElements.define('hb-z', class extends HTMLElement {
+    static get observedAttributes() { return ['n']; }
+    connectedCallback() { this.male(); }
+    attributeChangedCallback() { if (this.isConnected) this.male(); }
+    male() { this.innerHTML = window.hbZ(this.getAttribute('n')); }
+  });
   const drin = window.parent !== window;
   const LEISTE = `.hb-name{box-sizing:border-box!important;height:44px!important;margin:0!important;padding:0!important;font:700 16px/44px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;white-space:nowrap!important;flex:none!important}
 .hb-name *{color:inherit!important;font:inherit!important}
 .hb-rund,.bk-knopf{box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border-radius:50%!important;flex:none!important;font-size:20px!important;line-height:1!important;text-align:center!important}` + (drin ? '.hb-name,.hb-suche,hb-suche{display:none!important}' : '');
   const installiert = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const apfel = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const FENSTER = `@media (max-width:700px){dialog:modal,.hb-blatt{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:88dvh!important;border-radius:18px 18px 0 0!important;overflow:auto!important;transform:none!important;overscroll-behavior:contain}.hb-blatt{z-index:40!important}}
-.hb-hinweis{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:99;max-width:86vw;width:max-content;padding:10px 16px;border-radius:12px;background:#222a3df2;color:#fff;font:14px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px #0006}
+  const FENSTER = `@media (max-width:700px){dialog:modal,.hb-blatt{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:88dvh!important;border-radius:12px 12px 0 0!important;overflow:auto!important;transform:none!important;overscroll-behavior:contain}.hb-blatt{z-index:40!important}}
+.hb-hinweis{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:99;max-width:86vw;width:max-content;padding:10px 16px;border-radius:8px;background:#222a3df2;color:#fff;font:14px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px #0006}
 .hb-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1}.hb-titel{font:700 18px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
 .hb-zu{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:50%!important;background:transparent!important;color:inherit!important;font:18px/1 system-ui,sans-serif!important;flex:none!important;cursor:pointer;box-shadow:none!important}
 .hb-zu[hidden]{display:none!important}.hb-zu.hb-schwebt{float:right!important;position:sticky!important;top:0!important;z-index:2;background:inherit!important;margin:-6px -6px 4px 8px!important}`;
@@ -147,8 +226,8 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
   const SUCHE = { de: { suchen: 'Suchen', zu: 'Schließen', nichts: 'Nichts gefunden.', aehnlich: 'Nichts gefunden. Ähnlich:', laedt: 'Suche …', auch: 'auch' }, en: { suchen: 'Search', zu: 'Close', nichts: 'Nothing found.', aehnlich: 'Nothing found. Similar:', laedt: 'Searching …', auch: 'also' } };
   const LUPE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
   const SUCHSTIL = `hb-suche{display:block;flex:none;pointer-events:auto}hb-suche[breit]{flex:0 1 420px;min-width:44px;margin-left:auto}
-hb-suche[breit] .hb-lupe{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%!important;border-radius:99px!important;padding:0 14px!important;font-size:15px!important;overflow:hidden;white-space:nowrap}hb-suche:not([breit]) .hb-lupe span,.hb-suchblatt[hidden]{display:none!important}hb-suche .hb-lupe span{opacity:.7;overflow:hidden;text-overflow:ellipsis}
-.hb-suchblatt{position:fixed;z-index:60;top:calc(8px + env(safe-area-inset-top,0px));right:10px;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px));box-sizing:border-box;display:flex;flex-direction:column;border-radius:22px;border:1px solid #ffffff2e;background:#141c31;color:#eef2fb;box-shadow:0 10px 40px #000a;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;user-select:text;overflow:hidden}
+hb-suche[breit] .hb-lupe{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%!important;border-radius:8px!important;padding:0 14px!important;font-size:15px!important;overflow:hidden;white-space:nowrap}hb-suche:not([breit]) .hb-lupe span,.hb-suchblatt[hidden]{display:none!important}hb-suche .hb-lupe span{opacity:.7;overflow:hidden;text-overflow:ellipsis}
+.hb-suchblatt{position:fixed;z-index:60;top:calc(8px + env(safe-area-inset-top,0px));right:10px;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px));box-sizing:border-box;display:flex;flex-direction:column;border-radius:12px;border:1px solid #ffffff2e;background:#141c31;color:#eef2fb;box-shadow:0 10px 40px #000a;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;user-select:text;overflow:hidden}
 .hb-suchblatt input::-webkit-search-cancel-button{display:none}
 html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:#c6cfe2;box-shadow:0 10px 40px #0003}
 .hb-suchzeile{display:flex;align-items:center;gap:6px;padding:0;flex:none}.hb-suchzeile input{all:unset;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;box-sizing:border-box;flex:1;min-width:0;height:44px;padding:0 4px 0 16px;font:inherit;color:inherit;-webkit-user-select:text;user-select:text}.hb-suchzeile input::placeholder{color:inherit;opacity:.6}.hb-suchzeile .hb-zu{border-color:transparent!important}
@@ -197,7 +276,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
   addEventListener('appinstalled', () => { angebot = null; fertig = true; neu(); });
   new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: STIL + SUCHSTIL + LEISTE + FENSTER }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: ZSTIL + STIL + SUCHSTIL + LEISTE + FENSTER }));
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }

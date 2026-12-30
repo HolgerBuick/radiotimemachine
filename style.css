@@ -41,7 +41,7 @@ body:not(.off) .power span{box-shadow:0 0 16px 4px var(--glow),inset 0 2px 3px #
 .eye b{position:absolute;inset:11px;border-radius:50%;background:radial-gradient(circle,#f0fff2 0 5%,#8dff9f 14%,#27d062 42%,#07703a 78%,#03371c);filter:drop-shadow(0 0 7px #3f6)}
 .eye i{position:absolute;inset:11px;border-radius:50%;background:conic-gradient(from calc(180deg - var(--w,95deg)/2),#02150a 0 var(--w,95deg),transparent var(--w,95deg))}
 body.off .eye b{filter:brightness(.12)}
-.smeter{width:92px;height:62px;border-radius:6px 6px 24px 24px/6px 6px 14px 14px;background:linear-gradient(#fbf3d8,#e3d39a);border:3px solid #555;position:relative;overflow:hidden;box-shadow:inset 0 0 8px #0006}
+.smeter{width:92px;height:62px;border-radius:6px 6px 12px 24px/6px 6px 14px 14px;background:linear-gradient(#fbf3d8,#e3d39a);border:3px solid #555;position:relative;overflow:hidden;box-shadow:inset 0 0 8px #0006}
 .smeter::before{content:"";position:absolute;left:8px;right:8px;top:10px;height:34px;border-radius:50% 50% 0 0;border:2px solid #4a3a1a;border-bottom:0;background:repeating-conic-gradient(from -50deg at 50% 150%,#4a3a1a 0 1deg,#0000 1deg 12deg)}
 .smeter span{position:absolute;left:8px;bottom:5px;font:700 .6rem sans-serif;color:#4a3a1a}
 .smeter i{position:absolute;left:50%;bottom:-6px;width:2px;height:46px;margin-left:-1px;background:#b0201a;transform-origin:50% 100%;transform:rotate(var(--s,-48deg));transition:transform .15s}
@@ -400,7 +400,7 @@ body.off[data-era="1900"] .disc{animation-play-state:paused}
 .sleeve:hover{transform:perspective(300px) rotateY(0) translateY(-3px)}
 .sleeve.out{transform:perspective(300px) rotateY(0) translateY(-6px);box-shadow:0 0 0 2px #e0bb6a,0 6px 12px #000c;background:linear-gradient(160deg,#fff6dc,#e2cf9e)}
 .sleeve.out::before{opacity:0}
-.sleeve.out i::after{content:" ▶ läuft";color:#a81e14}
+.sleeve.out i::after{content:" · läuft";color:#a81e14}
 @media(max-width:720px){[data-era="1900"] .glass{height:170px}[data-era="1900"] .platter{width:180px;height:180px;margin:-100px 0 0 -90px}.sleeve{flex-basis:84px;height:98px}}
 /* Alle Radios: gewölbte Kanten (Licht oben/links, Schatten unten/rechts) für mehr Tiefe */
 .bevel{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
@@ -540,7 +540,7 @@ body.globe .readout .freq{white-space:nowrap;font-size:1.15rem}body.globe .volsl
 .sleeve:hover{transform:rotate(0) translateY(-3px)}
 .sleeve.out{transform:rotate(0) translateY(-7px);background-color:transparent;box-shadow:inset 0 0 14px rgba(90,55,15,.55),0 0 0 2px #e0bb6a,0 8px 14px #000c}
 .sleeve.out::before{background:radial-gradient(circle,#2a1a08,#140c04);box-shadow:inset 0 3px 6px #000}
-.sleeve.out i::after{content:" ▶ läuft";color:#a81e14}
+.sleeve.out i::after{content:" · läuft";color:#a81e14}
 @media(max-width:720px){.sleeve{flex-basis:98px;height:106px}}
 .sleeve.out::before{opacity:1!important}.sleeve i{top:19px}
 /* ===== Skalenwalze als sichtbarer Zylinder mit Rändelrad ===== */
@@ -641,7 +641,7 @@ body.off[data-era="1900"] .crank{animation-play-state:paused}
 .infosheet[hidden]{display:none}.infosheet p{margin:8px 0;opacity:.8}
 .isbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.isbtns :is(button,a:not([hidden])){text-decoration:none;font:inherit;background:#241c12;color:#f0e2bd;border:1px solid #4a3a22;border-radius:6px;padding:7px 12px;cursor:pointer}
 .infosheet .legal{color:#e0bb6a}
-.updtoast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:26;padding:7px 14px;border-radius:20px;background:#14110df2;border:1px solid #c9a24a;color:#e9dcc0;font:.78rem system-ui,sans-serif}
+.updtoast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:26;padding:7px 14px;border-radius:12px;background:#14110df2;border:1px solid #c9a24a;color:#e9dcc0;font:.78rem system-ui,sans-serif}
 .updtoast[hidden]{display:none}.updtoast a{color:#e0bb6a}
 
 /* Senderliste */
@@ -705,8 +705,8 @@ body.globe .volslider{min-width:0}body.globe .statusled{white-space:nowrap;font-
 .nowcard .star+.star{margin-left:8px}
 #histList li{display:flex;align-items:stretch;gap:4px}#histList li .hdel{width:40px;flex:0 0 40px;justify-content:center;background:none;border-color:transparent;opacity:.6}
 .hp{display:block;height:3px;margin-top:5px;border-radius:2px;background:linear-gradient(#e0a63a,#e0a63a) 0/calc(var(--p)*100%) 100% no-repeat #ffffff1f}
-.tourbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:10px;max-width:calc(100% - 74px);z-index:25;display:flex;align-items:center;gap:6px;padding:4px 5px 4px 14px;border-radius:22px;background:#14110df2;border:1px solid #c9a24a;color:#e9dcc0;font:.8rem system-ui,sans-serif;font-variant-numeric:tabular-nums}.tourbar[hidden]{display:none}
-.tourbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tourbar button{border:0;border-radius:16px;background:#3a2a14;color:#ffd58a;font:inherit;min-height:34px;padding:4px 11px;cursor:pointer}
+.tourbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:10px;max-width:calc(100% - 74px);z-index:25;display:flex;align-items:center;gap:6px;padding:4px 5px 4px 14px;border-radius:12px;background:#14110df2;border:1px solid #c9a24a;color:#e9dcc0;font:.8rem system-ui,sans-serif;font-variant-numeric:tabular-nums}.tourbar[hidden]{display:none}
+.tourbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tourbar button{border:0;border-radius:12px;background:#3a2a14;color:#ffd58a;font:inherit;min-height:34px;padding:4px 11px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .nowcard .star.save{display:block;margin:8px 0 0}
 .yearcard ul{margin:4px 0 2px;padding:0 0 0 1.1em;max-height:none;overflow:visible;list-style:disc}.yearcard li{display:list-item!important;margin:2px 0!important;padding:0;border:0;background:none}.yearcard .progtab{margin:6px 6px 0 0}
@@ -769,7 +769,7 @@ button:active,[role="button"]:active{filter:brightness(1.18)}
  .room{max-width:none;padding:14px 12px}
  .tuner{max-width:640px}
 }
-/* 320–360 px: „☰ Liste“ und die Sendernummer nie abschneiden */
+/* 320–360 px: „Liste“ und die Sendernummer nie abschneiden */
 @media(max-width:360px){.tunerinfo small{display:flex!important;flex-wrap:wrap;justify-content:center;column-gap:5px;letter-spacing:0;white-space:normal}.tunerinfo small b{white-space:nowrap}}
 [role=dialog]:focus{outline:none}
 

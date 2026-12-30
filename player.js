@@ -366,10 +366,10 @@ function info(best, bq) {
   if (!on) { T.textContent = "Einschalten und unten ein Jahr wählen."; M.textContent = ""; return; }
   if (best && bq > .5 && best.track) {
     const t = best.track; if (best.started && best.rec) heardTick(t); const nt = recTitle(t); about(t.live ? t.sub || "Live" : best.rec && nt === best.name ? `${t.c ? t.c + " · " : ""}Schallplatte von ${year}` : nt, t.de); T.title = t.title;
-    const h = (best.status ? esc(best.status) + " · " : "") + (isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">⚠ NS-Zeitdokument</a> · ` : "")
+    const h = (best.status ? esc(best.status) + " · " : "") + (isNsDoc(t) ? `<a class="nsnote" href="hinweise.html#geschichte" title="Historisches Dokument aus der NS-Zeit – nur zur Dokumentation. Der Inhalt gibt nicht die Haltung dieser App wieder.">${hbZ("warnung")} NS-Zeitdokument</a> · ` : "")
       + `<span class="lic">${licenseBadge(t.license)}</span> <a href="${esc(webUrl(t.source))}" target="_blank" rel="noopener">Quelle</a>${t.live ? "" : ` · <a href="hinweise.html#rechte" class="report">Rechte / melden</a>`}`;
     if (M.html !== h || !M.firstElementChild) { M.html = h; M.innerHTML = h; }
-  } else if (best && bq > .5) { T.textContent = best.chime ? `♪ Pausenzeichen von ${best.name}` : `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
+  } else if (best && bq > .5) { T.textContent = best.chime ? `Pausenzeichen von ${best.name}` : `${best.name}: Empfang wird aufgebaut …`; M.textContent = best.status || ""; }
   else if (special) { T.textContent = modeTxt(special).info + (specials[special]?.chrono ? "" : " Sprachen: " + [...new Set(STATIONS.map(s => s.tag.split(" · ")[0]))].join(" · ") + "."); M.textContent = special === "live" ? "Live-Streams: Verfügbarkeit hängt vom jeweiligen Sender ab." : "Archivmaterial, Lizenz unklar."; }
   else if (STATIONS.length === 0) { T.textContent = !catalog[year] ? (failed.has(year) ? "Das Archiv ist gerade nicht erreichbar. Sobald wieder Internet da ist, geht es weiter." : "") : `${year}: In unserem Archiv gibt es für dieses Jahr noch keine Aufnahmen – nur Rauschen.`; M.textContent = ""; }
   else { T.textContent = shownEra === "1900" ? `${year}: ${STATIONS.length} Schallplatten im Stapel – such dir eine aus.` : `${year}: ${STATIONS.length} Sender empfangbar${onlyDe && !deYear() ? ", alle Sprachen" : ""} – drehe an der Sendersuche.`; M.textContent = ""; }

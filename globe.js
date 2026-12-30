@@ -161,11 +161,11 @@ const GLOBE = (() => {
   }
   function publish() {
     const pages = 1 + Math.ceil(favs.length / PAGE); if (fpage >= pages) fpage = 0;
-    if (fpage) { const a0 = (fpage - 1) * PAGE; page = favs.slice(a0, a0 + PAGE).filter(s => s.uuid === pick || !isDead(s.uuid)); info.textContent = `★ Favoriten · ${favs.length > PAGE ? `${a0 + 1}–${a0 + page.length} von ${favs.length}` : `${favs.length} Sender`}`; }
+    if (fpage) { const a0 = (fpage - 1) * PAGE; page = favs.slice(a0, a0 + PAGE).filter(s => s.uuid === pick || !isDead(s.uuid)); info.textContent = `Favoriten · ${favs.length > PAGE ? `${a0 + 1}–${a0 + page.length} von ${favs.length}` : `${favs.length} Sender`}`; }
     else {
       page = sorted.filter(s => s.uuid === pick || !isDead(s.uuid)).slice(0, PAGE); const w = pick && !page.some(s => s.uuid === pick) && pool.find(s => s.uuid === pick); if (w) page[page.length - 1] = w;   // Großstadt mit über 40 Sendern: der gewählte kommt immer auf die Skala
       const nr = sorted[0], far = page.length ? Math.round(Math.max(...page.map(s => s.dist))) : 0;
-      info.textContent = !sorted.length ? "Hier sendet niemand – weiterdrehen" : `📍 ${[nr.state, nr.country].filter(Boolean).join(", ")} · bis ${far < 10 ? "<10" : far} km`;
+      info.textContent = !sorted.length ? "Hier sendet niemand – weiterdrehen" : `${[nr.state, nr.country].filter(Boolean).join(", ")} · bis ${far < 10 ? "<10" : far} km`;
     }
     onList(page, pick, {page: fpage, pages}); pick = null; kick();
   }
@@ -204,7 +204,7 @@ const GLOBE = (() => {
       SS("rtm-favs", favs); favState(); if (fpage) publish(); else { const pages = 1 + Math.ceil(favs.length / PAGE); onList(page, null, {page: 0, pages}); }
     },
     flip(dir, to) {
-      const n = 1 + Math.ceil(favs.length / PAGE); if (n < 2) { info.textContent = "★ Noch keine Favoriten – beim Sender ☆ antippen"; return false; }
+      const n = 1 + Math.ceil(favs.length / PAGE); if (n < 2) { info.textContent = "Noch keine Favoriten – beim Sender den Stern antippen"; return false; }
       const was = fpage; fpage = to ?? (fpage + dir + n) % n;
       if (!was && fpage) home = {lon: lon0, lat: lat0, zoom};   // Blick merken …
       if (was && !fpage && home) { clearTimeout(flyT); flyTo(home.lon, home.lat, home.zoom); }   // … und beim Zurückklappen wieder dorthin drehen

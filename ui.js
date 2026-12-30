@@ -64,7 +64,7 @@ function loadMoments() {   // specials.json (9/11, Antike, Zukunft) + moments.js
   return momentsLoaded ||= (async () => {
     let ok = true;
     try { const j = await (await fetch("specials.json", {cache: "no-cache"})).json(); Object.values(j).forEach(s => s.tracks = s.tracks.filter(t => !t.gone && !VIDEO.test(t.url))); Object.assign(specials, j); } catch { ok = false; }
-    if (specials["911"]) MOMENTS["911"] = {id: "911", icon: "✈", title: "11. September 2001", shown: "11.–20.09.2001", from: "2001-09-11"};
+    if (specials["911"]) MOMENTS["911"] = {id: "911", title: "11. September 2001", shown: "11.–20.09.2001", from: "2001-09-11"};
     try { (await (await fetch("moments.json", {cache: "no-cache"})).json()).moments.filter(m => (m.tracks = m.tracks.filter(t => !t.gone)).length >= (m.fest ? 1 : 2)).forEach(m => { MOMENTS[m.id] = m; specials[m.id] = {tracks: m.tracks}; }); } catch { ok = false; }
     await loadToday();
     buildMenu();
@@ -88,7 +88,7 @@ function buildMenu() {
   Object.values(MOMENTS).sort((a, b) => (b.id === "heute") - (a.id === "heute") || (b.id === "merk") - (a.id === "merk") || a.from.localeCompare(b.from)).forEach(m => {
     if (m.id === "merk" && !KEEP.length) return;
     const li = document.createElement("li"), b = document.createElement("button");
-    b.innerHTML = `<span class="mi">${m.id === "merk" ? "★" : m.id === "heute" ? "Heute" : String(m.from || "").slice(0, 4)}</span><span class="mt"><b>${m.title}</b><small>${m.shown}</small></span><span class="mc">${m.tracks ? m.tracks.length : (specials[m.id]?.tracks.length || "")}</span>`;
+    b.innerHTML = `<span class="mi">${m.id === "merk" ? hbZ("stern-voll") : m.id === "heute" ? "Heute" : String(m.from || "").slice(0, 4)}</span><span class="mt"><b>${m.title}</b><small>${m.shown}</small></span><span class="mc">${m.tracks ? m.tracks.length : (specials[m.id]?.tracks.length || "")}</span>`;
     b.onclick = () => { closeMenu(); setSpecial(m.id); };
     li.append(b); ul.append(li);
   });
@@ -160,7 +160,7 @@ $("randomBtn").onclick = () => { closeMenu(); let y; do y = 1900 + Math.random()
 const DRUM = (() => {
   // höhere Jahre oben; Daumen nach unten = vorwärts in der Zeit. Die ganze Leiste ist Wischfläche.
   const box = $("drum"), inner = $("drumIn"), area = $("dock"), N = SEQ.length, STEP = 26, IH = 38, R = IH / 2 / Math.tan(STEP / 2 * Math.PI / 180);
-  const label = v => typeof v === "number" ? v : {antike: "🏛 Antike", live: "● Live", zukunft: "🚀 Zukunft"}[v];
+  const label = v => typeof v === "number" ? v : {antike: "Antike", live: "● Live", zukunft: "Zukunft"}[v];
   const items = SEQ.map(v => { const d = document.createElement("div"); d.className = "di" + (typeof v === "number" ? (v % 10 ? "" : " dec") : " mode"); d.textContent = label(v); inner.append(d); return d; });
   let pos = 0, vel = 0, drag = null, raf = 0, lastInt = 0, committed = -1, busy = false, inited = false, actx = null;
   const curIdx = () => { if (!special) return SEQ.indexOf(year); if (SEQ.includes(special)) return SEQ.indexOf(special); const m = MOMENTS[special]; return SEQ.indexOf(clamp(m ? +m.from.slice(0, 4) : 1990, 1900, 1990)); };
@@ -272,7 +272,7 @@ function shareData() {
 }
 async function shareNow(btn) {
   const d = shareData(), was = btn.textContent; if (navigator.share) return navigator.share(d).catch(() => {});
-  try { await navigator.clipboard.writeText(d.url); btn.textContent = "✔ Link kopiert"; } catch { prompt("Link zum Kopieren:", d.url); } setTimeout(() => btn.textContent = was, 2500);
+  try { await navigator.clipboard.writeText(d.url); hbZeige(btn, "haken", "Link kopiert"); } catch { prompt("Link zum Kopieren:", d.url); } setTimeout(() => btn.textContent = was, 2500);
 }
 
 // ---------- Katalog, PWA, Teilen ----------
@@ -344,9 +344,9 @@ function keep(t) {
   else { const {nice, bad, ...c} = t, y = t.date ? t.date.slice(0, 4) : /^\d{4}$/.test(t.station || "") ? t.station : MOMENTS[special] ? String(MOMENTS[special].from).slice(0, 4) : special ? "" : String(year); KEEP.push({...c, station: y || modeTxt(special).year || "Sonstige", date: t.date || (y ? y + "-01-01" : undefined), nodate: !t.date}); }
   try { localStorage.setItem("rtm-merk", JSON.stringify(KEEP)); } catch {} keepSync();
 }
-function keepSync() { MOMENTS.merk = {id: "merk", title: "Meine Aufnahmen", shown: "Mit ★ gemerkt" + (KEEP.some(isSaved) ? ` · ${KEEP.filter(isSaved).length} offline` : ""), from: "1949-01-01", tracks: KEEP}; specials.merk = {tracks: KEEP, chrono: true}; if (momentsLoaded) buildMenu(); }
+function keepSync() { MOMENTS.merk = {id: "merk", title: "Meine Aufnahmen", shown: "Gemerkte Aufnahmen" + (KEEP.some(isSaved) ? ` · ${KEEP.filter(isSaved).length} offline` : ""), from: "1949-01-01", tracks: KEEP}; specials.merk = {tracks: KEEP, chrono: true}; if (momentsLoaded) buildMenu(); }
 function starBtn(t, text) {
-  const b = document.createElement("button"), draw = () => { const k = kept(t); b.textContent = (k ? "★" : "☆") + (text ? k ? " gemerkt" : " merken" : ""); b.classList.toggle("on", k); b.setAttribute("aria-label", k ? "Aus der Merkliste nehmen" : "Aufnahme merken"); b.setAttribute("aria-pressed", k); };
+  const b = document.createElement("button"), draw = () => { const k = kept(t); hbZeige(b, k ? "stern-voll" : "stern", text ? k ? "gemerkt" : "merken" : ""); b.classList.toggle("on", k); b.setAttribute("aria-label", k ? "Aus der Merkliste nehmen" : "Aufnahme merken"); b.setAttribute("aria-pressed", k); };
   b.className = "star"; b.onclick = e => { e.stopPropagation(); keep(t); document.querySelectorAll(".star").forEach(x => x.draw()); }; b.draw = draw; draw(); return b;
 }
 function nowCard(s) {   // was man gerade hört: Urheber, Sprache und Beschreibung aus dem Archiv
@@ -392,7 +392,7 @@ function histDraw() {
   const ul = $("histList"); ul.innerHTML = ""; $("histBox").hidden = !HIST.length;
   HIST.slice(0, 3).forEach(x => {
     const li = document.createElement("li"), b = document.createElement("button"), del = document.createElement("button");
-    b.innerHTML = `<span class="mi">${esc(x.y || String(MOMENTS[x.sp]?.from || "").slice(0, 4) || "▶")}</span><span class="mt"><b>${esc(recTitle({title: x.title}))}</b><small>noch ${Math.max(1, Math.round((x.d - x.pos) / 60))} von ${Math.round(x.d / 60)} min</small><i class="hp" style="--p:${clamp(x.pos / x.d).toFixed(3)}"></i></span>`;
+    b.innerHTML = `<span class="mi">${esc(x.y || String(MOMENTS[x.sp]?.from || "").slice(0, 4) || "") || hbZ("start")}</span><span class="mt"><b>${esc(recTitle({title: x.title}))}</b><small>noch ${Math.max(1, Math.round((x.d - x.pos) / 60))} von ${Math.round(x.d / 60)} min</small><i class="hp" style="--p:${clamp(x.pos / x.d).toFixed(3)}"></i></span>`;
     b.onclick = () => { closeMenu(); playFrom({...x, pos: Math.max(0, x.pos - 5)}); };
     del.className = "hdel"; del.textContent = "✕"; del.setAttribute("aria-label", "Aus der Liste nehmen"); del.onclick = () => { HIST = HIST.filter(h => h !== x); histSave(); histDraw(); };
     li.append(b, del); ul.append(li);
@@ -405,7 +405,7 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
   const tab = $("progTab"); tab.hidden = true; ul.scrollTop = 0; nowCard(special === "live" || overview ? null : cur);
   if (special === "live") {
     const {all, page, fav} = GLOBE.list(), onScale = new Set(page.map(x => x.uuid));
-    $("progHead").textContent = fav ? "★ Favoriten" : "Sender in Reichweite";
+    $("progHead").textContent = fav ? "Favoriten" : "Sender in Reichweite";
     $("progInfo").textContent = fav ? `${all.length} Favoriten. Antippen stellt den Sender ein.` : `${all.length} Sender rund um das Fadenkreuz, die nächsten zuerst.`;
     const lf = $("liveFind"); lf.hidden = false; lf.value = "";
     const show = (rows, far) => rows.slice(0, 400).forEach(x => {
@@ -429,7 +429,7 @@ function openProg(overview = false) {   // Programm des eingestellten Senders; o
     });
   } else {
     const what = special ? modeTxt(special).dock : year; overview = overview || !cur;
-    tab.hidden = !cur || L.length < 2; tab.textContent = overview ? `‹ Programm von ${cur ? cur.name : ""}` : `☰ Alle ${L.length} Sender${special ? "" : ` · Das Jahr ${year}`}`; tab.onclick = () => openProg(!overview);
+    tab.hidden = !cur || L.length < 2; hbZeige(tab, overview ? "links" : "liste", overview ? `Programm von ${cur ? cur.name : ""}` : `Alle ${L.length} Sender${special ? "" : ` · Das Jahr ${year}`}`); tab.onclick = () => openProg(!overview);
     const all = scroll => L.forEach(s => {
       const i = onAir(s).i, e = li(`<span class="pn"><b>${esc(s.name)}</b> · ${esc(s.tag)}</span><span>${esc(recTitle(s.tracks[i]))}</span><small>${airInfo(s, i)} · ${s.tracks.length === 1 ? "1 Beitrag" : s.tracks.length + " Beiträge"}</small>`, s === cur ? "on" : "", () => goTo(s.pos));
       if (scroll && s === cur) setTimeout(() => e.scrollIntoView({block: "center"}), 30);
