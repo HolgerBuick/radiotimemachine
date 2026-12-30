@@ -769,6 +769,15 @@ button:active,[role="button"]:active{filter:brightness(1.18)}
  .room{max-width:none;padding:14px 12px}
  .tuner{max-width:640px}
 }
+/* Breiter Rechner (ui.js, SEITE): Gerät, Sendertasten und Zeitwalze bleiben untereinander, rechts daneben steht fest die Senderliste */
+body.seite{--seite:400px}
+body.seite .room{margin:0 calc(var(--seite) + 12px) 0 0}
+body.seite .dock{right:calc(var(--seite) + 24px);border-right:3px solid #b8923f;border-radius:0 12px 0 0}
+body.seite .progsheet{display:flex;padding:14px;top:calc(60px + env(safe-area-inset-top));bottom:12px;left:auto;right:12px;width:var(--seite);max-height:none;margin:0;z-index:12;border-radius:var(--hb-tafel,12px);box-shadow:0 10px 30px #0008}
+body.seite .progsheet .hb-zu,body.seite .listchip{display:none!important}body.seite .progsheet:focus{outline:none}
+body.seite .progsheet ul{flex:1;min-height:0;align-content:start}
+body.seite .progsheet li button{transition:border-color .15s,background .15s}
+body.seite .progsheet li button:active{transform:scale(.99)}
 /* 320–360 px: „Liste“ und die Sendernummer nie abschneiden */
 @media(max-width:360px){.tunerinfo small{display:flex!important;flex-wrap:wrap;justify-content:center;column-gap:5px;letter-spacing:0;white-space:normal}.tunerinfo small b{white-space:nowrap}}
 [role=dialog]:focus{outline:none}

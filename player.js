@@ -248,6 +248,7 @@ async function loadStation(s, cont = false) {   // cont: nächste Aufnahme von v
 
 // ---------- Aktualisierung ----------
 function update() {
+  if (typeof seiteNeu === "function" && typeof seiteStand === "string") try { seiteNeu(); } catch {}   // feste Senderliste am Rechner (ui.js) geht mit
   const E = ERAS.find(e => e.key === shownEra);
   const near = closest();
   if (near) near.d = Math.abs(near.pos - tune);

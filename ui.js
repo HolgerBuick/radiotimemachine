@@ -18,11 +18,11 @@ function fitWide(st, avail) {   // Radio so groß, wie zwischen oberem Rand und 
   st.style.transform = `scale(${k.toFixed(4)})`; st.style.transformOrigin = "50% 0"; st.style.marginTop = Math.max(0, (avail - h * k) / 2) + "px"; st.style.marginBottom = (k - 1) * h + (k > 1 ? 14 : 0) + "px";   // größer: der Abstand zu den Sendertasten bliebe sonst weg
 }
 function fitRadio() {   // Radio so weit verkleinern, dass es samt Sendertasten über die Zeitwalze passt – ohne Scrollen
-  const st = document.querySelector(".stage"), tn = document.querySelector(".tuner"), flat = FLAT.matches, narrow = flat || innerWidth <= 720, w0 = $("glass").clientWidth, avail = flat ? innerHeight - 14 : innerHeight - $("dock").offsetHeight - tn.offsetHeight - (narrow ? 26 : 44);
+  const st = document.querySelector(".stage"), tn = document.querySelector(".tuner"), flat = FLAT.matches, narrow = flat || innerWidth <= 720, w0 = $("glass").clientWidth, kopf = flat || !narrow ? 0 : Math.max(0, parseFloat(getComputedStyle(document.querySelector(".room")).paddingTop) - 8), avail = flat ? innerHeight - 14 : innerHeight - $("dock").offsetHeight - tn.offsetHeight - kopf - (narrow ? 26 : 44);   // kopf: Platz der Leiste mit Name und Knöpfen
   if (WIDE.matches) { fitWide(st, avail); ARM.stale(); return $("glass").clientWidth !== w0; }
   let k = 1; st.style.cssText = "";
   for (let i = 0; i < 4; i++) {
-    const h = st.offsetHeight, q = clamp(avail / h, flat ? .4 : narrow ? .66 : .6, 1); if (Math.abs(q - k) < .004) break; k = q;
+    const h = st.offsetHeight, q = clamp(avail / h, flat ? .4 : narrow ? .56 : .6, 1); if (Math.abs(q - k) < .004) break; k = q;
     if (k < 1) { const w = narrow ? 1 / k : 1; st.style.width = w * 100 + "%"; st.style.marginLeft = (1 - w) * 50 + "%"; } else st.style.cssText = "";   // schmales Display: dafür breiter, damit die Skala volle Breite behält
   }
   if (k < 1) { st.style.transform = `scale(${k.toFixed(4)})`; st.style.transformOrigin = "50% 0"; st.style.marginBottom = -(1 - k) * st.offsetHeight + "px"; }
@@ -400,7 +400,7 @@ function histDraw() {
   });
 }
 function openProg(overview = false) {   // Programm des eingestellten Senders; overview: alle Sender mit dem, was dort gerade läuft
-  const ul = $("progList"); closeSheets("progSheet"); ul.innerHTML = ""; $("liveFind").hidden = true;
+  const ul = $("progList"); if (SEITE.matches) progOver = overview; else closeSheets("progSheet"); ul.innerHTML = ""; $("liveFind").hidden = true;
   const L = STATIONS.filter(s => s.tracks.length), cur = nearest();
   const li = (html, cls, fn) => { const e = document.createElement("li"); if (fn) { const b = document.createElement("button"); b.innerHTML = html; b.onclick = () => { fn(); closeProg(); }; e.append(b); } else e.innerHTML = html; if (cls) e.className = cls; ul.append(e); return e; };
   const tab = $("progTab"); tab.hidden = true; ul.scrollTop = 0; nowCard(special === "live" || overview ? null : cur);
@@ -459,8 +459,21 @@ async function yearCard(show) {   // was in diesem Jahr geschah, dazu passende h
   Object.values(MOMENTS).filter(m => m.id !== "heute" && m.id !== "merk" && String(m.from).startsWith(y)).forEach(m => { const b = document.createElement("button"); b.className = "progtab"; b.textContent = `Anhören: ${m.title}`; b.onclick = () => { closeProg(); setSpecial(m.id); }; c.append(b); });
   c.hidden = false;
 }
-const closeProg = () => { $("progSheet").hidden = true; };
-$("tunerInfo").onclick = e => { if (e.target.closest("a")) return; $("progSheet").hidden ? openProg() : closeProg(); };
+const closeProg = () => { if (!SEITE.matches) $("progSheet").hidden = true; };
+// Am Rechner steht die Senderliste fest neben dem Gerät (wie das Programm beim Fernseher) und geht von selbst mit; schmaler ist sie ein Fenster wie überall.
+const SEITE = matchMedia("(min-width:1200px) and (min-height:600px)");
+let progOver = false, seiteStand = "", seiteT = 0;
+function seiteStelle() {
+  const box = $("progSheet"), fest = SEITE.matches; document.body.classList.toggle("seite", fest); box.classList.toggle("hb-blatt", !fest); box.setAttribute("role", fest ? "region" : "dialog"); box.hidden = !fest; seiteStand = ""; if (fest) seiteNeu();
+}
+function seiteNeu() {   // nur neu zeichnen, wenn sich etwas Sichtbares geändert hat; während man darin sucht, bleibt die Liste stehen
+  if (!SEITE.matches || seiteT) return; seiteT = setTimeout(() => { seiteT = 0;
+    const cur = nearest(), stand = [shownEra, special, year, STATIONS.map(s => s.uuid || s.name + s.tracks.length).join(), cur && (cur.uuid || cur.name), cur && special !== "live" && cur.idx, Math.floor(Date.now() / 6e4)].join("|");
+    if (stand === seiteStand || $("liveFind").value.trim() || $("progSheet").contains(document.activeElement) && document.activeElement.matches("input")) return; seiteStand = stand; openProg(progOver);
+  }, 200);
+}
+SEITE.addEventListener("change", () => { seiteStelle(); refit(60); });
+$("tunerInfo").onclick = e => { if (e.target.closest("a")) return; if (SEITE.matches) return openProg(!progOver); $("progSheet").hidden ? openProg() : closeProg(); };
 $("tunerInfo").onkeydown = e => { if (e.target !== e.currentTarget) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProg(); } };
 $("progClose").onclick = closeProg;
 $("restartBtn").onclick = () => { const s = nearest(); if (clocked(s)) playTrack(s, s.idx % s.tracks.length); };
@@ -536,10 +549,11 @@ keepSync();
 ["momentMenu", "progSheet", "infoSheet"].forEach(id => {
   const box = $(id); let from = null; box.tabIndex = -1;
   new MutationObserver(() => {
-    if (!box.hidden) { if (!box.contains(document.activeElement)) { from = document.activeElement; box.focus({preventScroll: true}); } }
+    if (!box.hidden) { if (id === "progSheet" && SEITE.matches) return; if (!box.contains(document.activeElement)) { from = document.activeElement; box.focus({preventScroll: true}); } }
     else if (from && (box.contains(document.activeElement) || document.activeElement === document.body)) { from.focus({preventScroll: true}); from = null; }
   }).observe(box, {attributeFilter: ["hidden"]});
 });
 
 // ---------- Start (ganz am Ende: alles oben ist dann definiert) ----------
+seiteStelle(); setInterval(seiteNeu, 15000);
 boot();
