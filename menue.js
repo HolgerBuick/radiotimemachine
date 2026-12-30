@@ -1,6 +1,7 @@
 // Das Gemeinsame im Menü ⋯ und in der Leiste oben jeder App (baukasten VERTRAG.md, „Gemeinsame Bedienung“). Diese Datei ist in jeder App gleich.
 // Die Leiste: links der Name (Klasse hb-name), rechts Lego-Knopf (bk-knopf) und ⋯ (hb-mehr), Knöpfe mit Klasse hb-rund.
 // Maße und Schrift stehen hier; wo die Leiste liegt und welche Farben sie hat, sagt die App: oben 8px (plus Rand des Geräts), seitlich 10px, Abstand 8px.
+// Werkzeugleisten tragen die Klasse hb-werk (siehe WERKSTIL).
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
@@ -27,6 +28,20 @@
     en: { inst: 'Install as app', datei: 'Download as a file', teilen: 'Share app', ton: 'Light or dark', dunkel: 'Dark', hell: 'Light', auto: 'Like the phone', recht: 'Legal notice · Privacy',
       kopiert: 'Link copied', ios: 'In Safari tap “Share”, then “Add to Home Screen”.', weg: 'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.' }
   };
+  // Die Werkzeugleiste, für alle Apps: eine schwebende Tafel (hb-werk), darin Knöpfe ohne eigenen Rand.
+  // Gewählt oder offen (aria-pressed, aria-expanded, .on) ist in der Farbe der App getönt. Lage und Farbe (--akzent) sagt die App.
+  // hb-senk: untereinander. Die App blendet Knöpfe wie gewohnt mit hidden aus.
+  const WERKSTIL = `.hb-werk{--hb-ton:var(--akzent,#7aa2ff);box-sizing:border-box;display:flex;gap:2px;padding:4px;border-radius:var(--hb-tafel);background:#161d2fe6;border:1px solid #ffffff1c;box-shadow:0 8px 28px #0005,inset 0 1px 0 #ffffff0d;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hb-werk.hb-werk.hb-werk>:is(button,a,#_){box-sizing:border-box;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;margin:0;border:0;border-radius:var(--hb-ecke);background:transparent;box-shadow:none;color:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.hb-werk.hb-werk.hb-werk>:is(button,a,#_):hover{background:#ffffff14}
+.hb-werk.hb-werk.hb-werk>:is(button,a,#_):active{transform:scale(.95)}
+.hb-werk.hb-werk.hb-werk>:is([aria-pressed=true],[aria-expanded=true],.on,#_){background:color-mix(in srgb,var(--hb-ton) 22%,transparent);color:var(--hb-ton)}
+.hb-werk>[hidden]{display:none}
+:where(.hb-werk>button,.hb-werk>a){display:inline-flex}
+.hb-werk.hb-senk{flex-direction:column}
+html[data-theme=light] .hb-werk{background:#ffffffeb;border-color:#c6cfe2;box-shadow:0 8px 24px #1b22341f}
+html[data-theme=light] .hb-werk.hb-werk.hb-werk>:is(button,a,#_):hover{background:#1b223410}
+html[data-theme=light] .hb-werk.hb-werk.hb-werk>:is([aria-pressed=true],[aria-expanded=true],.on,#_){background:color-mix(in srgb,var(--hb-ton) 18%,transparent)}`;
   const STIL = `hb-menue{display:flex;flex-direction:column;gap:8px;margin:8px 0;text-align:center}
 hb-menue .hb-k{display:flex!important;align-items:center;justify-content:center;gap:6px;box-sizing:border-box!important;width:100%!important;min-height:48px!important;margin:0!important;padding:8px 12px!important;border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;border-radius:8px!important;background:transparent!important;color:inherit!important;font:inherit!important;font-size:15px!important;line-height:1.25!important;text-align:center!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important}
 hb-menue .hb-k[hidden]{display:none!important}
@@ -276,7 +291,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
   addEventListener('appinstalled', () => { angebot = null; fertig = true; neu(); });
   new MutationObserver(neu).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: ZSTIL + STIL + SUCHSTIL + LEISTE + FENSTER }));
+  document.head.appendChild(Object.assign(document.createElement('style'), { textContent: ZSTIL + STIL + WERKSTIL + SUCHSTIL + LEISTE + FENSTER }));
 
   window.customElements.define('hb-menue', class extends HTMLElement {
     connectedCallback() { alle.add(this); this.male(); }
