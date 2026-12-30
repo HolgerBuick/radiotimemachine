@@ -5,6 +5,7 @@
 // Eigene Knöpfe einer App im Menü ⋯ bekommen die Klasse hb-k, dann sehen sie aus wie die gemeinsamen.
 // <hb-menue name="…"> zeigt immer in derselben Reihenfolge: Als App installieren · Als Datei herunterladen · App teilen ·
 // Hell oder dunkel · Impressum. Was nur eine App hat, steht daneben, nicht hier drin.
+// Der erste Platz bleibt nie leer: installieren, im Baukasten „Allein öffnen und installieren“, danach „Ist als App installiert“.
 // Merkmale: name, adresse (zum Teilen), datei und datei-zusatz (Download), recht (eigene Impressum-Seite).
 // Fenster: Am Handy kommt jedes von unten (jeder modale <dialog>, sonst Klasse hb-blatt), zu geht es mit ✕ oben rechts (hb-zu)
 // oder durch Antippen daneben. Kopfzeile mit Titel: <div class="hb-kopf"><b class="hb-titel">…</b><button class="hb-zu">✕</button></div>
@@ -25,9 +26,9 @@
 (() => {
   if (window.customElements.get('hb-menue')) return;
   const WORTE = {
-    de: { inst: 'Als App installieren', datei: 'Als Datei herunterladen', teilen: 'App teilen', ton: 'Hell oder dunkel', dunkel: 'Dunkel', hell: 'Hell', auto: 'Wie Handy', recht: 'Impressum · Datenschutz',
+    de: { inst: 'Als App installieren', allein: 'Allein öffnen und installieren', ist: 'Ist als App installiert', datei: 'Als Datei herunterladen', teilen: 'App teilen', ton: 'Hell oder dunkel', dunkel: 'Dunkel', hell: 'Hell', auto: 'Wie Handy', recht: 'Impressum · Datenschutz',
       kopiert: 'Link kopiert', ios: 'In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.', weg: 'Im Menü des Browsers (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.' },
-    en: { inst: 'Install as app', datei: 'Download as a file', teilen: 'Share app', ton: 'Light or dark', dunkel: 'Dark', hell: 'Light', auto: 'Like the phone', recht: 'Legal notice · Privacy',
+    en: { inst: 'Install as app', allein: 'Open on its own and install', ist: 'Installed as app', datei: 'Download as a file', teilen: 'Share app', ton: 'Light or dark', dunkel: 'Dark', hell: 'Light', auto: 'Like the phone', recht: 'Legal notice · Privacy',
       kopiert: 'Link copied', ios: 'In Safari tap “Share”, then “Add to Home Screen”.', weg: 'In the browser menu (⋮) choose “Install app” or “Add to Home screen”.' }
   };
   // Die Werkzeugleiste, für alle Apps: eine schwebende Tafel (hb-werk), darin Knöpfe ohne eigenen Rand.
@@ -328,13 +329,17 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
         const a = angebot; angebot = null; await a.prompt();
         if ((await a.userChoice).outcome === 'accepted') { fertig = true; neu(); }
       });
-      inst.hidden = drin || fertig || installiert() || location.protocol === 'file:';
+      // Nie einfach weg, sonst sucht man den Knopf: Im Baukasten führt er zur App allein, ist sie installiert, steht das da.
+      const adresse = () => this.getAttribute('adresse') || location.origin + location.pathname.replace(/index\.html$/, '');
+      const platz = location.protocol === 'file:' ? null
+        : drin ? neues('a', { className: 'hb-k hb-inst', href: adresse(), target: '_blank', rel: 'noopener' }, w.allein)
+        : fertig || installiert() ? neues('p', { className: 'hb-wort hb-ist' }, w.ist) : inst;
       const datei = this.getAttribute('datei');
       const laden = datei && neues('a', { className: 'hb-k hb-datei', href: datei, hidden: drin || location.protocol === 'file:' }, [w.datei, this.getAttribute('datei-zusatz')].filter(Boolean).join(' '));
       if (laden) laden.setAttribute('download', datei === 'index.html' ? (this.getAttribute('name') || 'App') + '.html' : datei);
       const teilen = knopf('hb-teilen', w.teilen, async () => {
         if (nimmtAb('hb-teilen')) return;
-        const url = this.getAttribute('adresse') || location.origin + location.pathname.replace(/index\.html$/, '');
+        const url = adresse();
         try {
           if (navigator.share) await navigator.share({ title: this.getAttribute('name') || document.title, url });
           else { await navigator.clipboard.writeText(url); melde.textContent = w.kopiert; }
@@ -344,7 +349,7 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
       const ton = neues('div', { className: 'hb-ton' }); ton.setAttribute('role', 'group'); ton.setAttribute('aria-label', w.ton);
       for (const t of ['dunkel', 'hell', 'auto']) { const k = knopf('', w[t]); k.dataset.aussehen = t; ton.append(k); }
       const recht = neues('a', { className: 'hb-recht', href: this.getAttribute('recht') || 'https://tsoo.de/impressum.html' }, w.recht);
-      this.replaceChildren(...[inst, laden, teilen, melde, neues('div', { className: 'hb-wort' }, w.ton), ton, recht].filter(Boolean));
+      this.replaceChildren(...[platz, laden, teilen, melde, neues('div', { className: 'hb-wort' }, w.ton), ton, recht].filter(Boolean));
       window.Aussehen?.male();
     }
   });
