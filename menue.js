@@ -145,6 +145,7 @@ hb-menue .hb-recht{color:inherit;font-size:13px;opacity:.8;padding:10px 0;text-d
   const alle = new Set(), neu = () => alle.forEach(m => m.male());
   // Die Lupe allein: dasselbe hbSuche, das auch der Baukasten fragt, also dieselben Funde
   const SUCHE = { de: { suchen: 'Suchen', zu: 'Schließen', nichts: 'Nichts gefunden.', aehnlich: 'Nichts gefunden. Ähnlich:', laedt: 'Suche …', auch: 'auch' }, en: { suchen: 'Search', zu: 'Close', nichts: 'Nothing found.', aehnlich: 'Nothing found. Similar:', laedt: 'Searching …', auch: 'also' } };
+  const LUPE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
   const SUCHSTIL = `hb-suche{display:block;flex:none;pointer-events:auto}hb-suche[breit]{flex:0 1 420px;min-width:44px;margin-left:auto}
 hb-suche[breit] .hb-lupe{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%!important;border-radius:99px!important;padding:0 14px!important;font-size:15px!important;overflow:hidden;white-space:nowrap}hb-suche:not([breit]) .hb-lupe span,.hb-suchblatt[hidden]{display:none!important}hb-suche .hb-lupe span{opacity:.7;overflow:hidden;text-overflow:ellipsis}
 .hb-suchblatt{position:fixed;z-index:60;top:calc(8px + env(safe-area-inset-top,0px));right:10px;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px));box-sizing:border-box;display:flex;flex-direction:column;border-radius:22px;border:1px solid #ffffff2e;background:#141c31;color:#eef2fb;box-shadow:0 10px 40px #000a;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;user-select:text;overflow:hidden}
@@ -159,7 +160,8 @@ html[data-theme=light] .hb-suchblatt{background:#fff;color:#1b2234;border-color:
       if (this.auf || drin) return;
       const e = (art, merkmale, ...kinder) => { const x = Object.assign(document.createElement(art), merkmale); x.append(...kinder); return x; }, wort = () => SUCHE[(document.documentElement.lang || 'de').startsWith('en') ? 'en' : 'de'];
       const feld = e('input', { type: 'search', autocomplete: 'off', enterKeyHint: 'search' }), funde = e('div', { className: 'hb-funde' }), zu = e('button', { type: 'button', className: 'hb-zu' }, '✕');
-      const blatt = e('div', { className: 'hb-suchblatt', hidden: true }, e('div', { className: 'hb-suchzeile' }, feld, zu), funde), was = e('span'), auf = this.auf = e('button', { type: 'button', className: 'hb-lupe hb-rund' }, '🔍', was);
+      const blatt = e('div', { className: 'hb-suchblatt', hidden: true }, e('div', { className: 'hb-suchzeile' }, feld, zu), funde), was = e('span'), auf = this.auf = e('button', { type: 'button', className: 'hb-lupe hb-rund' }, was);
+      auf.insertAdjacentHTML('afterbegin', LUPE);
       blatt.setAttribute('role', 'dialog'); blatt.dataset.hbZurueck = '.hb-zu'; auf.setAttribute('aria-haspopup', 'dialog');
       let lauf = 0, tipp;
       const schliesse = () => { lauf++; blatt.hidden = true; feld.blur(); };
