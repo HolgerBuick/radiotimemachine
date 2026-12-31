@@ -94,7 +94,7 @@ function buildMenu() {
   });
 }
 const openMenu = () => { newDay(); closeSheets("momentMenu"); loadMoments().then(() => { histDraw(); $("momentMenu").hidden = false; $("menuBtn").setAttribute("aria-expanded", "true"); }); };
-// ---------- Suche: Ereignisse der Bücher, Momente, Jahre und jede Aufnahme. Lupe oben (menue.js), das Fenster „Historische Momente“ und das Suchfeld des Baukastens finden dasselbe ----------
+// ---------- Suche: Ereignisse der Bücher, Momente, Jahre und jede Aufnahme. Lupe oben (menue.js), das Fenster „Historische Momente“ und das Suchfeld der Konsole finden dasselbe ----------
 const fold = s => String(s || "").toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const ALSO = Object.fromEntries("mauer:berlin wall|mauerfall:berlin wall|mond:moon|mondlandung:apollo 11|krieg:war|weltkrieg:world war|frieden:peace|weihnacht:christmas|weihnachten:christmas|weihnachtslied:christmas|rede:speech,address|ansprache:address,speech|nachrichten:news|hoerspiel:radio play,theater,theatre|praesident:president|koenig:king|koenigin:queen|fruehling:spring|sommer:summer|herbst:autumn|winter:winter|liebe:love|walzer:waltz,valse|marsch:march|lied:song|maerchen:fairy tale|boxen:boxing,fight|fussball:football,soccer|olympia:olympic|wahl:election|frauen:women|frauenrechte:suffrage|kirche:church|papst:pope|juden:jewish,jews|atombombe:atomic bomb,hiroshima|raumfahrt:space,apollo|russland:russia|sowjetunion:soviet|amerika:america|wetter:weather|werbung:commercial,advertis|geschichte:history|musik:music|orchester:orchestra|angriff:attack|invasion:d-day,invasion|flugzeug:airplane,aviation|zeppelin:hindenburg|kurzwelle:shortwave|gedicht:poem,poetry|interview:interview".split("|").map(x => { const [k, v] = x.split(":"); return [k, v.split(",")]; }));   // deutsche Suchwörter finden auch englische Titel
 let EREIGNISSE = [], AUFNAHMEN = [], findJob = null, findT, findAuf = false;   // findAuf: Die Aufnahmen sind da
@@ -232,24 +232,24 @@ function powerOn(quiet) {   // Radio einschalten; Browser erlauben Ton erst nach
   if (on) return; if (quiet && !volKept) vol = .3; $("power").onclick();
   if (ctx && ctx.state !== "running") { const go = () => { ctx.resume(); update(); removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true); }; addEventListener("pointerdown", go, true); addEventListener("keydown", go, true); }
 }
-// Im Baukasten (anderes Projekt, gleiche Adresse) läuft die Seite in einem Rahmen: sie folgt seinem #… und meldet, wohin gedreht wurde
+// In der Konsole (anderes Projekt, gleiche Adresse) läuft die Seite in einem Rahmen: sie folgt seinem #… und meldet, wohin gedreht wurde
 const RAHMEN = parent !== window, melde = (method, params) => { if (RAHMEN) parent.postMessage({jsonrpc: "2.0", method, params}, location.origin); };
 if (RAHMEN) document.documentElement.classList.add("drin");   // dort fehlt die Leiste oben
 // Im kleinen Fenster einer anderen App liegt der Schalter sonst über dem sichtbaren Rand: dann sitzt er über der Zeitleiste
 const KLEIN = matchMedia("(max-height:500px)"), platzSchalter = () => { const klein = RAHMEN && KLEIN.matches && !FLAT.matches, b = $("power"); if (klein !== (b.parentNode === document.body)) klein ? document.body.append(b) : document.querySelector(".controls").insertBefore(b, $("bandSel")); };
 if (RAHMEN) { platzSchalter(); KLEIN.addEventListener("change", platzSchalter); FLAT.addEventListener("change", platzSchalter); }
-// Ein offenes Fenster (Momente, Senderliste, Info) braucht mehr Höhe, als der Baukasten einer halben Seite gibt: Er macht das Radio solange groß
+// Ein offenes Fenster (Momente, Senderliste, Info) braucht mehr Höhe, als die Konsole einer halben Seite gibt: Er macht das Radio solange groß
 if (RAHMEN) { const blaetter = ["momentMenu", "progSheet", "infoSheet"].map($); let ganz = false;
   const wache = new MutationObserver(() => { const offen = blaetter.some(b => !b.hidden) && (ganz || innerHeight < 560); if (offen !== ganz) melde("platz", {ganz: ganz = offen}); });
   blaetter.forEach(b => wache.observe(b, {attributes: true, attributeFilter: ["hidden"]}));
   let hoehe = innerHeight; addEventListener("resize", () => { if (Math.abs(innerHeight - hoehe) > 80) { hoehe = innerHeight; placeRadio(false); } }); }   // danach steht das Radio wieder richtig
-// Der Knopf oben nimmt Jahr oder Anlass mit in den Baukasten, auch bevor gedreht wurde
+// Der Knopf oben nimmt Jahr oder Anlass mit in die Konsole, auch bevor gedreht wurde
 const zumKasten = () => { $("kasten").href = "https://holgerbuick.github.io/baukasten/?apps=radio&von=radio&" + [special, year].filter(Boolean).map(w => "wert=" + w).join("&"); };
 $("kasten").hidden = RAHMEN; $("kasten").addEventListener("click", zumKasten);
 let gemeldet = "";
 function saveHash() {
   const wert = String(special || year); history.replaceState(null, "", `#${wert}/${Math.round(tune * 1000)}`);
-  // Im Baukasten steht das Radio neben dem Globus. Er findet zum besonderen Datum oder sonst zum Jahr das Ereignis.
+  // In der Konsole steht das Radio neben dem Globus. Er findet zum besonderen Datum oder sonst zum Jahr das Ereignis.
   zumKasten();
   if (wert !== gemeldet) melde("gewaehlt", {wert: gemeldet = wert});
 }
@@ -544,7 +544,7 @@ function sleepInfo() {
 }
 setInterval(() => { if (!sleepAt) return; if (Date.now() >= sleepAt) { sleepAt = 0; if (on) $("power").onclick(); } else if (sleepAt - Date.now() < 31000) update(); sleepInfo(); }, 1000);
 keepSync();
-// Von einem anderen Gerät kam Neues (stand.js aus dem Baukasten): neu lesen, sonst schriebe das Nächste den alten Stand zurück
+// Von einem anderen Gerät kam Neues (stand.js aus der Konsole): neu lesen, sonst schriebe das Nächste den alten Stand zurück
 addEventListener("hb-stand", e => {
   const da = k => e.detail.keys.includes(k), lies = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
   if (da("rtm-merk")) { KEEP = lies("rtm-merk"); keepSync(); document.querySelectorAll(".star").forEach(x => x.draw()); }

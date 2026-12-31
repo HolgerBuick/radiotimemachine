@@ -34,7 +34,7 @@ const TESTS = {
     for (const m of JSON.parse(fs.readFileSync(path.join(ROOT, "moments.json"))).moments.filter(m => m.fest)) { await p.evaluate(id => setSpecial(id), m.id); assert.equal(await p.evaluate(() => special + "/" + nearest().name), m.id + "/" + m.tracks[0].station); }
     assert.deepEqual(p.errs, []);
   },
-  "Im Rahmen des Baukastens": async () => {   // folgt einem neuen #… ohne Neuladen und meldet nur, was hier gedreht wurde
+  "Im Rahmen der Konsole": async () => {   // folgt einem neuen #… ohne Neuladen und meldet nur, was hier gedreht wurde
     const p = await page("#1953/500"); assert.equal(await p.evaluate(() => RAHMEN), false); assert.match(await p.evaluate(() => (saveHash(), $("kasten").href)), /baukasten\/\?apps=radio&von=radio&wert=1953$/);
     await p.evaluate(() => { window.post = []; addEventListener("message", e => post.push(e.data)); const f = document.createElement("iframe"); f.id = "r"; f.style = "position:fixed;inset:0;width:390px;height:330px;z-index:999"; f.src = location.pathname + "?rahmen#mond"; document.body.append(f); });
     const f = await (await p.waitForSelector("#r")).contentFrame(); await until(p, () => post.some(m => m.method === "bereit")); await until(f, () => special === "mond"); await f.waitForTimeout(900);
