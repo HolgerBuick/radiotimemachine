@@ -266,9 +266,9 @@ function readHash() {
 }
 const homeOf = t => MOMENTS[special] && specials[special]?.chrono && /^\d{4}$/.test(t.station || "") ? {y: +t.station} : special ? {sp: special} : {y: year};   // wo man eine Aufnahme wiederfindet („Heute“ und Merkliste wechseln ihren Inhalt)
 function shareData() {
-  const s = nearest(), base = location.href.split("#")[0], data = {title: "Radio-Zeitmaschine", text: "Dreh das Radio in ein anderes Jahr.", url: `${base}#${special || year}`};
-  if (s && special === "live") { const g = globeList.find(x => x.uuid === s.uuid); if (g) { data.url = `${base}#live/~${g.uuid}@${g.lat.toFixed(3)},${g.lon.toFixed(3)}`; data.text = `${g.name} live in der Radio-Zeitmaschine`; } }
-  else if (s) { const t = s.track || s.tracks[clocked(s) ? onAir(s).i : 0], h = homeOf(t); data.url = `${base}#${h.sp || h.y}/~${encodeURIComponent(t.id)}`; data.text = `„${recTitle(t)}“${h.y ? ` (${h.y})` : ""} in der Radio-Zeitmaschine`; }
+  const s = nearest(), base = location.href.split("#")[0], data = {title: "Radio", text: "Dreh das Radio in ein anderes Jahr.", url: `${base}#${special || year}`};
+  if (s && special === "live") { const g = globeList.find(x => x.uuid === s.uuid); if (g) { data.url = `${base}#live/~${g.uuid}@${g.lat.toFixed(3)},${g.lon.toFixed(3)}`; data.text = `${g.name} live im Radio`; } }
+  else if (s) { const t = s.track || s.tracks[clocked(s) ? onAir(s).i : 0], h = homeOf(t); data.url = `${base}#${h.sp || h.y}/~${encodeURIComponent(t.id)}`; data.text = `„${recTitle(t)}“${h.y ? ` (${h.y})` : ""} im Radio`; }
   return data;
 }
 async function shareNow(btn) {
@@ -495,7 +495,7 @@ let msKey = "";
 function mediaInfo(s) {
   const ms = navigator.mediaSession; if (!ms || typeof MediaMetadata === "undefined") return; ms.playbackState = on ? "playing" : "paused";
   const t = s && s.track, key = t ? t.id + s.name : ""; if (!t || key === msKey) return; msKey = key;
-  ms.metadata = new MediaMetadata({title: recTitle(t), artist: s.rec ? `${t.c || "Schallplatte"} · ${year}` : `${s.name} · ${s.tag}`, album: `Radio-Zeitmaschine · ${special ? modeTxt(special).year || "Live" : year}`,
+  ms.metadata = new MediaMetadata({title: recTitle(t), artist: s.rec ? `${t.c || "Schallplatte"} · ${year}` : `${s.name} · ${s.tag}`, album: `Radio · ${special ? modeTxt(special).year || "Live" : year}`,
     artwork: [t.img ? {src: `https://archive.org/services/img/${t.id.slice(3)}`, sizes: "180x180"} : {src: "icon-512.png", sizes: "512x512", type: "image/png"}]});
 }
 function mediaPos(s) { const ms = navigator.mediaSession; if (!ms || !ms.setPositionState || !s.started || !s.el || !s.track || s.track.live) return; try { const d = recLen(s); ms.setPositionState({duration: d, position: Math.min(d, s.el.currentTime), playbackRate: 1}); } catch {} }
