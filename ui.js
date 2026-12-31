@@ -544,6 +544,13 @@ function sleepInfo() {
 }
 setInterval(() => { if (!sleepAt) return; if (Date.now() >= sleepAt) { sleepAt = 0; if (on) $("power").onclick(); } else if (sleepAt - Date.now() < 31000) update(); sleepInfo(); }, 1000);
 keepSync();
+// Von einem anderen Gerät kam Neues (stand.js aus dem Baukasten): neu lesen, sonst schriebe das Nächste den alten Stand zurück
+addEventListener("hb-stand", e => {
+  const da = k => e.detail.keys.includes(k), lies = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
+  if (da("rtm-merk")) { KEEP = lies("rtm-merk"); keepSync(); document.querySelectorAll(".star").forEach(x => x.draw()); }
+  if (da("rtm-hist")) { HIST = lies("rtm-hist"); histDraw(); }
+  if (da("rtm-heard")) { HEARD.clear(); for (const id of lies("rtm-heard")) HEARD.add(id); }
+});
 
 // ---------- Fenster: der Tastaturfokus geht beim Öffnen hinein und beim Schließen dorthin zurück, wo er war ----------
 ["momentMenu", "progSheet", "infoSheet"].forEach(id => {

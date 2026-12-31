@@ -5,6 +5,7 @@
 - Code: `app.js`, `dial.js`, `player.js`, `ui.js` (in dieser Reihenfolge geladen), `globe.js`. Sperrliste für Inhalte: `tools/block.py`.
 - Vor dem Push: `node tests/smoke.js` und `python3 tools/check_data.py`.
 - Bei Änderungen an App-Dateien die Version erhöhen (`?v=` in `index.html`, `SHELL` in `sw.js`).
+- `aussehen.js`, `menue.js`, `stand.js` werden nicht kopiert, sondern aus `/baukasten/` geladen (Tests: Ordner `../baukasten`). Was auf alle Geräte mitgeht, steht in `baukasten/stand.js` im Verzeichnis; jeden neuen `localStorage`-Schlüssel dort eintragen. Kommt etwas von außen, meldet das Fenster `hb-stand`: dann neu lesen.
 
 ## Gehört zum Baukasten
 Auch **Neues** zählt: Neue Momente oder Sondersendungen, die zu einem Ereignis gehören, brauchen in ChronoGlobe das Feld `radio`, sonst findet der Baukasten sie nicht. Danach `python3 tests/bezuege.py` (dort; mit `--hier` schon vor dem Hochladen).
@@ -14,4 +15,4 @@ Alle Apps sind ein System (Zeichen, Knöpfe, Menü ⋯, „Als App installieren�
 Von hier nutzt er `#1930` und `#mauerfall` in der Adresse, die Meldung `gewaehlt` beim Drehen (`ui.js`) und die Kennungen in `moments.json` und `specials.json` (ChronoGlobe trägt sie im Feld `radio` seiner Ereignisse): nicht umbenennen, ohne dort mitzuändern. Nach Änderungen an Kennungen im Baukasten `python3 tests/bezuege.py`.
 
 ## Suche
-Die Lupe oben (`<hb-suche>` aus `menue.js`) und das Suchfeld des Baukastens fragen beide `window.hbSuche` und finden dasselbe. Die Ereignisse dafür baut `python3 tools/build_ereignisse.py` (`ereignisse.json`) aus den Büchern in `colab-knowledge-graph/buecher`; dort werden andere Namen gepflegt, nicht hier. Regeln: im Baukasten `VERTRAG.md`, „Ein Suchfeld für alles“.
+Die Lupe oben (`<hb-suche>` aus `/baukasten/menue.js`) und das Suchfeld des Baukastens fragen beide `window.hbSuche` und finden dasselbe. Die Ereignisse dafür baut `python3 tools/build_ereignisse.py` (`ereignisse.json`) aus den Büchern in `colab-knowledge-graph/buecher`; dort werden andere Namen gepflegt, nicht hier. Regeln: im Baukasten `VERTRAG.md`, „Ein Suchfeld für alles“.

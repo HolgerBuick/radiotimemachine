@@ -2,7 +2,9 @@
 // Start: node tests/smoke.js [Teil des Testnamens]   – benötigt Playwright mit Chromium
 const {chromium} = require("playwright"), http = require("http"), fs = require("fs"), path = require("path"), assert = require("assert");
 const ROOT = path.join(__dirname, ".."), TYPES = {html: "text/html", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", png: "image/png", webmanifest: "application/manifest+json"};
-const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/, "/index.html")); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, {"content-type": TYPES[f.split(".").pop()] || "application/octet-stream"}); r.end(e ? "" : b); }); });
+// Wie auf GitHub Pages: /baukasten/ ist das Nachbarprojekt (Menü, Farben, Abgleich)
+const BAUKASTEN = path.resolve(ROOT, process.env.BAUKASTEN || "../baukasten");
+const server = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split(/[?#]/)[0]), f = u.startsWith("/baukasten/") ? path.join(BAUKASTEN, u.slice(11)) : path.join(ROOT, u.replace(/\/$/, "/index.html")); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, {"content-type": TYPES[f.split(".").pop()] || "application/octet-stream"}); r.end(e ? "" : b); }); });
 function wav(sec, amp = 40, rate = 8000) { const n = sec * rate, b = Buffer.alloc(44 + n, 128); b.write("RIFF", 0); b.writeUInt32LE(36 + n, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write("data", 36); b.writeUInt32LE(n, 40); for (let i = 0; i < n; i++) b[44 + i] = 128 + amp * Math.sin(i / 6); return b; }
 const TONE = wav(1800), QUIET = wav(1800, 8), BERLIN = Array.from({length: 90}, (_, i) => ({stationuuid: "u" + i, name: "Sender " + i, url_resolved: `https://radio.test/${i}`, homepage: i === 3 ? "javascript:alert(1)" : "https://radio.test/", geo_lat: 52.5, geo_long: 13.4, countrycode: "DE", country: "Germany", state: "Berlin", language: "german", tags: "", clickcount: 1000 - i}));
 let browser, base;

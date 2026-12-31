@@ -174,6 +174,8 @@ const GLOBE = (() => {
     if (page.some(x => x.uuid === s.uuid)) { pick = s.uuid; publish(); return; }
     wantPick = s; flyTo(s.lon, s.lat, zoom, () => { clearTimeout(settleT); query(); });
   }
+  // Favoriten von einem anderen Gerät (stand.js)
+  addEventListener("hb-stand", e => { if (!e.detail.keys.includes("rtm-favs")) return; favs = LS("rtm-favs", []); favState(); if (fpage) publish(); });
   const favState = () => { const b = $g("favBtn"); if (b) { b.classList.toggle("on", !!hot && favs.some(f => f.uuid === hot)); b.disabled = !hot; } };
   const loadWorld = () => { if (!world) fetch("world.json").then(r => r.json()).then(d => { world = d; kick(); }).catch(() => {}); };
   return {
