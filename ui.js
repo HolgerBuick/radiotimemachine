@@ -257,7 +257,7 @@ let ort = false;   // der Link nennt auch die Stelle auf der Skala (#mond/500)
 let deep = null;   // Link auf eine bestimmte Aufnahme (#1963/~id) oder einen Live-Sender (#live/~uuid@Breite,Länge)
 function readHash() {
   deep = null; startSpecial = false; const m = location.hash.match(/^#(\d{4}|[a-z0-9][a-z0-9-]*)(?:\/(?:~(.+)|(\d{1,4})))?$/);
-  if (!m) { startSpecial = "live"; introNext = true; try { const l = JSON.parse(localStorage.getItem("rtm-last")); if (l && l.uuid && isFinite(l.lat) && isFinite(l.lon) && !isDead(l.uuid)) GLOBE.resume(l); } catch {} return; }   // ohne Link: Start im Weltempfänger mit kleiner Vorführung
+  if (!m || (m[1] === "live" && !m[2])) { startSpecial = "live"; introNext = !m; if (!window.hbStart?.offen) try { const l = JSON.parse(localStorage.getItem("rtm-last")); if (l && l.uuid && isFinite(l.lat) && isFinite(l.lon) && !isDead(l.uuid)) GLOBE.resume(l); } catch {} if (m) { ort = !!m[3]; if (ort) tune = clamp(+m[3] / 1000); } return; }   // ohne Link: Start im Weltempfänger mit kleiner Vorführung
   const y = /^\d{4}$/.test(m[1]) ? clamp(+m[1], 1900, 1990) : 0; if (y) year = y; else startSpecial = m[1];
   ort = !!m[3]; if (ort) tune = clamp(+m[3] / 1000); if (!m[2]) return;
   let id = m[2]; try { id = decodeURIComponent(id); } catch {}
