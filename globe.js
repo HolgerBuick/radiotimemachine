@@ -1,12 +1,12 @@
 // ---------- Weltempfänger: Erdkugel mit dem Daumen drehen, Sender rund um das Fadenkreuz kommen auf die Skala ----------
 // Datenquelle: radio-browser.info (freies Verzeichnis mit Geo-Suche). Karte: Natural Earth 1:110m (world.json), gezeichnet mit d3-geo.
-// Bedienung: ein Finger dreht, zwei Finger (oder Mausrad) zoomen, Antippen stellt den Sender an der Stelle ein.
+// Bedienung: ein Finger dreht, zwei Finger (oder Mausrad) zoomen und kippen (wie in allen Apps: /baukasten/drehen.js), Antippen stellt den Sender an der Stelle ein.
 // Skalenwalze: vorne die 40 nächsten Sender am Fadenkreuz, dahinter (umklappen) die Favoriten, je 40 pro Seite.
 const GLOBE = (() => {
   const $g = id => document.getElementById(id);
   const cv = $g("globe"), g = cv.getContext("2d"), info = $g("gInfo");
   const PAGE = 40, SERVERS = ["https://de1.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
-  let lon0 = 10, lat0 = 50, zoom = 1, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0;
+  let lon0 = 10, lat0 = 50, zoom = 1, kipp = 0, vx = 0, vy = 0, raf = 0, world = null, active = false, settleT = 0, onList = () => {}, hot = null, glow = 0;
   let retryMs = 0, home = null, flyT = 0, fly = 0, flying = false, aimId = null, pool = [], poolAt = null, poolR = 350, page = [], fpage = 0, sorted = [], seen = [], pick = null, wantPick = null, favs = [];
   const ptr = new Map(); let gest = null;
   const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } }, SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -23,7 +23,7 @@ const GLOBE = (() => {
   function draw() {
     if (!active) return;
     const S = size(), R = S * .46 * zoom, c = S / 2;
-    proj.translate([c, c]).scale(R).rotate([-lon0, -lat0]);
+    proj.translate([c, c]).scale(R).rotate([-lon0, -lat0, kipp]);
     g.clearRect(0, 0, S, S);
     // Atmosphäre
     let gr = g.createRadialGradient(c, c, R * .96, c, c, R * 1.09); gr.addColorStop(0, "#7fd4ffaa"); gr.addColorStop(1, "#7fd4ff00");
@@ -65,33 +65,37 @@ const GLOBE = (() => {
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   function frame() {
     raf = 0;
-    if (!ptr.size && (Math.abs(vx) > .01 || Math.abs(vy) > .01)) { lon0 -= vx; lat0 = Math.max(-85, Math.min(85, lat0 + vy)); vx *= .92; vy *= .92; schedule(); kick(); }
+    if (!ptr.size && (Math.abs(vx) > .01 || Math.abs(vy) > .01)) { dreh(vx, vy); vx *= hbDrehen.NACHLAUF; vy *= hbDrehen.NACHLAUF; schedule(); kick(); }
     lon0 = ((lon0 + 540) % 360) - 180; draw();
   }
   const schedule = () => { clearTimeout(settleT); settleT = setTimeout(query, 550); };
-  // Gesten: ein Finger dreht, zwei Finger zoomen
+  // rechts, unten: um wie viel Grad die Erde dem Finger folgt, roll: Kippen im Bogenmaß. Frei, auch über die Pole
+  function dreh(rechts, unten, roll = 0) { ({lon: lon0, lat: lat0, kipp} = hbDrehen.kugel({lon: lon0, lat: lat0, kipp}, rechts * Math.PI / 180, unten * Math.PI / 180, roll)); }
+  // Gesten: ein Finger dreht, zwei Finger zoomen und kippen
   const degPerPx = () => 180 / Math.PI / (cv.clientWidth * .46 * zoom) * .9;
   cv.addEventListener("pointerdown", e => {
     cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, {x: e.clientX, y: e.clientY}); vx = vy = 0; clearTimeout(flyT);
     if (flying) { fly++; flying = false; wantPick = null; schedule(); }   // der Finger hat Vorrang vor der laufenden Drehung
-    gest = ptr.size === 1 ? {kind: "spin", t: performance.now(), moved: 0} : {kind: "pinch", d: dist2(), z: zoom, moved: 99};
+    gest = ptr.size === 1 ? {kind: "spin", t: performance.now(), moved: 0} : {kind: "pinch", d: dist2(), z: zoom, moved: 99, twist: hbDrehen.verdreht()};
+    if (gest.kind === "pinch") gest.twist(...two());
     e.preventDefault();
   });
-  const dist2 = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  const two = () => [...ptr.values()].slice(0, 2);
+  const dist2 = () => { const [a, b] = two(); return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
   cv.addEventListener("pointermove", e => {
     const p = ptr.get(e.pointerId); if (!p || !gest) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-    if (gest.kind === "pinch" && ptr.size >= 2) { zoom = Math.max(1, Math.min(10, gest.z * dist2() / gest.d)); kick(); return; }
+    if (gest.kind === "pinch" && ptr.size >= 2) { zoom = Math.max(1, Math.min(10, gest.z * dist2() / gest.d)); const w = gest.twist(...two()); if (w) dreh(0, 0, w); kick(); return; }
     if (gest.kind !== "spin") return;
     gest.moved += Math.abs(dx) + Math.abs(dy); const k = degPerPx(), now = performance.now(), dt = Math.max(8, now - gest.t); gest.t = now;
-    if (fpage && gest.moved > 6) { fpage = 0; publish(); } lon0 -= dx * k; lat0 = Math.max(-85, Math.min(85, lat0 + dy * k)); vx = dx * k * 16 / dt; vy = dy * k * 16 / dt; schedule(); kick();
+    if (fpage && gest.moved > 6) { fpage = 0; publish(); } dreh(dx * k, dy * k); vx = dx * k * 16 / dt; vy = dy * k * 16 / dt; schedule(); kick();
   });
   const up = e => {
     if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId);
     if (!gest) return; const gs = gest;
     if (ptr.size) { gest = {kind: "none"}; return; }   // nach dem Zoomen: zweiter Finger hebt ab – nicht drehen
     gest = null;
-    if (gs.kind === "spin" && performance.now() - gs.t > 90) vx = vy = 0;
+    if (gs.kind === "spin" && performance.now() - gs.t > 80) vx = vy = 0;
     if (gs.kind === "spin" && gs.moved < 6) { vx = vy = 0; tapAt(e.clientX, e.clientY); }
     kick();
   };
@@ -106,9 +110,9 @@ const GLOBE = (() => {
   }
   // sanft zu einem Ort drehen
   function flyTo(lon, lat, z, then) {
-    const ip = d3.geoInterpolate([lon0, lat0], [lon, lat]), z0 = zoom, t0 = performance.now(), run = ++fly, dur = Math.min(1600, 500 + d3.geoDistance([lon0, lat0], [lon, lat]) * 400);
+    const ip = d3.geoInterpolate([lon0, lat0], [lon, lat]), z0 = zoom, k0 = kipp, t0 = performance.now(), run = ++fly, dur = Math.min(1600, 500 + d3.geoDistance([lon0, lat0], [lon, lat]) * 400);
     flying = true;
-    const f = now => { if (run !== fly) return; const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; [lon0, lat0] = ip(e); zoom = z0 + (z - z0) * e; draw(); if (k < 1) requestAnimationFrame(f); else { flying = false; then && then(); } };
+    const f = now => { if (run !== fly) return; const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; [lon0, lat0] = ip(e); kipp = k0 * (1 - e); zoom = z0 + (z - z0) * e; draw(); if (k < 1) requestAnimationFrame(f); else { flying = false; then && then(); } };
     vx = vy = 0; requestAnimationFrame(f);
   }
   async function api(path) {
@@ -190,8 +194,8 @@ const GLOBE = (() => {
       kick();
     },
     stop() { active = false; fly++; flying = false; clearTimeout(settleT); clearTimeout(flyT); },
-    resume(s) { wantPick = s; lat0 = Math.max(-85, Math.min(85, s.lat)); lon0 = s.lon; },   // beim Öffnen: zuletzt gehörter Sender
-    aim(uuid, lat, lon) { aimId = uuid; lat0 = Math.max(-85, Math.min(85, lat || 0)); lon0 = lon || 0; },   // Link auf einen bestimmten Sender
+    resume(s) { wantPick = s; kipp = 0; lat0 = Math.max(-85, Math.min(85, s.lat)); lon0 = s.lon; },   // beim Öffnen: zuletzt gehörter Sender
+    aim(uuid, lat, lon) { aimId = uuid; kipp = 0; lat0 = Math.max(-85, Math.min(85, lat || 0)); lon0 = lon || 0; },   // Link auf einen bestimmten Sender
     mark(uuid) {
       if (hot !== uuid) {
         hot = uuid; kick();
