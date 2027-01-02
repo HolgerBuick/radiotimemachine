@@ -87,5 +87,6 @@
 {"id": "weltgeschichte-kontinente/chile-putsch", "radio": "1973", "jahr": 1973, "name": "Der Militärputsch in Chile", "auch": ["The Military Coup in Chile", "Pinochet", "Allende"]},
 {"id": "weltgeschichte-kontinente/papua", "radio": "1975", "jahr": 1975, "name": "Papua-Neuguinea wird unabhängig", "auch": ["Papua New Guinea Becomes Independent", "Unabhängigkeit Papua-Neuguineas", "Independence of Papua New Guinea"]},
 {"id": "weltgeschichte-kontinente/iran-revolution", "radio": "1979", "jahr": 1979, "name": "Die Islamische Revolution in Iran", "auch": ["The Islamic Revolution in Iran", "Chomeini"]},
-{"id": "weltgeschichte-kontinente/rainbow-warrior", "radio": "1985", "jahr": 1985, "name": "Frankreich versenkt die „Rainbow Warrior“", "auch": ["France Sinks the Rainbow Warrior", "Greenpeace-Schiff", "Greenpeace ship"]}
+{"id": "weltgeschichte-kontinente/rainbow-warrior", "radio": "1985", "jahr": 1985, "name": "Frankreich versenkt die „Rainbow Warrior“", "auch": ["France Sinks the Rainbow Warrior", "Greenpeace-Schiff", "Greenpeace ship"]},
+{"id": "christianity/konzil2", "radio": "1962", "jahr": 1962, "name": "Zweites Vatikanisches Konzil", "auch": ["Second Vatican Council", "Vatikanum II", "Vatican II"]}
 ]
